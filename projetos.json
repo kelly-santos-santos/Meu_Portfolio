@@ -1,15 +1,15 @@
 {
   "visual": {
     "temaPadrao": "light",
-    "corFundo": "#f4f3ef",
+    "corFundo": "#f7f5f0",
     "corSuperficie": "#ffffff",
-    "corTexto": "#1c1c1a",
-    "corDestaque": "#2c2c2a",
-    "fonte": "Plus Jakarta Sans",
+    "corTexto": "#1c1b18",
+    "corDestaque": "#1c1b18",
+    "fonte": "Outfit",
     "layoutCards": "bento",
-    "raioBorda": "4",
+    "raioBorda": "",
     "fotoPerfil": "",
-    "cssPersonalizado": ":root { --radius: 4px; } body { background-color: #f4f3ef; color: #1c1c1a; font-family: 'Plus Jakarta Sans', sans-serif; } .topbar, header, .card, .case-card { background-color: #ffffff; border: 1px solid #e2e1dc; box-shadow: 0 4px 20px rgba(0,0,0,0.03); } h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; font-weight: 700; color: #1c1c1a; } .btn-primary { background-color: #1c1c1a; color: #ffffff; border-radius: 4px; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; } .btn-primary:hover { background-color: #3d3d3a; } .badge, .tag { background-color: #f0efe9; color: #1c1c1a; border-radius: 2px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }"
+    "cssPersonalizado": ":root { --radius: 8px; } body { background-color: #f7f5f0; color: #1c1b18; font-family: 'Outfit', sans-serif; letter-spacing: -0.01em; } .topbar, header, .card, .case-card { background-color: #ffffff; border: 1px solid #e6e2d8; box-shadow: 0 4px 20px rgba(0,0,0,0.01); border-radius: 8px; } h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; letter-spacing: -0.03em; font-weight: 700; color: #1c1b18; } .btn-primary { background-color: #1c1b18; color: #ffffff; border-radius: 6px; font-weight: 600; text-transform: none; font-size: 0.85rem; letter-spacing: 0.02em; padding: 0.75rem 1.5rem; transition: all 0.2s ease; } .btn-primary:hover { background-color: #383630; transform: translateY(-1px); } .badge, .tag { background-color: #ede8dc; color: #1c1b18; border-radius: 4px; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; text-transform: uppercase; } .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; font-weight: 800; }"
   },
   "perfil": {
     "nome": "Kelly Cristina",
