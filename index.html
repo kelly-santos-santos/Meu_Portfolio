@@ -26,13 +26,13 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0f1014 !important;
-      --surface: #171921 !important;
-      --surface-soft: #212430 !important;
-      --text: #f4f4f1 !important;
-      --muted: #a6a9b6 !important;
-      --border: rgba(255, 255, 255, 0.11) !important;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38) !important;
+      --bg: #0f1014;
+      --surface: #171921;
+      --surface-soft: #212430;
+      --text: #f4f4f1;
+      --muted: #a6a9b6;
+      --border: rgba(255, 255, 255, 0.11);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +48,6 @@
     }
 
     h1, h2, h3 { font-family: var(--font-heading); }
-
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     .topbar {
@@ -114,7 +113,6 @@
     .btn-primary:hover { opacity: 0.92; border-color: transparent; }
     .btn-quick.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
-    /* Hero */
     .hero { padding: 60px 0 36px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
     .hero-content { flex: 1; min-width: 280px; }
     .hero-avatar {
@@ -179,7 +177,6 @@
     .filter-btn:hover { color: var(--text); border-color: var(--accent); }
     .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
-    /* Grids de Cases */
     .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
 
     .case-card {
@@ -247,7 +244,6 @@
     .mini-tag { font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--surface-soft); color: var(--muted); }
     .case-cta { margin-top: 8px; font-size: 0.86rem; font-weight: 700; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Processo & Ferramentas */
     .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
@@ -255,7 +251,6 @@
     .info-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .info-card p { font-size: 0.88rem; color: var(--muted); }
 
-    /* Sobre & Contato */
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -270,7 +265,6 @@
     .contact-actions { display: flex; flex-direction: column; gap: 12px; }
     footer { padding: 36px 0 48px; text-align: center; font-size: 0.85rem; color: var(--muted); }
 
-    /* Modal do Case */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -362,6 +356,8 @@
       .modal-header, .modal-body { padding: 18px; }
     }
   </style>
+  <!-- Motor de estilo dinâmico controlado pelo Copiloto IA -->
+  <style id="ai-custom-css"></style>
 </head>
 <body>
   <header class="topbar">
@@ -460,13 +456,10 @@
   <script>
     let portfolioData = null;
     let activeCategory = "Todos";
+    let currentVisualConfig = {};
 
     const escapeHtml = (str = "") =>
-      String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -484,11 +477,26 @@
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    function applyVisual(visual = {}) {
+    function applyThemeColors(theme, visual = {}) {
       const root = document.documentElement;
-      if (visual.corFundo) root.style.setProperty("--bg", visual.corFundo);
-      if (visual.corSuperficie) root.style.setProperty("--surface", visual.corSuperficie);
-      if (visual.corTexto) root.style.setProperty("--text", visual.corTexto);
+      root.setAttribute("data-theme", theme);
+      const defaultTheme = visual.temaPadrao || "light";
+
+      if (theme === defaultTheme) {
+        if (visual.corFundo) root.style.setProperty("--bg", visual.corFundo);
+        if (visual.corSuperficie) root.style.setProperty("--surface", visual.corSuperficie);
+        if (visual.corTexto) root.style.setProperty("--text", visual.corTexto);
+      } else {
+        root.style.removeProperty("--bg");
+        root.style.removeProperty("--surface");
+        root.style.removeProperty("--text");
+      }
+      document.getElementById("theme-btn").textContent = theme === "dark" ? "☀️ Tema" : "🌙 Tema";
+    }
+
+    function applyVisual(visual = {}) {
+      currentVisualConfig = visual;
+      const root = document.documentElement;
       if (visual.corDestaque) {
         root.style.setProperty("--accent", visual.corDestaque);
         root.style.setProperty("--accent-soft", hexToRgba(visual.corDestaque, 0.13));
@@ -504,10 +512,7 @@
       };
       if (visual.fonte && fontMap[visual.fonte]) {
         root.style.setProperty("--font-heading", fontMap[visual.fonte]);
-        root.style.setProperty(
-          "--font-body",
-          visual.fonte === "Playfair Display" ? '"DM Sans", sans-serif' : fontMap[visual.fonte]
-        );
+        root.style.setProperty("--font-body", visual.fonte === "Playfair Display" ? '"DM Sans", sans-serif' : fontMap[visual.fonte]);
       }
 
       const grid = document.getElementById("cases-grid");
@@ -520,47 +525,30 @@
         avatar.style.display = "block";
       }
 
-      const savedTheme = localStorage.getItem("portfolio_theme");
-      const initialTheme = savedTheme || visual.temaPadrao || "light";
-      document.documentElement.setAttribute("data-theme", initialTheme);
-      document.getElementById("theme-btn").textContent = initialTheme === "dark" ? "☀️ Tema" : "🌙 Tema";
+      document.getElementById("ai-custom-css").textContent = visual.cssPersonalizado || "";
+      applyThemeColors(visual.temaPadrao || "light", visual);
     }
 
     function renderMediaEmbed(rawUrl = "") {
       const url = rawUrl.trim();
       if (!url) return "";
-
-      // Vídeo direto MP4 / WebM / MOV
       if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
         return `<video class="native-video" controls playsinline preload="metadata"><source src="${escapeHtml(url)}"></video>`;
       }
-
       let embedSrc = url;
-
-      // YouTube (watch, youtu.be, shorts)
       const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (ytMatch) {
-        embedSrc = `https://www.youtube.com/embed/${ytMatch[1]}`;
-      }
-      // Vimeo
+      if (ytMatch) embedSrc = `https://www.youtube.com/embed/${ytMatch[1]}`;
       else if (url.includes("vimeo.com/") && !url.includes("player.vimeo.com")) {
         const vm = url.match(/vimeo\.com\/(\d+)/);
         if (vm) embedSrc = `https://player.vimeo.com/video/${vm[1]}`;
-      }
-      // Google Drive
-      else if (url.includes("drive.google.com/file/d/")) {
+      } else if (url.includes("drive.google.com/file/d/")) {
         const gd = url.match(/\/file\/d\/([^/]+)/);
         if (gd) embedSrc = `https://drive.google.com/file/d/${gd[1]}/preview`;
-      }
-      // Canva
-      else if (url.includes("canva.com/design/") && !url.includes("embed")) {
+      } else if (url.includes("canva.com/design/") && !url.includes("embed")) {
         embedSrc = url.includes("?") ? `${url}&embed` : `${url}?embed`;
-      }
-      // Loom
-      else if (url.includes("loom.com/share/")) {
+      } else if (url.includes("loom.com/share/")) {
         embedSrc = url.replace("loom.com/share/", "loom.com/embed/");
       }
-
       return `<div class="embed-box"><iframe src="${escapeHtml(embedSrc)}" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`;
     }
 
@@ -581,21 +569,15 @@
         cv.href = perfil.curriculoUrl;
         cv.style.display = "inline-flex";
       }
-
       if (perfil.whatsapp) {
         const wa = document.getElementById("footer-whatsapp");
         const digits = perfil.whatsapp.replace(/\D/g, "");
         wa.href = perfil.whatsapp.startsWith("http") ? perfil.whatsapp : `https://wa.me/${digits}`;
         wa.style.display = "inline-flex";
       }
-
       document.getElementById("copy-email-btn").onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(perfil.email || "");
-          showToast(`E-mail copiado: ${perfil.email}`);
-        } catch {
-          window.location.href = `mailto:${perfil.email || ""}`;
-        }
+        try { await navigator.clipboard.writeText(perfil.email || ""); showToast(`E-mail copiado: ${perfil.email}`); }
+        catch { window.location.href = `mailto:${perfil.email || ""}`; }
       };
     }
 
@@ -605,7 +587,6 @@
       container.innerHTML = categories
         .map((cat) => `<button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`)
         .join("");
-
       container.querySelectorAll(".filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeCategory = btn.dataset.cat;
@@ -618,53 +599,40 @@
     function renderCases(projetos = []) {
       const grid = document.getElementById("cases-grid");
       const filtered = activeCategory === "Todos" ? projetos : projetos.filter((p) => p.categoria === activeCategory);
-
-      grid.innerHTML = filtered
-        .map((p) => {
-          const coverStyle = p.capa
-            ? `background-image: url('${escapeHtml(p.capa)}')`
-            : `background: ${escapeHtml(p.corGradiente || "linear-gradient(135deg, #1e293b, #3730a3)")}`;
-          const isFeatured = p.destaque && activeCategory === "Todos";
-
-          return `
-            <article class="case-card ${isFeatured ? "featured" : ""}" data-id="${escapeHtml(p.id)}" tabindex="0">
-              <div class="case-cover" style="${coverStyle}">
-                <div class="cover-overlay"></div>
-                <div class="cover-top">
-                  <span class="cover-tag">${escapeHtml(p.categoria)}</span>
-                  <span class="cover-tag">${escapeHtml(p.ano)}</span>
-                </div>
-                <div class="cover-bottom">
-                  <span class="cover-tag">${escapeHtml(p.tipo)}</span>
-                </div>
+      grid.innerHTML = filtered.map((p) => {
+        const coverStyle = p.capa
+          ? `background-image: url('${escapeHtml(p.capa)}')`
+          : `background: ${escapeHtml(p.corGradiente || "linear-gradient(135deg, #1e293b, #3730a3)")}`;
+        const isFeatured = p.destaque && activeCategory === "Todos";
+        return `
+          <article class="case-card ${isFeatured ? "featured" : ""}" data-id="${escapeHtml(p.id)}" tabindex="0">
+            <div class="case-cover" style="${coverStyle}">
+              <div class="cover-overlay"></div>
+              <div class="cover-top">
+                <span class="cover-tag">${escapeHtml(p.categoria)}</span>
+                <span class="cover-tag">${escapeHtml(p.ano)}</span>
               </div>
-              <div class="case-body">
-                <span class="case-meta">${escapeHtml(p.categoria)} • ${escapeHtml(p.tipo)}</span>
-                <h3>${escapeHtml(p.titulo)}</h3>
-                <p>${escapeHtml(p.resumoCurto)}</p>
-                <div class="quick-summary">
-                  <div><strong>Cenário:</strong> ${escapeHtml(p.cenario)}</div>
-                  <div><strong>Impacto:</strong> ${escapeHtml(p.impacto)}</div>
-                </div>
-                <div class="tag-row">
-                  ${(p.ferramentas || []).map((f) => `<span class="mini-tag">${escapeHtml(f)}</span>`).join("")}
-                </div>
-                <span class="case-cta">Ver estudo de caso completo →</span>
+              <div class="cover-bottom"><span class="cover-tag">${escapeHtml(p.tipo)}</span></div>
+            </div>
+            <div class="case-body">
+              <span class="case-meta">${escapeHtml(p.categoria)} • ${escapeHtml(p.tipo)}</span>
+              <h3>${escapeHtml(p.titulo)}</h3>
+              <p>${escapeHtml(p.resumoCurto)}</p>
+              <div class="quick-summary">
+                <div><strong>Cenário:</strong> ${escapeHtml(p.cenario)}</div>
+                <div><strong>Impacto:</strong> ${escapeHtml(p.impacto)}</div>
               </div>
-            </article>
-          `;
-        })
-        .join("");
+              <div class="tag-row">${(p.ferramentas || []).map((f) => `<span class="mini-tag">${escapeHtml(f)}</span>`).join("")}</div>
+              <span class="case-cta">Ver estudo de caso completo →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
 
       grid.querySelectorAll(".case-card").forEach((card) => {
-        const open = () => {
-          const item = projetos.find((x) => x.id === card.dataset.id);
-          if (item) openModal(item);
-        };
+        const open = () => { const item = projetos.find((x) => x.id === card.dataset.id); if (item) openModal(item); };
         card.addEventListener("click", open);
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
-        });
+        card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
       });
     }
 
@@ -672,7 +640,6 @@
       document.getElementById("process-grid").innerHTML = processo
         .map((s) => `<div class="info-card"><div class="step-num">${escapeHtml(s.numero)}</div><h3>${escapeHtml(s.titulo)}</h3><p>${escapeHtml(s.descricao)}</p></div>`)
         .join("");
-
       document.getElementById("tools-grid").innerHTML = ferramentas
         .map((g) => `<div class="info-card"><h3 style="margin-bottom:12px;">${escapeHtml(g.grupo)}</h3><div class="tag-row" style="padding-top:0;">${(g.itens || []).map((i) => `<span class="mini-tag">${escapeHtml(i)}</span>`).join("")}</div></div>`)
         .join("");
@@ -681,16 +648,12 @@
     function openModal(p) {
       document.getElementById("modal-meta").textContent = `${p.categoria} • ${p.tipo} • ${p.ano}`;
       document.getElementById("modal-title").textContent = p.titulo;
-
       const mediaHtml = renderMediaEmbed(p.embedUrl);
       const galleryHtml = (p.galeria || []).length
         ? `<div class="gallery-grid">${p.galeria.map((img) => `<a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt="Imagem do projeto" loading="lazy" /></a>`).join("")}</div>`
         : "";
-
       const materials = [...(p.materiais || [])];
-      if (p.linkExterno) {
-        materials.unshift({ titulo: p.labelLinkExterno || "Abrir material completo", url: p.linkExterno });
-      }
+      if (p.linkExterno) materials.unshift({ titulo: p.labelLinkExterno || "Abrir material completo", url: p.linkExterno });
       const materialsHtml = materials.length
         ? `<div class="materials-list">${materials.map((m) => `<a class="btn btn-primary" href="${escapeHtml(m.url)}" target="_blank" rel="noopener">📎 ${escapeHtml(m.titulo || "Abrir material")} ↗</a>`).join("")}</div>`
         : "";
@@ -706,13 +669,10 @@
         <div class="case-step">
           <div class="case-step-label">04. Entrega, Vídeos & Materiais</div>
           <p>${escapeHtml(p.entregaTexto)}</p>
-          ${mediaHtml}
-          ${galleryHtml}
-          ${materialsHtml}
+          ${mediaHtml}${galleryHtml}${materialsHtml}
         </div>
         <div class="case-step"><div class="case-step-label">05. Impacto & Aprendizados</div><p>${escapeHtml(p.impacto)}</p></div>
       `;
-
       document.getElementById("modal-backdrop").classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -726,18 +686,13 @@
     document.getElementById("modal-close").addEventListener("click", closeModal);
     document.getElementById("modal-backdrop").addEventListener("click", (e) => { if (e.target.id === "modal-backdrop") closeModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
-
     document.getElementById("quick-mode-btn").addEventListener("click", (e) => {
       document.body.classList.toggle("quick-mode");
       e.currentTarget.classList.toggle("active");
     });
-
     document.getElementById("theme-btn").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("portfolio_theme", next);
-      document.getElementById("theme-btn").textContent = next === "dark" ? "☀️ Tema" : "🌙 Tema";
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyThemeColors(next, currentVisualConfig);
     });
 
     async function init() {
