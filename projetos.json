@@ -1,4 +1,16 @@
 {
+  "visual": {
+    "temaPadrao": "light",
+    "corFundo": "#f4f3ef",
+    "corSuperficie": "#ffffff",
+    "corTexto": "#1c1c1a",
+    "corDestaque": "#2c2c2a",
+    "fonte": "Plus Jakarta Sans",
+    "layoutCards": "bento",
+    "raioBorda": "4",
+    "fotoPerfil": "",
+    "cssPersonalizado": ":root { --radius: 4px; } body { background-color: #f4f3ef; color: #1c1c1a; font-family: 'Plus Jakarta Sans', sans-serif; } .topbar, header, .card, .case-card { background-color: #ffffff; border: 1px solid #e2e1dc; box-shadow: 0 4px 20px rgba(0,0,0,0.03); } h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; font-weight: 700; color: #1c1c1a; } .btn-primary { background-color: #1c1c1a; color: #ffffff; border-radius: 4px; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; } .btn-primary:hover { background-color: #3d3d3a; } .badge, .tag { background-color: #f0efe9; color: #1c1c1a; border-radius: 2px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }"
+  },
   "perfil": {
     "nome": "Kelly Cristina",
     "cargoTag": "Marketing Estratégico • CRM • Criação & IA",
@@ -8,6 +20,7 @@
     "sobre": "Profissional de Publicidade e Propaganda com atuação em CRM, Excelência Comercial e experiência prévia como empreendedora de e-commerce. Uno visão analítica, Design Thinking e ferramentas de IA generativa para tirar ideias do papel com foco no usuário e no resultado.",
     "email": "seuemail@exemplo.com",
     "linkedin": "https://www.linkedin.com/in/seu-perfil/",
+    "whatsapp": "",
     "curriculoUrl": ""
   },
   "processo": [
@@ -35,15 +48,35 @@
   "ferramentas": [
     {
       "grupo": "Estratégia & CRM",
-      "itens": ["Veeva Vault CRM", "Salesforce", "Design Thinking", "Jornada Omnichannel", "Trello", "Notion"]
+      "itens": [
+        "Veeva Vault CRM",
+        "Salesforce",
+        "Design Thinking",
+        "Jornada Omnichannel",
+        "Trello",
+        "Notion"
+      ]
     },
     {
       "grupo": "Criação & Audiovisual",
-      "itens": ["Canva Pro", "Figma", "Synthesia", "IA Generativa", "Storytelling", "PowerPoint"]
+      "itens": [
+        "Canva Pro",
+        "Figma",
+        "Synthesia",
+        "IA Generativa",
+        "Storytelling",
+        "PowerPoint"
+      ]
     },
     {
       "grupo": "Dados & Digital",
-      "itens": ["Excel (PROCV / Dinâmica)", "Power BI (Em evolução)", "Google Ads", "Meta Ads", "Python (Base)"]
+      "itens": [
+        "Excel (PROCV / Dinâmica)",
+        "Power BI (Em evolução)",
+        "Google Ads",
+        "Meta Ads",
+        "Python (Base)"
+      ]
     }
   ],
   "projetos": [
@@ -57,7 +90,12 @@
       "resumoCurto": "Criação de conceito criativo, roteiro e vídeo promocional explorando narrativa de bem-estar e agilidade produtiva com IA generativa.",
       "capa": "",
       "corGradiente": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0ea5e9 100%)",
-      "ferramentas": ["Roteiro", "IA Generativa", "Canva Pro", "Direção Criativa"],
+      "ferramentas": [
+        "Roteiro",
+        "IA Generativa",
+        "Canva Pro",
+        "Direção Criativa"
+      ],
       "cenario": "O desafio era desenvolver uma campanha promocional memorável para um produto de saúde preventiva (Redoxon Tripla Ação), conectando benefícios técnicos a momentos reais da rotina do consumidor.",
       "papel": "Concepção estratégica da campanha, redação publicitária, roteirização cena a cena, geração e curadoria dos ativos visuais com IA e montagem final do vídeo.",
       "processo": "A construção partiu do mapeamento de dores cotidianas ligadas à imunidade e cansaço. Antes da produção final, foram testadas variações de tom de voz, estrutura de gancho nos primeiros 3 segundos e prompts iterativos para manter consistência estética entre os quadros.",
@@ -77,7 +115,12 @@
       "resumoCurto": "Diagnóstico comparativo de presença digital e proposta estruturada de fluxos automatizados para fortalecer relacionamento e retenção.",
       "capa": "",
       "corGradiente": "linear-gradient(135deg, #134e4a 0%, #0f766e 60%, #14b8a6 100%)",
-      "ferramentas": ["Benchmark", "CRM", "Automação", "Apresentação Executiva"],
+      "ferramentas": [
+        "Benchmark",
+        "CRM",
+        "Automação",
+        "Apresentação Executiva"
+      ],
       "cenario": "Organizações do terceiro setor frequentemente enfrentam baixa previsibilidade de engajamento por dependerem de comunicações manuais e pouco segmentadas.",
       "papel": "Pesquisa de referências de mercado (benchmark), levantamento de lacunas de jornada, desenho da proposta de automação e construção do deck executivo.",
       "processo": "Foram analisados canais digitais de instituições de referência para identificar padrões de captação, nutrição de base e clareza de CTA. A partir disso, os pontos de atrito foram convertidos em recomendações priorizadas por esforço e impacto.",
@@ -97,7 +140,12 @@
       "resumoCurto": "Arquitetura de comunicação integrada para públicos especializados, equilibrando relevância de conteúdo, cadência e mensuração.",
       "capa": "",
       "corGradiente": "linear-gradient(135deg, #312e81 0%, #4f46e5 58%, #818cf8 100%)",
-      "ferramentas": ["CRM", "Omnichannel", "Segmentação", "Planejamento 90 Dias"],
+      "ferramentas": [
+        "CRM",
+        "Omnichannel",
+        "Segmentação",
+        "Planejamento 90 Dias"
+      ],
       "cenario": "Públicos técnicos e de alta especialização têm pouco tempo disponível e baixa tolerância a mensagens genéricas enviadas sem contexto.",
       "papel": "Planejamento da régua de 90 dias, definição de critérios de segmentação, mapeamento de pontos de contato (e-mail, canais digitais e suporte comercial) e definição de KPIs.",
       "processo": "Aplicação de lógica centrada no usuário para definir frequência ideal por perfil, alternando conteúdos educacionais, reforço de valor e pontos de conversão sem gerar fadiga de canal.",
