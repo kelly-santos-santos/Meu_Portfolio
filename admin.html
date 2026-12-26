@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Portfólio • Área Privada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --soft: #f0f2f5;
+      --text: #14161a;
+      --muted: #5c6270;
+      --border: #dfe3ea;
+      --accent: #3730a3;
+      --danger: #dc2626;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; box-shadow: 0 14px 36px rgba(0,0,0,0.06); }
+    .login-card h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    .login-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; }
+
+    /* Layout App */
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .topbar h1 { font-size: 1.1rem; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tab-btn { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+    .card h2 { font-size: 1.15rem; margin-bottom: 14px; }
+    .card h3 { font-size: 1rem; margin-bottom: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    input[type="text"], input[type="password"], input[type="email"], input[type="url"], select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem; background: #fff; color: var(--text);
+    }
+    textarea { min-height: 86px; resize: vertical; }
+    input[type="color"] { width: 100%; height: 42px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; padding: 3px; background: #fff; }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none; font-family: inherit; }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-save { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn-danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+    .item-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: var(--soft); flex-wrap: wrap; }
+    .item-info strong { display: block; font-size: 0.96rem; }
+    .item-info span { font-size: 0.8rem; color: var(--muted); }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .palette-btn { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #fff; cursor: pointer; text-align: left; font-family: inherit; }
+    .palette-btn:hover { border-color: var(--accent); }
+    .swatches { display: flex; gap: 6px; margin-bottom: 8px; }
+    .swatch { width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.12); }
+
+    .upload-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .upload-row input[type="text"] { flex: 1; min-width: 180px; }
+
+    .thumb-list { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .thumb-item { position: relative; width: 92px; height: 70px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-del { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,0.75); color: #fff; border: 0; border-radius: 999px; width: 20px; height: 20px; font-size: 0.7rem; cursor: pointer; }
+
+    .status-bar { position: fixed; bottom: 20px; right: 20px; background: #14161a; color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 90; max-width: 360px; }
+    .status-bar.ok { background: var(--ok); }
+    .status-bar.err { background: var(--danger); }
+
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN PRIVADO -->
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <h1>🔒 Painel Exclusivo</h1>
+      <p>Área de edição privada do portfólio. Somente quem possui sua chave do GitHub consegue salvar alterações.</p>
+      <div class="field">
+        <label>Usuário do GitHub</label>
+        <input id="gh-owner" type="text" value="kelly-santos-santos" />
+      </div>
+      <div class="field">
+        <label>Nome do Repositório</label>
+        <input id="gh-repo" type="text" value="Meu_Portfolio" />
+      </div>
+      <div class="field">
+        <label>Sua Chave Privada (GitHub Token)</label>
+        <input id="gh-token" type="password" placeholder="github_pat_..." />
+        <span class="hint">Nunca é salva no código. Sem ela, ninguém altera seu site.</span>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; font-weight:500; margin-bottom:18px; cursor:pointer;">
+        <input id="gh-remember" type="checkbox" />
+        Lembrar acesso neste aparelho (use apenas no PC/celular pessoal)
+      </label>
+      <button id="login-btn" class="btn btn-primary" style="width:100%;" type="button">Entrar no Painel</button>
+      <p id="login-error" style="color:var(--danger); font-size:0.84rem; margin-top:12px;"></p>
+    </div>
+  </div>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <h1>✨ Editor do Portfólio</h1>
+      <div class="actions">
+        <a href="./" target="_blank" class="btn">👁️ Ver Site no Ar</a>
+        <button id="publish-btn" class="btn btn-save" type="button">🚀 Salvar e Publicar</button>
+        <button id="logout-btn" class="btn" type="button">Sair</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-projetos">📁 Projetos & Materiais</button>
+        <button class="tab-btn" data-tab="tab-visual">🎨 Visual & Estilo</button>
+        <button class="tab-btn" data-tab="tab-perfil">👤 Perfil & Contato</button>
+        <button class="tab-btn" data-tab="tab-processo">⚙️ Processo & Ferramentas</button>
+      </div>
+
+      <!-- ABA 1: PROJETOS -->
+      <section id="tab-projetos" class="tab-pane">
+        <div id="projects-list-view" class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+            <h2 style="margin:0;">Seus Projetos</h2>
+            <button id="new-project-btn" class="btn btn-primary" type="button">+ Novo Projeto</button>
+          </div>
+          <div id="projects-list"></div>
+        </div>
+
+        <div id="project-editor-view" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+            <h2 id="editor-heading" style="margin:0;">Editando Projeto</h2>
+            <button id="back-to-list-btn" class="btn" type="button">← Voltar à lista</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field"><label>Título do Projeto</label><input id="p-titulo" type="text" /></div>
+            <div class="field"><label>Categoria (vira botão de filtro)</label><input id="p-categoria" type="text" placeholder="Ex: Campanhas & IA" /></div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field"><label>Tipo / Origem</label><input id="p-tipo" type="text" placeholder="Ex: Projeto Real, TCC, Conceitual" /></div>
+            <div class="field"><label>Ano</label><input id="p-ano" type="text" placeholder="2026" /></div>
+            <div class="field">
+              <label>Destaque na Vitrine</label>
+              <label style="display:flex; align-items:center; gap:8px; margin-top:8px; font-weight:500;">
+                <input id="p-destaque" type="checkbox" /> Mostrar como card grande
+              </label>
+            </div>
+          </div>
+
+          <div class="field"><label>Resumo Curto (aparece no card da capa)</label><textarea id="p-resumo"></textarea></div>
+          <div class="field"><label>Ferramentas / Tags (separe por vírgula)</label><input id="p-ferramentas" type="text" placeholder="Canva Pro, IA Generativa, CRM, Roteiro" /></div>
+
+          <div class="field">
+            <label>Imagem de Capa (envie do aparelho ou deixe vazio para usar o fundo colorido)</label>
+            <div class="upload-row">
+              <input id="p-capa" type="text" placeholder="assets/capa.jpg ou link da imagem" />
+              <label class="btn" style="cursor:pointer;">
+                📤 Enviar Imagem
+                <input id="upload-capa" type="file" accept="image/*" style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;" />
+          <h3>📖 Narrativa do Estudo de Caso</h3>
+
+          <div class="field"><label>01. O Cenário (qual era o desafio)</label><textarea id="p-cenario"></textarea></div>
+          <div class="field"><label>02. Meu Papel (o que você executou)</label><textarea id="p-papel"></textarea></div>
+          <div class="field"><label>03. Bastidores & Processo (como você pensou e construiu)</label><textarea id="p-processo"></textarea></div>
+          <div class="field"><label>04. Descrição da Entrega</label><textarea id="p-entrega"></textarea></div>
+          <div class="field"><label>05. Impacto ou Aprendizados</label><textarea id="p-impacto"></textarea></div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;" />
+          <h3>🎬 Vídeo ou Apresentação Embutida</h3>
+          <div class="field">
+            <label>Link do YouTube, Vimeo, Canva, Google Drive ou vídeo MP4</label>
+            <div class="upload-row">
+              <input id="p-embed" type="text" placeholder="Cole o link normal do YouTube, Canva ou Drive..." />
+              <label class="btn" style="cursor:pointer;">
+                🎞️ Subir MP4 curto
+                <input id="upload-video" type="file" accept="video/mp4,video/webm" style="display:none;" />
+              </label>
+            </div>
+            <span class="hint">Dica: para vídeos maiores que 10 MB, suba no YouTube como "Não listado" ou no Google Drive e cole o link aqui — o site cria o player sozinho.</span>
+          </div>
+
+          <div class="field">
+            <label>🖼️ Galeria de Imagens Extras do Projeto</label>
+            <label class="btn" style="width:fit-content; cursor:pointer;">
+              + Enviar Imagem para a Galeria
+              <input id="upload-galeria" type="file" accept="image/*" style="display:none;" />
+            </label>
+            <div id="p-galeria-list" class="thumb-list"></div>
+          </div>
+
+          <div class="field">
+            <label>📎 Materiais & Anexos (PDFs, Apresentações, Links externos)</label>
+            <div id="p-materiais-list"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              <button id="add-material-link-btn" class="btn btn-sm" type="button">+ Adicionar Link</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                📤 Enviar PDF / Arquivo
+                <input id="upload-material-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,image/*" style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; display:flex; gap:10px;">
+            <button id="save-project-local-btn" class="btn btn-primary" type="button">Aplicar Alterações do Projeto</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: VISUAL & ESTILO -->
+      <section id="tab-visual" class="tab-pane hidden">
+        <div class="card">
+          <h2>🎨 Paletas Prontas (1 clique)</h2>
+          <div id="palettes-grid" class="palette-grid"></div>
+
+          <h3 style="margin-top:10px;">Cores Personalizadas</h3>
+          <div class="grid-2">
+            <div class="field"><label>Cor de Destaque (botões e tags)</label><input id="v-accent" type="color" /></div>
+            <div class="field"><label>Cor de Fundo da Página</label><input id="v-bg" type="color" /></div>
+            <div class="field"><label>Cor dos Cards</label><input id="v-surface" type="color" /></div>
+            <div class="field"><label>Cor Principal do Texto</label><input id="v-text" type="color" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>📐 Tipografia, Layout & Foto</h2>
+          <div class="grid-3">
+            <div class="field">
+              <label>Fonte dos Títulos</label>
+              <select id="v-fonte">
+                <option value="Plus Jakarta Sans">Plus Jakarta Sans (Moderna)</option>
+                <option value="Outfit">Outfit (Geométrica)</option>
+                <option value="DM Sans">DM Sans (Clean)</option>
+                <option value="Space Grotesk">Space Grotesk (Tech)</option>
+                <option value="Playfair Display">Playfair Display (Editorial)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Formato da Vitrine</label>
+              <select id="v-layout">
+                <option value="bento">Bento Grid (Destaque + 2 col.)</option>
+                <option value="grid">Grade Simétrica (2 colunas)</option>
+                <option value="lista">Editorial (1 coluna larga)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Estilo dos Cantos</label>
+              <select id="v-raio">
+                <option value="20">Bem arredondados (20px)</option>
+                <option value="12">Equilibrados (12px)</option>
+                <option value="4">Retos / Minimalistas (4px)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Tema Padrão ao Abrir</label>
+              <select id="v-tema">
+                <option value="light">Claro (com sua paleta)</option>
+                <option value="dark">Escuro (Dark Mode)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Foto de Perfil no Topo (opcional)</label>
+              <div class="upload-row">
+                <input id="v-foto" type="text" placeholder="Deixe vazio se não quiser foto" />
+                <label class="btn" style="cursor:pointer;">
+                  📤 Enviar Foto
+                  <input id="upload-foto" type="file" accept="image/*" style="display:none;" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: PERFIL -->
+      <section id="tab-perfil" class="tab-pane hidden">
+        <div class="card">
+          <h2>👤 Apresentação & Contatos</h2>
+          <div class="grid-2">
+            <div class="field"><label>Seu Nome</label><input id="pf-nome" type="text" /></div>
+            <div class="field"><label>Tag de Especialidade</label><input id="pf-tag" type="text" /></div>
+          </div>
+          <div class="field"><label>Localização / Disponibilidade</label><input id="pf-disp" type="text" /></div>
+          <div class="field"><label>Frase Principal (Hero)</label><input id="pf-headline" type="text" /></div>
+          <div class="field"><label>Subtítulo</label><textarea id="pf-subheadline"></textarea></div>
+          <div class="field"><label>Texto "Sobre Mim"</label><textarea id="pf-sobre"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>E-mail</label><input id="pf-email" type="email" /></div>
+            <div class="field"><label>Link do LinkedIn</label><input id="pf-linkedin" type="url" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>WhatsApp (opcional — ex: 5511999999999)</label><input id="pf-whatsapp" type="text" /></div>
+            <div class="field">
+              <label>Currículo em PDF (opcional)</label>
+              <div class="upload-row">
+                <input id="pf-cv" type="text" placeholder="Envie o PDF ou cole um link" />
+                <label class="btn" style="cursor:pointer;">
+                  📤 Enviar PDF
+                  <input id="upload-cv" type="file" accept=".pdf" style="display:none;" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: PROCESSO E FERRAMENTAS -->
+      <section id="tab-processo" class="tab-pane hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="margin:0;">Etapas de "Como Eu Trabalho"</h2>
+            <button id="add-step-btn" class="btn btn-sm" type="button">+ Etapa</button>
+          </div>
+          <div id="steps-editor"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="margin:0;">Grupos de Ferramentas</h2>
+            <button id="add-toolgroup-btn" class="btn btn-sm" type="button">+ Grupo</button>
+          </div>
+          <div id="toolgroups-editor"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="status-bar" class="status-bar hidden"></div>
+
+  <script>
+    let auth = { owner: "", repo: "", token: "" };
+    let currentSha = "";
+    let state = null;
+    let editingIndex = -1;
+
+    const defaultVisual = {
+      temaPadrao: "light",
+      corFundo: "#f7f6f2",
+      corSuperficie: "#ffffff",
+      corTexto: "#151513",
+      corDestaque: "#3730a3",
+      fonte: "Plus Jakarta Sans",
+      layoutCards: "bento",
+      raioBorda: "20",
+      fotoPerfil: ""
+    };
+
+    const palettes = [
+      { nome: "Editorial Índigo", bg: "#f7f6f2", surface: "#ffffff", text: "#151513", accent: "#3730a3" },
+      { nome: "Terracota Elegante", bg: "#faf6f1", surface: "#ffffff", text: "#1f1a17", accent: "#c2410c" },
+      { nome: "Esmeralda Tech", bg: "#f2f7f5", surface: "#ffffff", text: "#0f1c18", accent: "#0f766e" },
+      { nome: "Noir Minimalista", bg: "#f5f5f4", surface: "#ffffff", text: "#111111", accent: "#111111" },
+      { nome: "Lavanda Criativa", bg: "#f7f5fb", surface: "#ffffff", text: "#191528", accent: "#7c3aed" }
+    ];
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function notify(msg, type = "") {
+      const el = document.getElementById("status-bar");
+      el.textContent = msg;
+      el.className = `status-bar ${type}`;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 4000);
+    }
+
+    async function ghFetch(path, options = {}) {
+      const res = await fetch(`https://api.github.com/repos/${auth.owner}/${auth.repo}/contents/${path}`, {
+        ...options,
+        headers: {
+          "Authorization": `Bearer ${auth.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `Erro HTTP ${res.status}`);
+      return data;
+    }
+
+    async function uploadAsset(file) {
+      if (!file) return null;
+      if (file.size > 15 * 1024 * 1024) {
+        alert("Este arquivo tem mais de 15 MB. Para vídeos ou arquivos grandes, suba no YouTube (Não listado) ou Google Drive e cole o link no campo.");
+        return null;
+      }
+      notify("Enviando arquivo para o repositório...");
+      const base64Content = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const safeName = file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g, "-");
+      const assetPath = `assets/${Date.now()}-${safeName}`;
+      await ghFetch(assetPath, {
+        method: "PUT",
+        body: JSON.stringify({ message: `Upload via Painel: ${safeName}`, content: base64Content })
+      });
+      notify("Arquivo enviado com sucesso!", "ok");
+      return assetPath;
+    }
+
+    async function loadPortfolio() {
+      const data = await ghFetch(`projetos.json?ref=main&t=${Date.now()}`);
+      currentSha = data.sha;
+      const parsed = JSON.parse(base64ToUtf8(data.content));
+      state = {
+        visual: { ...defaultVisual, ...(parsed.visual || {}) },
+        perfil: parsed.perfil || {},
+        processo: parsed.processo || [],
+        ferramentas: parsed.ferramentas || [],
+        projetos: parsed.projetos || []
+      };
+      renderAllEditors();
+    }
+
+    async function publishChanges() {
+      const btn = document.getElementById("publish-btn");
+      btn.disabled = true;
+      btn.textContent = "Publicando...";
+      try {
+        syncProfileAndVisualFromInputs();
+        const res = await ghFetch("projetos.json", {
+          method: "PUT",
+          body: JSON.stringify({
+            message: "Atualização via Painel Visual do Portfólio",
+            content: utf8ToBase64(JSON.stringify(state, null, 2)),
+            sha: currentSha
+          })
+        });
+        currentSha = res.content.sha;
+        notify("Publicado! O site no Netlify atualizará em ~30 segundos.", "ok");
+      } catch (err) {
+        notify(`Erro ao publicar: ${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Salvar e Publicar";
+      }
+    }
+
+    // --- RENDERIZAÇÃO DOS EDITORES ---
+    function renderAllEditors() {
+      renderProjectsList();
+      renderVisualTab();
+      renderProfileTab();
+      renderProcessAndToolsTab();
+    }
+
+    function renderProjectsList() {
+      const list = document.getElementById("projects-list");
+      if (!state.projetos.length) {
+        list.innerHTML = `<p class="hint">Nenhum projeto ainda. Clique em "+ Novo Projeto" para começar.</p>`;
+        return;
+      }
+      list.innerHTML = state.projetos.map((p, i) => `
+        <div class="item-row">
+          <div class="item-info">
+            <strong>${p.destaque ? "⭐ " : ""}${p.titulo || "Sem título"}</strong>
+            <span>${p.categoria || "Sem categoria"} • ${p.tipo || ""} • ${p.ano || ""}</span>
+          </div>
+          <div class="actions">
+            <button class="btn btn-sm" onclick="moveProject(${i}, -1)" ${i === 0 ? "disabled" : ""}>↑</button>
+            <button class="btn btn-sm" onclick="moveProject(${i}, 1)" ${i === state.projetos.length - 1 ? "disabled" : ""}>↓</button>
+            <button class="btn btn-sm btn-primary" onclick="openProjectEditor(${i})">✏️ Editar</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteProject(${i})">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.moveProject = (idx, dir) => {
+      const target = idx + dir;
+      if (target < 0 || target >= state.projetos.length) return;
+      [state.projetos[idx], state.projetos[target]] = [state.projetos[target], state.projetos[idx]];
+      renderProjectsList();
+    };
+
+    window.deleteProject = (idx) => {
+      if (!confirm(`Excluir "${state.projetos[idx].titulo}"?`)) return;
+      state.projetos.splice(idx, 1);
+      renderProjectsList();
+    };
+
+    window.openProjectEditor = (idx) => {
+      editingIndex = idx;
+      const p = state.projetos[idx];
+      p.galeria = p.galeria || [];
+      p.materiais = p.materiais || [];
+      if (p.linkExterno && !p.materiais.some((m) => m.url === p.linkExterno)) {
+        p.materiais.unshift({ titulo: p.labelLinkExterno || "Material externo", url: p.linkExterno });
+        p.linkExterno = "";
+      }
+
+      document.getElementById("editor-heading").textContent = `Editando: ${p.titulo || "Novo Projeto"}`;
+      document.getElementById("p-titulo").value = p.titulo || "";
+      document.getElementById("p-categoria").value = p.categoria || "";
+      document.getElementById("p-tipo").value = p.tipo || "";
+      document.getElementById("p-ano").value = p.ano || new Date().getFullYear();
+      document.getElementById("p-destaque").checked = !!p.destaque;
+      document.getElementById("p-resumo").value = p.resumoCurto || "";
+      document.getElementById("p-ferramentas").value = (p.ferramentas || []).join(", ");
+      document.getElementById("p-capa").value = p.capa || "";
+      document.getElementById("p-cenario").value = p.cenario || "";
+      document.getElementById("p-papel").value = p.papel || "";
+      document.getElementById("p-processo").value = p.processo || "";
+      document.getElementById("p-entrega").value = p.entregaTexto || "";
+      document.getElementById("p-impacto").value = p.impacto || "";
+      document.getElementById("p-embed").value = p.embedUrl || "";
+
+      renderGalleryEditor();
+      renderMaterialsEditor();
+
+      document.getElementById("projects-list-view").classList.add("hidden");
+      document.getElementById("project-editor-view").classList.remove("hidden");
+    };
+
+    function renderGalleryEditor() {
+      const p = state.projetos[editingIndex];
+      document.getElementById("p-galeria-list").innerHTML = (p.galeria || []).map((img, i) => `
+        <div class="thumb-item">
+          <img src="${img}" alt="Foto" />
+          <button class="thumb-del" type="button" onclick="removeGalleryItem(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+    window.removeGalleryItem = (i) => { state.projetos[editingIndex].galeria.splice(i, 1); renderGalleryEditor(); };
+
+    function renderMaterialsEditor() {
+      const p = state.projetos[editingIndex];
+      document.getElementById("p-materiais-list").innerHTML = (p.materiais || []).map((m, i) => `
+        <div class="grid-2" style="margin-bottom:8px; align-items:center;">
+          <input type="text" value="${(m.titulo || "").replace(/"/g, "&quot;")}" placeholder="Nome do botão (ex: Ver PDF)" oninput="state.projetos[editingIndex].materiais[${i}].titulo = this.value" />
+          <div style="display:flex; gap:6px;">
+            <input type="text" value="${(m.url || "").replace(/"/g, "&quot;")}" placeholder="Link ou arquivo" oninput="state.projetos[editingIndex].materiais[${i}].url = this.value" />
+            <button class="btn btn-sm btn-danger" type="button" onclick="removeMaterial(${i})">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    window.removeMaterial = (i) => { state.projetos[editingIndex].materiais.splice(i, 1); renderMaterialsEditor(); };
+
+    function saveProjectLocal() {
+      const p = state.projetos[editingIndex];
+      p.titulo = document.getElementById("p-titulo").value.trim();
+      p.id = p.id || `projeto-${Date.now()}`;
+      p.categoria = document.getElementById("p-categoria").value.trim() || "Projetos";
+      p.tipo = document.getElementById("p-tipo").value.trim() || "Estudo de Caso";
+      p.ano = document.getElementById("p-ano").value.trim() || String(new Date().getFullYear());
+      p.destaque = document.getElementById("p-destaque").checked;
+      p.resumoCurto = document.getElementById("p-resumo").value.trim();
+      p.ferramentas = document.getElementById("p-ferramentas").value.split(",").map((s) => s.trim()).filter(Boolean);
+      p.capa = document.getElementById("p-capa").value.trim();
+      p.cenario = document.getElementById("p-cenario").value.trim();
+      p.papel = document.getElementById("p-papel").value.trim();
+      p.processo = document.getElementById("p-processo").value.trim();
+      p.entregaTexto = document.getElementById("p-entrega").value.trim();
+      p.impacto = document.getElementById("p-impacto").value.trim();
+      p.embedUrl = document.getElementById("p-embed").value.trim();
+
+      document.getElementById("project-editor-view").classList.add("hidden");
+      document.getElementById("projects-list-view").classList.remove("hidden");
+      renderProjectsList();
+      notify("Projeto atualizado! Clique em 'Salvar e Publicar' no topo para ir ao ar.", "ok");
+    }
+
+    function renderVisualTab() {
+      const v = state.visual;
+      document.getElementById("v-accent").value = v.corDestaque || "#3730a3";
+      document.getElementById("v-bg").value = v.corFundo || "#f7f6f2";
+      document.getElementById("v-surface").value = v.corSuperficie || "#ffffff";
+      document.getElementById("v-text").value = v.corTexto || "#151513";
+      document.getElementById("v-fonte").value = v.fonte || "Plus Jakarta Sans";
+      document.getElementById("v-layout").value = v.layoutCards || "bento";
+      document.getElementById("v-raio").value = String(v.raioBorda || "20");
+      document.getElementById("v-tema").value = v.temaPadrao || "light";
+      document.getElementById("v-foto").value = v.fotoPerfil || "";
+
+      document.getElementById("palettes-grid").innerHTML = palettes.map((pal, i) => `
+        <button class="palette-btn" type="button" onclick="applyPalette(${i})">
+          <div class="swatches">
+            <span class="swatch" style="background:${pal.bg}"></span>
+            <span class="swatch" style="background:${pal.surface}"></span>
+            <span class="swatch" style="background:${pal.accent}"></span>
+            <span class="swatch" style="background:${pal.text}"></span>
+          </div>
+          <strong style="font-size:0.84rem;">${pal.nome}</strong>
+        </button>
+      `).join("");
+    }
+
+    window.applyPalette = (i) => {
+      const p = palettes[i];
+      document.getElementById("v-bg").value = p.bg;
+      document.getElementById("v-surface").value = p.surface;
+      document.getElementById("v-text").value = p.text;
+      document.getElementById("v-accent").value = p.accent;
+      notify(`Paleta "${p.nome}" selecionada! Clique em Salvar e Publicar.`, "ok");
+    };
+
+    function renderProfileTab() {
+      const pf = state.perfil;
+      document.getElementById("pf-nome").value = pf.nome || "";
+      document.getElementById("pf-tag").value = pf.cargoTag || "";
+      document.getElementById("pf-disp").value = pf.disponibilidade || "";
+      document.getElementById("pf-headline").value = pf.headline || "";
+      document.getElementById("pf-subheadline").value = pf.subheadline || "";
+      document.getElementById("pf-sobre").value = pf.sobre || "";
+      document.getElementById("pf-email").value = pf.email || "";
+      document.getElementById("pf-linkedin").value = pf.linkedin || "";
+      document.getElementById("pf-whatsapp").value = pf.whatsapp || "";
+      document.getElementById("pf-cv").value = pf.curriculoUrl || "";
+    }
+
+    function renderProcessAndToolsTab() {
+      document.getElementById("steps-editor").innerHTML = state.processo.map((s, i) => `
+        <div class="item-row" style="display:block;">
+          <div class="grid-3" style="margin-bottom:8px;">
+            <input type="text" value="${(s.numero || "").replace(/"/g, "&quot;")}" placeholder="01" oninput="state.processo[${i}].numero = this.value" />
+            <input type="text" value="${(s.titulo || "").replace(/"/g, "&quot;")}" placeholder="Título" oninput="state.processo[${i}].titulo = this.value" />
+            <button class="btn btn-sm btn-danger" type="button" onclick="state.processo.splice(${i},1); renderProcessAndToolsTab();">Remover</button>
+          </div>
+          <input type="text" value="${(s.descricao || "").replace(/"/g, "&quot;")}" placeholder="Descrição" oninput="state.processo[${i}].descricao = this.value" />
+        </div>
+      `).join("");
+
+      document.getElementById("toolgroups-editor").innerHTML = state.ferramentas.map((g, i) => `
+        <div class="item-row" style="display:block;">
+          <div class="grid-2" style="margin-bottom:8px;">
+            <input type="text" value="${(g.grupo || "").replace(/"/g, "&quot;")}" placeholder="Nome do grupo" oninput="state.ferramentas[${i}].grupo = this.value" />
+            <button class="btn btn-sm btn-danger" style="width:fit-content;" type="button" onclick="state.ferramentas.splice(${i},1); renderProcessAndToolsTab();">Remover grupo</button>
+          </div>
+          <input type="text" value="${((g.itens || []).join(", ")).replace(/"/g, "&quot;")}" placeholder="Itens separados por vírgula" oninput="state.ferramentas[${i}].itens = this.value.split(',').map(x=>x.trim()).filter(Boolean)" />
+        </div>
+      `).join("");
+    }
+
+    function syncProfileAndVisualFromInputs() {
+      state.visual = {
+        temaPadrao: document.getElementById("v-tema").value,
+        corFundo: document.getElementById("v-bg").value,
+        corSuperficie: document.getElementById("v-surface").value,
+        corTexto: document.getElementById("v-text").value,
+        corDestaque: document.getElementById("v-accent").value,
+        fonte: document.getElementById("v-fonte").value,
+        layoutCards: document.getElementById("v-layout").value,
+        raioBorda: document.getElementById("v-raio").value,
+        fotoPerfil: document.getElementById("v-foto").value.trim()
+      };
+      state.perfil = {
+        nome: document.getElementById("pf-nome").value.trim(),
+        cargoTag: document.getElementById("pf-tag").value.trim(),
+        disponibilidade: document.getElementById("pf-disp").value.trim(),
+        headline: document.getElementById("pf-headline").value.trim(),
+        subheadline: document.getElementById("pf-subheadline").value.trim(),
+        sobre: document.getElementById("pf-sobre").value.trim(),
+        email: document.getElementById("pf-email").value.trim(),
+        linkedin: document.getElementById("pf-linkedin").value.trim(),
+        whatsapp: document.getElementById("pf-whatsapp").value.trim(),
+        curriculoUrl: document.getElementById("pf-cv").value.trim()
+      };
+    }
+
+    // --- EVENTOS ---
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("new-project-btn").addEventListener("click", () => {
+      state.projetos.unshift({
+        id: `projeto-${Date.now()}`,
+        destaque: false,
+        categoria: "Campanhas & IA",
+        tipo: "Projeto Individual",
+        ano: String(new Date().getFullYear()),
+        titulo: "Novo Projeto",
+        resumoCurto: "",
+        capa: "",
+        corGradiente: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%)",
+        ferramentas: [],
+        cenario: "",
+        papel: "",
+        processo: "",
+        entregaTexto: "",
+        embedUrl: "",
+        galeria: [],
+        materiais: [],
+        impacto: ""
+      });
+      openProjectEditor(0);
+    });
+
+    document.getElementById("back-to-list-btn").addEventListener("click", () => {
+      document.getElementById("project-editor-view").classList.add("hidden");
+      document.getElementById("projects-list-view").classList.remove("hidden");
+      renderProjectsList();
+    });
+
+    document.getElementById("save-project-local-btn").addEventListener("click", saveProjectLocal);
+    document.getElementById("publish-btn").addEventListener("click", publishChanges);
+
+    document.getElementById("add-material-link-btn").addEventListener("click", () => {
+      state.projetos[editingIndex].materiais.push({ titulo: "", url: "" });
+      renderMaterialsEditor();
+    });
+
+    document.getElementById("add-step-btn").addEventListener("click", () => {
+      state.processo.push({ numero: `0${state.processo.length + 1}`, titulo: "", descricao: "" });
+      renderProcessAndToolsTab();
+    });
+
+    document.getElementById("add-toolgroup-btn").addEventListener("click", () => {
+      state.ferramentas.push({ grupo: "", itens: [] });
+      renderProcessAndToolsTab();
+    });
+
+    // Uploads diretos
+    document.getElementById("upload-capa").addEventListener("change", async (e) => {
+      try { const p = await uploadAsset(e.target.files[0]); if (p) document.getElementById("p-capa").value = p; }
+      catch (err) { notify(err.message, "err"); }
+      e.target.value = "";
+    });
+
+    document.getElementById("upload-video").addEventListener("change", async (e) => {
+      try { const p = await uploadAsset(e.target.files[0]); if (p) document.getElementById("p-embed").value = p; }
+      catch (err) { notify(err.message, "err"); }
+      e.target.value = "";
+    });
+
+    document.getElementById("upload-galeria").addEventListener("change", async (e) => {
+      try {
+        const p = await uploadAsset(e.target.files[0]);
+        if (p) { state.projetos[editingIndex].galeria.push(p); renderGalleryEditor(); }
+      } catch (err) { notify(err.message, "err"); }
+      e.target.value = "";
+    });
+
+    document.getElementById("upload-material-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      try {
+        const p = await uploadAsset(file);
+        if (p) { state.projetos[editingIndex].materiais.push({ titulo: file.name, url: p }); renderMaterialsEditor(); }
+      } catch (err) { notify(err.message, "err"); }
+      e.target.value = "";
+    });
+
+    document.getElementById("upload-foto").addEventListener("change", async (e) => {
+      try { const p = await uploadAsset(e.target.files[0]); if (p) document.getElementById("v-foto").value = p; }
+      catch (err) { notify(err.message, "err"); }
+      e.target.value = "";
+    });
+
+    document.getElementById("upload-cv").addEventListener("change", async (e) => {
+      try { const p = await uploadAsset(e.target.files[0]); if (p) document.getElementById("pf-cv").value = p; }
+      catch (err) { notify(err.message, "err"); }
+      e.target.value = "";
+    });
+
+    // Login / Logout
+    async function attemptLogin(owner, repo, token, remember) {
+      const errEl = document.getElementById("login-error");
+      const btn = document.getElementById("login-btn");
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Conectando...";
+      try {
+        auth = { owner: owner.trim(), repo: repo.trim(), token: token.trim() };
+        await loadPortfolio();
+        const store = remember ? localStorage : sessionStorage;
+        store.setItem("portfolio_admin_auth", JSON.stringify(auth));
+        document.getElementById("login-view").classList.add("hidden");
+        document.getElementById("app-view").classList.remove("hidden");
+      } catch (err) {
+        errEl.textContent = `Não foi possível entrar: ${err.message}. Confira se o token tem permissão de leitura e escrita em Contents do repositório ${repo}.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar no Painel";
+      }
+    }
+
+    document.getElementById("login-btn").addEventListener("click", () => {
+      attemptLogin(
+        document.getElementById("gh-owner").value,
+        document.getElementById("gh-repo").value,
+        document.getElementById("gh-token").value,
+        document.getElementById("gh-remember").checked
+      );
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      localStorage.removeItem("portfolio_admin_auth");
+      sessionStorage.removeItem("portfolio_admin_auth");
+      location.reload();
+    });
+
+    // Auto-login se salvo
+    const saved = localStorage.getItem("portfolio_admin_auth") || sessionStorage.getItem("portfolio_admin_auth");
+    if (saved) {
+      try {
+        const a = JSON.parse(saved);
+        attemptLogin(a.owner, a.repo, a.token, !!localStorage.getItem("portfolio_admin_auth"));
+      } catch {}
+    }
+  </script>
+</body>
+</html>
