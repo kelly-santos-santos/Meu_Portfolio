@@ -7,7 +7,7 @@
     "corDestaque": "#1c1b18",
     "fonte": "Outfit",
     "layoutCards": "bento",
-    "raioBorda": "",
+    "raioBorda": "20",
     "fotoPerfil": "",
     "cssPersonalizado": ":root { --radius: 8px; } body { background-color: #f7f5f0; color: #1c1b18; font-family: 'Outfit', sans-serif; letter-spacing: -0.01em; } .topbar, header, .card, .case-card { background-color: #ffffff; border: 1px solid #e6e2d8; box-shadow: 0 4px 20px rgba(0,0,0,0.01); border-radius: 8px; } h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; letter-spacing: -0.03em; font-weight: 700; color: #1c1b18; } .btn-primary { background-color: #1c1b18; color: #ffffff; border-radius: 6px; font-weight: 600; text-transform: none; font-size: 0.85rem; letter-spacing: 0.02em; padding: 0.75rem 1.5rem; transition: all 0.2s ease; } .btn-primary:hover { background-color: #383630; transform: translateY(-1px); } .badge, .tag { background-color: #ede8dc; color: #1c1b18; border-radius: 4px; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; text-transform: uppercase; } .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; font-weight: 800; }"
   },
@@ -23,137 +23,7 @@
     "whatsapp": "",
     "curriculoUrl": ""
   },
-  "processo": [
-    {
-      "numero": "01",
-      "titulo": "Diagnóstico",
-      "descricao": "Mapeamento da dor, perfil de público, dados disponíveis e objetivos de negócio."
-    },
-    {
-      "numero": "02",
-      "titulo": "Estratégia & Ideação",
-      "descricao": "Desenho da jornada, segmentação de canais e conceito criativo com Design Thinking."
-    },
-    {
-      "numero": "03",
-      "titulo": "Criação & Prototipagem",
-      "descricao": "Produção de peças, roteiros, materiais com IA generativa e validação visual."
-    },
-    {
-      "numero": "04",
-      "titulo": "Análise & Evolução",
-      "descricao": "Acompanhamento de indicadores, aprendizados de campanha e ajustes contínuos."
-    }
-  ],
-  "ferramentas": [
-    {
-      "grupo": "Estratégia & CRM",
-      "itens": [
-        "Veeva Vault CRM",
-        "Salesforce",
-        "Design Thinking",
-        "Jornada Omnichannel",
-        "Trello",
-        "Notion"
-      ]
-    },
-    {
-      "grupo": "Criação & Audiovisual",
-      "itens": [
-        "Canva Pro",
-        "Figma",
-        "Synthesia",
-        "IA Generativa",
-        "Storytelling",
-        "PowerPoint"
-      ]
-    },
-    {
-      "grupo": "Dados & Digital",
-      "itens": [
-        "Excel (PROCV / Dinâmica)",
-        "Power BI (Em evolução)",
-        "Google Ads",
-        "Meta Ads",
-        "Python (Base)"
-      ]
-    }
-  ],
-  "projetos": [
-    {
-      "id": "campanha-audiovisual-ia",
-      "destaque": true,
-      "categoria": "Campanhas & IA",
-      "tipo": "Projeto Acadêmico • TCC",
-      "ano": "2026",
-      "titulo": "Campanha Promocional Audiovisual com IA para Marca de Saúde",
-      "resumoCurto": "Criação de conceito criativo, roteiro e vídeo promocional explorando narrativa de bem-estar e agilidade produtiva com IA generativa.",
-      "capa": "",
-      "corGradiente": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0ea5e9 100%)",
-      "ferramentas": [
-        "Roteiro",
-        "IA Generativa",
-        "Canva Pro",
-        "Direção Criativa"
-      ],
-      "cenario": "O desafio era desenvolver uma campanha promocional memorável para um produto de saúde preventiva (Redoxon Tripla Ação), conectando benefícios técnicos a momentos reais da rotina do consumidor.",
-      "papel": "Concepção estratégica da campanha, redação publicitária, roteirização cena a cena, geração e curadoria dos ativos visuais com IA e montagem final do vídeo.",
-      "processo": "A construção partiu do mapeamento de dores cotidianas ligadas à imunidade e cansaço. Antes da produção final, foram testadas variações de tom de voz, estrutura de gancho nos primeiros 3 segundos e prompts iterativos para manter consistência estética entre os quadros.",
-      "entregaTexto": "Vídeo promocional completo + racional criativo estruturado para apresentação de bancada e aplicação em canais digitais.",
-      "embedUrl": "",
-      "linkExterno": "",
-      "labelLinkExterno": "Assistir apresentação completa",
-      "impacto": "Demonstrou como workflows com IA generativa reduzem drasticamente o tempo de prototipagem audiovisual sem perder coerência de marca e apelo emocional."
-    },
-    {
-      "id": "benchmark-engajamento-digital",
-      "destaque": false,
-      "categoria": "Estratégia & Dados",
-      "tipo": "Estudo de Caso",
-      "ano": "2026",
-      "titulo": "Benchmark Digital & Plano de Automação para Engajamento",
-      "resumoCurto": "Diagnóstico comparativo de presença digital e proposta estruturada de fluxos automatizados para fortalecer relacionamento e retenção.",
-      "capa": "",
-      "corGradiente": "linear-gradient(135deg, #134e4a 0%, #0f766e 60%, #14b8a6 100%)",
-      "ferramentas": [
-        "Benchmark",
-        "CRM",
-        "Automação",
-        "Apresentação Executiva"
-      ],
-      "cenario": "Organizações do terceiro setor frequentemente enfrentam baixa previsibilidade de engajamento por dependerem de comunicações manuais e pouco segmentadas.",
-      "papel": "Pesquisa de referências de mercado (benchmark), levantamento de lacunas de jornada, desenho da proposta de automação e construção do deck executivo.",
-      "processo": "Foram analisados canais digitais de instituições de referência para identificar padrões de captação, nutrição de base e clareza de CTA. A partir disso, os pontos de atrito foram convertidos em recomendações priorizadas por esforço e impacto.",
-      "entregaTexto": "Apresentação estratégica com matriz comparativa, diagnóstico de canais e roadmap de automação aplicável a equipes enxutas.",
-      "embedUrl": "",
-      "linkExterno": "",
-      "labelLinkExterno": "Visualizar material do estudo",
-      "impacto": "Estruturou um caminho claro para sair da comunicação reativa e adotar réguas previsíveis de relacionamento com apoiadores e pacientes."
-    },
-    {
-      "id": "jornada-omnichannel-crm",
-      "destaque": false,
-      "categoria": "Estratégia & CRM",
-      "tipo": "Projeto Conceitual",
-      "ano": "2026",
-      "titulo": "Estratégia Omnichannel e Régua de Relacionamento de 90 Dias",
-      "resumoCurto": "Arquitetura de comunicação integrada para públicos especializados, equilibrando relevância de conteúdo, cadência e mensuração.",
-      "capa": "",
-      "corGradiente": "linear-gradient(135deg, #312e81 0%, #4f46e5 58%, #818cf8 100%)",
-      "ferramentas": [
-        "CRM",
-        "Omnichannel",
-        "Segmentação",
-        "Planejamento 90 Dias"
-      ],
-      "cenario": "Públicos técnicos e de alta especialização têm pouco tempo disponível e baixa tolerância a mensagens genéricas enviadas sem contexto.",
-      "papel": "Planejamento da régua de 90 dias, definição de critérios de segmentação, mapeamento de pontos de contato (e-mail, canais digitais e suporte comercial) e definição de KPIs.",
-      "processo": "Aplicação de lógica centrada no usuário para definir frequência ideal por perfil, alternando conteúdos educacionais, reforço de valor e pontos de conversão sem gerar fadiga de canal.",
-      "entregaTexto": "Plano de comunicação de 90 dias com calendário de disparos, matriz de mensagens por estágio e painel sugerido de indicadores.",
-      "embedUrl": "",
-      "linkExterno": "",
-      "labelLinkExterno": "Ver estrutura do plano",
-      "impacto": "Modelo replicável que traduz estratégia de CRM em execução prática, alinhando times de marketing e operação comercial."
-    }
-  ]
+  "processo": [],
+  "ferramentas": [],
+  "projetos": []
 }
