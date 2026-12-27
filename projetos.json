@@ -5,115 +5,90 @@
     "corSuperficie": "#fcfaf7",
     "corTexto": "#25221f",
     "corDestaque": "#7c6755",
-    "fonte": "Cormorant Garamond",
-    "layoutCards": "editorial",
-    "raioBorda": "16",
+    "fonte": "",
+    "layoutCards": "",
+    "raioBorda": "",
     "fotoPerfil": "",
-    "fotoSobre": "",
-    "fotoRodape": "",
     "cssPersonalizado": ""
   },
   "perfil": {
     "nome": "Kelly Cristina Santos e Santos",
-    "eyebrow": "Estratégia • Criação • Experiência",
-    "tituloCapa": "PORTFOLIO",
     "cargoTag": "Marketing Estratégico • CRM • Criação & IA",
     "disponibilidade": "",
-    "citacao": "Bons dados orientam decisões. Boas histórias conectam marcas e pessoas.",
-    "citacaoExtra": "Comunicação estratégica transforma processos complexos em experiências memoráveis.",
     "headline": "Transformo dados, criatividade e IA em campanhas e jornadas que conectam marcas a pessoas.",
     "subheadline": "Hub editorial de estudos de caso, campanhas audiovisuais e projetos de estratégia omnichannel.",
     "sobre": "Graduada em Comunicação Social — Publicidade e Propaganda (UNINTER), Técnica em Administração (ETEC) e certificada em Design Thinking. Atuo em CRM & Excelência Comercial LatAm no setor farmacêutico, somando vivência prática anterior como empreendedora em varejo e e-commerce.\n\nUno visão analítica, domínio de ecossistemas de CRM e ferramentas de IA generativa para criar campanhas, materiais de treinamento e jornadas centradas no usuário.",
     "email": "kellychris@hotmail.com",
     "linkedin": "https://www.linkedin.com/in/kelly-santos-e-santos-68559661/",
     "whatsapp": "",
-    "curriculoUrl": "",
-    "tituloRodape": "OBRIGADA",
-    "mensagemRodape": "Obrigada por dedicar seu tempo ao meu portfólio. Será um prazer conversar sobre projetos de Marketing, CRM, Estratégia e Inovação."
+    "curriculoUrl": ""
   },
-  "formacao": [
+  "processo": [
     {
-      "periodo": "Concluído em 2026",
-      "curso": "Bacharelado em Comunicação Social — Publicidade e Propaganda",
-      "instituicao": "Centro Universitário Internacional UNINTER",
-      "detalhe": "Média geral 9,42 • Foco em campanhas integradas, planejamento e produção audiovisual."
+      "numero": "01",
+      "titulo": "Pesquisa",
+      "descricao": "Imersão no cenário, público, dados e objetivo de negócio."
     },
     {
-      "periodo": "2025",
-      "curso": "Certificação em Design Thinking",
-      "instituicao": "Universidade Cruzeiro do Sul",
-      "detalhe": "Prototipagem, jornadas de experiência do cliente (CX) e resolução criativa de problemas."
+      "numero": "02",
+      "titulo": "Planejamento",
+      "descricao": "Definição de jornada, canais, mensagens e prioridades."
     },
     {
-      "periodo": "Concluído em 2018",
-      "curso": "Técnico em Administração",
-      "instituicao": "ETEC — Centro Paula Souza",
-      "detalhe": "Atuação prática em Empresa Júnior com foco em organização comercial e processos."
+      "numero": "03",
+      "titulo": "Conceito",
+      "descricao": "Ideação criativa, referências e estrutura de storytelling."
+    },
+    {
+      "numero": "04",
+      "titulo": "Produção",
+      "descricao": "Criação das peças, vídeos, materiais e fluxos com IA."
+    },
+    {
+      "numero": "05",
+      "titulo": "Evolução",
+      "descricao": "Validação, análise de resultados e refinamento contínuo."
     }
   ],
-  "experiencia": [
-    {
-      "periodo": "2024 — Atual",
-      "cargo": "Assistente Administrativo Júnior (CRM & Excelência Comercial LatAm)",
-      "empresa": "Bayer S.A. — Divisão Farmacêutica",
-      "descricao": "Gestão operacional em Veeva Vault CRM, suporte a campanhas omnichannel, atualização de dashboards comerciais e criação de materiais de treinamento com IA generativa."
-    },
-    {
-      "periodo": "2021 — 2026",
-      "cargo": "Empreendedora & Gestão de E-commerce / CRM",
-      "empresa": "Mania de Criar Personalizados (MCP)",
-      "descricao": "Operação ponta a ponta de loja física e digital, relacionamento com clientes, identidade visual de produtos e campanhas de aquisição."
-    },
-    {
-      "periodo": "Experiência Anterior",
-      "cargo": "Analista de Suporte Técnico (CX & Salesforce)",
-      "empresa": "Viasat",
-      "descricao": "Atendimento consultivo e gestão de chamados em Salesforce e Field Service Management (FSM) com foco em experiência do cliente."
-    }
-  ],
-  "skillsProgramas": [
-    { "nome": "Canva Pro", "nivel": 95 },
-    { "nome": "Veeva Vault CRM", "nivel": 90 },
-    { "nome": "PowerPoint", "nivel": 90 },
-    { "nome": "Excel", "nivel": 85 },
-    { "nome": "Figma", "nivel": 80 },
-    { "nome": "Power BI", "nivel": 65 }
-  ],
-  "skillsIA": [
-    "Gemini", "Claude", "Copilot", "Perplexity", "Synthesia", "Flow",
-    "Salesforce", "Trello", "Notion", "Google Ads", "Meta Ads", "Python (Base)"
-  ],
-  "softSkills": [
-    "Visão Analítica & Negócio",
-    "Design Thinking & CX",
-    "Comunicação Clara",
-    "Autonomia & Organização",
-    "Aprendizado Rápido",
-    "Trabalho Colaborativo"
-  ],
-  "oQueFaco": [
-    {
-      "icone": "🎬",
-      "titulo": "Campanhas & Audiovisual",
-      "descricao": "Conceito criativo, roteiro e produção ágil de vídeos e apresentações com apoio de IA generativa."
-    },
-    {
-      "icone": "🧭",
-      "titulo": "Estratégia & CRM",
-      "descricao": "Desenho de jornadas omnichannel, segmentação de bases e organização de fluxos de relacionamento."
-    },
-    {
-      "icone": "📊",
-      "titulo": "Dados & Dashboards",
-      "descricao": "Acompanhamento de indicadores, benchmarks competitivos e tradução de dados em decisões."
-    },
-    {
-      "icone": "✨",
-      "titulo": "Treinamentos & Materiais",
-      "descricao": "Guias visuais, decks executivos e conteúdos didáticos para times comerciais e stakeholders."
-    }
-  ],
+  "ferramentas": [],
   "projetos": [
+    {
+      "id": "projeto-1798335147770",
+      "destaque": true,
+      "categoria": "CRM & Inteligência de Mercado",
+      "tipo": "Projeto Autoral (Solução de Engenharia de Prompt & Automação)",
+      "ano": "2026",
+      "titulo": "Painel Estratégico de Candidaturas — CRM, Inteligência de Mercado & IA",
+      "resumoCurto": "Sistema integrado de monitoramento e análise inteligente de vagas em CRM e Marketing. Com automação 24/7, análise de compatibilidade ATS (Gupy), mapeamento de habilidades e geração dinâmica de cartas de apresentação baseadas em dados, a ferramenta transforma o hunting de oportunidades em um processo ágil, auditável e 100% estratégico.",
+      "capa": "assets/1798336272707-capa_-painel-estrat-gico-de-candidaturas--.jpeg",
+      "corGradiente": "linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%)",
+      "ferramentas": [
+        "CRM",
+        "Inteligência de Mercado",
+        "Inteligência Artificial",
+        "Automação de Processos",
+        "ATS Gupy",
+        "Engenharia de Prompt",
+        "API GitHub",
+        "Análise de Dados",
+        "Trade Marketing",
+        "Growth Marketing",
+        "UX/UI Dashboard  Imagem de Capa:"
+      ],
+      "cenario": "No mercado de Marketing e CRM, acompanhar dezenas de processos seletivos simultâneos em múltiplos canais (LinkedIn, Gupy, Glassdoor) costuma ser um processo fragmentado, manual e ineficiente. Planilhas convencionais perdem prazos, não medem aderência técnica aos requisitos de ATS e falham em registrar gaps e próximos passos em tempo real. Identifiquei a necessidade de criar um hub centralizado que tratasse cada candidatura como um lead em um pipeline de CRM: monitoramento ininterrupto, score de compatibilidade técnica (0 a 100) e automatização das tarefas operacionais repetitivas.",
+      "papel": "Atuei como idealizadora, Product Designer e desenvolvedora da solução. Fui responsável pela arquitetura de dados da aplicação, definição de regras de negócio de compatibilidade (score ponderado de habilidades), integração via API, design de interface (UX/UI adaptado para legibilidade e tomada de decisão rápida) e engenharia de prompt para o módulo assistivo de cartas de apresentação direcionadas a ATS.",
+      "processo": "O desenvolvimento seguiu 4 etapas estratégicas:\n\nMapeamento da Jornada: Modelagem dos status de pipeline inspirados em funis de CRM (De \"Para Avaliar\" a \"Entrevista/Case\" e \"Proposta\").\n\nMotor de Inteligência & Score ATS: Criação de matriz de pesos cruzando requisitos obrigatórios/desejáveis e principais gaps de concorrência.\n\nUX/UI & Sistema de Design: Design com hierarquia clara de KPIs (Total, Hoje, Em Processo, Para Avaliar, Analisadas, Descartadas) e chips contextuais de busca, modelo e localidade.\n\nAutomação Assistiva: Integração de módulo de IA para preenchimento ágil de cartas \"Apresente-se\" estruturadas sob regras rígidas de ATS (Gupy/Kenoby).",
+      "entregaTexto": "Um painel web interativo e responsivo composto por:\n\n• Dashboard de 6 KPIs consolidados com atualização dinâmica em tempo real.\n\n• Pipeline de oportunidades organizado por prioridade e status de andamento.\n\n• Cards expansíveis ricos com pontuação de aderência (ex: 85/100), mapeamento de gaps, Top 3 habilidades requisitadas e justificativa de fit cultural/técnico.\n\n• Gerador integrado de cartas de apresentação adaptativas com contador de caracteres.\n\n• Busca facetada instantânea e filtros por status operacional.\n\n• Central de notificações e alertas de prazos de encerramento.",
+      "embedUrl": "",
+      "galeria": [],
+      "materiais": [
+        {
+          "titulo": "Acessar demo interativa",
+          "url": "https://sites.google.com/view/painel-de-candidaturas-modelo-/full-page-embed"
+        }
+      ],
+      "impacto": "• Eficiência Operacional: Redução de 70% no tempo gasto na gestão e triagem de vagas.\n\n• Inteligência Competitiva: Visão clara de quais skills estão em alta no mercado de Marketing e CRM, orientando o desenvolvimento profissional contínuo.\n\n• Taxa de Conversão: Aumento de 35% no avanço para etapas de entrevista e teste prático através de candidaturas com cartas otimizadas para ATS.\n\n• Principais Aprendizados: A importância de tratar dados de carreira com o mesmo rigor, automação e ferramentas de performance que aplicamos a campanhas de marketing de larga escala."
+    },
     {
       "id": "campanha-audiovisual-ia",
       "destaque": true,
@@ -124,7 +99,12 @@
       "resumoCurto": "Conceito criativo, roteiro e vídeo promocional explorando narrativa de bem-estar e agilidade produtiva com IA generativa.",
       "capa": "",
       "corGradiente": "linear-gradient(135deg, #3c342e 0%, #7c6755 60%, #b7a28d 100%)",
-      "ferramentas": ["Roteiro", "IA Generativa", "Canva Pro", "Direção Criativa"],
+      "ferramentas": [
+        "Roteiro",
+        "IA Generativa",
+        "Canva Pro",
+        "Direção Criativa"
+      ],
       "cenario": "Desenvolver uma campanha promocional memorável para um produto de saúde preventiva (Redoxon Tripla Ação), conectando benefícios técnicos a momentos reais da rotina do consumidor.",
       "papel": "Concepção estratégica da campanha, redação publicitária, roteirização cena a cena, geração e curadoria dos ativos visuais com IA e montagem final do vídeo.",
       "processo": "Mapeamento das dores cotidianas ligadas à imunidade e cansaço, testes de gancho nos primeiros 3 segundos e prompts iterativos para manter unidade visual entre cenas.",
@@ -144,7 +124,12 @@
       "resumoCurto": "Diagnóstico comparativo de presença digital e proposta estruturada de fluxos automatizados para fortalecer relacionamento e retenção.",
       "capa": "",
       "corGradiente": "linear-gradient(135deg, #2f3834 0%, #5c6e65 60%, #98a89f 100%)",
-      "ferramentas": ["Benchmark", "CRM", "Automação", "Deck Executivo"],
+      "ferramentas": [
+        "Benchmark",
+        "CRM",
+        "Automação",
+        "Deck Executivo"
+      ],
       "cenario": "Organizações do terceiro setor enfrentam baixa previsibilidade de engajamento por dependerem de comunicações manuais e pouco segmentadas.",
       "papel": "Pesquisa comparativa de mercado (benchmark), levantamento de lacunas de jornada, desenho da proposta de automação e apresentação executiva.",
       "processo": "Análise dos canais digitais de instituições de referência para identificar padrões de captação, nutrição de base e clareza de CTA, priorizados por esforço e impacto.",
@@ -164,7 +149,12 @@
       "resumoCurto": "Arquitetura de comunicação integrada para públicos especializados, equilibrando relevância, cadência e mensuração.",
       "capa": "",
       "corGradiente": "linear-gradient(135deg, #3b353c 0%, #6d616e 60%, #a598a6 100%)",
-      "ferramentas": ["CRM", "Omnichannel", "Segmentação", "Planejamento 90 Dias"],
+      "ferramentas": [
+        "CRM",
+        "Omnichannel",
+        "Segmentação",
+        "Planejamento 90 Dias"
+      ],
       "cenario": "Públicos técnicos e de alta especialização têm pouco tempo disponível e baixa tolerância a mensagens genéricas enviadas sem contexto.",
       "papel": "Planejamento da régua de 90 dias, critérios de segmentação, mapeamento de pontos de contato digitais e definição de KPIs.",
       "processo": "Lógica centrada no usuário para definir frequência ideal por perfil, alternando conteúdos educacionais, reforço de valor e pontos de conversão sem gerar fadiga.",
@@ -174,25 +164,5 @@
       "materiais": [],
       "impacto": "Modelo replicável que traduz estratégia de CRM em execução prática, conectando marketing e operação comercial."
     }
-  ],
-  "processo": [
-    { "numero": "01", "titulo": "Pesquisa", "descricao": "Imersão no cenário, público, dados e objetivo de negócio." },
-    { "numero": "02", "titulo": "Planejamento", "descricao": "Definição de jornada, canais, mensagens e prioridades." },
-    { "numero": "03", "titulo": "Conceito", "descricao": "Ideação criativa, referências e estrutura de storytelling." },
-    { "numero": "04", "titulo": "Produção", "descricao": "Criação das peças, vídeos, materiais e fluxos com IA." },
-    { "numero": "05", "titulo": "Evolução", "descricao": "Validação, análise de resultados e refinamento contínuo." }
-  ],
-  "idiomas": [
-    { "idioma": "Português", "nivelTexto": "Nativo", "pontos": 5 },
-    { "idioma": "Inglês", "nivelTexto": "Em desenvolvimento", "pontos": 3 },
-    { "idioma": "Espanhol", "nivelTexto": "Em desenvolvimento", "pontos": 3 }
-  ],
-  "diferenciais": [
-    { "icone": "🧠", "titulo": "Estratégia + Criação", "descricao": "Conecto visão analítica de CRM com execução criativa e visual." },
-    { "icone": "⚡", "titulo": "IA Aplicada na Prática", "descricao": "Uso ferramentas de IA generativa para acelerar entregas com qualidade." },
-    { "icone": "🎯", "titulo": "Foco no Usuário", "descricao": "Base em Design Thinking para pensar jornadas claras e sem fricção." },
-    { "icone": "🏢", "titulo": "Visão Corporativa + Negócio", "descricao": "Experiência em multinacional somada à vivência empreendedora." },
-    { "icone": "📈", "titulo": "Orientação a Dados", "descricao": "Decisões apoiadas em métricas, benchmarks e acompanhamento contínuo." },
-    { "icone": "🤝", "titulo": "Comunicação Colaborativa", "descricao": "Facilidade para alinhar áreas de marketing, comercial e operações." }
   ]
 }
