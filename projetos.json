@@ -50,7 +50,37 @@
       "descricao": "Validação, análise de resultados e refinamento contínuo."
     }
   ],
-  "ferramentas": [],
+  "ferramentas": [
+    {
+      "grupo": "Métodos de gestão",
+      "itens": [
+        "Design Thinking | 5S | Azure DevOps | Trello | Notion e Microsoft Planner | Loop"
+      ]
+    },
+    {
+      "grupo": "IA aplicada",
+      "itens": [
+        "IA generativa e engenharia de prompt para análise",
+        "pesquisa e conteúdo (Claude",
+        "Gemini",
+        "Perplexity",
+        "Synthesia",
+        "Copilot)"
+      ]
+    },
+    {
+      "grupo": "Criação",
+      "itens": [
+        "Canva | Synthesia | Google Flow"
+      ]
+    },
+    {
+      "grupo": " Dados e CRM",
+      "itens": [
+        "Salesforce | Veeva Vault CRM | Relatórios e painéis de acompanhamento | Excel intermediário | Automação de marketing."
+      ]
+    }
+  ],
   "projetos": [
     {
       "id": "projeto-1798335147770",
