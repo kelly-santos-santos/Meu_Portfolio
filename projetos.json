@@ -1,29 +1,198 @@
 {
   "visual": {
     "temaPadrao": "light",
-    "corFundo": "#f7f5f0",
-    "corSuperficie": "#ffffff",
-    "corTexto": "#1c1b18",
-    "corDestaque": "#1c1b18",
-    "fonte": "Outfit",
-    "layoutCards": "bento",
-    "raioBorda": "20",
+    "corFundo": "#f6f3ee",
+    "corSuperficie": "#fcfaf7",
+    "corTexto": "#25221f",
+    "corDestaque": "#7c6755",
+    "fonte": "Cormorant Garamond",
+    "layoutCards": "editorial",
+    "raioBorda": "16",
     "fotoPerfil": "",
-    "cssPersonalizado": ":root { --radius: 8px; } body { background-color: #f7f5f0; color: #1c1b18; font-family: 'Outfit', sans-serif; letter-spacing: -0.01em; } .topbar, header, .card, .case-card { background-color: #ffffff; border: 1px solid #e6e2d8; box-shadow: 0 4px 20px rgba(0,0,0,0.01); border-radius: 8px; } h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; letter-spacing: -0.03em; font-weight: 700; color: #1c1b18; } .btn-primary { background-color: #1c1b18; color: #ffffff; border-radius: 6px; font-weight: 600; text-transform: none; font-size: 0.85rem; letter-spacing: 0.02em; padding: 0.75rem 1.5rem; transition: all 0.2s ease; } .btn-primary:hover { background-color: #383630; transform: translateY(-1px); } .badge, .tag { background-color: #ede8dc; color: #1c1b18; border-radius: 4px; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; text-transform: uppercase; } .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; font-weight: 800; }"
+    "fotoSobre": "",
+    "fotoRodape": "",
+    "cssPersonalizado": ""
   },
   "perfil": {
-    "nome": "Kelly Cristina",
+    "nome": "Kelly Cristina Santos e Santos",
+    "eyebrow": "Estratégia • Criação • Experiência",
+    "tituloCapa": "PORTFOLIO",
     "cargoTag": "Marketing Estratégico • CRM • Criação & IA",
-    "disponibilidade": "São Paulo / Remoto",
+    "disponibilidade": "",
+    "citacao": "Bons dados orientam decisões. Boas histórias conectam marcas e pessoas.",
+    "citacaoExtra": "Comunicação estratégica transforma processos complexos em experiências memoráveis.",
     "headline": "Transformo dados, criatividade e IA em campanhas e jornadas que conectam marcas a pessoas.",
-    "subheadline": "Hub interativo de estudos de caso, campanhas audiovisuais e projetos de estratégia omnichannel.",
-    "sobre": "Profissional de Publicidade e Propaganda com atuação em CRM, Excelência Comercial e experiência prévia como empreendedora de e-commerce. Uno visão analítica, Design Thinking e ferramentas de IA generativa para tirar ideias do papel com foco no usuário e no resultado.",
-    "email": "seuemail@exemplo.com",
-    "linkedin": "https://www.linkedin.com/in/seu-perfil/",
+    "subheadline": "Hub editorial de estudos de caso, campanhas audiovisuais e projetos de estratégia omnichannel.",
+    "sobre": "Graduada em Comunicação Social — Publicidade e Propaganda (UNINTER), Técnica em Administração (ETEC) e certificada em Design Thinking. Atuo em CRM & Excelência Comercial LatAm no setor farmacêutico, somando vivência prática anterior como empreendedora em varejo e e-commerce.\n\nUno visão analítica, domínio de ecossistemas de CRM e ferramentas de IA generativa para criar campanhas, materiais de treinamento e jornadas centradas no usuário.",
+    "email": "kellychris@hotmail.com",
+    "linkedin": "https://www.linkedin.com/in/kelly-santos-e-santos-68559661/",
     "whatsapp": "",
-    "curriculoUrl": ""
+    "curriculoUrl": "",
+    "tituloRodape": "OBRIGADA",
+    "mensagemRodape": "Obrigada por dedicar seu tempo ao meu portfólio. Será um prazer conversar sobre projetos de Marketing, CRM, Estratégia e Inovação."
   },
-  "processo": [],
-  "ferramentas": [],
-  "projetos": []
+  "formacao": [
+    {
+      "periodo": "Concluído em 2026",
+      "curso": "Bacharelado em Comunicação Social — Publicidade e Propaganda",
+      "instituicao": "Centro Universitário Internacional UNINTER",
+      "detalhe": "Média geral 9,42 • Foco em campanhas integradas, planejamento e produção audiovisual."
+    },
+    {
+      "periodo": "2025",
+      "curso": "Certificação em Design Thinking",
+      "instituicao": "Universidade Cruzeiro do Sul",
+      "detalhe": "Prototipagem, jornadas de experiência do cliente (CX) e resolução criativa de problemas."
+    },
+    {
+      "periodo": "Concluído em 2018",
+      "curso": "Técnico em Administração",
+      "instituicao": "ETEC — Centro Paula Souza",
+      "detalhe": "Atuação prática em Empresa Júnior com foco em organização comercial e processos."
+    }
+  ],
+  "experiencia": [
+    {
+      "periodo": "2024 — Atual",
+      "cargo": "Assistente Administrativo Júnior (CRM & Excelência Comercial LatAm)",
+      "empresa": "Bayer S.A. — Divisão Farmacêutica",
+      "descricao": "Gestão operacional em Veeva Vault CRM, suporte a campanhas omnichannel, atualização de dashboards comerciais e criação de materiais de treinamento com IA generativa."
+    },
+    {
+      "periodo": "2021 — 2026",
+      "cargo": "Empreendedora & Gestão de E-commerce / CRM",
+      "empresa": "Mania de Criar Personalizados (MCP)",
+      "descricao": "Operação ponta a ponta de loja física e digital, relacionamento com clientes, identidade visual de produtos e campanhas de aquisição."
+    },
+    {
+      "periodo": "Experiência Anterior",
+      "cargo": "Analista de Suporte Técnico (CX & Salesforce)",
+      "empresa": "Viasat",
+      "descricao": "Atendimento consultivo e gestão de chamados em Salesforce e Field Service Management (FSM) com foco em experiência do cliente."
+    }
+  ],
+  "skillsProgramas": [
+    { "nome": "Canva Pro", "nivel": 95 },
+    { "nome": "Veeva Vault CRM", "nivel": 90 },
+    { "nome": "PowerPoint", "nivel": 90 },
+    { "nome": "Excel", "nivel": 85 },
+    { "nome": "Figma", "nivel": 80 },
+    { "nome": "Power BI", "nivel": 65 }
+  ],
+  "skillsIA": [
+    "Gemini", "Claude", "Copilot", "Perplexity", "Synthesia", "Flow",
+    "Salesforce", "Trello", "Notion", "Google Ads", "Meta Ads", "Python (Base)"
+  ],
+  "softSkills": [
+    "Visão Analítica & Negócio",
+    "Design Thinking & CX",
+    "Comunicação Clara",
+    "Autonomia & Organização",
+    "Aprendizado Rápido",
+    "Trabalho Colaborativo"
+  ],
+  "oQueFaco": [
+    {
+      "icone": "🎬",
+      "titulo": "Campanhas & Audiovisual",
+      "descricao": "Conceito criativo, roteiro e produção ágil de vídeos e apresentações com apoio de IA generativa."
+    },
+    {
+      "icone": "🧭",
+      "titulo": "Estratégia & CRM",
+      "descricao": "Desenho de jornadas omnichannel, segmentação de bases e organização de fluxos de relacionamento."
+    },
+    {
+      "icone": "📊",
+      "titulo": "Dados & Dashboards",
+      "descricao": "Acompanhamento de indicadores, benchmarks competitivos e tradução de dados em decisões."
+    },
+    {
+      "icone": "✨",
+      "titulo": "Treinamentos & Materiais",
+      "descricao": "Guias visuais, decks executivos e conteúdos didáticos para times comerciais e stakeholders."
+    }
+  ],
+  "projetos": [
+    {
+      "id": "campanha-audiovisual-ia",
+      "destaque": true,
+      "categoria": "Campanhas & IA",
+      "tipo": "Projeto Acadêmico • TCC",
+      "ano": "2026",
+      "titulo": "Campanha Promocional Audiovisual com IA para Marca de Saúde",
+      "resumoCurto": "Conceito criativo, roteiro e vídeo promocional explorando narrativa de bem-estar e agilidade produtiva com IA generativa.",
+      "capa": "",
+      "corGradiente": "linear-gradient(135deg, #3c342e 0%, #7c6755 60%, #b7a28d 100%)",
+      "ferramentas": ["Roteiro", "IA Generativa", "Canva Pro", "Direção Criativa"],
+      "cenario": "Desenvolver uma campanha promocional memorável para um produto de saúde preventiva (Redoxon Tripla Ação), conectando benefícios técnicos a momentos reais da rotina do consumidor.",
+      "papel": "Concepção estratégica da campanha, redação publicitária, roteirização cena a cena, geração e curadoria dos ativos visuais com IA e montagem final do vídeo.",
+      "processo": "Mapeamento das dores cotidianas ligadas à imunidade e cansaço, testes de gancho nos primeiros 3 segundos e prompts iterativos para manter unidade visual entre cenas.",
+      "entregaTexto": "Vídeo promocional completo + racional criativo estruturado para apresentação e aplicação em canais digitais.",
+      "embedUrl": "",
+      "galeria": [],
+      "materiais": [],
+      "impacto": "Demonstrou como workflows com IA generativa reduzem drasticamente o tempo de prototipagem audiovisual sem perder coerência de marca."
+    },
+    {
+      "id": "benchmark-engajamento-digital",
+      "destaque": false,
+      "categoria": "Estratégia & Dados",
+      "tipo": "Estudo de Caso",
+      "ano": "2026",
+      "titulo": "Benchmark Digital & Plano de Automação para Engajamento",
+      "resumoCurto": "Diagnóstico comparativo de presença digital e proposta estruturada de fluxos automatizados para fortalecer relacionamento e retenção.",
+      "capa": "",
+      "corGradiente": "linear-gradient(135deg, #2f3834 0%, #5c6e65 60%, #98a89f 100%)",
+      "ferramentas": ["Benchmark", "CRM", "Automação", "Deck Executivo"],
+      "cenario": "Organizações do terceiro setor enfrentam baixa previsibilidade de engajamento por dependerem de comunicações manuais e pouco segmentadas.",
+      "papel": "Pesquisa comparativa de mercado (benchmark), levantamento de lacunas de jornada, desenho da proposta de automação e apresentação executiva.",
+      "processo": "Análise dos canais digitais de instituições de referência para identificar padrões de captação, nutrição de base e clareza de CTA, priorizados por esforço e impacto.",
+      "entregaTexto": "Apresentação estratégica com matriz comparativa, diagnóstico de canais e roadmap aplicável a equipes enxutas.",
+      "embedUrl": "",
+      "galeria": [],
+      "materiais": [],
+      "impacto": "Estruturou um caminho prático para sair da comunicação reativa e adotar réguas previsíveis de relacionamento."
+    },
+    {
+      "id": "jornada-omnichannel-crm",
+      "destaque": false,
+      "categoria": "Estratégia & CRM",
+      "tipo": "Projeto Conceitual",
+      "ano": "2026",
+      "titulo": "Estratégia Omnichannel e Régua de Relacionamento de 90 Dias",
+      "resumoCurto": "Arquitetura de comunicação integrada para públicos especializados, equilibrando relevância, cadência e mensuração.",
+      "capa": "",
+      "corGradiente": "linear-gradient(135deg, #3b353c 0%, #6d616e 60%, #a598a6 100%)",
+      "ferramentas": ["CRM", "Omnichannel", "Segmentação", "Planejamento 90 Dias"],
+      "cenario": "Públicos técnicos e de alta especialização têm pouco tempo disponível e baixa tolerância a mensagens genéricas enviadas sem contexto.",
+      "papel": "Planejamento da régua de 90 dias, critérios de segmentação, mapeamento de pontos de contato digitais e definição de KPIs.",
+      "processo": "Lógica centrada no usuário para definir frequência ideal por perfil, alternando conteúdos educacionais, reforço de valor e pontos de conversão sem gerar fadiga.",
+      "entregaTexto": "Plano de comunicação de 90 dias com calendário de disparos, matriz de mensagens por estágio e indicadores.",
+      "embedUrl": "",
+      "galeria": [],
+      "materiais": [],
+      "impacto": "Modelo replicável que traduz estratégia de CRM em execução prática, conectando marketing e operação comercial."
+    }
+  ],
+  "processo": [
+    { "numero": "01", "titulo": "Pesquisa", "descricao": "Imersão no cenário, público, dados e objetivo de negócio." },
+    { "numero": "02", "titulo": "Planejamento", "descricao": "Definição de jornada, canais, mensagens e prioridades." },
+    { "numero": "03", "titulo": "Conceito", "descricao": "Ideação criativa, referências e estrutura de storytelling." },
+    { "numero": "04", "titulo": "Produção", "descricao": "Criação das peças, vídeos, materiais e fluxos com IA." },
+    { "numero": "05", "titulo": "Evolução", "descricao": "Validação, análise de resultados e refinamento contínuo." }
+  ],
+  "idiomas": [
+    { "idioma": "Português", "nivelTexto": "Nativo", "pontos": 5 },
+    { "idioma": "Inglês", "nivelTexto": "Em desenvolvimento", "pontos": 3 },
+    { "idioma": "Espanhol", "nivelTexto": "Em desenvolvimento", "pontos": 3 }
+  ],
+  "diferenciais": [
+    { "icone": "🧠", "titulo": "Estratégia + Criação", "descricao": "Conecto visão analítica de CRM com execução criativa e visual." },
+    { "icone": "⚡", "titulo": "IA Aplicada na Prática", "descricao": "Uso ferramentas de IA generativa para acelerar entregas com qualidade." },
+    { "icone": "🎯", "titulo": "Foco no Usuário", "descricao": "Base em Design Thinking para pensar jornadas claras e sem fricção." },
+    { "icone": "🏢", "titulo": "Visão Corporativa + Negócio", "descricao": "Experiência em multinacional somada à vivência empreendedora." },
+    { "icone": "📈", "titulo": "Orientação a Dados", "descricao": "Decisões apoiadas em métricas, benchmarks e acompanhamento contínuo." },
+    { "icone": "🤝", "titulo": "Comunicação Colaborativa", "descricao": "Facilidade para alinhar áreas de marketing, comercial e operações." }
+  ]
 }
