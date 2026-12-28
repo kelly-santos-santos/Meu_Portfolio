@@ -3,1104 +3,588 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel Privado + Copiloto IA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Admin Privado | Kelly Santos e Santos</title>
   <style>
     :root {
-      --bg: #f4f5f7;
+      --bg: #f6f3ec;
       --surface: #ffffff;
-      --soft: #f0f2f5;
-      --text: #14161a;
-      --muted: #5c6270;
-      --border: #dfe3ea;
-      --accent: #3730a3;
-      --accent-soft: #eef2ff;
-      --danger: #dc2626;
-      --ok: #15803d;
+      --ink: #1b1b18;
+      --muted: #5c5a52;
+      --line: #e4dfd3;
+      --pill: #efece4;
+      --accent: #2c2a26;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Plus Jakarta Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    .hidden { display: none !important; }
-
-    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .login-card { width: 100%; max-width: 450px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; box-shadow: 0 14px 36px rgba(0,0,0,0.06); }
-    .login-card h1 { font-size: 1.45rem; margin-bottom: 6px; }
-    .login-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; }
-
-    .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .topbar h1 { font-size: 1.1rem; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-    .container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
-
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-    .tab-btn { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; }
-    .card h2 { font-size: 1.15rem; margin-bottom: 12px; }
-    .card h3 { font-size: 1rem; margin-bottom: 10px; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
-    input[type="text"], input[type="password"], input[type="email"], input[type="url"], select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem; background: #fff; color: var(--text);
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
     }
-    textarea { min-height: 90px; resize: vertical; }
-    input[type="color"] { width: 100%; height: 42px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; padding: 3px; background: #fff; }
-    .hint { font-size: 0.78rem; color: var(--muted); }
+    .serif { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.02em; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none; font-family: inherit; }
-    .btn:hover { border-color: var(--accent); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-save { background: var(--ok); color: #fff; border-color: var(--ok); }
-    .btn-danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      min-height: 68px; flex-wrap: wrap; padding: 8px 0;
+    }
+    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
 
-    .item-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: var(--soft); flex-wrap: wrap; }
-    .item-info strong { display: block; font-size: 0.96rem; }
-    .item-info span { font-size: 0.8rem; color: var(--muted); }
+    .btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn:hover { border-color: #b7afa0; }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .btn.sm { padding: 6px 11px; font-size: 11px; }
 
-    .ai-hero { background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border: 1px solid #c7d2fe; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .chip { background: #fff; border: 1px solid #c7d2fe; color: var(--accent); padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .chip:hover { background: var(--accent); color: #fff; }
+    section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .sec-num { font-family: Georgia, serif; font-size: 28px; color: #8c8575; margin-bottom: 4px; }
+    h1.hero-title { font-family: Georgia, serif; font-size: clamp(42px, 6vw, 68px); font-weight: 400; line-height: 1.02; margin: 10px 0 12px; }
+    h2.sec-title { font-family: Georgia, serif; font-size: clamp(26px, 3.4vw, 38px); font-weight: 400; text-transform: uppercase; margin-bottom: 6px; }
+    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
 
-    .dropzone { border: 2px dashed #c7d2fe; background: #fff; border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; display: block; margin-bottom: 14px; transition: border-color 0.2s; }
-    .dropzone:hover { border-color: var(--accent); }
+    .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: start; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
 
-    .thumb-list { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-    .thumb-item { position: relative; width: 96px; height: 74px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
-    .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb-del { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,0.75); color: #fff; border: 0; border-radius: 999px; width: 20px; height: 20px; font-size: 0.7rem; cursor: pointer; }
+    .tagline { font-family: Georgia, serif; font-style: italic; font-size: 22px; color: #2f2d28; margin: 14px 0 18px; }
+    .meta-list { list-style: none; font-size: 13px; color: var(--muted); display: grid; gap: 8px; margin-bottom: 18px; }
+    .meta-item { display: flex; align-items: center; gap: 8px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .ai-result { border-left: 4px solid var(--accent); background: #fff; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 700; margin-right: 6px; margin-bottom: 6px; }
-    .copy-output { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; white-space: pre-wrap; font-size: 0.9rem; margin-top: 10px; max-height: 360px; overflow-y: auto; }
+    .photo-frame {
+      width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
+      background: var(--pill); border: 1px solid var(--line); position: relative;
+    }
+    .photo-frame.frame-4-3 { aspect-ratio: 4 / 3; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
-    .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .palette-btn { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #fff; cursor: pointer; text-align: left; font-family: inherit; }
-    .palette-btn:hover { border-color: var(--accent); }
-    .swatches { display: flex; gap: 6px; margin-bottom: 8px; }
-    .swatch { width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.12); }
+    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    @media (max-width: 760px) { .exp-grid { grid-template-columns: 1fr; } }
+    .exp-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+    .exp-item strong { display: block; font-size: 14px; }
+    .exp-item span { font-size: 12px; color: var(--muted); }
 
-    .upload-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .upload-row input[type="text"] { flex: 1; min-width: 180px; }
+    .ring-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .ring-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 14px; text-align: center; }
+    .ring {
+      width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 12px;
+      display: grid; place-items: center; font-weight: 700; font-size: 14px;
+      background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
+      position: relative;
+    }
+    .ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface); }
+    .ring span { position: relative; z-index: 1; }
+    .ring-title { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 
-    .status-bar { position: fixed; bottom: 20px; right: 20px; background: #14161a; color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 90; max-width: 380px; }
-    .status-bar.ok { background: var(--ok); }
-    .status-bar.err { background: var(--danger); }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--pill); border: 1px solid var(--line); padding: 6px 12px;
+      border-radius: 999px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;
+    }
 
-    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .pillar-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .pillar-card strong { display: block; font-family: Georgia, serif; font-size: 17px; margin-bottom: 6px; }
+    .pillar-card p { font-size: 13px; color: var(--muted); }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; cursor: pointer; }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .case-card {
+      display: grid; grid-template-columns: minmax(290px, 0.98fr) 1.22fr;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; margin-bottom: 24px;
+    }
+    @media (max-width: 880px) { .case-card { grid-template-columns: 1fr; } }
+
+    .case-media {
+      background: linear-gradient(180deg, #efece4 0%, #e4dfd3 100%);
+      padding: 16px; display: flex; flex-direction: column; gap: 12px; justify-content: space-between;
+    }
+    .case-stage {
+      width: 100%; border-radius: 14px; overflow: hidden;
+      background: #ece7dc; border: 1px solid var(--line);
+      aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
+    }
+    .case-stage img { width: 100%; height: 100%; display: block; }
+    .case-stage img.fit-contain { object-fit: contain; background: #f6f3ec; }
+    .case-stage img.fit-cover { object-fit: cover; object-position: center top; }
+    .thumbs-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .thumb-btn {
+      width: 48px; height: 34px; border-radius: 7px; overflow: hidden;
+      border: 2px solid transparent; cursor: pointer; background: #fff; padding: 0;
+    }
+    .thumb-btn.active { border-color: var(--ink); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+    .frame-videomaker {
+      background: #f2efe8; border: 1px solid #d5cfc1; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(27,27,24,0.06);
+    }
+    .vm-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; background: #e6e0d3; border-bottom: 1px solid #d5cfc1; font-size: 11px; font-weight: 700;
+    }
+    .vm-dots { display: flex; gap: 5px; }
+    .vm-dots i { width: 8px; height: 8px; border-radius: 50%; background: #9c9484; display: block; }
+    .vm-viewport { width: 100%; aspect-ratio: 16 / 9; background: #eae5da; position: relative; }
+    .vm-viewport video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vm-timeline {
+      display: flex; gap: 4px; padding: 8px 12px; background: #ebe6db; border-top: 1px solid #d5cfc1;
+    }
+    .vm-timeline span { flex: 1; height: 6px; border-radius: 999px; background: #c5beae; }
+    .vm-timeline span:first-child { background: #2c2a26; }
+
+    .frame-celular-wrap { display: flex; justify-content: center; align-items: flex-start; padding: 6px 0; }
+    .frame-celular {
+      width: 100%; max-width: 260px; background: #faf8f4;
+      border: 6px solid #2c2a26; border-radius: 30px; overflow: hidden;
+      box-shadow: 0 10px 26px rgba(27,27,24,0.12);
+    }
+    .cel-notch { width: 78px; height: 14px; background: #2c2a26; border-radius: 0 0 10px 10px; margin: 0 auto; }
+    .cel-viewport { width: 100%; aspect-ratio: 9 / 16; background: #eae5da; }
+    .cel-viewport video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cel-bar { height: 18px; display: flex; align-items: center; justify-content: center; background: #faf8f4; }
+    .cel-bar i { width: 68px; height: 4px; border-radius: 999px; background: #c5beae; display: block; }
+
+    .case-body { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+    .case-summary { color: var(--muted); font-size: 14px; }
+    .case-details-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 12.5px;
+    }
+    @media (max-width: 640px) { .case-details-grid { grid-template-columns: 1fr; } }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+    .proc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
+    .proc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; text-align: center; }
+    .proc-num { width: 36px; height: 36px; border-radius: 50%; background: var(--pill); display: grid; place-items: center; margin: 0 auto 10px; font-family: Georgia, serif; }
+
+    .svg-ico { width: 15px; height: 15px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 12px; z-index: 90; display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+  <style>
+    .admin-grid { display: grid; grid-template-columns: 320px 1fr; gap: 24px; padding: 28px 0 60px; }
+    @media (max-width: 920px) { .admin-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: #fff; font-family: inherit; font-size: 13px;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .tip { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; }
+    .gh-box { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; border-radius: 12px; padding: 12px; font-size: 12px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12px; cursor: pointer; }
+    .tab-btn.active { background: var(--ink); color: #fff; }
+    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .thumbs img { width: 84px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">ADMIN PRIVADO • PORTFÓLIO</div>
+      <div class="cta-row">
+        <a class="btn sm" href="./index.html" target="_blank">Ver Site Público ↗</a>
+        <button class="btn sm primary" id="btn-push">☁ Gravar projetos.json no GitHub</button>
+      </div>
+    </div>
+  </header>
 
-  <!-- LOGIN PRIVADO -->
-  <div id="login-view" class="login-wrap">
-    <div class="login-card">
-      <h1>🔒 Painel Exclusivo</h1>
-      <p>Área privada do portfólio. Somente você, com sua chave do GitHub, consegue editar ou rodar comandos no site.</p>
-      <div class="field"><label>Usuário do GitHub</label><input id="gh-owner" type="text" value="kelly-santos-santos" /></div>
-      <div class="field"><label>Repositório</label><input id="gh-repo" type="text" value="Meu_Portfolio" /></div>
+  <main class="container admin-grid">
+    <aside class="panel">
+      <div class="gh-box">
+        <strong>Sem gravar na máquina:</strong> seu token é usado apenas na memória desta aba para fazer commit de <code>projetos.json</code> no GitHub.
+      </div>
+      <div class="field"><label>Usuário GitHub</label><input id="gh-owner" value="kelly-santos-santos" /></div>
+      <div class="field"><label>Repositório</label><input id="gh-repo" value="Meu_Portfolio" /></div>
+      <div class="field"><label>Branch</label><input id="gh-branch" value="main" /></div>
+      <div class="field"><label>Token GitHub (Contents R/W)</label><input id="gh-token" type="password" placeholder="github_pat_..." /></div>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
       <div class="field">
-        <label>Chave Privada do GitHub (Token)</label>
-        <input id="gh-token" type="password" placeholder="github_pat_..." />
+        <label>Auto-preencher por Currículo (.txt, .md, .json ou texto)</label>
+        <input type="file" id="cv-file" accept=".txt,.md,.json" />
+        <textarea id="cv-text" placeholder="Cole aqui seu currículo ou resumo profissional..." style="margin-top:8px;"></textarea>
+        <button class="btn sm primary" id="btn-autofill" style="margin-top:8px;width:100%;justify-content:center;">⚡ Auto-preencher Campos</button>
       </div>
-      <label style="display:flex; align-items:center; gap:8px; font-weight:500; margin-bottom:18px; cursor:pointer;">
-        <input id="gh-remember" type="checkbox" />
-        Lembrar acesso neste aparelho (use apenas no PC/celular pessoal)
-      </label>
-      <button id="login-btn" class="btn btn-primary" style="width:100%;" type="button">Entrar no Painel</button>
-      <p id="login-error" style="color:var(--danger); font-size:0.84rem; margin-top:12px;"></p>
-    </div>
-  </div>
 
-  <!-- PAINEL PRINCIPAL -->
-  <div id="app-view" class="hidden">
-    <header class="topbar">
-      <h1>✨ Central do Portfólio</h1>
-      <div class="actions">
-        <a href="./" target="_blank" class="btn">👁️ Ver Site no Ar</a>
-        <button id="publish-btn" class="btn btn-save" type="button">🚀 Salvar e Publicar</button>
-        <button id="logout-btn" class="btn" type="button">Sair</button>
+      <div class="field">
+        <label>Assistente de Texto (IA)</label>
+        <select id="ai-mode">
+          <option value="tagline">Sugerir Tagline (CRM + IA)</option>
+          <option value="summary">Melhorar Resumo do Case</option>
+          <option value="impact">Fortalecer Impacto / Resultado</option>
+        </select>
+        <button class="btn sm" id="btn-ai-suggest" style="margin-top:6px;width:100%;justify-content:center;">✨ Gerar Sugestão</button>
+        <textarea id="ai-output" placeholder="Sugestão gerada aparecerá aqui..." style="margin-top:6px;"></textarea>
       </div>
-    </header>
+    </aside>
 
-    <div class="container">
+    <section class="panel" style="border:1px solid var(--line);padding:22px;">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="tab-ia">🤖 Copiloto IA</button>
-        <button class="tab-btn" data-tab="tab-projetos">📁 Projetos & Materiais</button>
-        <button class="tab-btn" data-tab="tab-visual">🎨 Visual & Estilo</button>
-        <button class="tab-btn" data-tab="tab-perfil">👤 Perfil & Contato</button>
-        <button class="tab-btn" data-tab="tab-processo">⚙️ Processo & Ferramentas</button>
+        <button class="tab-btn active" data-tab="t-perfil">1. Perfil &amp; Fotos</button>
+        <button class="tab-btn" data-tab="t-traj">2. Trajetória &amp; Skills</button>
+        <button class="tab-btn" data-tab="t-proj">3. Projetos &amp; Vídeos</button>
+        <button class="tab-btn" data-tab="t-json">4. JSON</button>
       </div>
 
-      <!-- ABA 0: COPILOTO IA -->
-      <section id="tab-ia" class="tab-pane">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <h2 style="margin:0;">🔑 Conexão com a IA (Gemini)</h2>
-            <span id="ai-key-status" class="hint">Não conectada</span>
-          </div>
-          <div class="grid-3" style="align-items:end;">
-            <div class="field" style="margin:0;">
-              <label>Chave API do Google AI Studio</label>
-              <input id="ai-key" type="password" placeholder="Cole sua chave do AI Studio..." />
-            </div>
-            <div class="field" style="margin:0;">
-              <label>Modelo (detectado automaticamente)</label>
-              <div style="display:flex; gap:6px;">
-                <select id="ai-model" style="flex:1;">
-                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Recomendado)</option>
-                </select>
-                <button id="refresh-models-btn" class="btn btn-sm" type="button" title="Atualizar lista de modelos">🔄</button>
-              </div>
-            </div>
-            <button id="save-ai-key-btn" class="btn btn-primary" type="button">Salvar Chave neste Aparelho</button>
-          </div>
-          <p class="hint" style="margin-top:8px;">Sua chave fica salva apenas neste navegador e nunca vai para o repositório.</p>
+      <div id="t-perfil">
+        <div class="tip">Medidas sugeridas: Hero &amp; Sobre <strong>1200×1500 px</strong> (4:5) • Encerramento <strong>1200×900 px</strong> (4:3).</div>
+        <div class="field"><label>Nome</label><input id="p-name" /></div>
+        <div class="field"><label>Eyebrow Topo</label><input id="p-eyebrow-top" /></div>
+        <div class="field"><label>Subtítulo</label><input id="p-eyebrow-sub" /></div>
+        <div class="field"><label>Tagline</label><input id="p-tagline" /></div>
+        <div class="field"><label>E-mail</label><input id="p-email" /></div>
+        <div class="field"><label>Localização</label><input id="p-location" /></div>
+        <div class="field"><label>Foco</label><input id="p-foco" /></div>
+        <div class="field"><label>LinkedIn</label><input id="p-linkedin" /></div>
+        <div class="field"><label>WhatsApp</label><input id="p-whatsapp" /></div>
+        <div class="field"><label>Sobre Parágrafo 1</label><textarea id="p-p1"></textarea></div>
+        <div class="field"><label>Sobre Parágrafo 2</label><textarea id="p-p2"></textarea></div>
+        <div class="field"><label>Mensagem Encerramento</label><textarea id="p-contato"></textarea></div>
+        <div class="field"><label>Foto Hero (1200×1500 px)</label><input type="file" accept="image/*" id="f-hero" /><input id="u-hero" /></div>
+        <div class="field"><label>Foto Sobre (1200×1500 px)</label><input type="file" accept="image/*" id="f-sobre" /><input id="u-sobre" /></div>
+        <div class="field"><label>Foto Encerramento (1200×900 px)</label><input type="file" accept="image/*" id="f-contato" /><input id="u-contato" /></div>
+        <button class="btn primary" id="apply-perfil">Aplicar Perfil</button>
+      </div>
+
+      <div id="t-traj" style="display:none;">
+        <div class="field"><label>Formação (1 por linha: Curso | Instituição | Ano)</label><textarea id="t-formacao"></textarea></div>
+        <div class="field"><label>Experiência (1 por linha: Cargo | Empresa | Período)</label><textarea id="t-exp"></textarea></div>
+        <div class="field"><label>Skills em Anel (1 por linha: 85 | Nome)</label><textarea id="t-skills"></textarea></div>
+        <div class="field"><label>Ferramentas (vírgula)</label><input id="t-ia" /></div>
+        <div class="field"><label>Soft Skills (vírgula)</label><input id="t-soft" /></div>
+        <div class="field"><label>O que eu faço (1 por linha: Título | Descrição)</label><textarea id="t-pillars"></textarea></div>
+        <div class="field"><label>Extras (11)</label><textarea id="t-extras"></textarea></div>
+        <div class="field"><label>Por que eu? (12)</label><textarea id="t-whyme"></textarea></div>
+        <button class="btn primary" id="apply-traj">Aplicar Trajetória</button>
+      </div>
+
+      <div id="t-proj" style="display:none;">
+        <div class="tip">Vídeos horizontais: <strong>1920×1080 / 1280×720 px</strong> (moldura videomaker). Verticais: <strong>1080×1920 px</strong> (moldura celular). Capas: <strong>1600×900 px</strong>.</div>
+        <div class="field"><label>Projeto</label><select id="pr-select"></select></div>
+        <div class="field"><label>Código</label><input id="pr-code" /></div>
+        <div class="field"><label>Título</label><input id="pr-title" /></div>
+        <div class="field"><label>Categoria</label><input id="pr-cat" /></div>
+        <div class="field"><label>Ano</label><input id="pr-year" /></div>
+        <div class="field"><label>Resumo</label><textarea id="pr-summary"></textarea></div>
+        <div class="field"><label>01. Cenário</label><textarea id="pr-cenario"></textarea></div>
+        <div class="field"><label>02. Papel</label><textarea id="pr-papel"></textarea></div>
+        <div class="field"><label>03. Processo</label><textarea id="pr-processo"></textarea></div>
+        <div class="field"><label>04. Entrega</label><textarea id="pr-entrega"></textarea></div>
+        <div class="field"><label>05. Impacto</label><textarea id="pr-impacto"></textarea></div>
+        <div class="field"><label>Tags (vírgula)</label><input id="pr-tags" /></div>
+        <div class="field"><label>Link Demo</label><input id="pr-link" /></div>
+        <div class="field"><label>Encaixe</label><select id="pr-fit"><option value="contain">Encaixar (sem corte)</option><option value="cover">Cobrir</option></select></div>
+        <div class="field"><label>Capa do Projeto (1600×900 px)</label><input type="file" accept="image/*" id="pr-cover-file" /><input id="pr-cover-url" /></div>
+        <div class="field"><label>Galeria Extra</label><input type="file" accept="image/*" multiple id="pr-gallery-file" /><div class="thumbs" id="pr-thumbs"></div></div>
+        <div class="field"><label>URL Vídeo Horizontal (16:9)</label><input id="pr-vid-h" placeholder="./assets/vinheta-16x9.mp4" /></div>
+        <div class="field"><label>URL Vídeo Vertical (9:16)</label><input id="pr-vid-v" placeholder="./assets/reels-9x16.mp4" /></div>
+        <div class="cta-row">
+          <button class="btn primary" id="apply-proj">Aplicar Projeto</button>
+          <button class="btn" id="new-proj">+ Novo Projeto</button>
+          <button class="btn danger" id="del-proj">Excluir</button>
         </div>
+      </div>
 
-        <div class="card ai-hero">
-          <h2>🤖 O que você quer que a IA faça agora?</h2>
-          <p class="hint" style="margin-bottom:14px;">Anexe uma imagem de referência, print de projeto ou material e dê o comando. A IA altera o visual, cria/edita cases e escreve copys prontas para você.</p>
-
-          <div class="chip-row">
-            <button class="chip" type="button" data-prompt="Analise a imagem anexada e transforme o visual do meu portfólio (cores, fonte, bordas, layout e CSS personalizado) para refletir essa estética com elegância e excelente leitura no celular.">🎨 Copiar visual da imagem</button>
-            <button class="chip" type="button" data-prompt="Analise a imagem anexada e crie um novo projeto completo no meu portfólio (título forte focado em desafio, resumo, cenário, papel, processo, entrega e impacto) pronto para impressionar recrutadores.">📁 Criar case a partir da imagem</button>
-            <button class="chip" type="button" data-prompt="Crie copys prontas para divulgar meus projetos e materiais: 1) Post completo para o LinkedIn apresentando meu portfólio; 2) Descrição curta para a seção 'Em Destaque' do LinkedIn; 3) Texto de apresentação para enviar a recrutadores.">✍️ Criar copys para LinkedIn e materiais</button>
-            <button class="chip" type="button" data-prompt="Reescreva a headline, o subtítulo e o texto 'Sobre Mim' do meu perfil com foco estratégico em Marketing, CRM e IA, deixando mais persuasivo e menos genérico.">✨ Turbinar textos do perfil</button>
-          </div>
-
-          <label class="dropzone">
-            <strong style="color:var(--accent);">🖼️ Clique aqui para anexar imagem(ns)</strong>
-            <div class="hint">Referência visual, print de site, paleta de cores, slide ou peça criativa (até 3 imagens)</div>
-            <input id="ai-images-input" type="file" accept="image/*" multiple style="display:none;" />
-          </label>
-          <div id="ai-images-preview" class="thumb-list" style="margin-bottom:14px;"></div>
-
-          <div class="field">
-            <label>Seu comando para a IA</label>
-            <textarea id="ai-prompt" style="min-height:110px;" placeholder="Ex: 'Use essa imagem como estrutura visual e de cores' ou 'Cria as copys para o carrossel do meu case'..."></textarea>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer; color:var(--text);">
-              <input id="ai-autopublish" type="checkbox" />
-              Publicar automaticamente no site após a IA rodar
-            </label>
-            <div class="actions">
-              <button id="ai-undo-btn" class="btn hidden" type="button">↩️ Desfazer última ação</button>
-              <button id="ai-run-btn" class="btn btn-primary" type="button">✨ Rodar Comando na IA</button>
-            </div>
-          </div>
+      <div id="t-json" style="display:none;">
+        <div class="cta-row" style="margin-bottom:10px;">
+          <button class="btn" id="dl-json">Baixar projetos.json</button>
+          <button class="btn" id="load-json">Aplicar JSON</button>
         </div>
+        <textarea id="json-raw" style="width:100%;min-height:380px;font-family:monospace;font-size:11px;"></textarea>
+      </div>
+    </section>
+  </main>
 
-        <div id="ai-result-card" class="card ai-result hidden">
-          <h3 style="margin-bottom:8px;">✅ Resultado da IA</h3>
-          <div id="ai-result-badges" style="margin-bottom:8px;"></div>
-          <p id="ai-result-summary" style="margin-bottom:12px;"></p>
-          <div id="ai-copy-box" class="hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <strong>📝 Copy / Material gerado pela IA:</strong>
-              <button id="ai-copy-btn" class="btn btn-sm btn-primary" type="button">📋 Copiar tudo</button>
-            </div>
-            <div id="ai-copy-text" class="copy-output"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA 1: PROJETOS -->
-      <section id="tab-projetos" class="tab-pane hidden">
-        <div id="projects-list-view" class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-            <h2 style="margin:0;">Seus Projetos</h2>
-            <button id="new-project-btn" class="btn btn-primary" type="button">+ Novo Projeto</button>
-          </div>
-          <div id="projects-list"></div>
-        </div>
-
-        <div id="project-editor-view" class="card hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
-            <h2 id="editor-heading" style="margin:0;">Editando Projeto</h2>
-            <button id="back-to-list-btn" class="btn" type="button">← Voltar à lista</button>
-          </div>
-
-          <div class="grid-2">
-            <div class="field"><label>Título do Projeto</label><input id="p-titulo" type="text" /></div>
-            <div class="field"><label>Categoria (vira botão de filtro)</label><input id="p-categoria" type="text" /></div>
-          </div>
-
-          <div class="grid-3">
-            <div class="field"><label>Tipo / Origem</label><input id="p-tipo" type="text" /></div>
-            <div class="field"><label>Ano</label><input id="p-ano" type="text" /></div>
-            <div class="field">
-              <label>Destaque na Vitrine</label>
-              <label style="display:flex; align-items:center; gap:8px; margin-top:8px; font-weight:500;">
-                <input id="p-destaque" type="checkbox" /> Card grande
-              </label>
-            </div>
-          </div>
-
-          <div class="field"><label>Resumo Curto</label><textarea id="p-resumo"></textarea></div>
-          <div class="field"><label>Ferramentas / Tags (separe por vírgula)</label><input id="p-ferramentas" type="text" /></div>
-
-          <div class="field">
-            <label>Imagem de Capa</label>
-            <div class="upload-row">
-              <input id="p-capa" type="text" placeholder="assets/capa.jpg ou link da imagem" />
-              <label class="btn" style="cursor:pointer;">📤 Enviar Imagem<input id="upload-capa" type="file" accept="image/*" style="display:none;" /></label>
-            </div>
-          </div>
-
-          <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;" />
-          <h3>📖 Estudo de Caso</h3>
-          <div class="field"><label>01. O Cenário</label><textarea id="p-cenario"></textarea></div>
-          <div class="field"><label>02. Meu Papel</label><textarea id="p-papel"></textarea></div>
-          <div class="field"><label>03. Bastidores & Processo</label><textarea id="p-processo"></textarea></div>
-          <div class="field"><label>04. Descrição da Entrega</label><textarea id="p-entrega"></textarea></div>
-          <div class="field"><label>05. Impacto ou Aprendizados</label><textarea id="p-impacto"></textarea></div>
-
-          <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;" />
-          <h3>🎬 Vídeo, Galeria e Materiais</h3>
-          <div class="field">
-            <label>Link do YouTube, Vimeo, Canva, Google Drive ou vídeo MP4</label>
-            <div class="upload-row">
-              <input id="p-embed" type="text" placeholder="Cole o link do YouTube, Canva ou Drive..." />
-              <label class="btn" style="cursor:pointer;">🎞️ Subir MP4 curto<input id="upload-video" type="file" accept="video/mp4,video/webm" style="display:none;" /></label>
-            </div>
-          </div>
-
-          <div class="field">
-            <label>🖼️ Galeria de Imagens Extras</label>
-            <label class="btn" style="width:fit-content; cursor:pointer;">+ Enviar Imagem<input id="upload-galeria" type="file" accept="image/*" style="display:none;" /></label>
-            <div id="p-galeria-list" class="thumb-list"></div>
-          </div>
-
-          <div class="field">
-            <label>📎 Materiais & Anexos (PDFs, Apresentações, Links)</label>
-            <div id="p-materiais-list"></div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
-              <button id="add-material-link-btn" class="btn btn-sm" type="button">+ Adicionar Link</button>
-              <label class="btn btn-sm" style="cursor:pointer;">📤 Enviar PDF / Arquivo<input id="upload-material-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,image/*" style="display:none;" /></label>
-            </div>
-          </div>
-
-          <button id="save-project-local-btn" class="btn btn-primary" type="button" style="margin-top:14px;">Aplicar Alterações do Projeto</button>
-        </div>
-      </section>
-
-      <!-- ABA 2: VISUAL -->
-      <section id="tab-visual" class="tab-pane hidden">
-        <div class="card">
-          <h2>🎨 Paletas Prontas (1 clique)</h2>
-          <div id="palettes-grid" class="palette-grid"></div>
-          <div class="grid-2">
-            <div class="field"><label>Cor de Destaque</label><input id="v-accent" type="color" /></div>
-            <div class="field"><label>Cor de Fundo</label><input id="v-bg" type="color" /></div>
-            <div class="field"><label>Cor dos Cards</label><input id="v-surface" type="color" /></div>
-            <div class="field"><label>Cor Principal do Texto</label><input id="v-text" type="color" /></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>📐 Tipografia, Layout & Foto</h2>
-          <div class="grid-3">
-            <div class="field">
-              <label>Fonte</label>
-              <select id="v-fonte">
-                <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
-                <option value="Outfit">Outfit</option>
-                <option value="DM Sans">DM Sans</option>
-                <option value="Space Grotesk">Space Grotesk</option>
-                <option value="Playfair Display">Playfair Display</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Formato da Vitrine</label>
-              <select id="v-layout">
-                <option value="bento">Bento Grid (Destaque + 2 col.)</option>
-                <option value="grid">Grade Simétrica (2 colunas)</option>
-                <option value="lista">Editorial (1 coluna larga)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Cantos</label>
-              <select id="v-raio">
-                <option value="20">Bem arredondados (20px)</option>
-                <option value="12">Equilibrados (12px)</option>
-                <option value="4">Retos / Minimalistas (4px)</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label>Tema Padrão</label>
-              <select id="v-tema">
-                <option value="light">Claro</option>
-                <option value="dark">Escuro</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Foto de Perfil no Topo</label>
-              <div class="upload-row">
-                <input id="v-foto" type="text" placeholder="Opcional" />
-                <label class="btn" style="cursor:pointer;">📤 Enviar Foto<input id="upload-foto" type="file" accept="image/*" style="display:none;" /></label>
-              </div>
-            </div>
-          </div>
-          <div class="field" style="margin-top:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <label>Estilo Extra Gerado pela IA (CSS automático)</label>
-              <button id="clear-css-btn" class="btn btn-sm" type="button">Resetar estilo extra</button>
-            </div>
-            <textarea id="v-css" placeholder="Preenchido automaticamente quando você pede mudanças visuais para a IA..." style="font-family:monospace; font-size:0.82rem;"></textarea>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA 3: PERFIL -->
-      <section id="tab-perfil" class="tab-pane hidden">
-        <div class="card">
-          <h2>👤 Apresentação & Contatos</h2>
-          <div class="grid-2">
-            <div class="field"><label>Seu Nome</label><input id="pf-nome" type="text" /></div>
-            <div class="field"><label>Tag de Especialidade</label><input id="pf-tag" type="text" /></div>
-          </div>
-          <div class="field"><label>Localização / Disponibilidade</label><input id="pf-disp" type="text" /></div>
-          <div class="field"><label>Frase Principal (Hero)</label><input id="pf-headline" type="text" /></div>
-          <div class="field"><label>Subtítulo</label><textarea id="pf-subheadline"></textarea></div>
-          <div class="field"><label>Texto "Sobre Mim"</label><textarea id="pf-sobre"></textarea></div>
-          <div class="grid-2">
-            <div class="field"><label>E-mail</label><input id="pf-email" type="email" /></div>
-            <div class="field"><label>Link do LinkedIn</label><input id="pf-linkedin" type="url" /></div>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>WhatsApp (opcional)</label><input id="pf-whatsapp" type="text" /></div>
-            <div class="field">
-              <label>Currículo em PDF (opcional)</label>
-              <div class="upload-row">
-                <input id="pf-cv" type="text" />
-                <label class="btn" style="cursor:pointer;">📤 Enviar PDF<input id="upload-cv" type="file" accept=".pdf" style="display:none;" /></label>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA 4: PROCESSO -->
-      <section id="tab-processo" class="tab-pane hidden">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <h2 style="margin:0;">Etapas de "Como Eu Trabalho"</h2>
-            <button id="add-step-btn" class="btn btn-sm" type="button">+ Etapa</button>
-          </div>
-          <div id="steps-editor"></div>
-        </div>
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <h2 style="margin:0;">Grupos de Ferramentas</h2>
-            <button id="add-toolgroup-btn" class="btn btn-sm" type="button">+ Grupo</button>
-          </div>
-          <div id="toolgroups-editor"></div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <div id="status-bar" class="status-bar hidden"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-    const DEPRECATED_MODELS = new Set(["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]);
-
-    let auth = { owner: "", repo: "", token: "" };
-    let currentSha = "";
+    const ICONS = {
+      linkedin: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.67H6.12V17.34H8.34M7.23 9.76A1.29 1.29 0 1 0 7.24 7.18A1.29 1.29 0 0 0 7.23 9.76M18 17.34V13.68C18 11.72 16.95 10.52 15.27 10.52A2.14 2.14 0 0 0 13.34 11.58H13.3V10.67H11.17C11.2 11.27 11.17 17.34 11.17 17.34H13.39V13.62C13.39 13.42 13.4 13.22 13.46 13.07A1.53 1.53 0 0 1 14.9 12.04C15.94 12.04 16.36 12.83 16.36 13.99V17.34H18Z"/></svg>`,
+      whatsapp: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.14 6.44 2.14 11.9C2.14 13.65 2.6 15.35 3.47 16.86L2 22L7.27 20.62C8.73 21.42 10.37 21.84 12.04 21.84C17.5 21.84 21.94 17.4 21.94 11.94C21.94 9.29 20.91 6.8 19.04 4.93C17.17 3.06 14.69 2 12.04 2M17.24 15.17C17.01 15.82 15.9 16.41 15.36 16.49C14.88 16.56 14.25 16.59 13.56 16.37C13.15 16.24 12.62 16.07 11.95 15.78C9.15 14.57 7.32 11.77 7.18 11.58C7.04 11.39 6.03 10.05 6.03 8.67C6.03 7.29 6.75 6.61 7.01 6.33C7.27 6.05 7.58 5.98 7.77 5.98C7.96 5.98 8.15 5.98 8.31 5.99C8.48 6 8.71 5.92 8.94 6.47C9.18 7.04 9.74 8.42 9.81 8.56C9.88 8.7 9.93 8.86 9.84 9.05C9.74 9.24 9.7 9.36 9.56 9.52C9.42 9.68 9.26 9.88 9.13 10.01C8.98 10.16 8.83 10.32 9 10.61C9.17 10.9 9.75 11.84 10.61 12.61C11.72 13.6 12.65 13.91 12.94 14.05C13.23 14.19 13.4 14.17 13.57 13.98C13.74 13.79 14.29 13.15 14.48 12.87C14.67 12.59 14.86 12.64 15.12 12.73C15.38 12.83 16.77 13.51 17.05 13.65C17.33 13.79 17.52 13.86 17.59 13.98C17.66 14.1 17.66 14.67 17.24 15.17Z"/></svg>`,
+      mail: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H20A2 2 0 0 1 22 8V16A2 2 0 0 1 20 18H4A2 2 0 0 1 2 16V8A2 2 0 0 1 4 6M20 8L12 13L4 8V16H20V8M12 11L20 8H4L12 11Z"/></svg>`,
+      crm: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3M11 7H13V11H17V13H13V17H11V13H7V11H11V7Z"/></svg>`,
+      ai: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>`,
+      design: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A2.5 2.5 0 0 1 20 5.5C20 6.2 19.7 6.8 19.2 7.3L8.8 17.7L4 19L5.3 14.2L15.7 3.8C16.2 3.3 16.8 3 17.5 3Z"/></svg>`,
+      chart: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19H7V11H5V19M11 19H13V5H11V19M17 19H19V14H17V19Z"/></svg>`,
+      cloud: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 19H18.5A4.5 4.5 0 0 0 19.2 10.1A6 6 0 0 0 7.6 8.3A4 4 0 0 0 6.5 19Z"/></svg>`,
+      spark: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14H11L10 22L20 10H13L13 2Z"/></svg>`
+    };
+    function pickToolIcon(name = "") {
+      const k = name.toLowerCase();
+      if (k.includes("claude") || k.includes("gemini") || k.includes("gpt") || k.includes("copilot") || k.includes("ai") || k.includes("ia")) return ICONS.ai;
+      if (k.includes("canva") || k.includes("figma") || k.includes("design")) return ICONS.design;
+      if (k.includes("veeva") || k.includes("crm")) return ICONS.crm;
+      if (k.includes("salesforce") || k.includes("azure") || k.includes("cloud")) return ICONS.cloud;
+      if (k.includes("excel") || k.includes("dado") || k.includes("bi")) return ICONS.chart;
+      return ICONS.spark;
+    }
     let state = null;
-    let editingIndex = -1;
-    let attachedImages = [];
-    let undoStack = [];
+    let currentId = null;
 
-    const defaultVisual = {
-      temaPadrao: "light", corFundo: "#f7f6f2", corSuperficie: "#ffffff",
-      corTexto: "#151513", corDestaque: "#3730a3", fonte: "Plus Jakarta Sans",
-      layoutCards: "bento", raioBorda: "20", fotoPerfil: "", cssPersonalizado: ""
+    function toast(m) {
+      const el = document.getElementById("toast");
+      el.textContent = m; el.classList.add("show");
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    function readFile(file) {
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+    }
+    function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x === b));
+      ["t-perfil","t-traj","t-proj","t-json"].forEach(id => document.getElementById(id).style.display = id === b.dataset.tab ? "block" : "none");
+    });
+
+    function syncAll() {
+      const p = state.profile;
+      document.getElementById("p-name").value = p.name || "";
+      document.getElementById("p-eyebrow-top").value = p.eyebrowTop || "";
+      document.getElementById("p-eyebrow-sub").value = p.eyebrowSub || "";
+      document.getElementById("p-tagline").value = p.tagline || "";
+      document.getElementById("p-email").value = p.email || "";
+      document.getElementById("p-location").value = p.location || "";
+      document.getElementById("p-foco").value = p.foco || "";
+      document.getElementById("p-linkedin").value = p.linkedin || "";
+      document.getElementById("p-whatsapp").value = p.whatsapp || "";
+      document.getElementById("p-p1").value = p.p1 || "";
+      document.getElementById("p-p2").value = p.p2 || "";
+      document.getElementById("p-contato").value = p.contatoMsg || "";
+      document.getElementById("u-hero").value = state.photos.hero || "";
+      document.getElementById("u-sobre").value = state.photos.sobre || "";
+      document.getElementById("u-contato").value = state.photos.contato || "";
+
+      document.getElementById("t-formacao").value = (p.formacao || []).join("\n");
+      document.getElementById("t-exp").value = (p.experiencia || []).join("\n");
+      document.getElementById("t-skills").value = (p.skills || []).map(s => `${s.pct} | ${s.label}`).join("\n");
+      document.getElementById("t-ia").value = (p.iaTools || []).join(", ");
+      document.getElementById("t-soft").value = (p.softSkills || []).join(", ");
+      document.getElementById("t-pillars").value = (p.pillars || []).join("\n");
+      document.getElementById("t-extras").value = p.extras || "";
+      document.getElementById("t-whyme").value = p.whyme || "";
+
+      const sel = document.getElementById("pr-select");
+      if (!state.projects.some(x => x.id === currentId)) currentId = state.projects[0]?.id;
+      sel.innerHTML = state.projects.map(pr => `<option value="${pr.id}" ${pr.id===currentId?"selected":""}>${pr.code} - ${pr.title}</option>`).join("");
+      loadProj(currentId);
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+    }
+
+    function loadProj(id) {
+      const pr = state.projects.find(x => x.id === id); if (!pr) return;
+      currentId = pr.id;
+      document.getElementById("pr-code").value = pr.code || "";
+      document.getElementById("pr-title").value = pr.title || "";
+      document.getElementById("pr-cat").value = pr.category || "";
+      document.getElementById("pr-year").value = pr.year || "";
+      document.getElementById("pr-summary").value = pr.summary || "";
+      document.getElementById("pr-cenario").value = pr.cenario || "";
+      document.getElementById("pr-papel").value = pr.papel || "";
+      document.getElementById("pr-processo").value = pr.processo || "";
+      document.getElementById("pr-entrega").value = pr.entrega || "";
+      document.getElementById("pr-impacto").value = pr.impacto || "";
+      document.getElementById("pr-tags").value = (pr.tags || []).join(", ");
+      document.getElementById("pr-link").value = pr.link || "";
+      document.getElementById("pr-fit").value = pr.fit || "contain";
+      document.getElementById("pr-cover-url").value = pr.cover || "";
+      const vh = (pr.videos || []).find(v => v.orientation === "horizontal");
+      const vv = (pr.videos || []).find(v => v.orientation === "vertical");
+      document.getElementById("pr-vid-h").value = vh?.url || "";
+      document.getElementById("pr-vid-v").value = vv?.url || "";
+      document.getElementById("pr-thumbs").innerHTML = (pr.gallery || []).map(src => `<img src="${src}" alt="" />`).join("");
+    }
+
+    document.getElementById("pr-select").onchange = e => loadProj(e.target.value);
+
+    async function bindFile(inputId, cb) {
+      document.getElementById(inputId).onchange = async e => { if (e.target.files?.[0]) { await cb(await readFile(e.target.files[0])); syncAll(); toast("Imagem carregada!"); } };
+    }
+    bindFile("f-hero", u => state.photos.hero = u);
+    bindFile("f-sobre", u => state.photos.sobre = u);
+    bindFile("f-contato", u => state.photos.contato = u);
+    bindFile("pr-cover-file", u => { const pr = state.projects.find(x => x.id === currentId); if (pr) pr.cover = u; });
+    document.getElementById("pr-gallery-file").onchange = async e => {
+      const pr = state.projects.find(x => x.id === currentId);
+      if (!pr || !e.target.files?.length) return;
+      const urls = await Promise.all([...e.target.files].map(readFile));
+      pr.gallery = [...(pr.gallery || []), ...urls];
+      syncAll(); toast("Galeria atualizada!");
     };
 
-    const palettes = [
-      { nome: "Editorial Índigo", bg: "#f7f6f2", surface: "#ffffff", text: "#151513", accent: "#3730a3" },
-      { nome: "Terracota Elegante", bg: "#faf6f1", surface: "#ffffff", text: "#1f1a17", accent: "#c2410c" },
-      { nome: "Esmeralda Tech", bg: "#f2f7f5", surface: "#ffffff", text: "#0f1c18", accent: "#0f766e" },
-      { nome: "Noir Minimalista", bg: "#f5f5f4", surface: "#ffffff", text: "#111111", accent: "#111111" },
-      { nome: "Lavanda Criativa", bg: "#f7f5fb", surface: "#ffffff", text: "#191528", accent: "#7c3aed" }
-    ];
+    document.getElementById("apply-perfil").onclick = () => {
+      const p = state.profile;
+      p.name = document.getElementById("p-name").value.trim();
+      p.eyebrowTop = document.getElementById("p-eyebrow-top").value.trim();
+      p.eyebrowSub = document.getElementById("p-eyebrow-sub").value.trim();
+      p.tagline = document.getElementById("p-tagline").value.trim();
+      p.email = document.getElementById("p-email").value.trim();
+      p.location = document.getElementById("p-location").value.trim();
+      p.foco = document.getElementById("p-foco").value.trim();
+      p.linkedin = document.getElementById("p-linkedin").value.trim();
+      p.whatsapp = document.getElementById("p-whatsapp").value.trim();
+      p.p1 = document.getElementById("p-p1").value.trim();
+      p.p2 = document.getElementById("p-p2").value.trim();
+      p.contatoMsg = document.getElementById("p-contato").value.trim();
+      state.photos.hero = document.getElementById("u-hero").value.trim();
+      state.photos.sobre = document.getElementById("u-sobre").value.trim();
+      state.photos.contato = document.getElementById("u-contato").value.trim();
+      syncAll(); toast("Perfil aplicado. Clique em Gravar no GitHub.");
+    };
 
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    }
-
-    function base64ToUtf8(b64) {
-      const bin = atob(b64.replace(/\n/g, ""));
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new TextDecoder().decode(bytes);
-    }
-
-    function notify(msg, type = "") {
-      const el = document.getElementById("status-bar");
-      el.textContent = msg;
-      el.className = `status-bar ${type}`;
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add("hidden"), 5000);
-    }
-
-    async function ghFetch(path, options = {}) {
-      const res = await fetch(`https://api.github.com/repos/${auth.owner}/${auth.repo}/contents/${path}`, {
-        ...options,
-        headers: {
-          "Authorization": `Bearer ${auth.token}`,
-          "Accept": "application/vnd.github+json",
-          "Content-Type": "application/json",
-          ...(options.headers || {})
-        }
+    document.getElementById("apply-traj").onclick = () => {
+      const p = state.profile;
+      p.formacao = document.getElementById("t-formacao").value.split("\n").map(s => s.trim()).filter(Boolean);
+      p.experiencia = document.getElementById("t-exp").value.split("\n").map(s => s.trim()).filter(Boolean);
+      p.skills = document.getElementById("t-skills").value.split("\n").map(s => s.trim()).filter(Boolean).map(l => {
+        const [pct, label] = l.split("|").map(x => (x || "").trim());
+        return { pct: Math.max(0, Math.min(100, Number(pct) || 0)), label: label || pct };
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || `Erro HTTP ${res.status}`);
-      return data;
-    }
+      p.iaTools = document.getElementById("t-ia").value.split(",").map(s => s.trim()).filter(Boolean);
+      p.softSkills = document.getElementById("t-soft").value.split(",").map(s => s.trim()).filter(Boolean);
+      p.pillars = document.getElementById("t-pillars").value.split("\n").map(s => s.trim()).filter(Boolean);
+      p.extras = document.getElementById("t-extras").value.trim();
+      p.whyme = document.getElementById("t-whyme").value.trim();
+      syncAll(); toast("Trajetória aplicada.");
+    };
 
-    async function uploadAsset(file) {
-      if (!file) return null;
-      if (file.size > 15 * 1024 * 1024) {
-        alert("Arquivo maior que 15 MB. Para vídeos grandes, suba no YouTube (Não listado) ou Google Drive e cole o link.");
-        return null;
-      }
-      notify("Enviando arquivo...");
-      const base64Content = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(",")[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-      const safeName = file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g, "-");
-      const assetPath = `assets/${Date.now()}-${safeName}`;
-      await ghFetch(assetPath, {
-        method: "PUT",
-        body: JSON.stringify({ message: `Upload via Painel: ${safeName}`, content: base64Content })
-      });
-      notify("Arquivo enviado!", "ok");
-      return assetPath;
-    }
-
-    function compressImageForAI(file) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-        img.onload = () => {
-          const max = 1280;
-          let w = img.width, h = img.height;
-          if (w > max || h > max) {
-            if (w > h) { h = Math.round((h * max) / w); w = max; }
-            else { w = Math.round((w * max) / h); h = max; }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
-          URL.revokeObjectURL(url);
-          resolve({ mimeType: "image/jpeg", base64: dataUrl.split(",")[1], previewUrl: dataUrl });
-        };
-        img.onerror = reject;
-        img.src = url;
-      });
-    }
-
-    // --- DETECÇÃO AUTOMÁTICA DE MODELOS GEMINI ---
-    async function fetchAvailableModels(apiKey, silent = true) {
-      if (!apiKey) return;
-      const select = document.getElementById("ai-model");
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        const models = (data.models || [])
-          .filter((m) =>
-            (m.supportedGenerationMethods || []).includes("generateContent") &&
-            /gemini/i.test(m.name) &&
-            !/embedding|tts|image|audio|robotics|computer-use|aqa|vision/i.test(m.name)
-          )
-          .map((m) => ({
-            id: m.name.replace(/^models\//, ""),
-            label: m.displayName || m.name.replace(/^models\//, "")
-          }))
-          .filter((m) => !DEPRECATED_MODELS.has(m.id));
-
-        if (!models.length) return;
-
-        models.sort((a, b) => {
-          if (a.id === DEFAULT_MODEL) return -1;
-          if (b.id === DEFAULT_MODEL) return 1;
-          return b.id.localeCompare(a.id);
-        });
-
-        select.innerHTML = models
-          .map((m) => `<option value="${m.id}">${m.label} (${m.id})</option>`)
-          .join("");
-
-        const saved = localStorage.getItem("portfolio_gemini_model");
-        const chosen = [saved, DEFAULT_MODEL, models[0].id]
-          .find((id) => id && !DEPRECATED_MODELS.has(id) && models.some((m) => m.id === id));
-
-        if (chosen) {
-          select.value = chosen;
-          localStorage.setItem("portfolio_gemini_model", chosen);
-        }
-        if (!silent) notify(`${models.length} modelo(s) disponíveis carregados!`, "ok");
-      } catch {
-        select.innerHTML = `<option value="${DEFAULT_MODEL}">Gemini 3.5 Flash-Lite (Recomendado)</option>`;
-        select.value = DEFAULT_MODEL;
-        if (!silent) notify("Usando modelo padrão: Gemini 3.5 Flash-Lite.", "ok");
-      }
-    }
-
-    async function loadAiConfig() {
-      const savedKey = localStorage.getItem("portfolio_gemini_key") || sessionStorage.getItem("portfolio_gemini_key") || "";
-      let savedModel = localStorage.getItem("portfolio_gemini_model") || DEFAULT_MODEL;
-      if (DEPRECATED_MODELS.has(savedModel)) {
-        savedModel = DEFAULT_MODEL;
-        localStorage.setItem("portfolio_gemini_model", DEFAULT_MODEL);
-      }
-      document.getElementById("ai-key").value = savedKey;
-      document.getElementById("ai-model").value = savedModel;
-      document.getElementById("ai-key-status").textContent = savedKey ? "✅ IA pronta para uso" : "⚠️ Cole sua chave do AI Studio";
-      if (savedKey) await fetchAvailableModels(savedKey, true);
-    }
-
-    document.getElementById("refresh-models-btn").addEventListener("click", () => {
-      const key = document.getElementById("ai-key").value.trim();
-      if (!key) return notify("Cole sua chave da API Gemini primeiro.", "err");
-      fetchAvailableModels(key, false);
-    });
-
-    document.getElementById("ai-model").addEventListener("change", (e) => {
-      localStorage.setItem("portfolio_gemini_model", e.target.value);
-    });
-
-    document.getElementById("save-ai-key-btn").addEventListener("click", async () => {
-      const key = document.getElementById("ai-key").value.trim();
-      if (!key) return notify("Cole sua chave da API Gemini primeiro.", "err");
-      const useLocal = !!localStorage.getItem("portfolio_admin_auth");
-      (useLocal ? localStorage : sessionStorage).setItem("portfolio_gemini_key", key);
-      await fetchAvailableModels(key, true);
-      localStorage.setItem("portfolio_gemini_model", document.getElementById("ai-model").value);
-      document.getElementById("ai-key-status").textContent = "✅ IA pronta para uso";
-      notify("Chave da IA salva e modelos atualizados!", "ok");
-    });
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.getElementById("ai-prompt").value = chip.dataset.prompt;
-        document.getElementById("ai-prompt").focus();
-      });
-    });
-
-    function renderAiImagesPreview() {
-      document.getElementById("ai-images-preview").innerHTML = attachedImages.map((img, i) => `
-        <div class="thumb-item">
-          <img src="${img.previewUrl}" alt="Referência" />
-          <button class="thumb-del" type="button" onclick="removeAiImage(${i})">✕</button>
-        </div>
-      `).join("");
-    }
-    window.removeAiImage = (i) => { attachedImages.splice(i, 1); renderAiImagesPreview(); };
-
-    document.getElementById("ai-images-input").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 3 - attachedImages.length);
-      for (const f of files) {
-        try { attachedImages.push(await compressImageForAI(f)); }
-        catch { notify("Erro ao ler imagem.", "err"); }
-      }
-      renderAiImagesPreview();
-      e.target.value = "";
-    });
-
-    async function runAiCommand() {
-      const apiKey = document.getElementById("ai-key").value.trim();
-      const model = document.getElementById("ai-model").value || DEFAULT_MODEL;
-      const prompt = document.getElementById("ai-prompt").value.trim();
-
-      if (!apiKey) return notify("Configure sua chave da API Gemini acima antes de rodar.", "err");
-      if (!prompt && !attachedImages.length) return notify("Escreva um comando ou anexe uma imagem.", "err");
-
-      syncProfileAndVisualFromInputs();
-
-      const runBtn = document.getElementById("ai-run-btn");
-      runBtn.disabled = true;
-      runBtn.textContent = "⏳ IA trabalhando...";
-
-      const systemPrompt = `Você é um Designer Sênior de UX/UI, Diretor Criativo e Copywriter Estratégico integrado ao painel privado do portfólio da usuária.
-Seu objetivo é EXECUTAR o pedido dela retornando SEMPRE um JSON válido (sem blocos markdown extras).
-
-Estrutura obrigatória da resposta JSON:
-{
-  "resumo": "Explicação curta e amigável em português do Brasil do que foi feito.",
-  "copyGerada": "Se a usuária pedir copys para materiais, posts de LinkedIn, roteiros, legendas, e-mails ou textos externos, coloque o texto completo aqui, bem formatado e pronto para copiar. Se não pediu copy externa, retorne string vazia.",
-  "alteracoes": {
-    "visual": { ... },
-    "perfil": { ... },
-    "processo": [ ... ],
-    "ferramentas": [ ... ],
-    "projetos": [ ... ]
-  }
-}
-
-REGRAS CRÍTICAS:
-1. Dentro de "alteracoes", inclua APENAS as chaves que realmente precisaram mudar. Se o pedido for SOMENTE criar copys externas, retorne "alteracoes": {}.
-2. Para alterar o VISUAL (ex: a partir de uma imagem anexada):
-   - Campos de "visual": temaPadrao ("light" ou "dark"), corFundo (hex), corSuperficie (hex), corTexto (hex), corDestaque (hex), fonte ("Plus Jakarta Sans", "Outfit", "DM Sans", "Space Grotesk" ou "Playfair Display"), layoutCards ("bento", "grid" ou "lista"), raioBorda ("20", "12" ou "4"), cssPersonalizado (CSS avançado válido).
-   - Use "cssPersonalizado" para criar acabamentos fiéis à estética da imagem (gradientes sutis, bordas, sombras, proporções de cards, tipografia em .hero h1, cores de .btn-primary, .case-card, .topbar e .contact-card), garantindo SEMPRE alto contraste, legibilidade e responsividade mobile.
-   - Se a usuária pedir para voltar ao visual padrão, limpe "cssPersonalizado": "".
-3. Para editar ou adicionar PROJETOS: retorne o array completo "projetos" preservando todos os projetos existentes que não deveriam ser excluídos (com todos os campos: id, destaque, categoria, tipo, ano, titulo, resumoCurto, capa, corGradiente, ferramentas, cenario, papel, processo, entregaTexto, embedUrl, galeria, materiais, impacto).
-4. Responda sempre em português do Brasil.`;
-
-      const userText = `ESTADO ATUAL DO PORTFÓLIO (JSON):
-${JSON.stringify(state)}
-
-COMANDO DA USUÁRIA:
-${prompt || "Analise a imagem anexada e aplique melhorias visuais inspiradas nela no portfólio."}`;
-
-      const parts = [
-        ...attachedImages.map((img) => ({ inlineData: { mimeType: img.mimeType, data: img.base64 } })),
-        { text: userText }
+    document.getElementById("apply-proj").onclick = () => {
+      const pr = state.projects.find(x => x.id === currentId); if (!pr) return;
+      pr.code = document.getElementById("pr-code").value.trim();
+      pr.title = document.getElementById("pr-title").value.trim();
+      pr.category = document.getElementById("pr-cat").value.trim();
+      pr.year = document.getElementById("pr-year").value.trim();
+      pr.summary = document.getElementById("pr-summary").value.trim();
+      pr.cenario = document.getElementById("pr-cenario").value.trim();
+      pr.papel = document.getElementById("pr-papel").value.trim();
+      pr.processo = document.getElementById("pr-processo").value.trim();
+      pr.entrega = document.getElementById("pr-entrega").value.trim();
+      pr.impacto = document.getElementById("pr-impacto").value.trim();
+      pr.tags = document.getElementById("pr-tags").value.split(",").map(s => s.trim()).filter(Boolean);
+      pr.link = document.getElementById("pr-link").value.trim();
+      pr.fit = document.getElementById("pr-fit").value;
+      pr.cover = document.getElementById("pr-cover-url").value.trim() || pr.cover;
+      const vh = document.getElementById("pr-vid-h").value.trim();
+      const vv = document.getElementById("pr-vid-v").value.trim();
+      pr.videos = [
+        ...(vh ? [{ title: "Vinheta Horizontal (16:9)", orientation: "horizontal", url: vh, poster: pr.cover }] : []),
+        ...(vv ? [{ title: "Reels Vertical (9:16)", orientation: "vertical", url: vv, poster: pr.cover }] : [])
       ];
-
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: "user", parts }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
-          })
-        });
-
-        const raw = await res.json();
-        if (!res.ok) throw new Error(raw.error?.message || `Erro API ${res.status}`);
-
-        let text = raw.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        text = text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        const ai = JSON.parse(text);
-
-        const alt = ai.alteracoes || {};
-        const changedAreas = [];
-
-        if (alt.visual || alt.perfil || alt.processo || alt.ferramentas || alt.projetos) {
-          undoStack.push(JSON.stringify(state));
-          document.getElementById("ai-undo-btn").classList.remove("hidden");
-
-          if (alt.visual) { state.visual = { ...state.visual, ...alt.visual }; changedAreas.push("🎨 Visual & Estilo"); }
-          if (alt.perfil) { state.perfil = { ...state.perfil, ...alt.perfil }; changedAreas.push("👤 Perfil"); }
-          if (Array.isArray(alt.processo)) { state.processo = alt.processo; changedAreas.push("⚙️ Processo"); }
-          if (Array.isArray(alt.ferramentas)) { state.ferramentas = alt.ferramentas; changedAreas.push("🧰 Ferramentas"); }
-          if (Array.isArray(alt.projetos)) { state.projetos = alt.projetos; changedAreas.push("📁 Projetos"); }
-
-          renderAllEditors();
-        }
-
-        document.getElementById("ai-result-card").classList.remove("hidden");
-        document.getElementById("ai-result-summary").textContent = ai.resumo || "Comando concluído!";
-        document.getElementById("ai-result-badges").innerHTML = changedAreas.length
-          ? changedAreas.map((a) => `<span class="badge">${a} atualizado</span>`).join("")
-          : `<span class="badge">Somente geração de conteúdo</span>`;
-
-        const copyBox = document.getElementById("ai-copy-box");
-        if (ai.copyGerada && ai.copyGerada.trim()) {
-          document.getElementById("ai-copy-text").textContent = ai.copyGerada.trim();
-          copyBox.classList.remove("hidden");
-        } else {
-          copyBox.classList.add("hidden");
-        }
-
-        if (changedAreas.length && document.getElementById("ai-autopublish").checked) {
-          await publishChanges();
-        } else if (changedAreas.length) {
-          notify("Pronto! Clique em '🚀 Salvar e Publicar' no topo para enviar ao ar.", "ok");
-        } else {
-          notify("Copys geradas com sucesso!", "ok");
-        }
-      } catch (err) {
-        notify(`Erro na IA: ${err.message}`, "err");
-      } finally {
-        runBtn.disabled = false;
-        runBtn.textContent = "✨ Rodar Comando na IA";
-      }
-    }
-
-    document.getElementById("ai-run-btn").addEventListener("click", runAiCommand);
-
-    document.getElementById("ai-undo-btn").addEventListener("click", () => {
-      if (!undoStack.length) return;
-      state = JSON.parse(undoStack.pop());
-      renderAllEditors();
-      if (!undoStack.length) document.getElementById("ai-undo-btn").classList.add("hidden");
-      notify("Alteração desfeita! Clique em Salvar e Publicar se já tinha publicado.", "ok");
-    });
-
-    document.getElementById("ai-copy-btn").addEventListener("click", async () => {
-      const txt = document.getElementById("ai-copy-text").textContent;
-      await navigator.clipboard.writeText(txt);
-      notify("Copy copiada para a área de transferência!", "ok");
-    });
-
-    // --- CARREGAR E PUBLICAR NO GITHUB ---
-    async function loadPortfolio() {
-      const data = await ghFetch(`projetos.json?ref=main&t=${Date.now()}`);
-      currentSha = data.sha;
-      const parsed = JSON.parse(base64ToUtf8(data.content));
-      state = {
-        visual: { ...defaultVisual, ...(parsed.visual || {}) },
-        perfil: parsed.perfil || {},
-        processo: parsed.processo || [],
-        ferramentas: parsed.ferramentas || [],
-        projetos: parsed.projetos || []
-      };
-      renderAllEditors();
-      await loadAiConfig();
-    }
-
-    async function publishChanges() {
-      const btn = document.getElementById("publish-btn");
-      btn.disabled = true;
-      btn.textContent = "Publicando...";
-      try {
-        syncProfileAndVisualFromInputs();
-        const res = await ghFetch("projetos.json", {
-          method: "PUT",
-          body: JSON.stringify({
-            message: "Atualização via Painel + Copiloto IA",
-            content: utf8ToBase64(JSON.stringify(state, null, 2)),
-            sha: currentSha
-          })
-        });
-        currentSha = res.content.sha;
-        notify("Publicado! Seu site atualizará no Netlify em ~30 segundos.", "ok");
-      } catch (err) {
-        notify(`Erro ao publicar: ${err.message}`, "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "🚀 Salvar e Publicar";
-      }
-    }
-
-    // --- EDITORES MANUAIS ---
-    function renderAllEditors() {
-      renderProjectsList();
-      renderVisualTab();
-      renderProfileTab();
-      renderProcessAndToolsTab();
-    }
-
-    function renderProjectsList() {
-      const list = document.getElementById("projects-list");
-      if (!state.projetos.length) {
-        list.innerHTML = `<p class="hint">Nenhum projeto ainda.</p>`;
-        return;
-      }
-      list.innerHTML = state.projetos.map((p, i) => `
-        <div class="item-row">
-          <div class="item-info">
-            <strong>${p.destaque ? "⭐ " : ""}${p.titulo || "Sem título"}</strong>
-            <span>${p.categoria || ""} • ${p.tipo || ""} • ${p.ano || ""}</span>
-          </div>
-          <div class="actions">
-            <button class="btn btn-sm" onclick="moveProject(${i}, -1)" ${i === 0 ? "disabled" : ""}>↑</button>
-            <button class="btn btn-sm" onclick="moveProject(${i}, 1)" ${i === state.projetos.length - 1 ? "disabled" : ""}>↓</button>
-            <button class="btn btn-sm btn-primary" onclick="openProjectEditor(${i})">✏️ Editar</button>
-            <button class="btn btn-sm btn-danger" onclick="deleteProject(${i})">🗑️</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    window.moveProject = (idx, dir) => {
-      const target = idx + dir;
-      if (target < 0 || target >= state.projetos.length) return;
-      [state.projetos[idx], state.projetos[target]] = [state.projetos[target], state.projetos[idx]];
-      renderProjectsList();
-    };
-    window.deleteProject = (idx) => {
-      if (!confirm(`Excluir "${state.projetos[idx].titulo}"?`)) return;
-      state.projetos.splice(idx, 1);
-      renderProjectsList();
+      syncAll(); toast("Projeto aplicado.");
     };
 
-    window.openProjectEditor = (idx) => {
-      editingIndex = idx;
-      const p = state.projetos[idx];
-      p.galeria = p.galeria || [];
-      p.materiais = p.materiais || [];
-      if (p.linkExterno && !p.materiais.some((m) => m.url === p.linkExterno)) {
-        p.materiais.unshift({ titulo: p.labelLinkExterno || "Material externo", url: p.linkExterno });
-        p.linkExterno = "";
-      }
-      document.getElementById("editor-heading").textContent = `Editando: ${p.titulo || "Novo Projeto"}`;
-      document.getElementById("p-titulo").value = p.titulo || "";
-      document.getElementById("p-categoria").value = p.categoria || "";
-      document.getElementById("p-tipo").value = p.tipo || "";
-      document.getElementById("p-ano").value = p.ano || new Date().getFullYear();
-      document.getElementById("p-destaque").checked = !!p.destaque;
-      document.getElementById("p-resumo").value = p.resumoCurto || "";
-      document.getElementById("p-ferramentas").value = (p.ferramentas || []).join(", ");
-      document.getElementById("p-capa").value = p.capa || "";
-      document.getElementById("p-cenario").value = p.cenario || "";
-      document.getElementById("p-papel").value = p.papel || "";
-      document.getElementById("p-processo").value = p.processo || "";
-      document.getElementById("p-entrega").value = p.entregaTexto || "";
-      document.getElementById("p-impacto").value = p.impacto || "";
-      document.getElementById("p-embed").value = p.embedUrl || "";
-      renderGalleryEditor();
-      renderMaterialsEditor();
-      document.getElementById("projects-list-view").classList.add("hidden");
-      document.getElementById("project-editor-view").classList.remove("hidden");
-    };
-
-    function renderGalleryEditor() {
-      const p = state.projetos[editingIndex];
-      document.getElementById("p-galeria-list").innerHTML = (p.galeria || []).map((img, i) => `
-        <div class="thumb-item"><img src="${img}" alt="Foto" /><button class="thumb-del" type="button" onclick="removeGalleryItem(${i})">✕</button></div>
-      `).join("");
-    }
-    window.removeGalleryItem = (i) => { state.projetos[editingIndex].galeria.splice(i, 1); renderGalleryEditor(); };
-
-    function renderMaterialsEditor() {
-      const p = state.projetos[editingIndex];
-      document.getElementById("p-materiais-list").innerHTML = (p.materiais || []).map((m, i) => `
-        <div class="grid-2" style="margin-bottom:8px; align-items:center;">
-          <input type="text" value="${(m.titulo || "").replace(/"/g, "&quot;")}" placeholder="Nome do botão" oninput="state.projetos[editingIndex].materiais[${i}].titulo = this.value" />
-          <div style="display:flex; gap:6px;">
-            <input type="text" value="${(m.url || "").replace(/"/g, "&quot;")}" placeholder="Link ou arquivo" oninput="state.projetos[editingIndex].materiais[${i}].url = this.value" />
-            <button class="btn btn-sm btn-danger" type="button" onclick="removeMaterial(${i})">✕</button>
-          </div>
-        </div>
-      `).join("");
-    }
-    window.removeMaterial = (i) => { state.projetos[editingIndex].materiais.splice(i, 1); renderMaterialsEditor(); };
-
-    function saveProjectLocal() {
-      const p = state.projetos[editingIndex];
-      p.titulo = document.getElementById("p-titulo").value.trim();
-      p.id = p.id || `projeto-${Date.now()}`;
-      p.categoria = document.getElementById("p-categoria").value.trim() || "Projetos";
-      p.tipo = document.getElementById("p-tipo").value.trim() || "Estudo de Caso";
-      p.ano = document.getElementById("p-ano").value.trim() || String(new Date().getFullYear());
-      p.destaque = document.getElementById("p-destaque").checked;
-      p.resumoCurto = document.getElementById("p-resumo").value.trim();
-      p.ferramentas = document.getElementById("p-ferramentas").value.split(",").map((s) => s.trim()).filter(Boolean);
-      p.capa = document.getElementById("p-capa").value.trim();
-      p.cenario = document.getElementById("p-cenario").value.trim();
-      p.papel = document.getElementById("p-papel").value.trim();
-      p.processo = document.getElementById("p-processo").value.trim();
-      p.entregaTexto = document.getElementById("p-entrega").value.trim();
-      p.impacto = document.getElementById("p-impacto").value.trim();
-      p.embedUrl = document.getElementById("p-embed").value.trim();
-      document.getElementById("project-editor-view").classList.add("hidden");
-      document.getElementById("projects-list-view").classList.remove("hidden");
-      renderProjectsList();
-      notify("Projeto atualizado! Clique em 'Salvar e Publicar'.", "ok");
-    }
-
-    function renderVisualTab() {
-      const v = state.visual;
-      document.getElementById("v-accent").value = v.corDestaque || "#3730a3";
-      document.getElementById("v-bg").value = v.corFundo || "#f7f6f2";
-      document.getElementById("v-surface").value = v.corSuperficie || "#ffffff";
-      document.getElementById("v-text").value = v.corTexto || "#151513";
-      document.getElementById("v-fonte").value = v.fonte || "Plus Jakarta Sans";
-      document.getElementById("v-layout").value = v.layoutCards || "bento";
-      document.getElementById("v-raio").value = String(v.raioBorda || "20");
-      document.getElementById("v-tema").value = v.temaPadrao || "light";
-      document.getElementById("v-foto").value = v.fotoPerfil || "";
-      document.getElementById("v-css").value = v.cssPersonalizado || "";
-
-      document.getElementById("palettes-grid").innerHTML = palettes.map((pal, i) => `
-        <button class="palette-btn" type="button" onclick="applyPalette(${i})">
-          <div class="swatches">
-            <span class="swatch" style="background:${pal.bg}"></span>
-            <span class="swatch" style="background:${pal.surface}"></span>
-            <span class="swatch" style="background:${pal.accent}"></span>
-            <span class="swatch" style="background:${pal.text}"></span>
-          </div>
-          <strong style="font-size:0.84rem;">${pal.nome}</strong>
-        </button>
-      `).join("");
-    }
-
-    window.applyPalette = (i) => {
-      const p = palettes[i];
-      document.getElementById("v-bg").value = p.bg;
-      document.getElementById("v-surface").value = p.surface;
-      document.getElementById("v-text").value = p.text;
-      document.getElementById("v-accent").value = p.accent;
-      notify(`Paleta "${p.nome}" aplicada!`, "ok");
-    };
-
-    document.getElementById("clear-css-btn").addEventListener("click", () => {
-      document.getElementById("v-css").value = "";
-      state.visual.cssPersonalizado = "";
-      notify("Estilo extra da IA limpo!", "ok");
-    });
-
-    function renderProfileTab() {
-      const pf = state.perfil;
-      document.getElementById("pf-nome").value = pf.nome || "";
-      document.getElementById("pf-tag").value = pf.cargoTag || "";
-      document.getElementById("pf-disp").value = pf.disponibilidade || "";
-      document.getElementById("pf-headline").value = pf.headline || "";
-      document.getElementById("pf-subheadline").value = pf.subheadline || "";
-      document.getElementById("pf-sobre").value = pf.sobre || "";
-      document.getElementById("pf-email").value = pf.email || "";
-      document.getElementById("pf-linkedin").value = pf.linkedin || "";
-      document.getElementById("pf-whatsapp").value = pf.whatsapp || "";
-      document.getElementById("pf-cv").value = pf.curriculoUrl || "";
-    }
-
-    function renderProcessAndToolsTab() {
-      document.getElementById("steps-editor").innerHTML = state.processo.map((s, i) => `
-        <div class="item-row" style="display:block;">
-          <div class="grid-3" style="margin-bottom:8px;">
-            <input type="text" value="${(s.numero || "").replace(/"/g, "&quot;")}" oninput="state.processo[${i}].numero = this.value" />
-            <input type="text" value="${(s.titulo || "").replace(/"/g, "&quot;")}" oninput="state.processo[${i}].titulo = this.value" />
-            <button class="btn btn-sm btn-danger" type="button" onclick="state.processo.splice(${i},1); renderProcessAndToolsTab();">Remover</button>
-          </div>
-          <input type="text" value="${(s.descricao || "").replace(/"/g, "&quot;")}" oninput="state.processo[${i}].descricao = this.value" />
-        </div>
-      `).join("");
-
-      document.getElementById("toolgroups-editor").innerHTML = state.ferramentas.map((g, i) => `
-        <div class="item-row" style="display:block;">
-          <div class="grid-2" style="margin-bottom:8px;">
-            <input type="text" value="${(g.grupo || "").replace(/"/g, "&quot;")}" oninput="state.ferramentas[${i}].grupo = this.value" />
-            <button class="btn btn-sm btn-danger" style="width:fit-content;" type="button" onclick="state.ferramentas.splice(${i},1); renderProcessAndToolsTab();">Remover grupo</button>
-          </div>
-          <input type="text" value="${((g.itens || []).join(", ")).replace(/"/g, "&quot;")}" oninput="state.ferramentas[${i}].itens = this.value.split(',').map(x=>x.trim()).filter(Boolean)" />
-        </div>
-      `).join("");
-    }
-
-    function syncProfileAndVisualFromInputs() {
-      state.visual = {
-        temaPadrao: document.getElementById("v-tema").value,
-        corFundo: document.getElementById("v-bg").value,
-        corSuperficie: document.getElementById("v-surface").value,
-        corTexto: document.getElementById("v-text").value,
-        corDestaque: document.getElementById("v-accent").value,
-        fonte: document.getElementById("v-fonte").value,
-        layoutCards: document.getElementById("v-layout").value,
-        raioBorda: document.getElementById("v-raio").value,
-        fotoPerfil: document.getElementById("v-foto").value.trim(),
-        cssPersonalizado: document.getElementById("v-css").value
-      };
-      state.perfil = {
-        nome: document.getElementById("pf-nome").value.trim(),
-        cargoTag: document.getElementById("pf-tag").value.trim(),
-        disponibilidade: document.getElementById("pf-disp").value.trim(),
-        headline: document.getElementById("pf-headline").value.trim(),
-        subheadline: document.getElementById("pf-subheadline").value.trim(),
-        sobre: document.getElementById("pf-sobre").value.trim(),
-        email: document.getElementById("pf-email").value.trim(),
-        linkedin: document.getElementById("pf-linkedin").value.trim(),
-        whatsapp: document.getElementById("pf-whatsapp").value.trim(),
-        curriculoUrl: document.getElementById("pf-cv").value.trim()
-      };
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.add("hidden"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.remove("hidden");
+    document.getElementById("new-proj").onclick = () => {
+      const id = "p" + Date.now();
+      state.projects.unshift({
+        id, code: String(state.projects.length + 8).padStart(2,"0"), category: "Estratégia & CRM",
+        year: "2026", title: "Novo Projeto", summary: "", cenario: "", papel: "", processo: "",
+        entrega: "", impacto: "", tags: [], link: "", fit: "contain", cover: "./assets/kelly.jpeg", gallery: [], videos: []
       });
-    });
+      currentId = id; syncAll();
+    };
 
-    document.getElementById("new-project-btn").addEventListener("click", () => {
-      state.projetos.unshift({
-        id: `projeto-${Date.now()}`, destaque: false, categoria: "Campanhas & IA", tipo: "Projeto Individual",
-        ano: String(new Date().getFullYear()), titulo: "Novo Projeto", resumoCurto: "", capa: "",
-        corGradiente: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%)", ferramentas: [],
-        cenario: "", papel: "", processo: "", entregaTexto: "", embedUrl: "", galeria: [], materiais: [], impacto: ""
-      });
-      openProjectEditor(0);
-    });
-    document.getElementById("back-to-list-btn").addEventListener("click", () => {
-      document.getElementById("project-editor-view").classList.add("hidden");
-      document.getElementById("projects-list-view").classList.remove("hidden");
-      renderProjectsList();
-    });
-    document.getElementById("save-project-local-btn").addEventListener("click", saveProjectLocal);
-    document.getElementById("publish-btn").addEventListener("click", publishChanges);
-    document.getElementById("add-material-link-btn").addEventListener("click", () => { state.projetos[editingIndex].materiais.push({ titulo: "", url: "" }); renderMaterialsEditor(); });
-    document.getElementById("add-step-btn").addEventListener("click", () => { state.processo.push({ numero: `0${state.processo.length + 1}`, titulo: "", descricao: "" }); renderProcessAndToolsTab(); });
-    document.getElementById("add-toolgroup-btn").addEventListener("click", () => { state.ferramentas.push({ grupo: "", itens: [] }); renderProcessAndToolsTab(); });
+    document.getElementById("del-proj").onclick = () => {
+      if (state.projects.length <= 1) return toast("Mantenha ao menos 1 projeto.");
+      state.projects = state.projects.filter(x => x.id !== currentId);
+      currentId = state.projects[0]?.id; syncAll();
+    };
 
-    const bindUpload = (id, cb) => document.getElementById(id).addEventListener("change", async (e) => {
-      try { const p = await uploadAsset(e.target.files[0]); if (p) cb(p, e.target.files[0]); }
-      catch (err) { notify(err.message, "err"); }
-      e.target.value = "";
-    });
-    bindUpload("upload-capa", (p) => document.getElementById("p-capa").value = p);
-    bindUpload("upload-video", (p) => document.getElementById("p-embed").value = p);
-    bindUpload("upload-galeria", (p) => { state.projetos[editingIndex].galeria.push(p); renderGalleryEditor(); });
-    bindUpload("upload-material-file", (p, f) => { state.projetos[editingIndex].materiais.push({ titulo: f.name, url: p }); renderMaterialsEditor(); });
-    bindUpload("upload-foto", (p) => document.getElementById("v-foto").value = p);
-    bindUpload("upload-cv", (p) => document.getElementById("pf-cv").value = p);
+    document.getElementById("cv-file").onchange = async e => {
+      if (!e.target.files?.[0]) return;
+      document.getElementById("cv-text").value = await e.target.files[0].text();
+    };
 
-    async function attemptLogin(owner, repo, token, remember) {
-      const errEl = document.getElementById("login-error");
-      const btn = document.getElementById("login-btn");
-      errEl.textContent = "";
-      btn.disabled = true; btn.textContent = "Conectando...";
+    document.getElementById("btn-autofill").onclick = () => {
+      const txt = document.getElementById("cv-text").value.trim();
+      if (!txt) return toast("Envie ou cole o currículo primeiro.");
       try {
-        auth = { owner: owner.trim(), repo: repo.trim(), token: token.trim() };
-        await loadPortfolio();
-        (remember ? localStorage : sessionStorage).setItem("portfolio_admin_auth", JSON.stringify(auth));
-        document.getElementById("login-view").classList.add("hidden");
-        document.getElementById("app-view").classList.remove("hidden");
-      } catch (err) {
-        errEl.textContent = `Não foi possível entrar: ${err.message}`;
-      } finally {
-        btn.disabled = false; btn.textContent = "Entrar no Painel";
-      }
-    }
+        const parsed = JSON.parse(txt);
+        state = { ...state, ...parsed };
+        syncAll(); return toast("JSON de currículo aplicado!");
+      } catch (_) {}
+      const lines = txt.split("\n").map(l => l.trim()).filter(Boolean);
+      const emailMatch = txt.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+      if (emailMatch) state.profile.email = emailMatch[0];
+      state.profile.p1 = lines.slice(0, 2).join(" ");
+      const expLines = lines.filter(l => /bayer|crm|marketing|analista|assistente|estágio|empreend/i.test(l));
+      if (expLines.length) state.profile.experiencia = expLines.slice(0, 4).map(l => `${l} | Currículo | 2024–2026`);
+      syncAll(); toast("Campos auto-preenchidos a partir do currículo!");
+    };
 
-    document.getElementById("login-btn").addEventListener("click", () => {
-      attemptLogin(
-        document.getElementById("gh-owner").value,
-        document.getElementById("gh-repo").value,
-        document.getElementById("gh-token").value,
-        document.getElementById("gh-remember").checked
-      );
-    });
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      localStorage.removeItem("portfolio_admin_auth");
-      sessionStorage.removeItem("portfolio_admin_auth");
-      localStorage.removeItem("portfolio_gemini_key");
-      sessionStorage.removeItem("portfolio_gemini_key");
-      location.reload();
-    });
+    document.getElementById("btn-ai-suggest").onclick = () => {
+      const mode = document.getElementById("ai-mode").value;
+      const pr = state.projects.find(x => x.id === currentId) || state.projects[0];
+      const map = {
+        tagline: "Estruturo CRM, dados e IA generativa para acelerar decisões comerciais e jornadas de alto impacto.",
+        summary: `${pr?.title || "Projeto"}: arquitetura estratégica com automação, leitura de aderência e execução auditável para Marketing e CRM.`,
+        impact: "Ganho mensurável de velocidade operacional, padronização de entregas e maior aderência em processos estratégicos."
+      };
+      document.getElementById("ai-output").value = map[mode];
+    };
 
-    const saved = localStorage.getItem("portfolio_admin_auth") || sessionStorage.getItem("portfolio_admin_auth");
-    if (saved) {
-      try { const a = JSON.parse(saved); attemptLogin(a.owner, a.repo, a.token, !!localStorage.getItem("portfolio_admin_auth")); } catch {}
-    }
+    document.getElementById("dl-json").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = "projetos.json"; a.click();
+    };
+
+    document.getElementById("load-json").onclick = () => {
+      state = JSON.parse(document.getElementById("json-raw").value);
+      syncAll(); toast("JSON aplicado.");
+    };
+
+    document.getElementById("btn-push").onclick = async () => {
+      const owner = document.getElementById("gh-owner").value.trim();
+      const repo = document.getElementById("gh-repo").value.trim();
+      const branch = document.getElementById("gh-branch").value.trim() || "main";
+      const token = document.getElementById("gh-token").value.trim();
+      if (!token) return toast("Informe seu GitHub Token.");
+      const api = `https://api.github.com/repos/${owner}/${repo}/contents/projetos.json`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+      let sha;
+      const g = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers });
+      if (g.ok) sha = (await g.json()).sha;
+      const p = await fetch(api, {
+        method: "PUT", headers,
+        body: JSON.stringify({ message: "Atualiza projetos.json via Admin", content: b64(JSON.stringify(state, null, 2)), branch, ...(sha ? { sha } : {}) })
+      });
+      toast(p.ok ? "Gravado no GitHub! Vercel atualizará em instantes." : "Falha ao gravar no GitHub.");
+    };
+
+    (async () => {
+      const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
+      state = await res.json();
+      currentId = state.projects[0]?.id;
+      syncAll();
+    })();
   </script>
 </body>
 </html>
