@@ -110,8 +110,8 @@
   },
   "projects": [
     {
-      "id": "p06",
-      "code": "06",
+      "id": "p01",
+      "code": "01",
       "category": "CRM & Inteligência de Mercado",
       "origin": "Projeto Autoral",
       "year": "2026",
@@ -150,8 +150,8 @@
       ]
     },
     {
-      "id": "p07",
-      "code": "07",
+      "id": "p02",
+      "code": "02",
       "category": "Campanhas & IA",
       "origin": "Projeto Acadêmico",
       "year": "2026",
