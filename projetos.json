@@ -381,8 +381,13 @@
     "activities": [],
     "tools": [
       {
-        "name": "Adobe Illustrator",
-        "domain": "illustrator",
+        "name": "Google Gemini",
+        "domain": "https://gemini.google.com/?hl=pt-BR",
+        "customLogo": ""
+      },
+      {
+        "name": "Google Flow",
+        "domain": "https://flow.google.com/",
         "customLogo": ""
       }
     ]
