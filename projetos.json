@@ -24,24 +24,22 @@
     "p1": "Profissional de marketing e CRM, formada em Publicidade e Propaganda, com visão estratégica de negócio construída \nno empreendedorismo e em multinacional. Uso dados para identificar oportunidades, definir prioridades e orientar \ndecisões. Atuo na estratégia omnicanal e na gestão de CRM, conectando marca, cliente e resultado comercial, em \nparceria com liderança, produto, áreas terapêuticas e Compliance. Acompanho o ciclo de amostras grátis e a \ngovernança de amostras no Veeva. Uso IA para ganhar agilidade em análises e conteúdo. Busco atuar em marketing \ne CRM unindo análise de dados, execução e estratégia, em ambientes orientados a dados e inovação.",
     "p2": "Uno visão analítica, operação de CRM e IA generativa para estruturar campanhas, materiais de treinamento e jornadas orientadas a resultado.",
     "formacao": [
-      "Comunicação Social, Publicidade e Propaganda | UNINTER | 2026",
-      "Técnico em Administração | ETEC | 2018",
-      "Certificação em Design Thinking | Universidade Cruzeiro do Sul | 2025"
+      "Comunicação Social – Publicidade e Propaganda (Bacharelado) | UNINTER 2026.",
+      "Certificação em Dados, pesquisa e tendências: como fazer MKT inteligente | PUCRS 2026",
+      "Certificação em Métricas e Mensuração de Resultados no Ambiente Digital | PUCRS 2027",
+      "Certificação em Design Thinking | Universidade Cruzeiro do Sul 2025",
+      "Administração (Técnico) | Centro Paula Souza (ETEC) – 2018",
+      "Atividades extracurriculares: participação em Empresa Júnior."
     ],
     "experiencia": [
-      "ANALISTA DE MARKETING E CRM | ESTRATÉGIA OMNICHANNEL | Currículo | 2024–2026",
-      "Profissional de marketing e CRM, formada em Publicidade e Propaganda, com visão estratégica de negócio construída | Currículo | 2024–2026",
-      "no empreendedorismo e em multinacional. Uso dados para identificar oportunidades, definir prioridades e orientar | Currículo | 2024–2026",
-      "decisões. Atuo na estratégia omnicanal e na gestão de CRM, conectando marca, cliente e resultado comercial, em | Currículo | 2024–2026"
+      "Analista Jr – CRM | Bayer S.A. – Divisão Farmacêutica |  08/2024 Atual",
+      "Analista de Suporte | Viasat | 02/2024 a 08/2024",
+      "Empreendedora | MCP | 04/2021 a 01/2024"
     ],
     "skills": [
       {
-        "pct": 85,
-        "label": "Veeva Vault CRM"
-      },
-      {
-        "pct": 85,
-        "label": "Salesforce & FSM"
+        "pct": 75,
+        "label": "Ferramentas de CRM"
       },
       {
         "pct": 85,
@@ -49,11 +47,19 @@
       },
       {
         "pct": 85,
-        "label": "Canva Pro & Figma"
+        "label": "Canva Pro"
       },
       {
-        "pct": 85,
+        "pct": 60,
+        "label": "Capcut"
+      },
+      {
+        "pct": 75,
         "label": "Excel & Dados"
+      },
+      {
+        "pct": 55,
+        "label": "Figma"
       }
     ],
     "iaTools": [
@@ -71,20 +77,36 @@
       "Salesforce"
     ],
     "softSkills": [
-      "Pensamento Analítico",
-      "Comunicação Estratégica",
-      "Design Thinking",
-      "Organização e Gestão",
-      "Adaptabilidade",
-      "Colaboração"
+      "Análise e diagnóstico: leitura de indicadores",
+      "percepções de auditoria",
+      "segmentação de bases e recomendações de melhoria",
+      "Estratégia de marketing e CRM: desenho de jornadas omnicanais e réguas de relacionamento orientadas por  dados",
+      "com foco em experiência do cliente",
+      "excelência comercial e testes A/B para priorizar ações e gerar  impacto no resultado do negócio",
+      "Dados e CRM: Salesforce",
+      "Veeva Vault CRM",
+      "relatórios e painéis de acompanhamento",
+      "Excel intermediário",
+      "automação de marketing",
+      "IA aplicada: IA generativa e engenharia de prompt para análise",
+      "pesquisa e conteúdo (Claude",
+      "Gemini",
+      "Perplexity",
+      "Synthesia)",
+      "Métodos de gestão: Design Thinking",
+      "5S",
+      "Azure DevOps",
+      "Trello",
+      "Notion e Microsoft Planner",
+      "Idiomas: inglês e espanhol (em desenvolvimento)."
     ],
     "pillars": [
       "CRM e Jornada | Governança de dados, réguas omnichannel, acompanhamento de KPIs e retenção.",
-      "Inteligência de Mercado | Análise de cenários, estruturação de funis e leitura de aderência.",
-      "Criação e IA | Campanhas, roteiros, vinhetas em vídeo, treinamentos e fluxos ágeis."
+      "Inteligência de Mercado | Análise de cenários, estruturação de funis e leitura de aderência e Customer Experience (CX).",
+      "Criação e IA | Campanhas, desenvolvimento de materiais e fluxos ágeis."
     ],
     "extras": "Português (Nativo) \nInglês e Espanhol (em evolução para leitura e escrita corporativa).",
-    "whyme": "Execução rigorosa, autonomia operacional, visão de negócio e domínio prático de CRM e IA."
+    "whyme": "Execução rigorosa, autonomia operacional, visão de negócio, amos trabalhar em equipe e possuo domínio prático de CRM, IA e e Customer Experience (CX)."
   },
   "projects": [
     {
