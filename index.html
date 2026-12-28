@@ -34,7 +34,6 @@
     .serif { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 28px); }
 
-    /* Topbar (1.jpg) */
     header.topbar {
       position: sticky; top: 0; z-index: 40;
       background: rgba(246, 243, 236, 0.94);
@@ -60,7 +59,6 @@
     .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
     .btn.sm { padding: 7px 14px; font-size: 11.5px; }
 
-    /* Seções empilhadas verticalmente (uma sob a outra, na ordem exata 1.jpg -> 8.jpg) */
     section.band {
       padding: clamp(44px, 6vw, 68px) 0;
       border-bottom: 1px solid var(--line);
@@ -74,18 +72,14 @@
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
     .mini-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
 
-    /* Layout fluido que expande automaticamente para 100% quando não há imagem */
     .split-auto {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
       gap: clamp(24px, 4vw, 44px);
       align-items: center;
     }
-    .split-auto.single-col {
-      grid-template-columns: 1fr;
-    }
+    .split-auto.single-col { grid-template-columns: 1fr; }
 
-    /* Mídia sem corte (object-fit: contain, proporção natural preservada) */
     .media-box {
       width: 100%;
       border-radius: 22px;
@@ -95,7 +89,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
     }
     .media-fit {
       width: 100%;
@@ -109,21 +102,23 @@
       aspect-ratio: 16 / 9;
       border: none;
       display: block;
+      background: var(--warm);
+    }
+    .media-iframe-vertical {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 360px;
+      border: none;
+      display: block;
+      background: var(--warm);
     }
 
-    /* Logos oficiais automáticos */
     .logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 auto; overflow: hidden;
     }
     .logo-wrap img, .logo-wrap .brand-svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+      width: 100%; height: 100%; object-fit: contain; display: block;
     }
     .logo-sm { width: 16px; height: 16px; border-radius: 4px; }
     .logo-md { width: 28px; height: 28px; border-radius: 6px; }
@@ -136,57 +131,40 @@
       border: 1px solid var(--line);
     }
 
-    /* HERO (1.jpg) */
     .tagline { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(21px, 2.5vw, 26px); color: #2f2d28; margin: 14px 0 18px; line-height: 1.35; }
     .meta-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; margin-bottom: 20px; }
     .meta-item { display: flex; align-items: center; gap: 9px; word-break: break-word; }
     .cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-    /* 02 FORMAÇÃO & EXPERIÊNCIA (2.jpg) */
     .two-col-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 28px;
-      align-items: start;
+      gap: 28px; align-items: start;
     }
     .traj-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 12px;
+      display: flex; align-items: flex-start; gap: 14px;
     }
     .traj-card-body { flex: 1; min-width: 0; }
     .traj-card strong { display: block; font-size: 14px; color: var(--ink); line-height: 1.35; }
     .traj-card .sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
     .traj-card .desc { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.48; }
 
-    /* 03 SKILLS & FERRAMENTAS (3.jpg + 2.jpg) */
     .prog-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 16px; margin-bottom: 28px;
     }
     .prog-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px 12px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px 12px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .prog-name { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.25; }
     .ring {
       width: 64px; height: 64px; border-radius: 50%;
-      display: grid; place-items: center;
-      font-weight: 700; font-size: 13.5px; color: var(--ink);
+      display: grid; place-items: center; font-weight: 700; font-size: 13.5px; color: var(--ink);
       background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
       position: relative;
     }
@@ -196,61 +174,40 @@
     .skills-lower {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: 24px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
+      gap: 24px; padding-top: 24px; border-top: 1px solid var(--line);
     }
     .ai-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
       gap: 14px;
     }
-    .bullet-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .bullet-list { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
     .bullet-list li { position: relative; padding-left: 16px; line-height: 1.5; }
     .bullet-list li::before { content: "•"; position: absolute; left: 0; color: var(--taupe); font-weight: 700; }
 
     .eco-box {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px 18px;
+      margin-top: 20px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 16px 18px;
     }
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
-      background: var(--pill); border: 1px solid var(--line);
-      padding: 6px 12px; border-radius: 999px; font-size: 12.5px;
-      display: inline-flex; align-items: center; gap: 7px; color: var(--ink);
+      background: var(--pill); border: 1px solid var(--line); padding: 6px 12px;
+      border-radius: 999px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 7px; color: var(--ink);
     }
 
-    /* 04 O QUE EU FAÇO (3.jpg) */
     .cards-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 16px;
     }
-    .white-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
-    }
+    .white-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
     .white-card strong { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
     .white-card p { font-size: 13.5px; color: var(--muted); }
 
-    /* 05 VISÃO GERAL (4.jpg) */
     .pillars-4 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
-      text-align: center;
+      gap: 18px; margin-bottom: 28px; text-align: center;
     }
     .pillar-icon-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .icon-square {
@@ -261,59 +218,48 @@
     .icon-square svg { width: 26px; height: 26px; }
     .pillar-icon-item strong { font-size: 13.5px; font-weight: 600; color: var(--ink); }
 
-    /* 06 DESIGN GRÁFICO (4.jpg) */
     .pieces-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 16px; margin-bottom: 24px;
     }
     .piece-card {
-      background: var(--warm);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--warm); border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
     }
     .piece-stage {
-      width: 100%;
-      background: #e5dfd3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 220px;
+      width: 100%; background: #e5dfd3;
+      display: flex; align-items: center; justify-content: center; min-height: 200px;
     }
     .piece-stage .media-fit { max-height: 380px; }
     .piece-caption {
-      padding: 8px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
+      padding: 8px 12px; font-size: 12px; color: var(--muted); text-align: center;
+      background: var(--surface); border-top: 1px solid var(--line);
     }
 
-    /* 07 EDIÇÃO DE VÍDEO & 08 MOTION GRAPHIC (5.jpg) */
     .media-split {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-      gap: clamp(20px, 3.5vw, 36px);
-      align-items: start;
+      gap: clamp(20px, 3.5vw, 36px); align-items: start;
+    }
+    .media-split-cc {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr);
+      gap: clamp(20px, 3.5vw, 36px); align-items: start;
+    }
+    .media-split-ci {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+      gap: clamp(20px, 3.5vw, 36px); align-items: start;
     }
     @media (max-width: 820px) {
-      .media-split { grid-template-columns: 1fr; }
+      .media-split, .media-split-cc, .media-split-ci { grid-template-columns: 1fr; }
     }
-    .media-split.single-col { grid-template-columns: 1fr; }
+    .media-split.single-col, .media-split-cc.single-col, .media-split-ci.single-col { grid-template-columns: 1fr; }
 
-    /* Moldura Videomaker sem fundo preto */
     .vm-frame {
-      background: var(--warm);
-      border: 1px solid #d5cdc0;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(31, 30, 26, 0.06);
+      background: var(--warm); border: 1px solid #d5cdc0; border-radius: 16px;
+      overflow: hidden; box-shadow: 0 8px 24px rgba(31, 30, 26, 0.06);
     }
     .vm-topbar {
       display: flex; align-items: center; justify-content: space-between;
@@ -323,13 +269,9 @@
     .vm-dots { display: flex; gap: 6px; }
     .vm-dots i { width: 9px; height: 9px; border-radius: 50%; background: #a89f8e; display: block; }
     .vm-stage {
-      width: 100%;
-      background: #ede7dc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      min-height: 240px;
+      width: 100%; background: #ede7dc;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; min-height: 220px;
     }
     .vm-stage .media-fit { max-height: 460px; }
     .vm-timeline {
@@ -339,19 +281,11 @@
     .vm-timeline span { flex: 1; height: 6px; border-radius: 999px; background: #ccc4b4; }
     .vm-timeline span:first-child { background: var(--ink); }
 
-    /* Motion card */
     .motion-card-stage {
-      width: 100%;
-      min-height: 250px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
+      width: 100%; min-height: 250px; border-radius: 16px; border: 1px solid var(--line);
       background: linear-gradient(135deg, #fbe8d3 0%, #f3d8ba 100%);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
     }
     .motion-card-stage.has-media { padding: 0; background: #ede7dc; }
     .motion-headline { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 3.6vw, 42px); font-weight: 500; color: #4a3726; line-height: 1.08; white-space: pre-line; }
@@ -360,19 +294,13 @@
     .scenes-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
-      gap: 10px;
-      margin-top: 12px;
+      gap: 10px; margin-top: 12px;
     }
     .scene-thumb {
-      background: #e5dfd3;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #e5dfd3; border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
-    .scene-thumb .media-fit { max-height: 140px; }
+    .scene-thumb .media-fit { max-height: 160px; }
 
     .tools-logos-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .tool-badge-pill {
@@ -381,147 +309,93 @@
       padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
     }
 
-    /* 09 CRIAÇÃO DE CONTEÚDO & 10 IDEIA DE CAMPANHA (6.jpg) */
     .phones-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-      gap: 16px;
-      align-items: start;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+      gap: 16px; align-items: start;
     }
     .phone-mockup {
-      width: 100%;
-      max-width: 260px;
-      margin: 0 auto;
-      background: #1d1c18;
-      border-radius: 28px;
-      padding: 8px;
+      width: 100%; max-width: 265px; margin: 0 auto;
+      background: #1d1c18; border-radius: 28px; padding: 8px;
       box-shadow: 0 12px 26px rgba(31,30,26,0.12);
     }
     .phone-notch { width: 64px; height: 10px; background: #1d1c18; border-radius: 0 0 8px 8px; margin: 0 auto 4px; }
     .phone-screen {
-      border-radius: 20px;
-      overflow: hidden;
-      background: #ece6da;
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      border-radius: 20px; overflow: hidden; background: #ece6da; min-height: 300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
     }
     .phone-screen .media-fit { max-height: 440px; }
     .phone-overlay-title {
-      position: absolute;
-      top: 16px; left: 12px; right: 12px;
-      background: rgba(255,255,255,0.92);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-      line-height: 1.25;
-      white-space: pre-line;
-      pointer-events: none;
+      position: absolute; top: 14px; left: 10px; right: 10px;
+      background: rgba(255,255,255,0.92); color: var(--ink);
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+      text-align: center; line-height: 1.25; white-space: pre-line; pointer-events: none;
     }
     .phone-overlay-title.dark { background: rgba(31,30,26,0.84); color: #fff; }
-    .phone-overlay-title.static { position: static; margin: 14px; }
-
-    .social-icons-bar {
-      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px;
+    .phone-overlay-title.static { position: static; margin: 14px; width: calc(100% - 28px); }
+    .phone-title-bar {
+      width: 100%; padding: 8px 10px; font-size: 11.5px; font-weight: 700;
+      text-align: center; line-height: 1.25; white-space: pre-line;
+      background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line);
     }
+    .phone-title-bar.dark { background: #262420; color: #fff; border-bottom-color: #3a3731; }
+
+    .social-icons-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
     .social-link-btn {
-      width: 38px; height: 38px; border-radius: 50%;
-      display: grid; place-items: center;
-      background: var(--surface); border: 1px solid var(--line);
-      padding: 7px; transition: transform .15s;
+      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--surface); border: 1px solid var(--line); padding: 7px; transition: transform .15s;
     }
     .social-link-btn:hover { transform: translateY(-2px); }
 
     .camp-headline { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.25; margin-bottom: 12px; white-space: pre-line; }
 
-    /* 11 PROCESSO DE TRABALHO (7.jpg) */
     .steps-6 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-      gap: 14px;
-      text-align: center;
-      margin-bottom: 32px;
+      gap: 14px; text-align: center; margin-bottom: 32px;
     }
     .step-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .step-item strong { font-size: 13.5px; color: var(--ink); }
     .step-item span { font-size: 12px; color: var(--taupe); }
 
-    /* 12 INFORMAÇÕES EXTRAS (7.jpg) */
     .extras-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 32px;
-      align-items: start;
+      gap: 32px; align-items: start;
     }
-    .lang-row {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 14px; padding: 6px 0;
-    }
+    .lang-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 6px 0; }
     .dots { display: flex; gap: 5px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #dad2c2; }
     .dot.on { background: var(--ink); }
-    .interests-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px;
-    }
-    .interest-pill {
-      display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
-    }
+    .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+    .interest-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
     .interest-ico {
       width: 30px; height: 30px; border-radius: 8px; background: var(--warm);
       border: 1px solid var(--line); display: grid; place-items: center; color: var(--taupe);
     }
-    .quote-serif {
-      font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
-      font-size: 19px; color: var(--ink); margin-top: 16px; line-height: 1.38;
-    }
+    .quote-serif { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 19px; color: var(--ink); margin-top: 16px; line-height: 1.38; }
     .botanical-art { width: 96px; height: 110px; margin: 10px 0 0 auto; opacity: 0.48; }
 
-    /* 13 POR QUE EU? (8.jpg) */
     .why-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 14px; margin-bottom: 24px;
     }
     .why-card {
-      background: var(--warm);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      background: var(--warm); border: 1px solid var(--line); border-radius: 14px;
+      padding: 24px 18px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .why-card svg { width: 24px; height: 24px; color: var(--taupe); }
     .why-card span { font-size: 13.5px; font-weight: 600; color: var(--ink); }
     .why-foot { text-align: center; font-size: 14px; color: var(--muted); }
 
-    /* 14 OBRIGADA (8.jpg) */
     .thank-band {
       background: linear-gradient(135deg, #f1ece2 0%, var(--warm-strong) 100%);
-      border-top: 1px solid var(--line);
-      position: relative;
-      overflow: hidden;
+      border-top: 1px solid var(--line); position: relative; overflow: hidden;
     }
-    .thank-title {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(38px, 5vw, 56px);
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      margin-bottom: 14px;
-    }
-    .thank-botanical {
-      position: absolute; right: 16px; bottom: 8px;
-      width: 120px; height: 160px; opacity: 0.22; pointer-events: none;
-    }
+    .thank-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(38px, 5vw, 56px); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 14px; }
+    .thank-botanical { position: absolute; right: 16px; bottom: 8px; width: 120px; height: 160px; opacity: 0.22; pointer-events: none; }
     .sec-optional-media { margin-top: 24px; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -538,7 +412,6 @@
 
   <script>
 
-    // SVGs oficiais de marcas/programas principais (sem ícones genéricos)
     const OFFICIAL_BRAND_SVGS = {
       canva: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#3B6EF6"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#cg)"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14">Canva</text></svg>`,
       figma: `<svg viewBox="0 0 38 57" class="brand-svg"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`,
@@ -630,7 +503,6 @@
       for (const row of BRAND_DOMAIN_MAP) {
         if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" };
       }
-      // Tenta inferir domínio se for uma palavra única limpa de ferramenta conhecida
       const token = clean.replace(/[^a-z0-9]/g, "");
       if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) {
         return { svg: null, domain: token + ".com" };
@@ -662,28 +534,84 @@
 
     function isVideoUrl(url = "") {
       const u = String(url || "").trim().toLowerCase();
-      return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u);
+      return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u);
     }
 
-    function getEmbedVideoUrl(url = "") {
+    function getEmbedVideoInfo(url = "") {
       const u = String(url || "").trim();
-      const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
-      if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
-      return "";
+      if (!u) return null;
+      // YouTube (watch, youtu.be, shorts, embed, live, m.youtube, youtube-nocookie)
+      const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+      if (yt) {
+        const isShort = /\/shorts\//i.test(u);
+        return {
+          provider: "youtube",
+          isShort,
+          embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0`
+        };
+      }
+      const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+      if (vimeo) {
+        return {
+          provider: "vimeo",
+          isShort: false,
+          embedUrl: `https://player.vimeo.com/video/${vimeo[1]}`
+        };
+      }
+      return null;
     }
 
-    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", extraClass = "") {
+    function detectMediaKind(url = "") {
+      const u = normPath(url);
+      if (!u) return "empty";
+      const emb = getEmbedVideoInfo(u);
+      if (emb) return emb.provider === "youtube" ? (emb.isShort ? "youtube-short" : "youtube") : "vimeo";
+      if (isVideoUrl(u)) return "video";
+      return "image";
+    }
+
+    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal") {
       const m = normPath(mediaUrl);
       const p = normPath(posterUrl);
-      if (!m) return "";
-      const ytEmbed = getEmbedVideoUrl(m);
-      if (ytEmbed) {
-        return `<iframe class="media-iframe ${extraClass}" src="${esc(ytEmbed)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      if (!m) return { html: "", kind: "empty" };
+      const emb = getEmbedVideoInfo(m);
+      if (emb) {
+        const cls = (orientation === "vertical" || emb.isShort) ? "media-iframe-vertical" : "media-iframe";
+        return {
+          kind: "iframe",
+          html: `<iframe class="${cls}" src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+        };
       }
       if (isVideoUrl(m)) {
-        return `<video class="media-fit ${extraClass}" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>`;
+        return {
+          kind: "video",
+          html: `<video class="media-fit" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>`
+        };
       }
-      return `<img class="media-fit ${extraClass}" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />`;
+      return {
+        kind: "image",
+        html: `<img class="media-fit" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />`
+      };
+    }
+
+    // Migração automática para compatibilidade com projetos.json anteriores (v4 -> v5)
+    function normalizePortfolioData(raw) {
+      const d = JSON.parse(JSON.stringify(raw || {}));
+      if (!Array.isArray(d.showcaseSections)) {
+        const list = [];
+        if (d.graphicDesign) list.push({ id: "work-gd-1", type: "graphicDesign", ...d.graphicDesign });
+        if (d.videoEditing) list.push({ id: "work-ve-1", type: "videoEditing", ...d.videoEditing });
+        if (d.motionGraphic) list.push({ id: "work-mg-1", type: "motionGraphic", ...d.motionGraphic });
+        if (d.contentCreator) list.push({ id: "work-cc-1", type: "contentCreator", ...d.contentCreator });
+        if (d.campaignIdea) list.push({ id: "work-ci-1", type: "campaignIdea", ...d.campaignIdea });
+        d.showcaseSections = list;
+        delete d.graphicDesign;
+        delete d.videoEditing;
+        delete d.motionGraphic;
+        delete d.contentCreator;
+        delete d.campaignIdea;
+      }
+      return d;
     }
 
 
@@ -719,8 +647,212 @@
     </svg>`;
 
     const has = v => String(v ?? "").trim().length > 0;
+    const fmtNum = n => String(n).padStart(2, "0");
 
-    function renderPortfolio(d) {
+    function renderPhoneCard(item, idx, theme = "light") {
+      const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical");
+      const isDark = theme === "dark";
+      const titleHtml = has(item.title)
+        ? (m.kind === "iframe" || m.kind === "video"
+            ? `<div class="phone-title-bar ${isDark ? "dark" : ""}">${esc(item.title)}</div>`
+            : `<div class="phone-overlay-title ${isDark ? "dark" : ""} ${m.html ? "" : "static"}">${esc(item.title)}</div>`)
+        : "";
+      return `
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            ${(m.kind === "iframe" || m.kind === "video") ? `${titleHtml}${m.html}` : `${m.html}${titleHtml}`}
+          </div>
+        </div>`;
+    }
+
+    function renderShowcaseItem(item, seqNum) {
+      const numLabel = has(item.customNum) ? item.customNum : fmtNum(seqNum);
+      const secId = esc(item.id || ("work-" + seqNum));
+
+      if (item.type === "graphicDesign") {
+        const pieces = (item.pieces || []).filter(p => has(p.mediaUrl));
+        const deliv = (item.deliverables || []).filter(has);
+        if (!pieces.length && !deliv.length) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}
+              ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
+              ${pieces.length ? `
+                <div class="pieces-grid">
+                  ${pieces.map((p, i) => {
+                    const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal");
+                    return `
+                      <div class="piece-card media-removable">
+                        <div class="piece-stage">${m.html}</div>
+                        ${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}
+                      </div>`;
+                  }).join("")}
+                </div>` : ""}
+              ${deliv.length ? `
+                <div>
+                  ${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}
+                  <ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+                </div>` : ""}
+            </div>
+          </section>`;
+      }
+
+      if (item.type === "videoEditing") {
+        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal");
+        const acts = (item.activities || []).filter(has);
+        const tools = (item.tools || []).filter(t => has(t.name));
+        const showDemo = Boolean(item.demoEnabled) && has(item.demoUrl);
+        if (!media.html && !acts.length && !tools.length && !showDemo) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}
+              ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
+              <div class="media-split ${media.html ? "" : "single-col"}">
+                ${media.html ? `
+                  <div class="vm-frame media-removable">
+                    <div class="vm-topbar">
+                      <span class="vm-dots"><i></i><i></i><i></i></span>
+                      <span>${esc(item.mainTitle || "VÍDEO PRINCIPAL")}</span>
+                    </div>
+                    <div class="vm-stage">${media.html}</div>
+                    <div class="vm-timeline"><span></span><span></span><span></span><span></span></div>
+                  </div>` : ""}
+                <div>
+                  ${acts.length ? `
+                    ${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}
+                    <ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+                  ${tools.length ? `
+                    <div class="mini-label">FERRAMENTAS</div>
+                    <div class="tools-logos-row" style="margin-bottom:20px;">
+                      ${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}
+                    </div>` : ""}
+                  ${showDemo ? `<a class="btn primary" href="${esc(item.demoUrl)}" target="_blank" rel="noopener">${esc(item.demoLabel || "Ver Demonstração do Produto ↗")}</a>` : ""}
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (item.type === "motionGraphic") {
+        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal");
+        const scenes = (item.scenes || []).filter(s => has(s.mediaUrl));
+        const acts = (item.activities || []).filter(has);
+        const tools = (item.tools || []).filter(t => has(t.name));
+        const hasLeft = Boolean(media.html) || has(item.headline) || scenes.length > 0;
+        if (!hasLeft && !acts.length && !tools.length) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}
+              ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
+              <div class="media-split ${hasLeft ? "" : "single-col"}">
+                ${hasLeft ? `
+                  <div>
+                    ${media.html
+                      ? `<div class="motion-card-stage has-media media-removable">${media.html}</div>`
+                      : (has(item.headline) ? `
+                        <div class="motion-card-stage">
+                          <div>
+                            <div class="motion-headline">${esc(item.headline)}</div>
+                            ${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}
+                          </div>
+                        </div>` : "")}
+                    ${scenes.length ? `
+                      <div class="scenes-row">
+                        ${scenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal").html}</div>`).join("")}
+                      </div>` : ""}
+                  </div>` : ""}
+                <div>
+                  ${acts.length ? `
+                    ${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}
+                    <ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+                  ${tools.length ? `
+                    <div class="mini-label">FERRAMENTAS</div>
+                    <div class="tools-logos-row">
+                      ${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}
+                    </div>` : ""}
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (item.type === "contentCreator") {
+        const acts = (item.activities || []).filter(a => a && a.enabled && has(a.label));
+        const reels = (item.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
+        const socials = (item.socials || []).filter(s => s && s.enabled && has(s.url));
+        const hasRight = reels.length > 0 || socials.length > 0;
+        if (!acts.length && !hasRight) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}
+              ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
+              <div class="media-split-cc ${acts.length && hasRight ? "" : "single-col"}">
+                ${acts.length ? `
+                  <div>
+                    ${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}
+                    <ul class="bullet-list">${acts.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>
+                  </div>` : ""}
+                ${hasRight ? `
+                  <div>
+                    ${reels.length ? `<div class="phones-grid">${reels.map((r, i) => renderPhoneCard(r, i, "light")).join("")}</div>` : ""}
+                    ${socials.length ? `
+                      <div class="social-icons-bar">
+                        ${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}
+                      </div>` : ""}
+                  </div>` : ""}
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (item.type === "campaignIdea") {
+        const phones = (item.phones || []).filter(p => has(p.mediaUrl) || has(p.title));
+        const thumbs = (item.thumbs || []).filter(t => has(t.mediaUrl));
+        const hasLeft = has(item.headline) || has(item.description) || has(item.audience);
+        const hasRight = phones.length > 0 || thumbs.length > 0;
+        if (!hasLeft && !hasRight) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}
+              ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
+              <div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"}">
+                ${hasLeft ? `
+                  <div>
+                    ${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}
+                    ${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}
+                    ${has(item.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(item.description)}</p>` : ""}
+                    ${has(item.audience) ? `
+                      ${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}
+                      <p style="color:var(--muted);font-size:14px;">${esc(item.audience)}</p>` : ""}
+                  </div>` : ""}
+                ${hasRight ? `
+                  <div>
+                    ${phones.length ? `<div class="phones-grid">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark")).join("")}</div>` : ""}
+                    ${thumbs.length ? `
+                      <div class="scenes-row">
+                        ${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal").html}</div>`).join("")}
+                      </div>` : ""}
+                  </div>` : ""}
+              </div>
+            </div>
+          </section>`;
+      }
+      return "";
+    }
+
+    function renderPortfolio(raw) {
+      const d = normalizePortfolioData(raw);
       const nav = d.nav || {};
       const h = d.hero || {};
       const ab = d.about || {};
@@ -728,11 +860,6 @@
       const sk = d.skills || {};
       const wd = d.whatIDo || {};
       const wo = d.worksOverview || {};
-      const gd = d.graphicDesign || {};
-      const ve = d.videoEditing || {};
-      const mg = d.motionGraphic || {};
-      const cc = d.contentCreator || {};
-      const ci = d.campaignIdea || {};
       const wp = d.workProcess || {};
       const ai = d.additionalInfo || {};
       const wm = d.whyMe || {};
@@ -740,7 +867,6 @@
 
       document.title = `${h.name || nav.brand || "Portfólio"} | Portfólio`;
 
-      // Topbar
       document.getElementById("topbar").innerHTML = `
         <div class="container topbar-inner">
           <div class="brand">${esc(nav.brand || h.name || "")}</div>
@@ -756,8 +882,8 @@
 
       const sections = [];
 
-      // 0. HERO (1.jpg)
-      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa");
+      // 0. HERO
+      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal").html;
       sections.push(`
         <section class="band" id="topo">
           <div class="container">
@@ -784,8 +910,8 @@
           </div>
         </section>`);
 
-      // 01. SOBRE MIM (1.jpg)
-      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim");
+      // 01. SOBRE MIM
+      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal").html;
       if (has(ab.p1) || has(ab.p2) || aboutMedia) {
         sections.push(`
           <section class="band" id="sobre">
@@ -810,10 +936,10 @@
           </section>`);
       }
 
-      // 02. FORMAÇÃO & EXPERIÊNCIA (2.jpg)
+      // 02. TRAJETÓRIA
       const eduList = (tr.education || []).filter(e => has(e.title));
       const expList = (tr.experience || []).filter(e => has(e.role));
-      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória");
+      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal").html;
       if (eduList.length || expList.length) {
         sections.push(`
           <section class="band" id="trajetoria">
@@ -853,12 +979,12 @@
           </section>`);
       }
 
-      // 03. SKILLS & FERRAMENTAS (3.jpg + 2.jpg)
+      // 03. SKILLS
       const progs = (sk.programs || []).filter(p => has(p.name));
       const aiTools = (sk.aiTools || []).filter(a => has(a.name));
       const eco = (sk.ecosystem || []).filter(e => has(e.name));
       const softs = (sk.softSkills || []).filter(has);
-      const skillsMedia = renderAutoMedia(sk.image, "", "Skills");
+      const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal").html;
       if (progs.length || aiTools.length || eco.length || softs.length) {
         sections.push(`
           <section class="band" id="skills">
@@ -908,9 +1034,9 @@
           </section>`);
       }
 
-      // 04. O QUE EU FAÇO (3.jpg)
+      // 04. O QUE EU FAÇO
       const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
-      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço");
+      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal").html;
       if (wdCards.length || wdMedia) {
         sections.push(`
           <section class="band" id="atuacao">
@@ -931,10 +1057,10 @@
           </section>`);
       }
 
-      // 05. VISÃO GERAL (4.jpg)
+      // 05. VISÃO GERAL
       const woPillars = (wo.pillars || []).filter(p => has(p.title));
       const woDeliv = (wo.deliverables || []).filter(has);
-      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral");
+      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal").html;
       if (woPillars.length || woDeliv.length || woMedia) {
         sections.push(`
           <section class="band" id="projetos">
@@ -960,215 +1086,26 @@
           </section>`);
       }
 
-      // 06. DESIGN GRÁFICO (4.jpg)
-      const gdPieces = (gd.pieces || []).filter(p => has(p.mediaUrl));
-      const gdDeliv = (gd.deliverables || []).filter(has);
-      if (gdPieces.length || gdDeliv.length) {
-        sections.push(`
-          <section class="band" id="design-grafico">
-            <div class="container">
-              ${has(gd.num) ? `<div class="sec-num">${esc(gd.num)}</div>` : ""}
-              ${has(gd.title) ? `<h2 class="sec-title">${esc(gd.title)}</h2>` : ""}
-              ${has(gd.sub) ? `<div class="sec-sub">${esc(gd.sub)}</div>` : ""}
-              ${gdPieces.length ? `
-                <div class="pieces-grid">
-                  ${gdPieces.map((p, i) => `
-                    <div class="piece-card media-removable">
-                      <div class="piece-stage">${renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)))}</div>
-                      ${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}
-                    </div>`).join("")}
-                </div>` : ""}
-              ${gdDeliv.length ? `
-                <div>
-                  ${has(gd.deliverablesTitle) ? `<div class="mini-label">${esc(gd.deliverablesTitle)}</div>` : ""}
-                  <ul class="bullet-list">${gdDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
-                </div>` : ""}
-            </div>
-          </section>`);
+      // 06+ TRABALHOS DINÂMICOS (ilimitados: Design Gráfico, Edição de Vídeo, Motion Graphic, Criação de Conteúdo, Ideia de Campanha)
+      let currentNum = 6;
+      for (const item of (d.showcaseSections || [])) {
+        const html = renderShowcaseItem(item, currentNum);
+        if (html) {
+          sections.push(html);
+          currentNum++;
+        }
       }
 
-      // 07. EDIÇÃO DE VÍDEO (5.jpg — SEM vários tempos, apenas vídeo/imagem principal + CTA opcional de Demo)
-      const veMedia = renderAutoMedia(ve.mainMediaUrl, ve.mainPoster, ve.mainTitle || "Edição de Vídeo");
-      const veAct = (ve.activities || []).filter(has);
-      const veTools = (ve.tools || []).filter(t => has(t.name));
-      const showDemo = Boolean(ve.demoEnabled) && has(ve.demoUrl);
-      if (veMedia || veAct.length || veTools.length || showDemo) {
-        sections.push(`
-          <section class="band" id="edicao-video">
-            <div class="container">
-              ${has(ve.num) ? `<div class="sec-num">${esc(ve.num)}</div>` : ""}
-              ${has(ve.title) ? `<h2 class="sec-title">${esc(ve.title)}</h2>` : ""}
-              ${has(ve.sub) ? `<div class="sec-sub">${esc(ve.sub)}</div>` : ""}
-              <div class="media-split ${veMedia ? "" : "single-col"}">
-                ${veMedia ? `
-                  <div class="vm-frame media-removable">
-                    <div class="vm-topbar">
-                      <span class="vm-dots"><i></i><i></i><i></i></span>
-                      <span>${esc(ve.mainTitle || "VÍDEO PRINCIPAL")}</span>
-                    </div>
-                    <div class="vm-stage">${veMedia}</div>
-                    <div class="vm-timeline"><span></span><span></span><span></span><span></span></div>
-                  </div>` : ""}
-                <div>
-                  ${veAct.length ? `
-                    ${has(ve.activitiesTitle) ? `<div class="mini-label">${esc(ve.activitiesTitle)}</div>` : ""}
-                    <ul class="bullet-list" style="margin-bottom:20px;">${veAct.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
-                  ${veTools.length ? `
-                    <div class="mini-label">FERRAMENTAS</div>
-                    <div class="tools-logos-row" style="margin-bottom:20px;">
-                      ${veTools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}
-                    </div>` : ""}
-                  ${showDemo ? `<a class="btn primary" href="${esc(ve.demoUrl)}" target="_blank" rel="noopener">${esc(ve.demoLabel || "Ver Demonstração do Produto ↗")}</a>` : ""}
-                </div>
-              </div>
-            </div>
-          </section>`);
-      }
-
-      // 08. MOTION GRAPHIC (5.jpg)
-      const mgMedia = renderAutoMedia(mg.mainMediaUrl, mg.mainPoster, mg.headline || "Motion Graphic");
-      const mgScenes = (mg.scenes || []).filter(s => has(s.mediaUrl));
-      const mgAct = (mg.activities || []).filter(has);
-      const mgTools = (mg.tools || []).filter(t => has(t.name));
-      const hasMgLeft = Boolean(mgMedia) || has(mg.headline) || mgScenes.length > 0;
-      if (hasMgLeft || mgAct.length || mgTools.length) {
-        sections.push(`
-          <section class="band" id="motion-graphic">
-            <div class="container">
-              ${has(mg.num) ? `<div class="sec-num">${esc(mg.num)}</div>` : ""}
-              ${has(mg.title) ? `<h2 class="sec-title">${esc(mg.title)}</h2>` : ""}
-              ${has(mg.sub) ? `<div class="sec-sub">${esc(mg.sub)}</div>` : ""}
-              <div class="media-split ${hasMgLeft ? "" : "single-col"}">
-                ${hasMgLeft ? `
-                  <div>
-                    ${mgMedia
-                      ? `<div class="motion-card-stage has-media media-removable">${mgMedia}</div>`
-                      : (has(mg.headline) ? `
-                        <div class="motion-card-stage">
-                          <div>
-                            <div class="motion-headline">${esc(mg.headline)}</div>
-                            ${has(mg.subline) ? `<div class="motion-subline">${esc(mg.subline)}</div>` : ""}
-                          </div>
-                        </div>` : "")}
-                    ${mgScenes.length ? `
-                      <div class="scenes-row">
-                        ${mgScenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)))}</div>`).join("")}
-                      </div>` : ""}
-                  </div>` : ""}
-                <div>
-                  ${mgAct.length ? `
-                    ${has(mg.activitiesTitle) ? `<div class="mini-label">${esc(mg.activitiesTitle)}</div>` : ""}
-                    <ul class="bullet-list" style="margin-bottom:20px;">${mgAct.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
-                  ${mgTools.length ? `
-                    <div class="mini-label">FERRAMENTAS</div>
-                    <div class="tools-logos-row">
-                      ${mgTools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}
-                    </div>` : ""}
-                </div>
-              </div>
-            </div>
-          </section>`);
-      }
-
-      // 09. CRIAÇÃO DE CONTEÚDO (6.jpg — Caixinhas habilitáveis de atuação e redes sociais)
-      const ccAct = (cc.activities || []).filter(a => a && a.enabled && has(a.label));
-      const ccReels = (cc.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
-      const ccSocials = (cc.socials || []).filter(s => s && s.enabled && has(s.url));
-      if (ccAct.length || ccReels.length || ccSocials.length) {
-        sections.push(`
-          <section class="band" id="criacao-conteudo">
-            <div class="container">
-              ${has(cc.num) ? `<div class="sec-num">${esc(cc.num)}</div>` : ""}
-              ${has(cc.title) ? `<h2 class="sec-title">${esc(cc.title)}</h2>` : ""}
-              ${has(cc.sub) ? `<div class="sec-sub">${esc(cc.sub)}</div>` : ""}
-              <div class="media-split ${(ccReels.length || ccSocials.length) && ccAct.length ? "" : "single-col"}" style="grid-template-columns:${(ccReels.length || ccSocials.length) && ccAct.length ? 'minmax(0, 0.72fr) minmax(0, 1.48fr)' : '1fr'};">
-                ${ccAct.length ? `
-                  <div>
-                    ${has(cc.activitiesTitle) ? `<div class="mini-label">${esc(cc.activitiesTitle)}</div>` : ""}
-                    <ul class="bullet-list">${ccAct.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>
-                  </div>` : ""}
-                ${(ccReels.length || ccSocials.length) ? `
-                  <div>
-                    ${ccReels.length ? `
-                      <div class="phones-grid">
-                        ${ccReels.map((r, i) => {
-                          const m = renderAutoMedia(r.mediaUrl, r.poster, r.title || ("Conteúdo " + (i + 1)));
-                          return `
-                            <div class="phone-mockup">
-                              <div class="phone-notch"></div>
-                              <div class="phone-screen">
-                                ${m}
-                                ${has(r.title) ? `<div class="phone-overlay-title ${m ? "" : "static"}">${esc(r.title)}</div>` : ""}
-                              </div>
-                            </div>`;
-                        }).join("")}
-                      </div>` : ""}
-                    ${ccSocials.length ? `
-                      <div class="social-icons-bar">
-                        ${ccSocials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}
-                      </div>` : ""}
-                  </div>` : ""}
-              </div>
-            </div>
-          </section>`);
-      }
-
-      // 10. IDEIA DE CAMPANHA (6.jpg)
-      const ciPhones = (ci.phones || []).filter(p => has(p.mediaUrl) || has(p.title));
-      const ciThumbs = (ci.thumbs || []).filter(t => has(t.mediaUrl));
-      const hasCiLeft = has(ci.headline) || has(ci.description) || has(ci.audience);
-      const hasCiRight = ciPhones.length > 0 || ciThumbs.length > 0;
-      if (hasCiLeft || hasCiRight) {
-        sections.push(`
-          <section class="band" id="ideia-campanha">
-            <div class="container">
-              ${has(ci.num) ? `<div class="sec-num">${esc(ci.num)}</div>` : ""}
-              ${has(ci.title) ? `<h2 class="sec-title">${esc(ci.title)}</h2>` : ""}
-              ${has(ci.sub) ? `<div class="sec-sub">${esc(ci.sub)}</div>` : ""}
-              <div class="media-split ${hasCiLeft && hasCiRight ? "" : "single-col"}" style="grid-template-columns:${hasCiLeft && hasCiRight ? 'minmax(0, 0.9fr) minmax(0, 1.15fr)' : '1fr'};">
-                ${hasCiLeft ? `
-                  <div>
-                    ${has(ci.conceptLabel) ? `<div class="mini-label">${esc(ci.conceptLabel)}</div>` : ""}
-                    ${has(ci.headline) ? `<div class="camp-headline">${esc(ci.headline)}</div>` : ""}
-                    ${has(ci.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(ci.description)}</p>` : ""}
-                    ${has(ci.audience) ? `
-                      ${has(ci.audienceLabel) ? `<div class="mini-label">${esc(ci.audienceLabel)}</div>` : ""}
-                      <p style="color:var(--muted);font-size:14px;">${esc(ci.audience)}</p>` : ""}
-                  </div>` : ""}
-                ${hasCiRight ? `
-                  <div>
-                    ${ciPhones.length ? `
-                      <div class="phones-grid">
-                        ${ciPhones.map((ph, i) => {
-                          const m = renderAutoMedia(ph.mediaUrl, ph.poster, ph.title || ("Campanha " + (i + 1)));
-                          return `
-                            <div class="phone-mockup">
-                              <div class="phone-notch"></div>
-                              <div class="phone-screen">
-                                ${m}
-                                ${has(ph.title) ? `<div class="phone-overlay-title ${ph.theme === 'dark' ? 'dark' : ''} ${m ? "" : "static"}">${esc(ph.title)}</div>` : ""}
-                              </div>
-                            </div>`;
-                        }).join("")}
-                      </div>` : ""}
-                    ${ciThumbs.length ? `
-                      <div class="scenes-row">
-                        ${ciThumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)))}</div>`).join("")}
-                      </div>` : ""}
-                  </div>` : ""}
-              </div>
-            </div>
-          </section>`);
-      }
-
-      // 11. PROCESSO DE TRABALHO (7.jpg)
+      // PROCESSO DE TRABALHO (numeração sequencial automática)
       const wpSteps = (wp.steps || []).filter(s => has(s.title));
-      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho");
+      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal").html;
       if (wpSteps.length || has(wp.methodText) || wpMedia) {
+        const wpNum = has(wp.num) ? wp.num : fmtNum(currentNum);
+        currentNum++;
         sections.push(`
           <section class="band" id="processo">
             <div class="container">
-              ${has(wp.num) ? `<div class="sec-num">${esc(wp.num)}</div>` : ""}
+              <div class="sec-num">${esc(wpNum)}</div>
               ${has(wp.title) ? `<h2 class="sec-title">${esc(wp.title)}</h2>` : ""}
               ${has(wp.sub) ? `<div class="sec-sub">${esc(wp.sub)}</div>` : ""}
               ${wpSteps.length ? `
@@ -1193,16 +1130,18 @@
           </section>`);
       }
 
-      // 12. INFORMAÇÕES EXTRAS (7.jpg)
+      // INFORMAÇÕES EXTRAS
       const langs = (ai.languages || []).filter(l => has(l.name));
       const ints = (ai.interests || []).filter(i => has(i.label));
       const pers = (ai.personality || []).filter(has);
-      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras");
+      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal").html;
       if (langs.length || ints.length || pers.length || has(ai.quote) || aiMedia) {
+        const aiNum = has(ai.num) ? ai.num : fmtNum(currentNum);
+        currentNum++;
         sections.push(`
           <section class="band" id="extras">
             <div class="container">
-              ${has(ai.num) ? `<div class="sec-num">${esc(ai.num)}</div>` : ""}
+              <div class="sec-num">${esc(aiNum)}</div>
               ${has(ai.title) ? `<h2 class="sec-title">${esc(ai.title)}</h2>` : ""}
               ${has(ai.sub) ? `<div class="sec-sub">${esc(ai.sub)}</div>` : ""}
               <div class="extras-grid">
@@ -1237,14 +1176,16 @@
           </section>`);
       }
 
-      // 13. POR QUE EU? (8.jpg)
+      // POR QUE EU?
       const wmCards = (wm.cards || []).filter(c => has(c.text));
-      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu");
+      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal").html;
       if (wmCards.length || has(wm.footerText) || wmMedia) {
+        const wmNum = has(wm.num) ? wm.num : fmtNum(currentNum);
+        currentNum++;
         sections.push(`
           <section class="band" id="por-que-eu">
             <div class="container">
-              ${has(wm.num) ? `<div class="sec-num">${esc(wm.num)}</div>` : ""}
+              <div class="sec-num">${esc(wmNum)}</div>
               ${has(wm.title) ? `<h2 class="sec-title">${esc(wm.title)}</h2>` : ""}
               ${has(wm.sub) ? `<div class="sec-sub">${esc(wm.sub)}</div>` : ""}
               ${wmCards.length ? `
@@ -1257,8 +1198,8 @@
           </section>`);
       }
 
-      // 14. OBRIGADA / CONTATO (8.jpg)
-      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada");
+      // OBRIGADA / CONTATO
+      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal").html;
       sections.push(`
         <section class="band thank-band" id="contato">
           <div class="container">

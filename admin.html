@@ -34,13 +34,14 @@
       padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
+    .btn:hover { border-color: #b7afa0; }
     .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
     .btn.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
     .btn.sm { padding: 6px 11px; font-size: 11px; }
 
     .layout {
-      max-width: 1340px; margin: 0 auto; padding: 22px;
-      display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start;
+      max-width: 1380px; margin: 0 auto; padding: 22px;
+      display: grid; grid-template-columns: 310px 1fr; gap: 22px; align-items: start;
     }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
 
@@ -85,7 +86,7 @@
       padding: 12px; margin-bottom: 10px;
     }
     .item-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;
     }
     .logo-preview-row { display: flex; align-items: center; gap: 10px; }
     .logo-wrap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
@@ -100,6 +101,38 @@
       padding: 9px 12px; margin-bottom: 8px; font-size: 13px;
     }
     .check-card input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--ink); cursor: pointer; flex: 0 0 auto; }
+
+    /* Lista de trabalhos dinâmicos */
+    .add-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+      padding: 12px; background: var(--warm); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .work-nav-list {
+      display: grid; gap: 8px; margin-bottom: 18px;
+    }
+    .work-nav-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--bg); cursor: pointer; transition: border-color .15s;
+    }
+    .work-nav-item.active {
+      background: var(--ink); color: #fff; border-color: var(--ink);
+    }
+    .work-nav-item.active .work-type-tag { background: rgba(255,255,255,0.18); color: #fff; border-color: transparent; }
+    .work-type-tag {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 3px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+    }
+    .work-editor-card {
+      background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 18px;
+    }
+    .kind-badge {
+      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: var(--warm); color: var(--ink); margin-left: 6px;
+    }
+    .kind-badge.yt { background: #fee2e2; color: #991b1b; }
+    .kind-badge.vid { background: #e0f2fe; color: #075985; }
+    .kind-badge.img { background: #dcfce7; color: #166534; }
 
     .status-log {
       margin-top: 10px; padding: 10px; border-radius: 10px; font-size: 11.5px;
@@ -126,11 +159,10 @@
   </header>
 
   <main class="layout">
-    <!-- BARRA LATERAL -->
     <aside class="card">
       <div class="gh-box">
         <strong>100% salvo no GitHub (sem depender do computador):</strong><br>
-        Informe seu Token com permissão <em>Contents: Read &amp; Write</em>. Os botões <strong>⬆ Subir</strong> em cada campo enviam a imagem/vídeo direto para <code>assets/</code> no GitHub e preenchem o caminho automaticamente!
+        Informe seu Token com permissão <em>Contents: Read &amp; Write</em>. Os botões <strong>⬆ Subir</strong> enviam imagens/vídeos direto para <code>assets/</code> no GitHub. Links do <strong>YouTube</strong> (vídeo normal ou Shorts) podem ser colados direto no campo!
       </div>
       <div class="field"><label>Usuário GitHub</label><input id="gh-owner" value="kelly-santos-santos" /></div>
       <div class="field"><label>Repositório</label><input id="gh-repo" value="Meu_Portfolio" /></div>
@@ -140,20 +172,18 @@
 
       <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
       <div class="tip" style="margin-bottom:0;">
-        <strong>Regra dos campos vazios:</strong> qualquer campo deixado em branco (e-mail, foto, link, botão de demo ou mídia) <strong>desaparece automaticamente</strong> na página oficial e o texto se ajusta sozinho.
+        <strong>Múltiplos trabalhos:</strong> abra a aba <strong>06+ Trabalhos &amp; Projetos</strong> para adicionar quantos blocos quiser de <em>Design Gráfico</em>, <em>Edição de Vídeo</em>, <em>Motion Graphic</em>, <em>Criação de Conteúdo</em> e <em>Ideia de Campanha</em>, alterar qualquer título e colar links do YouTube.
       </div>
     </aside>
 
-    <!-- ABAS DE EDIÇÃO -->
     <section class="card">
       <div class="tabs">
         <button class="tab-btn active" data-pane="pane-inicio">Capa &amp; 01 Sobre</button>
         <button class="tab-btn" data-pane="pane-traj">02 Trajetória</button>
         <button class="tab-btn" data-pane="pane-skills">03 Skills &amp; 04 Atuação</button>
-        <button class="tab-btn" data-pane="pane-visao">05 Visão &amp; 06 Design</button>
-        <button class="tab-btn" data-pane="pane-video">07 Vídeo &amp; 08 Motion</button>
-        <button class="tab-btn" data-pane="pane-conteudo">09 Conteúdo &amp; 10 Campanha</button>
-        <button class="tab-btn" data-pane="pane-final">11 Processo, 12, 13 &amp; Obrigada</button>
+        <button class="tab-btn" data-pane="pane-visao">05 Visão Geral</button>
+        <button class="tab-btn" data-pane="pane-works">06+ Trabalhos &amp; Projetos</button>
+        <button class="tab-btn" data-pane="pane-final">Processo, Extras, Por Que Eu &amp; Obrigada</button>
         <button class="tab-btn" data-pane="pane-json">JSON</button>
       </div>
 
@@ -166,7 +196,7 @@
           <div class="field"><label>Título Principal</label><input id="h-title" /></div>
           <div class="field"><label>Subtítulo de Especialidade</label><input id="h-sub" /></div>
           <div class="field"><label>Nome</label><input id="h-name" /></div>
-          <div class="field"><label>E-mail (deixe vazio para ocultar)</label><input id="h-email" /></div>
+          <div class="field"><label>E-mail (vazio oculta)</label><input id="h-email" /></div>
           <div class="field"><label>Localização (vazio oculta)</label><input id="h-loc" /></div>
           <div class="field"><label>Texto Botão Projetos</label><input id="h-explore" /></div>
           <div class="field"><label>Link LinkedIn (vazio oculta)</label><input id="h-li" /></div>
@@ -174,7 +204,7 @@
         </div>
         <div class="field"><label>Tagline em Itálico</label><textarea id="h-tag"></textarea></div>
         <div class="field">
-          <label>Imagem da Capa (Sugestão: 1200×1500 px — vazio ajusta texto para largura total)</label>
+          <label>Imagem da Capa (vazio expande texto para largura total)</label>
           <div class="media-field-row">
             <input id="h-img" placeholder="./assets/kelly.jpeg" />
             <button type="button" class="btn sm" onclick="uploadToInput('h-img','image/*')">⬆ Subir</button>
@@ -195,7 +225,7 @@
           <div class="field"><label>E-mail</label><input id="ab-email" /></div>
         </div>
         <div class="field">
-          <label>Foto Sobre Mim (Sugestão: 1200×1500 px — vazio expande texto)</label>
+          <label>Foto Sobre Mim (vazio expande texto)</label>
           <div class="media-field-row">
             <input id="ab-img" placeholder="Deixe vazio ou suba uma foto" />
             <button type="button" class="btn sm" onclick="uploadToInput('ab-img','image/*')">⬆ Subir</button>
@@ -205,10 +235,14 @@
         <button class="btn primary" id="save-inicio">Aplicar Capa &amp; Sobre</button>
       </div>
 
-      <!-- PANE 2: 02 TRAJETÓRIA (com logos automáticos) -->
+      <!-- PANE 2: 02 TRAJETÓRIA -->
       <div class="pane" id="pane-traj">
-        <div class="tip">Os logos oficiais de instituições e empresas são buscados <strong>automaticamente</strong> pelo nome ou domínio (ex: <code>bayer.com</code>, <code>uninter.com</code>). Se não encontrar automaticamente, clique em <strong>⬆ Logo</strong> para subir o logo oficial.</div>
-        <h3 class="sec-h">02. Formação &amp; Certificações</h3>
+        <div class="tip">Os logos oficiais de instituições e empresas são buscados automaticamente. Se não encontrar, informe o domínio (ex: <code>bayer.com</code>) ou clique em <strong>⬆ Logo</strong>.</div>
+        <div class="grid-2">
+          <div class="field"><label>Título da Seção 02</label><input id="tr-title" /></div>
+          <div class="field"><label>Subtítulo da Seção 02</label><input id="tr-sub" /></div>
+        </div>
+        <h3 class="sec-h">Formação &amp; Certificações</h3>
         <div id="edu-editor"></div>
         <button type="button" class="btn sm" id="add-edu" style="margin-bottom:18px;">+ Adicionar Formação</button>
 
@@ -217,7 +251,7 @@
         <button type="button" class="btn sm" id="add-exp" style="margin-bottom:18px;">+ Adicionar Experiência</button>
 
         <div class="field">
-          <label>Imagem Opcional da Seção 02 (vazio oculta)</label>
+          <label>Imagem Opcional da Seção 02</label>
           <div class="media-field-row">
             <input id="tr-img" placeholder="Opcional" />
             <button type="button" class="btn sm" onclick="uploadToInput('tr-img','image/*')">⬆ Subir</button>
@@ -229,8 +263,11 @@
 
       <!-- PANE 3: 03 SKILLS & 04 ATUAÇÃO -->
       <div class="pane" id="pane-skills">
-        <div class="tip">Logos oficiais dos programas e ferramentas de IA são carregados automaticamente (Canva, Figma, Excel, Veeva, Salesforce, Claude, Gemini, Copilot, etc.). Caso adicione algo novo e não encontre, informe o site (ex: <code>hubspot.com</code>) ou suba o logo.</div>
-        <h3 class="sec-h">03. Programas (com % e logo oficial)</h3>
+        <div class="grid-2">
+          <div class="field"><label>Título da Seção 03</label><input id="sk-title" /></div>
+          <div class="field"><label>Subtítulo da Seção 03</label><input id="sk-sub" /></div>
+        </div>
+        <h3 class="sec-h">Programas (com % e logo oficial)</h3>
         <div id="progs-editor"></div>
         <button type="button" class="btn sm" id="add-prog" style="margin-bottom:16px;">+ Adicionar Programa</button>
 
@@ -238,7 +275,7 @@
         <div id="ai-editor"></div>
         <button type="button" class="btn sm" id="add-ai" style="margin-bottom:16px;">+ Adicionar IA</button>
 
-        <h3 class="sec-h">Ecossistema (Pills com logo oficial — opcional)</h3>
+        <h3 class="sec-h">Ecossistema (Pills com logo oficial)</h3>
         <div id="eco-editor"></div>
         <button type="button" class="btn sm" id="add-eco" style="margin-bottom:16px;">+ Adicionar Ferramenta</button>
 
@@ -252,7 +289,11 @@
           </div>
         </div>
 
-        <h3 class="sec-h">04. O Que Eu Faço (3 Cards)</h3>
+        <h3 class="sec-h">04. O Que Eu Faço</h3>
+        <div class="grid-2">
+          <div class="field"><label>Título da Seção 04</label><input id="wd-title" /></div>
+          <div class="field"><label>Subtítulo da Seção 04</label><input id="wd-sub" /></div>
+        </div>
         <div id="wd-editor"></div>
         <button type="button" class="btn sm" id="add-wd" style="margin-bottom:12px;">+ Adicionar Card</button>
         <div class="field">
@@ -266,10 +307,15 @@
         <button class="btn primary" id="save-skills">Aplicar 03 &amp; 04</button>
       </div>
 
-      <!-- PANE 4: 05 VISÃO & 06 DESIGN -->
+      <!-- PANE 4: 05 VISÃO GERAL -->
       <div class="pane" id="pane-visao">
         <h3 class="sec-h">05. Visão Geral</h3>
+        <div class="grid-2">
+          <div class="field"><label>Título da Seção 05</label><input id="wo-title" /></div>
+          <div class="field"><label>Subtítulo da Seção 05</label><input id="wo-sub" /></div>
+        </div>
         <div class="field"><label>4 Pilares (1 por linha: icone[design,video,motion,creator] | Título)</label><textarea id="wo-pillars"></textarea></div>
+        <div class="field"><label>Título da Lista de Entregas</label><input id="wo-deliv-title" /></div>
         <div class="field"><label>Entregas (1 por linha)</label><textarea id="wo-deliv"></textarea></div>
         <div class="field">
           <label>Imagem Opcional da Seção 05</label>
@@ -279,98 +325,40 @@
             <button type="button" class="btn sm danger" onclick="clearInput('wo-img')">Limpar</button>
           </div>
         </div>
-
-        <h3 class="sec-h">06. Design Gráfico (Peças — aceita Imagem ou Vídeo)</h3>
-        <div id="gd-pieces-editor"></div>
-        <button type="button" class="btn sm" id="add-gd-piece" style="margin-bottom:14px;">+ Adicionar Peça</button>
-        <div class="field"><label>O Que Foi Entregue (1 por linha)</label><textarea id="gd-deliv"></textarea></div>
-        <button class="btn primary" id="save-visao">Aplicar 05 &amp; 06</button>
+        <button class="btn primary" id="save-visao">Aplicar 05 Visão Geral</button>
       </div>
 
-      <!-- PANE 5: 07 VÍDEO & 08 MOTION -->
-      <div class="pane" id="pane-video">
-        <div class="tip">Todos os campos de vídeo abaixo aceitam <strong>Vídeo (.mp4 / YouTube) OU Imagem</strong> e se ajustam automaticamente sem cortes. Na seção 07, se você desmarcar ou apagar o link de Demonstração, o botão CTA desaparece no site oficial.</div>
-        <h3 class="sec-h">07. Edição de Vídeo (Vídeo/Imagem Principal + Demo Opcional)</h3>
-        <div class="field"><label>Título na moldura do player</label><input id="ve-title" /></div>
-        <div class="field">
-          <label>Vídeo Principal ou Imagem (Sugestão: 1920×1080 ou 1280×720 px)</label>
-          <div class="media-field-row">
-            <input id="ve-media" placeholder="./assets/vinheta.mp4 ou imagem ou link YouTube" />
-            <button type="button" class="btn sm" onclick="uploadToInput('ve-media','image/*,video/mp4,video/webm')">⬆ Subir</button>
-            <button type="button" class="btn sm danger" onclick="clearInput('ve-media')">Limpar</button>
-          </div>
-        </div>
-        <div class="field">
-          <label>Capa/Poster do Vídeo (opcional)</label>
-          <div class="media-field-row">
-            <input id="ve-poster" placeholder="Opcional para vídeos .mp4" />
-            <button type="button" class="btn sm" onclick="uploadToInput('ve-poster','image/*')">⬆ Subir</button>
-            <button type="button" class="btn sm danger" onclick="clearInput('ve-poster')">Limpar</button>
-          </div>
+      <!-- PANE 5: 06+ TRABALHOS & PROJETOS ILIMITADOS -->
+      <div class="pane" id="pane-works">
+        <div class="tip">
+          <strong>Adicione quantos trabalhos quiser!</strong> Você pode criar vários blocos de <strong>Design Gráfico</strong>, <strong>Edição de Vídeo</strong>, <strong>Motion Graphic</strong>, <strong>Criação de Conteúdo</strong> e <strong>Ideia de Campanha</strong>, trocar qualquer título, reordenar (↑/↓) e colar <strong>links do YouTube</strong> (vídeo normal ou Shorts), vídeos <code>.mp4</code> ou imagens em qualquer campo de mídia.
         </div>
 
-        <div class="check-card">
-          <input type="checkbox" id="ve-demo-on" />
-          <label for="ve-demo-on" style="cursor:pointer;font-weight:600;">Habilitar botão de Demonstração do Produto (desmarque para ocultar CTA)</label>
+        <div class="add-bar">
+          <strong style="width:100%;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Adicionar novo bloco de trabalho:</strong>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('graphicDesign')">+ Design Gráfico</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('videoEditing')">+ Edição de Vídeo</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('motionGraphic')">+ Motion Graphic</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('contentCreator')">+ Criação de Conteúdo</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('campaignIdea')">+ Ideia de Campanha</button>
         </div>
-        <div class="grid-2">
-          <div class="field"><label>Texto do Botão Demo</label><input id="ve-demo-label" /></div>
-          <div class="field"><label>Link da Demonstração</label><input id="ve-demo-url" placeholder="https://..." /></div>
-        </div>
-        <div class="field"><label>Atuação (1 por linha)</label><textarea id="ve-act"></textarea></div>
-        <div class="field"><label>Ferramentas (com logo oficial)</label><div id="ve-tools-editor"></div><button type="button" class="btn sm" id="add-ve-tool">+ Ferramenta</button></div>
 
-        <h3 class="sec-h">08. Motion Graphic</h3>
-        <div class="field">
-          <label>Vídeo ou Imagem Principal do Motion (se vazio, mostra o card tipográfico abaixo)</label>
-          <div class="media-field-row">
-            <input id="mg-media" placeholder="./assets/motion.mp4 ou imagem" />
-            <button type="button" class="btn sm" onclick="uploadToInput('mg-media','image/*,video/mp4,video/webm')">⬆ Subir</button>
-            <button type="button" class="btn sm danger" onclick="clearInput('mg-media')">Limpar</button>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="field"><label>Headline do Card Tipográfico</label><textarea id="mg-head"></textarea></div>
-          <div class="field"><label>Subtítulo do Card Tipográfico</label><input id="mg-sub" /></div>
-        </div>
-        <div class="field"><label>Miniaturas / Cenas Extras (aceita imagem ou vídeo — vazias somem)</label><div id="mg-scenes-editor"></div><button type="button" class="btn sm" id="add-mg-scene">+ Cena</button></div>
-        <div class="field"><label>Atuação (1 por linha)</label><textarea id="mg-act"></textarea></div>
-        <div class="field"><label>Ferramentas (com logo oficial)</label><div id="mg-tools-editor"></div><button type="button" class="btn sm" id="add-mg-tool">+ Ferramenta</button></div>
-        <button class="btn primary" id="save-video">Aplicar 07 &amp; 08</button>
+        <div class="work-nav-list" id="work-nav-list"></div>
+        <div id="work-editor-container"></div>
       </div>
 
-      <!-- PANE 6: 09 CONTEÚDO & 10 CAMPANHA -->
-      <div class="pane" id="pane-conteudo">
-        <h3 class="sec-h">09. Criação de Conteúdo — Escolha com quais frentes você trabalha</h3>
-        <div id="cc-act-checks"></div>
-        <div style="display:flex;gap:8px;margin-bottom:18px;">
-          <input id="cc-new-act" placeholder="Adicionar outra frente de criação de conteúdo..." style="flex:1;padding:8px 11px;border-radius:10px;border:1px solid var(--line);" />
-          <button type="button" class="btn sm" id="add-cc-act">+ Adicionar</button>
-        </div>
-
-        <h3 class="sec-h">Redes Sociais Habilitadas (marque as caixinhas e informe seu link)</h3>
-        <div id="cc-socials-checks"></div>
-
-        <h3 class="sec-h">Celulares Verticais (aceita Vídeo ou Imagem — 1080×1920 px)</h3>
-        <div id="cc-reels-editor"></div>
-        <button type="button" class="btn sm" id="add-cc-reel" style="margin-bottom:18px;">+ Adicionar Celular</button>
-
-        <h3 class="sec-h">10. Ideia de Campanha</h3>
-        <div class="field"><label>Headline da Campanha</label><textarea id="ci-head"></textarea></div>
-        <div class="field"><label>Descrição</label><textarea id="ci-desc"></textarea></div>
-        <div class="field"><label>Público-alvo</label><input id="ci-aud" /></div>
-        <div class="field"><label>Celulares da Campanha (aceita Vídeo ou Imagem)</label><div id="ci-phones-editor"></div></div>
-        <div class="field"><label>Miniaturas Inferiores da Campanha (aceita Vídeo ou Imagem — vazias somem)</label><div id="ci-thumbs-editor"></div></div>
-        <button class="btn primary" id="save-conteudo">Aplicar 09 &amp; 10</button>
-      </div>
-
-      <!-- PANE 7: 11 PROCESSO, 12, 13 & OBRIGADA -->
+      <!-- PANE 6: PROCESSO, EXTRAS, POR QUE EU & OBRIGADA -->
       <div class="pane" id="pane-final">
-        <h3 class="sec-h">11. Processo de Trabalho</h3>
+        <h3 class="sec-h">Processo de Trabalho (numeração automática)</h3>
+        <div class="grid-2">
+          <div class="field"><label>Título</label><input id="wp-title" /></div>
+          <div class="field"><label>Subtítulo</label><input id="wp-sub" /></div>
+        </div>
         <div class="field"><label>6 Etapas (1 por linha: icone[search,plan,bulb,design,prod,check] | Título | Subtítulo)</label><textarea id="wp-steps"></textarea></div>
+        <div class="field"><label>Título do Texto do Método</label><input id="wp-method-title" /></div>
         <div class="field"><label>Como conduzo os projetos</label><textarea id="wp-text"></textarea></div>
         <div class="field">
-          <label>Imagem do Processo (vazio expande texto para largura total)</label>
+          <label>Imagem do Processo (vazio expande texto)</label>
           <div class="media-field-row">
             <input id="wp-img" placeholder="Opcional" />
             <button type="button" class="btn sm" onclick="uploadToInput('wp-img','image/*')">⬆ Subir</button>
@@ -378,13 +366,17 @@
           </div>
         </div>
 
-        <h3 class="sec-h">12. Informações Extras</h3>
+        <h3 class="sec-h">Informações Extras</h3>
+        <div class="grid-2">
+          <div class="field"><label>Título</label><input id="ai-title" /></div>
+          <div class="field"><label>Subtítulo</label><input id="ai-sub" /></div>
+        </div>
         <div class="field"><label>Idiomas (1 por linha: Nome | Nível 1 a 5)</label><textarea id="ai-langs"></textarea></div>
         <div class="field"><label>Interesses (1 por linha: icone[book,tv,plane,spark] | Rótulo)</label><textarea id="ai-ints"></textarea></div>
         <div class="field"><label>Personalidade (1 por linha)</label><textarea id="ai-pers"></textarea></div>
         <div class="field"><label>Citação</label><input id="ai-quote" /></div>
         <div class="field">
-          <label>Imagem Opcional da Seção 12</label>
+          <label>Imagem Opcional</label>
           <div class="media-field-row">
             <input id="ai-img" placeholder="Opcional" />
             <button type="button" class="btn sm" onclick="uploadToInput('ai-img','image/*')">⬆ Subir</button>
@@ -392,11 +384,15 @@
           </div>
         </div>
 
-        <h3 class="sec-h">13. Por Que Eu?</h3>
+        <h3 class="sec-h">Por Que Eu?</h3>
+        <div class="grid-2">
+          <div class="field"><label>Título</label><input id="wm-title" /></div>
+          <div class="field"><label>Subtítulo</label><input id="wm-sub" /></div>
+        </div>
         <div class="field"><label>6 Diferenciais (1 por linha: icone[design,chat,users,clock,spark,heart] | Texto)</label><textarea id="wm-cards"></textarea></div>
         <div class="field"><label>Frase de fechamento</label><input id="wm-foot" /></div>
         <div class="field">
-          <label>Imagem Opcional da Seção 13</label>
+          <label>Imagem Opcional</label>
           <div class="media-field-row">
             <input id="wm-img" placeholder="Opcional" />
             <button type="button" class="btn sm" onclick="uploadToInput('wm-img','image/*')">⬆ Subir</button>
@@ -404,7 +400,7 @@
           </div>
         </div>
 
-        <h3 class="sec-h">14. Obrigada / Contato Final</h3>
+        <h3 class="sec-h">Obrigada / Contato Final</h3>
         <div class="grid-2">
           <div class="field"><label>Título</label><input id="ty-title" /></div>
           <div class="field"><label>Telefone (vazio oculta)</label><input id="ty-phone" /></div>
@@ -423,10 +419,10 @@
             <button type="button" class="btn sm danger" onclick="clearInput('ty-img')">Limpar</button>
           </div>
         </div>
-        <button class="btn primary" id="save-final">Aplicar 11, 12, 13 &amp; Obrigada</button>
+        <button class="btn primary" id="save-final">Aplicar Processo, Extras, Por Que Eu &amp; Obrigada</button>
       </div>
 
-      <!-- PANE 8: JSON -->
+      <!-- PANE 7: JSON -->
       <div class="pane" id="pane-json">
         <button class="btn sm" id="btn-apply-raw" style="margin-bottom:10px;">Aplicar JSON colado</button>
         <textarea id="json-raw" style="min-height:480px;font-family:monospace;font-size:11.5px;"></textarea>
@@ -439,7 +435,6 @@
 
   <script>
 
-    // SVGs oficiais de marcas/programas principais (sem ícones genéricos)
     const OFFICIAL_BRAND_SVGS = {
       canva: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#3B6EF6"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#cg)"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14">Canva</text></svg>`,
       figma: `<svg viewBox="0 0 38 57" class="brand-svg"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`,
@@ -531,7 +526,6 @@
       for (const row of BRAND_DOMAIN_MAP) {
         if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" };
       }
-      // Tenta inferir domínio se for uma palavra única limpa de ferramenta conhecida
       const token = clean.replace(/[^a-z0-9]/g, "");
       if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) {
         return { svg: null, domain: token + ".com" };
@@ -563,32 +557,97 @@
 
     function isVideoUrl(url = "") {
       const u = String(url || "").trim().toLowerCase();
-      return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u);
+      return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u);
     }
 
-    function getEmbedVideoUrl(url = "") {
+    function getEmbedVideoInfo(url = "") {
       const u = String(url || "").trim();
-      const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
-      if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
-      return "";
+      if (!u) return null;
+      // YouTube (watch, youtu.be, shorts, embed, live, m.youtube, youtube-nocookie)
+      const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+      if (yt) {
+        const isShort = /\/shorts\//i.test(u);
+        return {
+          provider: "youtube",
+          isShort,
+          embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0`
+        };
+      }
+      const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+      if (vimeo) {
+        return {
+          provider: "vimeo",
+          isShort: false,
+          embedUrl: `https://player.vimeo.com/video/${vimeo[1]}`
+        };
+      }
+      return null;
     }
 
-    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", extraClass = "") {
+    function detectMediaKind(url = "") {
+      const u = normPath(url);
+      if (!u) return "empty";
+      const emb = getEmbedVideoInfo(u);
+      if (emb) return emb.provider === "youtube" ? (emb.isShort ? "youtube-short" : "youtube") : "vimeo";
+      if (isVideoUrl(u)) return "video";
+      return "image";
+    }
+
+    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal") {
       const m = normPath(mediaUrl);
       const p = normPath(posterUrl);
-      if (!m) return "";
-      const ytEmbed = getEmbedVideoUrl(m);
-      if (ytEmbed) {
-        return `<iframe class="media-iframe ${extraClass}" src="${esc(ytEmbed)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      if (!m) return { html: "", kind: "empty" };
+      const emb = getEmbedVideoInfo(m);
+      if (emb) {
+        const cls = (orientation === "vertical" || emb.isShort) ? "media-iframe-vertical" : "media-iframe";
+        return {
+          kind: "iframe",
+          html: `<iframe class="${cls}" src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+        };
       }
       if (isVideoUrl(m)) {
-        return `<video class="media-fit ${extraClass}" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>`;
+        return {
+          kind: "video",
+          html: `<video class="media-fit" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>`
+        };
       }
-      return `<img class="media-fit ${extraClass}" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />`;
+      return {
+        kind: "image",
+        html: `<img class="media-fit" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />`
+      };
+    }
+
+    // Migração automática para compatibilidade com projetos.json anteriores (v4 -> v5)
+    function normalizePortfolioData(raw) {
+      const d = JSON.parse(JSON.stringify(raw || {}));
+      if (!Array.isArray(d.showcaseSections)) {
+        const list = [];
+        if (d.graphicDesign) list.push({ id: "work-gd-1", type: "graphicDesign", ...d.graphicDesign });
+        if (d.videoEditing) list.push({ id: "work-ve-1", type: "videoEditing", ...d.videoEditing });
+        if (d.motionGraphic) list.push({ id: "work-mg-1", type: "motionGraphic", ...d.motionGraphic });
+        if (d.contentCreator) list.push({ id: "work-cc-1", type: "contentCreator", ...d.contentCreator });
+        if (d.campaignIdea) list.push({ id: "work-ci-1", type: "campaignIdea", ...d.campaignIdea });
+        d.showcaseSections = list;
+        delete d.graphicDesign;
+        delete d.videoEditing;
+        delete d.motionGraphic;
+        delete d.contentCreator;
+        delete d.campaignIdea;
+      }
+      return d;
     }
 
 
+    const TYPE_LABELS = {
+      graphicDesign: "Design Gráfico",
+      videoEditing: "Edição de Vídeo",
+      motionGraphic: "Motion Graphic",
+      contentCreator: "Criação de Conteúdo",
+      campaignIdea: "Ideia de Campanha"
+    };
+
     let state = null;
+    let selectedWorkIdx = 0;
     let uploadTarget = null;
 
     function toast(msg) {
@@ -606,10 +665,24 @@
     }
     const getLines = id => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
 
+    function mediaKindBadge(url) {
+      const k = detectMediaKind(url);
+      if (k === "youtube") return `<span class="kind-badge yt">▶ YouTube 16:9</span>`;
+      if (k === "youtube-short") return `<span class="kind-badge yt">▶ YouTube Shorts 9:16</span>`;
+      if (k === "vimeo") return `<span class="kind-badge vid">▶ Vimeo</span>`;
+      if (k === "video") return `<span class="kind-badge vid">🎬 Vídeo</span>`;
+      if (k === "image") return `<span class="kind-badge img">🖼 Imagem</span>`;
+      return "";
+    }
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
+        syncFixedTabsToState();
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
         document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === btn.dataset.pane));
+        if (btn.dataset.pane === "pane-json") {
+          document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+        }
       };
     });
 
@@ -662,7 +735,7 @@
           if (inp) inp.value = rel;
         }
         if (uploadTarget.onDone) uploadTarget.onDone(rel);
-        setStatus("Arquivo salvo em " + rel + "! Lembre de clicar em Aplicar e depois Gravar projetos.json no GitHub.");
+        setStatus("Arquivo salvo em " + rel + "! Clique em Gravar projetos.json no GitHub para publicar.");
         toast("Upload concluído em assets/!");
       } catch (err) {
         setStatus("Erro no upload: " + err.message);
@@ -670,14 +743,414 @@
       }
     };
 
+    function createWorkTemplate(type) {
+      const id = "work-" + Date.now();
+      if (type === "graphicDesign") {
+        return {
+          id, type, title: "DESIGN GRÁFICO", sub: "Peças promocionais, folders e editorial",
+          pieces: [{ mediaUrl: "", caption: "Peça 01" }, { mediaUrl: "", caption: "Peça 02" }],
+          deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""]
+        };
+      }
+      if (type === "videoEditing") {
+        return {
+          id, type, title: "EDIÇÃO DE VÍDEO", sub: "Produção audiovisual e vinhetas",
+          mainMediaUrl: "", mainPoster: "", mainTitle: "VÍDEO PRINCIPAL",
+          demoEnabled: false, demoLabel: "Ver Demonstração do Produto ↗", demoUrl: "",
+          activitiesTitle: "ATUAÇÃO", activities: [""],
+          tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "" }]
+        };
+      }
+      if (type === "motionGraphic") {
+        return {
+          id, type, title: "MOTION GRAPHIC", sub: "Animações, vinhetas e comunicação",
+          mainMediaUrl: "", mainPoster: "", headline: "TÍTULO DO MOTION", subline: "Subtítulo opcional",
+          scenes: [{ mediaUrl: "", label: "Cena 01" }],
+          activitiesTitle: "ATUAÇÃO", activities: [""],
+          tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "" }]
+        };
+      }
+      if (type === "contentCreator") {
+        return {
+          id, type, title: "CRIAÇÃO DE CONTEÚDO", sub: "Conteúdo vertical para redes sociais",
+          activitiesTitle: "ATUAÇÃO",
+          activities: [
+            { label: "Planejamento de pautas e calendário editorial", enabled: true },
+            { label: "Roteiros curtos e objetivos para vídeos 9:16", enabled: true },
+            { label: "Gravação, edição e adaptação por canal", enabled: true },
+            { label: "Acompanhamento de alcance e engajamento", enabled: true },
+            { label: "Copywriting e legendas estratégicas", enabled: false },
+            { label: "Produção de conteúdo com IA generativa", enabled: false }
+          ],
+          reels: [{ title: "Vídeo 01", mediaUrl: "", poster: "" }],
+          socials: [
+            { id: "linkedin", name: "LinkedIn", enabled: true, url: "" },
+            { id: "instagram", name: "Instagram", enabled: true, url: "" },
+            { id: "tiktok", name: "TikTok", enabled: false, url: "" },
+            { id: "youtube", name: "YouTube", enabled: false, url: "" },
+            { id: "facebook", name: "Facebook", enabled: false, url: "" },
+            { id: "pinterest", name: "Pinterest", enabled: false, url: "" },
+            { id: "whatsapp", name: "WhatsApp", enabled: false, url: "" }
+          ]
+        };
+      }
+      return {
+        id, type: "campaignIdea", title: "IDEIA DE CAMPANHA", sub: "Conceito estratégico de comunicação digital",
+        conceptLabel: "CONCEITO", headline: "Headline da campanha", description: "",
+        audienceLabel: "PÚBLICO-ALVO", audience: "",
+        phones: [{ theme: "dark", title: "Peça 01", mediaUrl: "", poster: "" }],
+        thumbs: [{ mediaUrl: "", caption: "" }]
+      };
+    }
+
+    window.addWorkSection = (type) => {
+      state.showcaseSections.push(createWorkTemplate(type));
+      selectedWorkIdx = state.showcaseSections.length - 1;
+      renderWorksTab();
+      toast(`Novo bloco de ${TYPE_LABELS[type]} adicionado!`);
+    };
+
+    window.selectWork = (idx) => {
+      selectedWorkIdx = idx;
+      renderWorksTab();
+    };
+
+    window.moveWork = (idx, dir, ev) => {
+      ev.stopPropagation();
+      const target = idx + dir;
+      if (target < 0 || target >= state.showcaseSections.length) return;
+      const arr = state.showcaseSections;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      if (selectedWorkIdx === idx) selectedWorkIdx = target;
+      else if (selectedWorkIdx === target) selectedWorkIdx = idx;
+      renderWorksTab();
+    };
+
+    window.duplicateWork = (idx, ev) => {
+      ev.stopPropagation();
+      const copy = JSON.parse(JSON.stringify(state.showcaseSections[idx]));
+      copy.id = "work-" + Date.now();
+      copy.title = (copy.title || "Projeto") + " (Cópia)";
+      state.showcaseSections.splice(idx + 1, 0, copy);
+      selectedWorkIdx = idx + 1;
+      renderWorksTab();
+      toast("Bloco duplicado!");
+    };
+
+    window.deleteWork = (idx, ev) => {
+      ev.stopPropagation();
+      if (!confirm("Remover este bloco de trabalho?")) return;
+      state.showcaseSections.splice(idx, 1);
+      selectedWorkIdx = Math.max(0, Math.min(selectedWorkIdx, state.showcaseSections.length - 1));
+      renderWorksTab();
+      toast("Bloco removido.");
+    };
+
+    function renderLogoSkillList(arrPath, list, withPct) {
+      return (list || []).map((it, i) => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="logo-preview-row">${renderOfficialLogo(it.name, it.domain, it.customLogo, "logo-md") || '<span style="font-size:11px;color:#991b1b;">Sem logo</span>'}<strong>${esc(it.name || 'Item')}</strong></div>
+            <button type="button" class="btn sm danger" onclick="removeArr('${arrPath}',${i})">Remover</button>
+          </div>
+          <div class="${withPct ? 'grid-3' : 'grid-2'}">
+            <div class="field"><label>Nome</label><input value="${esc(it.name)}" onchange="setField('${arrPath}',${i},'name',this.value,true)" /></div>
+            ${withPct ? `<div class="field"><label>Nível (%)</label><input type="number" min="0" max="100" value="${Number(it.pct)||0}" onchange="setField('${arrPath}',${i},'pct',Number(this.value))" /></div>` : ""}
+            <div class="field"><label>Domínio/Chave (ex: canva.com)</label><input value="${esc(it.domain || '')}" onchange="setField('${arrPath}',${i},'domain',this.value,true)" /></div>
+          </div>
+          <div class="field" style="margin-bottom:0;"><label>Logo Personalizado (caso não encontre automaticamente)</label>
+            <div class="media-field-row">
+              <input value="${esc(it.customLogo || '')}" onchange="setField('${arrPath}',${i},'customLogo',this.value,true)" />
+              <button type="button" class="btn sm" onclick="uploadArrLogo('${arrPath}',${i},'customLogo')">⬆ Logo</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderWorksTab() {
+      const list = state.showcaseSections || [];
+      if (selectedWorkIdx >= list.length) selectedWorkIdx = Math.max(0, list.length - 1);
+
+      document.getElementById("work-nav-list").innerHTML = list.map((w, i) => {
+        const num = String(6 + i).padStart(2, "0");
+        return `
+          <div class="work-nav-item ${i === selectedWorkIdx ? "active" : ""}" onclick="selectWork(${i})">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong>${num}</strong>
+              <span>${esc(w.title || "(Sem título)")}</span>
+              <span class="work-type-tag">${esc(TYPE_LABELS[w.type] || w.type)}</span>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="btn sm" onclick="moveWork(${i},-1,event)" title="Subir">↑</button>
+              <button type="button" class="btn sm" onclick="moveWork(${i},1,event)" title="Descer">↓</button>
+              <button type="button" class="btn sm" onclick="duplicateWork(${i},event)" title="Duplicar">⧉</button>
+              <button type="button" class="btn sm danger" onclick="deleteWork(${i},event)" title="Excluir">×</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      const box = document.getElementById("work-editor-container");
+      const w = list[selectedWorkIdx];
+      if (!w) {
+        box.innerHTML = `<div class="tip">Nenhum trabalho cadastrado. Use os botões acima para adicionar o primeiro.</div>`;
+        return;
+      }
+
+      const basePath = `showcaseSections.${selectedWorkIdx}`;
+      const numPreview = String(6 + selectedWorkIdx).padStart(2, "0");
+
+      let bodyHtml = `
+        <div class="work-editor-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <h3 style="font-family:Georgia,serif;font-size:20px;font-weight:500;">Editando Bloco ${numPreview}: ${esc(w.title || "")}</h3>
+            <span class="work-type-tag">${esc(TYPE_LABELS[w.type] || w.type)}</span>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Título da Seção (100% editável)</label><input value="${esc(w.title || '')}" onchange="setWorkProp(${selectedWorkIdx},'title',this.value,true)" /></div>
+            <div class="field"><label>Subtítulo da Seção</label><input value="${esc(w.sub || '')}" onchange="setWorkProp(${selectedWorkIdx},'sub',this.value,false)" /></div>
+          </div>`;
+
+      if (w.type === "graphicDesign") {
+        bodyHtml += `
+          <h4 class="sec-h">Peças (aceita Imagem, Vídeo .mp4 ou Link do YouTube)</h4>
+          ${(w.pieces || []).map((p, i) => `
+            <div class="item-box">
+              <div class="item-top"><strong>Peça ${i + 1} ${mediaKindBadge(p.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.pieces',${i})">Remover</button></div>
+              <div class="grid-2">
+                <div class="field"><label>Imagem, Vídeo ou Link do YouTube</label>
+                  <div class="media-field-row">
+                    <input value="${esc(p.mediaUrl || '')}" placeholder="https://youtube.com/... ou ./assets/peca.jpg" onchange="setField('${basePath}.pieces',${i},'mediaUrl',this.value,true)" />
+                    <button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.pieces',${i},'mediaUrl')">⬆ Subir</button>
+                    <button type="button" class="btn sm danger" onclick="setField('${basePath}.pieces',${i},'mediaUrl','',true)">Limpar</button>
+                  </div>
+                </div>
+                <div class="field"><label>Legenda (opcional)</label><input value="${esc(p.caption || '')}" onchange="setField('${basePath}.pieces',${i},'caption',this.value)" /></div>
+              </div>
+            </div>`).join("")}
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'pieces',{mediaUrl:'',caption:''})" style="margin-bottom:14px;">+ Adicionar Peça</button>
+          <div class="field"><label>Título da Lista de Entregas</label><input value="${esc(w.deliverablesTitle || 'O QUE FOI ENTREGUE')}" onchange="setWorkProp(${selectedWorkIdx},'deliverablesTitle',this.value,false)" /></div>
+          <div class="field"><label>Entregas (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'deliverables',this.value)">${esc((w.deliverables || []).join("\n"))}</textarea></div>`;
+      }
+
+      if (w.type === "videoEditing") {
+        bodyHtml += `
+          <div class="field"><label>Título na barra da moldura</label><input value="${esc(w.mainTitle || '')}" onchange="setWorkProp(${selectedWorkIdx},'mainTitle',this.value,false)" /></div>
+          <div class="field">
+            <label>Vídeo Principal, Link do YouTube ou Imagem ${mediaKindBadge(w.mainMediaUrl)}</label>
+            <div class="media-field-row">
+              <input value="${esc(w.mainMediaUrl || '')}" placeholder="Cole link do YouTube (watch/youtu.be/shorts), .mp4 ou imagem" onchange="setWorkProp(${selectedWorkIdx},'mainMediaUrl',this.value,true)" />
+              <button type="button" class="btn sm" onclick="uploadWorkProp(${selectedWorkIdx},'mainMediaUrl','image/*,video/mp4,video/webm')">⬆ Subir</button>
+              <button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainMediaUrl','',true)">Limpar</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Capa/Poster (opcional para .mp4)</label>
+            <div class="media-field-row">
+              <input value="${esc(w.mainPoster || '')}" placeholder="Opcional" onchange="setWorkProp(${selectedWorkIdx},'mainPoster',this.value,false)" />
+              <button type="button" class="btn sm" onclick="uploadWorkProp(${selectedWorkIdx},'mainPoster','image/*')">⬆ Subir</button>
+              <button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainPoster','',true)">Limpar</button>
+            </div>
+          </div>
+          <div class="check-card">
+            <input type="checkbox" id="w-demo-chk" ${w.demoEnabled ? "checked" : ""} onchange="setWorkProp(${selectedWorkIdx},'demoEnabled',this.checked,false)" />
+            <label for="w-demo-chk" style="cursor:pointer;font-weight:600;">Habilitar botão de Demonstração do Produto (desmarque para ocultar CTA)</label>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Texto do Botão Demo</label><input value="${esc(w.demoLabel || '')}" onchange="setWorkProp(${selectedWorkIdx},'demoLabel',this.value,false)" /></div>
+            <div class="field"><label>Link da Demonstração</label><input value="${esc(w.demoUrl || '')}" placeholder="https://..." onchange="setWorkProp(${selectedWorkIdx},'demoUrl',this.value,false)" /></div>
+          </div>
+          <div class="field"><label>Título da Atuação</label><input value="${esc(w.activitiesTitle || 'ATUAÇÃO')}" onchange="setWorkProp(${selectedWorkIdx},'activitiesTitle',this.value,false)" /></div>
+          <div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div>
+          <h4 class="sec-h">Ferramentas (logos oficiais)</h4>
+          ${renderLogoSkillList(`${basePath}.tools`, w.tools || [], false)}
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'tools',{name:'',domain:'',customLogo:''})">+ Adicionar Ferramenta</button>`;
+      }
+
+      if (w.type === "motionGraphic") {
+        bodyHtml += `
+          <div class="field">
+            <label>Vídeo, Link do YouTube ou Imagem Principal (se vazio, exibe o card tipográfico abaixo) ${mediaKindBadge(w.mainMediaUrl)}</label>
+            <div class="media-field-row">
+              <input value="${esc(w.mainMediaUrl || '')}" placeholder="https://youtube.com/... ou ./assets/motion.mp4 ou imagem" onchange="setWorkProp(${selectedWorkIdx},'mainMediaUrl',this.value,true)" />
+              <button type="button" class="btn sm" onclick="uploadWorkProp(${selectedWorkIdx},'mainMediaUrl','image/*,video/mp4,video/webm')">⬆ Subir</button>
+              <button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainMediaUrl','',true)">Limpar</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Headline do Card Tipográfico</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div>
+            <div class="field"><label>Subtítulo do Card Tipográfico</label><input value="${esc(w.subline || '')}" onchange="setWorkProp(${selectedWorkIdx},'subline',this.value,false)" /></div>
+          </div>
+          <h4 class="sec-h">Miniaturas / Cenas Extras (Imagem, Vídeo ou YouTube — vazias somem)</h4>
+          ${(w.scenes || []).map((s, i) => `
+            <div class="item-box">
+              <div class="item-top"><strong>Cena ${i + 1} ${mediaKindBadge(s.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.scenes',${i})">Remover</button></div>
+              <div class="grid-2">
+                <div class="field"><label>Imagem, Vídeo ou Link do YouTube</label>
+                  <div class="media-field-row">
+                    <input value="${esc(s.mediaUrl || '')}" placeholder="https://youtube.com/... ou ./assets/cena.jpg" onchange="setField('${basePath}.scenes',${i},'mediaUrl',this.value,true)" />
+                    <button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.scenes',${i},'mediaUrl')">⬆ Subir</button>
+                    <button type="button" class="btn sm danger" onclick="setField('${basePath}.scenes',${i},'mediaUrl','',true)">Limpar</button>
+                  </div>
+                </div>
+                <div class="field"><label>Rótulo</label><input value="${esc(s.label || '')}" onchange="setField('${basePath}.scenes',${i},'label',this.value)" /></div>
+              </div>
+            </div>`).join("")}
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'scenes',{mediaUrl:'',label:''})" style="margin-bottom:14px;">+ Adicionar Cena</button>
+          <div class="field"><label>Título da Atuação</label><input value="${esc(w.activitiesTitle || 'ATUAÇÃO')}" onchange="setWorkProp(${selectedWorkIdx},'activitiesTitle',this.value,false)" /></div>
+          <div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div>
+          <h4 class="sec-h">Ferramentas (logos oficiais)</h4>
+          ${renderLogoSkillList(`${basePath}.tools`, w.tools || [], false)}
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'tools',{name:'',domain:'',customLogo:''})">+ Adicionar Ferramenta</button>`;
+      }
+
+      if (w.type === "contentCreator") {
+        bodyHtml += `
+          <h4 class="sec-h">Escolha com quais frentes você trabalha</h4>
+          ${(w.activities || []).map((a, i) => `
+            <div class="check-card">
+              <input type="checkbox" ${a.enabled ? "checked" : ""} onchange="setField('${basePath}.activities',${i},'enabled',this.checked)" />
+              <input value="${esc(a.label)}" onchange="setField('${basePath}.activities',${i},'label',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" />
+              <button type="button" class="btn sm danger" onclick="removeArr('${basePath}.activities',${i})">×</button>
+            </div>`).join("")}
+          <div style="display:flex;gap:8px;margin-bottom:16px;">
+            <input id="cc-new-act-dyn" placeholder="Adicionar outra frente de atuação..." style="flex:1;padding:8px 11px;border-radius:10px;border:1px solid var(--line);" />
+            <button type="button" class="btn sm" onclick="addDynamicCCAct(${selectedWorkIdx})">+ Adicionar</button>
+          </div>
+
+          <h4 class="sec-h">Redes Sociais Habilitadas</h4>
+          ${(w.socials || []).map((s, i) => `
+            <div class="check-card">
+              <input type="checkbox" ${s.enabled ? "checked" : ""} onchange="setField('${basePath}.socials',${i},'enabled',this.checked)" />
+              ${renderOfficialLogo(s.name, s.id, "", "logo-sm")}
+              <strong style="min-width:85px;font-size:12.5px;">${esc(s.name)}</strong>
+              <input value="${esc(s.url || '')}" placeholder="https://..." onchange="setField('${basePath}.socials',${i},'url',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" />
+            </div>`).join("")}
+
+          <h4 class="sec-h">Celulares Verticais (aceita YouTube/Shorts, Vídeo .mp4 ou Imagem)</h4>
+          ${(w.reels || []).map((r, i) => `
+            <div class="item-box">
+              <div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(r.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.reels',${i})">Remover</button></div>
+              <div class="grid-2">
+                <div class="field"><label>Título no Celular (use / para quebrar linha)</label><input value="${esc((r.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.reels',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div>
+                <div class="field"><label>YouTube / Shorts, Vídeo .mp4 ou Imagem</label>
+                  <div class="media-field-row">
+                    <input value="${esc(r.mediaUrl || '')}" placeholder="https://youtube.com/shorts/... ou ./assets/video.mp4" onchange="setField('${basePath}.reels',${i},'mediaUrl',this.value,true)" />
+                    <button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.reels',${i},'mediaUrl')">⬆ Subir</button>
+                    <button type="button" class="btn sm danger" onclick="setField('${basePath}.reels',${i},'mediaUrl','',true)">Limpar</button>
+                  </div>
+                </div>
+              </div>
+            </div>`).join("")}
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'reels',{title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
+      }
+
+      if (w.type === "campaignIdea") {
+        bodyHtml += `
+          <div class="grid-2">
+            <div class="field"><label>Rótulo do Conceito</label><input value="${esc(w.conceptLabel || 'CONCEITO')}" onchange="setWorkProp(${selectedWorkIdx},'conceptLabel',this.value,false)" /></div>
+            <div class="field"><label>Rótulo do Público-alvo</label><input value="${esc(w.audienceLabel || 'PÚBLICO-ALVO')}" onchange="setWorkProp(${selectedWorkIdx},'audienceLabel',this.value,false)" /></div>
+          </div>
+          <div class="field"><label>Headline da Campanha</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div>
+          <div class="field"><label>Descrição</label><textarea onchange="setWorkProp(${selectedWorkIdx},'description',this.value,false)">${esc(w.description || '')}</textarea></div>
+          <div class="field"><label>Público-alvo</label><input value="${esc(w.audience || '')}" onchange="setWorkProp(${selectedWorkIdx},'audience',this.value,false)" /></div>
+
+          <h4 class="sec-h">Celulares da Campanha (YouTube / Shorts, Vídeo .mp4 ou Imagem)</h4>
+          ${(w.phones || []).map((ph, i) => `
+            <div class="item-box">
+              <div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(ph.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.phones',${i})">Remover</button></div>
+              <div class="grid-3">
+                <div class="field"><label>Estilo do Texto</label>
+                  <select onchange="setField('${basePath}.phones',${i},'theme',this.value)">
+                    <option value="dark" ${ph.theme==='dark'?'selected':''}>Escuro</option>
+                    <option value="light" ${ph.theme==='light'?'selected':''}>Claro</option>
+                  </select>
+                </div>
+                <div class="field"><label>Texto (use / p/ quebrar linha)</label><input value="${esc((ph.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.phones',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div>
+                <div class="field"><label>YouTube, Vídeo ou Imagem</label>
+                  <div class="media-field-row">
+                    <input value="${esc(ph.mediaUrl || '')}" placeholder="https://youtube.com/... ou imagem" onchange="setField('${basePath}.phones',${i},'mediaUrl',this.value,true)" />
+                    <button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.phones',${i},'mediaUrl')">⬆ Subir</button>
+                    <button type="button" class="btn sm danger" onclick="setField('${basePath}.phones',${i},'mediaUrl','',true)">Limpar</button>
+                  </div>
+                </div>
+              </div>
+            </div>`).join("")}
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'phones',{theme:'dark',title:'',mediaUrl:'',poster:''})" style="margin-bottom:14px;">+ Adicionar Celular</button>
+
+          <h4 class="sec-h">Miniaturas Inferiores (Imagem, Vídeo ou YouTube — vazias somem)</h4>
+          ${(w.thumbs || []).map((t, i) => `
+            <div class="item-box">
+              <div class="item-top"><strong>Miniatura ${i + 1} ${mediaKindBadge(t.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.thumbs',${i})">Remover</button></div>
+              <div class="media-field-row">
+                <input value="${esc(t.mediaUrl || '')}" placeholder="https://youtube.com/... ou ./assets/img.jpg" onchange="setField('${basePath}.thumbs',${i},'mediaUrl',this.value,true)" />
+                <button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.thumbs',${i},'mediaUrl')">⬆ Subir</button>
+                <button type="button" class="btn sm danger" onclick="setField('${basePath}.thumbs',${i},'mediaUrl','',true)">Limpar</button>
+              </div>
+            </div>`).join("")}
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'thumbs',{mediaUrl:'',caption:''})">+ Adicionar Miniatura</button>`;
+      }
+
+      bodyHtml += `</div>`;
+      box.innerHTML = bodyHtml;
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+    }
+
+    window.setWorkProp = (idx, key, val, rerender) => {
+      state.showcaseSections[idx][key] = val;
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      if (rerender) renderWorksTab();
+    };
+    window.setWorkLines = (idx, key, val) => {
+      state.showcaseSections[idx][key] = val.split("\n").map(s => s.trim()).filter(Boolean);
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+    };
+    window.pushToWorkArr = (idx, key, obj) => {
+      if (!Array.isArray(state.showcaseSections[idx][key])) state.showcaseSections[idx][key] = [];
+      state.showcaseSections[idx][key].push(obj);
+      renderWorksTab();
+    };
+    window.uploadWorkProp = (idx, key, accept) => {
+      uploadToInput(null, accept, (rel) => { setWorkProp(idx, key, rel, true); });
+    };
+    window.addDynamicCCAct = (idx) => {
+      const inp = document.getElementById("cc-new-act-dyn");
+      const v = inp.value.trim();
+      if (!v) return;
+      state.showcaseSections[idx].activities.push({ label: v, enabled: true });
+      inp.value = "";
+      renderWorksTab();
+    };
+
+    function getByPath(path) {
+      return path.split(".").reduce((acc, k) => acc[k], state);
+    }
+    window.setField = (arrPath, idx, key, val, rerender = false) => {
+      const arr = getByPath(arrPath);
+      if (arr && arr[idx]) arr[idx][key] = val;
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      if (rerender) {
+        if (arrPath.startsWith("showcaseSections.")) renderWorksTab();
+        else renderEditors();
+      }
+    };
+    window.removeArr = (arrPath, idx) => {
+      const arr = getByPath(arrPath);
+      if (arr) arr.splice(idx, 1);
+      if (arrPath.startsWith("showcaseSections.")) renderWorksTab();
+      else renderEditors();
+    };
+    window.uploadArrLogo = (arrPath, idx, key) => {
+      uploadToInput(null, "image/*", (rel) => { setField(arrPath, idx, key, rel, true); });
+    };
+    window.uploadArrMedia = (arrPath, idx, key) => {
+      uploadToInput(null, "image/*,video/mp4,video/webm", (rel) => { setField(arrPath, idx, key, rel, true); });
+    };
+
     function renderEditors() {
       const h = state.hero, ab = state.about, tr = state.trajetoria, sk = state.skills;
-      const wd = state.whatIDo, wo = state.worksOverview, gd = state.graphicDesign;
-      const ve = state.videoEditing, mg = state.motionGraphic, cc = state.contentCreator;
-      const ci = state.campaignIdea, wp = state.workProcess, ai = state.additionalInfo;
-      const wm = state.whyMe, ty = state.thankYou;
+      const wd = state.whatIDo, wo = state.worksOverview;
+      const wp = state.workProcess, ai = state.additionalInfo, wm = state.whyMe, ty = state.thankYou;
 
-      // Capa & Sobre
       document.getElementById("nav-brand").value = state.nav?.brand || "";
       document.getElementById("h-top").value = h.eyebrowTop || "";
       document.getElementById("h-title").value = h.title || "";
@@ -700,7 +1173,8 @@
       document.getElementById("ab-email").value = ab.email || "";
       document.getElementById("ab-img").value = ab.image || "";
 
-      // 02 Trajetória
+      document.getElementById("tr-title").value = tr.title || "";
+      document.getElementById("tr-sub").value = tr.sub || "";
       document.getElementById("tr-img").value = tr.image || "";
       document.getElementById("edu-editor").innerHTML = (tr.education || []).map((e, i) => `
         <div class="item-box">
@@ -714,8 +1188,8 @@
             <div class="field"><label>Ano / Período</label><input value="${esc(e.period)}" onchange="setField('trajetoria.education',${i},'period',this.value)" /></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label>Site/Domínio p/ Logo Automático (ex: uninter.com)</label><input value="${esc(e.domain || '')}" onchange="setField('trajetoria.education',${i},'domain',this.value,true)" /></div>
-            <div class="field"><label>Logo Personalizado (caso não encontre)</label>
+            <div class="field"><label>Site/Domínio p/ Logo Automático</label><input value="${esc(e.domain || '')}" onchange="setField('trajetoria.education',${i},'domain',this.value,true)" /></div>
+            <div class="field"><label>Logo Personalizado</label>
               <div class="media-field-row">
                 <input value="${esc(e.customLogo || '')}" onchange="setField('trajetoria.education',${i},'customLogo',this.value,true)" />
                 <button type="button" class="btn sm" onclick="uploadArrLogo('trajetoria.education',${i},'customLogo')">⬆ Logo</button>
@@ -737,8 +1211,8 @@
           </div>
           <div class="field"><label>Descrição (opcional)</label><input value="${esc(e.details || '')}" onchange="setField('trajetoria.experience',${i},'details',this.value)" /></div>
           <div class="grid-2">
-            <div class="field"><label>Site/Domínio p/ Logo Automático (ex: bayer.com)</label><input value="${esc(e.domain || '')}" onchange="setField('trajetoria.experience',${i},'domain',this.value,true)" /></div>
-            <div class="field"><label>Logo Personalizado (caso não encontre)</label>
+            <div class="field"><label>Site/Domínio p/ Logo Automático</label><input value="${esc(e.domain || '')}" onchange="setField('trajetoria.experience',${i},'domain',this.value,true)" /></div>
+            <div class="field"><label>Logo Personalizado</label>
               <div class="media-field-row">
                 <input value="${esc(e.customLogo || '')}" onchange="setField('trajetoria.experience',${i},'customLogo',this.value,true)" />
                 <button type="button" class="btn sm" onclick="uploadArrLogo('trajetoria.experience',${i},'customLogo')">⬆ Logo</button>
@@ -747,32 +1221,16 @@
           </div>
         </div>`).join("");
 
-      // 03 Skills & 04 Atuação
-      const renderLogoSkillList = (arrPath, list, withPct) => (list || []).map((it, i) => `
-        <div class="item-box">
-          <div class="item-top">
-            <div class="logo-preview-row">${renderOfficialLogo(it.name, it.domain, it.customLogo, "logo-md") || '<span style="font-size:11px;color:#991b1b;">Sem logo</span>'}<strong>${esc(it.name || 'Item')}</strong></div>
-            <button type="button" class="btn sm danger" onclick="removeArr('${arrPath}',${i})">Remover</button>
-          </div>
-          <div class="${withPct ? 'grid-3' : 'grid-2'}">
-            <div class="field"><label>Nome</label><input value="${esc(it.name)}" onchange="setField('${arrPath}',${i},'name',this.value,true)" /></div>
-            ${withPct ? `<div class="field"><label>Nível (%)</label><input type="number" min="0" max="100" value="${Number(it.pct)||0}" onchange="setField('${arrPath}',${i},'pct',Number(this.value))" /></div>` : ""}
-            <div class="field"><label>Domínio/Chave (ex: canva.com)</label><input value="${esc(it.domain || '')}" onchange="setField('${arrPath}',${i},'domain',this.value,true)" /></div>
-          </div>
-          <div class="field" style="margin-bottom:0;"><label>Logo Personalizado (caso não encontre automaticamente)</label>
-            <div class="media-field-row">
-              <input value="${esc(it.customLogo || '')}" onchange="setField('${arrPath}',${i},'customLogo',this.value,true)" />
-              <button type="button" class="btn sm" onclick="uploadArrLogo('${arrPath}',${i},'customLogo')">⬆ Logo</button>
-            </div>
-          </div>
-        </div>`).join("");
-
+      document.getElementById("sk-title").value = sk.title || "";
+      document.getElementById("sk-sub").value = sk.sub || "";
       document.getElementById("progs-editor").innerHTML = renderLogoSkillList("skills.programs", sk.programs, true);
       document.getElementById("ai-editor").innerHTML = renderLogoSkillList("skills.aiTools", sk.aiTools, true);
       document.getElementById("eco-editor").innerHTML = renderLogoSkillList("skills.ecosystem", sk.ecosystem, false);
       document.getElementById("sk-soft").value = (sk.softSkills || []).join("\n");
       document.getElementById("sk-img").value = sk.image || "";
 
+      document.getElementById("wd-title").value = wd.title || "";
+      document.getElementById("wd-sub").value = wd.sub || "";
       document.getElementById("wd-editor").innerHTML = (wd.cards || []).map((c, i) => `
         <div class="item-box">
           <div class="item-top"><strong>Card ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('whatIDo.cards',${i})">Remover</button></div>
@@ -783,127 +1241,30 @@
         </div>`).join("");
       document.getElementById("wd-img").value = wd.image || "";
 
-      // 05 & 06
+      document.getElementById("wo-title").value = wo.title || "";
+      document.getElementById("wo-sub").value = wo.sub || "";
       document.getElementById("wo-pillars").value = (wo.pillars || []).map(p => `${p.icon} | ${p.title}`).join("\n");
+      document.getElementById("wo-deliv-title").value = wo.deliverablesTitle || "";
       document.getElementById("wo-deliv").value = (wo.deliverables || []).join("\n");
       document.getElementById("wo-img").value = wo.image || "";
 
-      document.getElementById("gd-pieces-editor").innerHTML = (gd.pieces || []).map((p, i) => `
-        <div class="item-box">
-          <div class="item-top"><strong>Peça ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('graphicDesign.pieces',${i})">Remover</button></div>
-          <div class="grid-2">
-            <div class="field"><label>Imagem ou Vídeo (sem cortes)</label>
-              <div class="media-field-row">
-                <input value="${esc(p.mediaUrl || '')}" onchange="setField('graphicDesign.pieces',${i},'mediaUrl',this.value)" />
-                <button type="button" class="btn sm" onclick="uploadArrMedia('graphicDesign.pieces',${i},'mediaUrl')">⬆ Subir</button>
-              </div>
-            </div>
-            <div class="field"><label>Legenda (opcional)</label><input value="${esc(p.caption || '')}" onchange="setField('graphicDesign.pieces',${i},'caption',this.value)" /></div>
-          </div>
-        </div>`).join("");
-      document.getElementById("gd-deliv").value = (gd.deliverables || []).join("\n");
-
-      // 07 Vídeo & 08 Motion
-      document.getElementById("ve-title").value = ve.mainTitle || "";
-      document.getElementById("ve-media").value = ve.mainMediaUrl || "";
-      document.getElementById("ve-poster").value = ve.mainPoster || "";
-      document.getElementById("ve-demo-on").checked = Boolean(ve.demoEnabled);
-      document.getElementById("ve-demo-label").value = ve.demoLabel || "";
-      document.getElementById("ve-demo-url").value = ve.demoUrl || "";
-      document.getElementById("ve-act").value = (ve.activities || []).join("\n");
-      document.getElementById("ve-tools-editor").innerHTML = renderLogoSkillList("videoEditing.tools", ve.tools, false);
-
-      document.getElementById("mg-media").value = mg.mainMediaUrl || "";
-      document.getElementById("mg-head").value = mg.headline || "";
-      document.getElementById("mg-sub").value = mg.subline || "";
-      document.getElementById("mg-act").value = (mg.activities || []).join("\n");
-      document.getElementById("mg-scenes-editor").innerHTML = (mg.scenes || []).map((s, i) => `
-        <div class="item-box">
-          <div class="item-top"><strong>Cena ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('motionGraphic.scenes',${i})">Remover</button></div>
-          <div class="grid-2">
-            <div class="field"><label>Imagem ou Vídeo</label>
-              <div class="media-field-row">
-                <input value="${esc(s.mediaUrl || '')}" onchange="setField('motionGraphic.scenes',${i},'mediaUrl',this.value)" />
-                <button type="button" class="btn sm" onclick="uploadArrMedia('motionGraphic.scenes',${i},'mediaUrl')">⬆ Subir</button>
-              </div>
-            </div>
-            <div class="field"><label>Rótulo</label><input value="${esc(s.label || '')}" onchange="setField('motionGraphic.scenes',${i},'label',this.value)" /></div>
-          </div>
-        </div>`).join("");
-      document.getElementById("mg-tools-editor").innerHTML = renderLogoSkillList("motionGraphic.tools", mg.tools, false);
-
-      // 09 Conteúdo & 10 Campanha
-      document.getElementById("cc-act-checks").innerHTML = (cc.activities || []).map((a, i) => `
-        <div class="check-card">
-          <input type="checkbox" ${a.enabled ? "checked" : ""} onchange="setField('contentCreator.activities',${i},'enabled',this.checked)" />
-          <input value="${esc(a.label)}" onchange="setField('contentCreator.activities',${i},'label',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" />
-          <button type="button" class="btn sm danger" onclick="removeArr('contentCreator.activities',${i})">×</button>
-        </div>`).join("");
-
-      document.getElementById("cc-socials-checks").innerHTML = (cc.socials || []).map((s, i) => `
-        <div class="check-card">
-          <input type="checkbox" ${s.enabled ? "checked" : ""} onchange="setField('contentCreator.socials',${i},'enabled',this.checked)" />
-          ${renderOfficialLogo(s.name, s.id, "", "logo-sm")}
-          <strong style="min-width:85px;font-size:12.5px;">${esc(s.name)}</strong>
-          <input value="${esc(s.url || '')}" placeholder="https://..." onchange="setField('contentCreator.socials',${i},'url',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" />
-        </div>`).join("");
-
-      document.getElementById("cc-reels-editor").innerHTML = (cc.reels || []).map((r, i) => `
-        <div class="item-box">
-          <div class="item-top"><strong>Celular ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('contentCreator.reels',${i})">Remover</button></div>
-          <div class="grid-2">
-            <div class="field"><label>Título no Celular (opcional)</label><input value="${esc((r.title||'').replace(/\n/g,' / '))}" onchange="setField('contentCreator.reels',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div>
-            <div class="field"><label>Vídeo ou Imagem (aceita ambos)</label>
-              <div class="media-field-row">
-                <input value="${esc(r.mediaUrl || '')}" onchange="setField('contentCreator.reels',${i},'mediaUrl',this.value)" />
-                <button type="button" class="btn sm" onclick="uploadArrMedia('contentCreator.reels',${i},'mediaUrl')">⬆ Subir</button>
-              </div>
-            </div>
-          </div>
-        </div>`).join("");
-
-      document.getElementById("ci-head").value = ci.headline || "";
-      document.getElementById("ci-desc").value = ci.description || "";
-      document.getElementById("ci-aud").value = ci.audience || "";
-      document.getElementById("ci-phones-editor").innerHTML = (ci.phones || []).map((ph, i) => `
-        <div class="item-box">
-          <div class="grid-3">
-            <div class="field"><label>Estilo do Texto</label>
-              <select onchange="setField('campaignIdea.phones',${i},'theme',this.value)">
-                <option value="dark" ${ph.theme==='dark'?'selected':''}>Escuro</option>
-                <option value="light" ${ph.theme==='light'?'selected':''}>Claro</option>
-              </select>
-            </div>
-            <div class="field"><label>Texto</label><input value="${esc((ph.title||'').replace(/\n/g,' / '))}" onchange="setField('campaignIdea.phones',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div>
-            <div class="field"><label>Vídeo ou Imagem</label>
-              <div class="media-field-row">
-                <input value="${esc(ph.mediaUrl || '')}" onchange="setField('campaignIdea.phones',${i},'mediaUrl',this.value)" />
-                <button type="button" class="btn sm" onclick="uploadArrMedia('campaignIdea.phones',${i},'mediaUrl')">⬆ Subir</button>
-              </div>
-            </div>
-          </div>
-        </div>`).join("");
-
-      document.getElementById("ci-thumbs-editor").innerHTML = (ci.thumbs || []).map((t, i) => `
-        <div class="item-box">
-          <div class="media-field-row">
-            <input value="${esc(t.mediaUrl || '')}" placeholder="Miniatura ${i + 1} (imagem ou vídeo)" onchange="setField('campaignIdea.thumbs',${i},'mediaUrl',this.value)" />
-            <button type="button" class="btn sm" onclick="uploadArrMedia('campaignIdea.thumbs',${i},'mediaUrl')">⬆ Subir</button>
-            <button type="button" class="btn sm danger" onclick="setField('campaignIdea.thumbs',${i},'mediaUrl','',true)">Limpar</button>
-          </div>
-        </div>`).join("");
-
-      // 11, 12, 13, Obrigada
+      document.getElementById("wp-title").value = wp.title || "";
+      document.getElementById("wp-sub").value = wp.sub || "";
       document.getElementById("wp-steps").value = (wp.steps || []).map(s => `${s.icon} | ${s.title} | ${s.sub}`).join("\n");
+      document.getElementById("wp-method-title").value = wp.methodTitle || "";
       document.getElementById("wp-text").value = wp.methodText || "";
       document.getElementById("wp-img").value = wp.image || "";
 
+      document.getElementById("ai-title").value = ai.title || "";
+      document.getElementById("ai-sub").value = ai.sub || "";
       document.getElementById("ai-langs").value = (ai.languages || []).map(l => `${l.name} | ${l.level}`).join("\n");
       document.getElementById("ai-ints").value = (ai.interests || []).map(i => `${i.icon} | ${i.label}`).join("\n");
       document.getElementById("ai-pers").value = (ai.personality || []).join("\n");
       document.getElementById("ai-quote").value = ai.quote || "";
       document.getElementById("ai-img").value = ai.image || "";
 
+      document.getElementById("wm-title").value = wm.title || "";
+      document.getElementById("wm-sub").value = wm.sub || "";
       document.getElementById("wm-cards").value = (wm.cards || []).map(c => `${c.icon} | ${c.text}`).join("\n");
       document.getElementById("wm-foot").value = wm.footerText || "";
       document.getElementById("wm-img").value = wm.image || "";
@@ -918,52 +1279,12 @@
       document.getElementById("ty-m2").value = ty.message2 || "";
       document.getElementById("ty-img").value = ty.image || "";
 
+      renderWorksTab();
       document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     }
 
-    function getByPath(path) {
-      return path.split(".").reduce((acc, k) => acc[k], state);
-    }
-    window.setField = (arrPath, idx, key, val, rerender = false) => {
-      const arr = getByPath(arrPath);
-      if (arr && arr[idx]) arr[idx][key] = val;
-      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
-      if (rerender) renderEditors();
-    };
-    window.removeArr = (arrPath, idx) => {
-      const arr = getByPath(arrPath);
-      if (arr) arr.splice(idx, 1);
-      renderEditors();
-    };
-    window.uploadArrLogo = (arrPath, idx, key) => {
-      uploadToInput(null, "image/*", (rel) => { setField(arrPath, idx, key, rel, true); });
-    };
-    window.uploadArrMedia = (arrPath, idx, key) => {
-      uploadToInput(null, "image/*,video/mp4,video/webm", (rel) => { setField(arrPath, idx, key, rel, true); });
-    };
-
-    // Botões de adicionar itens
-    document.getElementById("add-edu").onclick = () => { state.trajetoria.education.push({ title: "", institution: "", period: "", domain: "", customLogo: "" }); renderEditors(); };
-    document.getElementById("add-exp").onclick = () => { state.trajetoria.experience.push({ role: "", company: "", period: "", details: "", domain: "", customLogo: "" }); renderEditors(); };
-    document.getElementById("add-prog").onclick = () => { state.skills.programs.push({ name: "", pct: 80, domain: "", customLogo: "" }); renderEditors(); };
-    document.getElementById("add-ai").onclick = () => { state.skills.aiTools.push({ name: "", pct: 85, domain: "", customLogo: "" }); renderEditors(); };
-    document.getElementById("add-eco").onclick = () => { state.skills.ecosystem.push({ name: "", domain: "", customLogo: "" }); renderEditors(); };
-    document.getElementById("add-wd").onclick = () => { state.whatIDo.cards.push({ title: "", desc: "" }); renderEditors(); };
-    document.getElementById("add-gd-piece").onclick = () => { state.graphicDesign.pieces.push({ mediaUrl: "", caption: "" }); renderEditors(); };
-    document.getElementById("add-ve-tool").onclick = () => { state.videoEditing.tools.push({ name: "", domain: "", customLogo: "" }); renderEditors(); };
-    document.getElementById("add-mg-scene").onclick = () => { state.motionGraphic.scenes.push({ mediaUrl: "", label: "" }); renderEditors(); };
-    document.getElementById("add-mg-tool").onclick = () => { state.motionGraphic.tools.push({ name: "", domain: "", customLogo: "" }); renderEditors(); };
-    document.getElementById("add-cc-act").onclick = () => {
-      const v = document.getElementById("cc-new-act").value.trim();
-      if (!v) return;
-      state.contentCreator.activities.push({ label: v, enabled: true });
-      document.getElementById("cc-new-act").value = "";
-      renderEditors();
-    };
-    document.getElementById("add-cc-reel").onclick = () => { state.contentCreator.reels.push({ title: "", mediaUrl: "", poster: "" }); renderEditors(); };
-
-    // Aplicar cada aba
-    document.getElementById("save-inicio").onclick = () => {
+    function syncFixedTabsToState() {
+      if (!state) return;
       state.nav.brand = document.getElementById("nav-brand").value.trim();
       Object.assign(state.hero, {
         eyebrowTop: document.getElementById("h-top").value.trim(),
@@ -988,66 +1309,41 @@
         email: document.getElementById("ab-email").value.trim(),
         image: document.getElementById("ab-img").value.trim()
       });
-      renderEditors(); toast("Capa e Sobre aplicados!");
-    };
-
-    document.getElementById("save-traj").onclick = () => {
+      state.trajetoria.title = document.getElementById("tr-title").value.trim();
+      state.trajetoria.sub = document.getElementById("tr-sub").value.trim();
       state.trajetoria.image = document.getElementById("tr-img").value.trim();
-      renderEditors(); toast("Trajetória aplicada!");
-    };
 
-    document.getElementById("save-skills").onclick = () => {
+      state.skills.title = document.getElementById("sk-title").value.trim();
+      state.skills.sub = document.getElementById("sk-sub").value.trim();
       state.skills.softSkills = getLines("sk-soft");
       state.skills.image = document.getElementById("sk-img").value.trim();
-      state.whatIDo.image = document.getElementById("wd-img").value.trim();
-      renderEditors(); toast("Seções 03 e 04 aplicadas!");
-    };
 
-    document.getElementById("save-visao").onclick = () => {
+      state.whatIDo.title = document.getElementById("wd-title").value.trim();
+      state.whatIDo.sub = document.getElementById("wd-sub").value.trim();
+      state.whatIDo.image = document.getElementById("wd-img").value.trim();
+
+      state.worksOverview.title = document.getElementById("wo-title").value.trim();
+      state.worksOverview.sub = document.getElementById("wo-sub").value.trim();
       state.worksOverview.pillars = getLines("wo-pillars").map(l => {
         const [icon, title] = l.split("|").map(x => (x || "").trim());
         return { icon: icon || "design", title: title || "" };
       });
+      state.worksOverview.deliverablesTitle = document.getElementById("wo-deliv-title").value.trim();
       state.worksOverview.deliverables = getLines("wo-deliv");
       state.worksOverview.image = document.getElementById("wo-img").value.trim();
-      state.graphicDesign.deliverables = getLines("gd-deliv");
-      renderEditors(); toast("Seções 05 e 06 aplicadas!");
-    };
 
-    document.getElementById("save-video").onclick = () => {
-      Object.assign(state.videoEditing, {
-        mainTitle: document.getElementById("ve-title").value.trim(),
-        mainMediaUrl: document.getElementById("ve-media").value.trim(),
-        mainPoster: document.getElementById("ve-poster").value.trim(),
-        demoEnabled: document.getElementById("ve-demo-on").checked,
-        demoLabel: document.getElementById("ve-demo-label").value.trim(),
-        demoUrl: document.getElementById("ve-demo-url").value.trim(),
-        activities: getLines("ve-act")
-      });
-      Object.assign(state.motionGraphic, {
-        mainMediaUrl: document.getElementById("mg-media").value.trim(),
-        headline: document.getElementById("mg-head").value.trim(),
-        subline: document.getElementById("mg-sub").value.trim(),
-        activities: getLines("mg-act")
-      });
-      renderEditors(); toast("Seções 07 e 08 aplicadas!");
-    };
-
-    document.getElementById("save-conteudo").onclick = () => {
-      state.campaignIdea.headline = document.getElementById("ci-head").value.trim();
-      state.campaignIdea.description = document.getElementById("ci-desc").value.trim();
-      state.campaignIdea.audience = document.getElementById("ci-aud").value.trim();
-      renderEditors(); toast("Seções 09 e 10 aplicadas!");
-    };
-
-    document.getElementById("save-final").onclick = () => {
+      state.workProcess.title = document.getElementById("wp-title").value.trim();
+      state.workProcess.sub = document.getElementById("wp-sub").value.trim();
       state.workProcess.steps = getLines("wp-steps").map(l => {
         const [icon, title, sub] = l.split("|").map(x => (x || "").trim());
         return { icon: icon || "check", title: title || "", sub: sub || "" };
       });
+      state.workProcess.methodTitle = document.getElementById("wp-method-title").value.trim();
       state.workProcess.methodText = document.getElementById("wp-text").value.trim();
       state.workProcess.image = document.getElementById("wp-img").value.trim();
 
+      state.additionalInfo.title = document.getElementById("ai-title").value.trim();
+      state.additionalInfo.sub = document.getElementById("ai-sub").value.trim();
       state.additionalInfo.languages = getLines("ai-langs").map(l => {
         const [name, level] = l.split("|").map(x => (x || "").trim());
         return { name, level: Math.max(1, Math.min(5, Number(level) || 3)) };
@@ -1060,6 +1356,8 @@
       state.additionalInfo.quote = document.getElementById("ai-quote").value.trim();
       state.additionalInfo.image = document.getElementById("ai-img").value.trim();
 
+      state.whyMe.title = document.getElementById("wm-title").value.trim();
+      state.whyMe.sub = document.getElementById("wm-sub").value.trim();
       state.whyMe.cards = getLines("wm-cards").map(l => {
         const [icon, text] = l.split("|").map(x => (x || "").trim());
         return { icon: icon || "spark", text: text || "" };
@@ -1078,17 +1376,29 @@
         message2: document.getElementById("ty-m2").value.trim(),
         image: document.getElementById("ty-img").value.trim()
       });
-      renderEditors(); toast("Seções 11, 12, 13 e Obrigada aplicadas!");
-    };
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+    }
+
+    document.getElementById("add-edu").onclick = () => { state.trajetoria.education.push({ title: "", institution: "", period: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-exp").onclick = () => { state.trajetoria.experience.push({ role: "", company: "", period: "", details: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-prog").onclick = () => { state.skills.programs.push({ name: "", pct: 80, domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-ai").onclick = () => { state.skills.aiTools.push({ name: "", pct: 85, domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-eco").onclick = () => { state.skills.ecosystem.push({ name: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-wd").onclick = () => { state.whatIDo.cards.push({ title: "", desc: "" }); renderEditors(); };
+
+    ["save-inicio", "save-traj", "save-skills", "save-visao", "save-final"].forEach(id => {
+      document.getElementById(id).onclick = () => { syncFixedTabsToState(); toast("Alterações aplicadas! Clique em Gravar no GitHub para publicar."); };
+    });
 
     document.getElementById("btn-apply-raw").onclick = () => {
       try {
-        state = JSON.parse(document.getElementById("json-raw").value);
+        state = normalizePortfolioData(JSON.parse(document.getElementById("json-raw").value));
         renderEditors(); toast("JSON aplicado!");
       } catch (e) { alert("JSON inválido: " + e.message); }
     };
 
     document.getElementById("btn-dl-json").onclick = () => {
+      syncFixedTabsToState();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
       a.download = "projetos.json"; a.click();
@@ -1096,10 +1406,11 @@
 
     document.getElementById("btn-push").onclick = async () => {
       try {
+        syncFixedTabsToState();
         setStatus("Gravando projetos.json no GitHub...");
         state.meta.updated_at = new Date().toISOString().slice(0, 10);
         await githubPut("projetos.json", b64Utf8(JSON.stringify(state, null, 2)), "Atualiza projetos.json via Admin");
-        setStatus("Gravado com sucesso no GitHub! A Vercel atualizará automaticamente em ~1 minuto.");
+        setStatus("Gravado com sucesso no GitHub! A Vercel publicará automaticamente em cerca de 1 minuto.");
         toast("Gravado no GitHub!");
       } catch (e) {
         setStatus("Erro ao gravar: " + e.message);
@@ -1110,7 +1421,7 @@
     (async () => {
       try {
         const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
-        state = await res.json();
+        state = normalizePortfolioData(await res.json());
         renderEditors();
       } catch (e) {
         setStatus("Erro ao carregar projetos.json: " + e.message);
