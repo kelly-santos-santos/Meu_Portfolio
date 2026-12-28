@@ -107,13 +107,14 @@
     .filter-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; cursor: pointer; }
     .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .case-card {
-      display: grid; grid-template-columns: minmax(290px, 0.98fr) 1.22fr;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
-      overflow: hidden; margin-bottom: 24px;
-    }
-    @media (max-width: 880px) { .case-card { grid-template-columns: 1fr; } }
-
+    .case-card img {
+  width: 100%;        /* Ocupa 100% da largura disponível na coluna */
+  height: auto;       /* Mantém a proporção original sem esticar */
+  max-width: 100%;    /* Impede que ultrapasse o tamanho do card */
+  display: block;     /* Remove espaços indesejados abaixo da imagem */
+  object-fit: cover;  /* Preenche o espaço de forma limpa se houver altura definida */
+}
+      
     .case-media {
       background: linear-gradient(180deg, #efece4 0%, #e4dfd3 100%);
       padding: 16px; display: flex; flex-direction: column; gap: 12px; justify-content: space-between;
