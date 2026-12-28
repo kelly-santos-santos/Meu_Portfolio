@@ -400,7 +400,7 @@
     "activities": [
       {
         "label": "Planejamento de pautas e calendário editorial",
-        "enabled": true
+        "enabled": false
       },
       {
         "label": "Roteiros curtos e objetivos para vídeos 9:16",
@@ -408,7 +408,7 @@
       },
       {
         "label": "Gravação, edição e adaptação por canal",
-        "enabled": true
+        "enabled": false
       },
       {
         "label": "Acompanhamento de alcance e engajamento",
@@ -420,7 +420,7 @@
       },
       {
         "label": "Produção de conteúdo com IA generativa",
-        "enabled": false
+        "enabled": true
       },
       {
         "label": "Gestão de comunidade e relacionamento",
@@ -472,7 +472,7 @@
       {
         "id": "facebook",
         "name": "Facebook",
-        "enabled": false,
+        "enabled": true,
         "url": ""
       },
       {
