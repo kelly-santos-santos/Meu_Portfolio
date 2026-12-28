@@ -50,69 +50,94 @@
     "education": [
       {
         "period": "Comunicação Social – Publicidade e Propaganda (Bacharelado)",
-        "title": "UNINTER – 2026."
+        "title": "UNINTER – 2026.",
+        "org": "undefined"
       },
       {
         "period": "Certificação em Dados, pesquisa e tendências: como fazer MKT inteligente",
-        "title": "PUCRS – 2026"
+        "title": "PUCRS – 2026",
+        "org": "undefined"
       },
       {
         "period": "Certificação em Métricas e Mensuração de Resultados no Ambiente Digital",
-        "title": "PUCRS – Jan/2027"
+        "title": "PUCRS – Jan/2027",
+        "org": "undefined"
       },
       {
         "period": "Certificação em Design Thinking",
-        "title": "Universidade Cruzeiro do Sul – 2025"
+        "title": "Universidade Cruzeiro do Sul – 2025",
+        "org": "undefined"
       },
       {
         "period": "Administração (Técnico)",
-        "title": "Centro Paula Souza (ETEC) – 2018"
+        "title": "Centro Paula Souza (ETEC) – 2018",
+        "org": "undefined"
       },
       {
-        "period": "Atividades extracurriculares: participação em Empresa Júnior."
+        "period": "Atividades extracurriculares: participação em Empresa Júnior.",
+        "title": "undefined",
+        "org": "undefined"
       }
     ],
     "experience": [
       {
         "period": "Bayer S.A. – Divisão Farmacêutica",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "Analista Jr – CRM e Excelência Comercial LatAm",
         "role": "07/2026 – atual",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "Estagiária – CRM e Excelência Comercial LatAm",
         "role": "08/2024 – 07/2026",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "Operação de CRM para a América Latina, com foco em dados, melhoria contínua e estratégia omnicanal",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "• Dados e relatórios: acompanho a performance comercial por meio de painéis de acompanhamento e relatórios,",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "traduzindo dados da Força de Vendas em planos de ação.",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "• Comunicação e capacitação: criei uma intranet com acesso direto aos resultados do time de CRM, newsletter,",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "vídeos de jornada e treinamentos do Veeva Vault CRM para a Força de Vendas e os times de produto.",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "• Alinhamento entre áreas: atuo com a Força de Vendas, times de produto, liderança e Compliance.",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "• Cultura: aliada no grupo de afinidade Bayafro, com foco em diversidade, equidade e inclusão;",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
@@ -123,18 +148,26 @@
       },
       {
         "period": "• Experiência do cliente e dados: atendimento consultivo e resolução de problemas complexos, com registro e",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "triagem de interações no Salesforce, mantendo a base enriquecida e o histórico unificado do cliente.",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "• Gestão de incidentes e logística: ciclo completo de chamados até o escalonamento e planejamento de ordens",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       },
       {
         "period": "de serviço e visitas técnicas;",
+        "role": "undefined",
+        "org": "undefined",
         "bullets": []
       }
     ]
