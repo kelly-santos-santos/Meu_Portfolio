@@ -50,7 +50,7 @@
       {
         "title": "Certificação em Dados, pesquisa e tendências: como fazer MKT inteligente",
         "institution": "PUCRS",
-        "period": "Em andamento",
+        "period": "2026",
         "domain": "pucrs.br",
         "customLogo": ""
       },
@@ -85,10 +85,10 @@
     ],
     "experience": [
       {
-        "role": "Assistente Administrativo Júnior - CRM LatAm",
+        "role": "Analista CRM Júnior ",
         "company": "Bayer S.A. - Divisão Farmacêutica",
         "period": "08/2024 - Atual",
-        "details": "Gestão do ciclo de amostras grátis no Veeva Vault CRM, atualização de dashboards comerciais e criação de treinamentos com Synthesia.",
+        "details": "Operação de CRM para a América Latina, com foco em dados, melhoria contínua e estratégia omnicanal  • Dados e relatórios: acompanho a performance comercial por meio de painéis de acompanhamento e relatórios,  traduzindo dados da Força de Vendas em planos de ação.  • Comunicação e capacitação: criei uma intranet com acesso direto aos resultados do time de CRM, newsletter,  vídeos de jornada e treinamentos do Veeva Vault CRM para a Força de Vendas e os times de produto.  • Alinhamento entre áreas: atuo com a Força de Vendas, times de produto, liderança e Compliance.  • Cultura: aliada no grupo de afinidade Bayafro, com foco em diversidade, equidade e inclusão. ",
         "domain": "bayer.com",
         "customLogo": ""
       },
@@ -96,17 +96,17 @@
         "role": "Analista de Suporte",
         "company": "Viasat",
         "period": "02/2024 - 08/2024",
-        "details": "Atendimento técnico, experiência do cliente, Salesforce CRM e Field Service Management (FSM).",
+        "details": "Experiência do cliente e dados: atendimento consultivo e resolução de problemas complexos, com registro e  triagem de interações no Salesforce, mantendo a base enriquecida e o histórico unificado do cliente.  • Gestão de incidentes e logística: ciclo completo de chamados até o escalonamento e planejamento de ordens  de serviço e visitas técnicas.",
         "domain": "viasat.com",
         "customLogo": ""
       },
       {
         "role": "Empreendedora",
-        "company": "Mania de Criar Personalizados (MCP)",
+        "company": "MCP",
         "period": "04/2021 - 01/2024",
-        "details": "Gestão de varejo e e-commerce, CRM, experiência do cliente, redes sociais e operação digital.",
+        "details": "Estratégia comercial e omnicanal: unifiquei a experiência de compra entre a loja física e o digital, com gestão  de e-commerce, marketplaces, catálogo e testes de usabilidade.  • Gestão do negócio: ponto de venda, fluxo de caixa, faturamento, vendas consultivas, previsão de demanda,  controle de estoque e negociação de prazos, custos e contratos com fornecedores.",
         "domain": "",
-        "customLogo": ""
+        "customLogo": "./assets/3882-logo-mcp.png"
       }
     ]
   },
