@@ -290,10 +290,6 @@
         "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
       },
       {
-        "mediaUrl": "",
-        "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
-      },
-      {
         "mediaUrl": "./assets/0030-3.jpg",
         "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
       },
@@ -324,12 +320,16 @@
       {
         "mediaUrl": "./assets/3850-folder-interno-com-sangria--1-.jpg",
         "caption": "Anúncio - Projeto acadêmico (PBL: Revista Fotopublicitária)"
+      },
+      {
+        "mediaUrl": "./assets/9249-projeto-acad-mico--pbl-cria--o-e-edi--o-de-imagens-vetoriais-.jpg",
+        "caption": "Projeto acadêmico (PBL Criação e Edição de Imagens Vetoriais)"
       }
     ],
     "deliverablesTitle": "O QUE FOI ENTREGUE",
     "deliverables": [
       "Peças promocionais e anúncios para campanhas digitais",
-      "Layouts e carrosséis estratégicos para redes sociais",
+      "Layouts estratégicos para redes sociais",
       "Folders, revistas publicitárias"
     ]
   },
