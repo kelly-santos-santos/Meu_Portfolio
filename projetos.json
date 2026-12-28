@@ -367,10 +367,10 @@
     "num": "08",
     "title": "MOTION GRAPHIC",
     "sub": "Animações, vinhetas e comunicação interna",
-    "mainMediaUrl": "",
+    "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
     "mainPoster": "",
-    "headline": "SEGUIMOS JUNTOS\nEM 2027!",
-    "subline": "Vinheta corporativa • CRM Commercial Excellence",
+    "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\nProjeto acadêmico (PBL: Planejamento Da Comunicação Publicitária)",
+    "subline": "Redoxon - Tripla Ação",
     "scenes": [
       {
         "mediaUrl": "",
@@ -378,11 +378,7 @@
       }
     ],
     "activitiesTitle": "ATUAÇÃO",
-    "activities": [
-      "Criação de vinhetas curtas e infográficos animados",
-      "Animações de apoio para comunicação interna e treinamentos",
-      "Direção de arte e elementos visuais assistidos por IA"
-    ],
+    "activities": [],
     "tools": [
       {
         "name": "Adobe Illustrator",
