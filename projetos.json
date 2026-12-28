@@ -280,257 +280,6 @@
       "Folders, revistas publicitárias e materiais de treinamento"
     ]
   },
-  "graphicDesign": {
-    "num": "06",
-    "title": "DESIGN GRÁFICO",
-    "sub": "Peças promocionais, folders e editorial",
-    "pieces": [
-      {
-        "mediaUrl": "./assets/4930-1.jpg",
-        "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
-      },
-      {
-        "mediaUrl": "./assets/0030-3.jpg",
-        "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
-      },
-      {
-        "mediaUrl": "./assets/4898-4.jpg",
-        "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
-      },
-      {
-        "mediaUrl": "./assets/0266-6.jpg",
-        "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
-      },
-      {
-        "mediaUrl": "./assets/9684-cena-na-bancada.jpg",
-        "caption": "Projeto acadêmico (PBL Edição de Imagens Raster )"
-      },
-      {
-        "mediaUrl": "./assets/1943-6.jpg",
-        "caption": "Peça Publicitária"
-      },
-      {
-        "mediaUrl": "./assets/5396-8.jpg",
-        "caption": "Peça Publicitária"
-      },
-      {
-        "mediaUrl": "./assets/6903-folder-interno-com-sangria.jpg",
-        "caption": "Folder - Projeto acadêmico (PBL: Revista Fotopublicitária)"
-      },
-      {
-        "mediaUrl": "./assets/3850-folder-interno-com-sangria--1-.jpg",
-        "caption": "Anúncio - Projeto acadêmico (PBL: Revista Fotopublicitária)"
-      },
-      {
-        "mediaUrl": "./assets/9249-projeto-acad-mico--pbl-cria--o-e-edi--o-de-imagens-vetoriais-.jpg",
-        "caption": "Projeto acadêmico (PBL Criação e Edição de Imagens Vetoriais)"
-      }
-    ],
-    "deliverablesTitle": "O QUE FOI ENTREGUE",
-    "deliverables": [
-      "Peças promocionais e anúncios para campanhas digitais",
-      "Layouts estratégicos para redes sociais",
-      "Folders, revistas publicitárias"
-    ]
-  },
-  "videoEditing": {
-    "num": "07",
-    "title": "EDIÇÃO DE VÍDEO",
-    "sub": "Produção audiovisual e vinhetas 16:9",
-    "mainMediaUrl": "./assets/4007-pbl---laborat-rio-de-edi--o-audiovisual-uninter.mp4",
-    "mainPoster": "",
-    "mainTitle": "Maggi – Meu Segredo",
-    "demoEnabled": false,
-    "demoLabel": "Ver Demonstração do Produto ↗",
-    "demoUrl": "",
-    "activitiesTitle": "ATUAÇÃO",
-    "activities": [
-      "Roteiro de TV",
-      "Cliente: Maggi – Meu Segredo",
-      "Peça: Merchandising / 30”",
-      "Título:  Peça merchandising para Maggi no programa Mais Você"
-    ],
-    "tools": [
-      {
-        "name": "CapCut",
-        "domain": "capcut.com",
-        "customLogo": ""
-      },
-      {
-        "name": "Celular Android",
-        "domain": "",
-        "customLogo": ""
-      }
-    ]
-  },
-  "motionGraphic": {
-    "num": "08",
-    "title": "MOTION GRAPHIC",
-    "sub": "Animações, vinhetas e comunicação interna",
-    "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
-    "mainPoster": "",
-    "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\nProjeto acadêmico (PBL: Planejamento Da Comunicação Publicitária)",
-    "subline": "Redoxon - Tripla Ação",
-    "scenes": [
-      {
-        "mediaUrl": "",
-        "label": "Cena 01"
-      }
-    ],
-    "activitiesTitle": "ATUAÇÃO",
-    "activities": [],
-    "tools": [
-      {
-        "name": "Google Gemini",
-        "domain": "https://gemini.google.com/?hl=pt-BR",
-        "customLogo": ""
-      },
-      {
-        "name": "Google Flow",
-        "domain": "https://flow.google.com/",
-        "customLogo": ""
-      }
-    ]
-  },
-  "contentCreator": {
-    "num": "09",
-    "title": "CRIAÇÃO DE CONTEÚDO",
-    "sub": "Conteúdo vertical para redes sociais",
-    "activitiesTitle": "ATUAÇÃO",
-    "activities": [
-      {
-        "label": "Planejamento de pautas e calendário editorial",
-        "enabled": false
-      },
-      {
-        "label": "Roteiros curtos e objetivos para vídeos 9:16",
-        "enabled": true
-      },
-      {
-        "label": "Gravação, edição e adaptação por canal",
-        "enabled": false
-      },
-      {
-        "label": "Acompanhamento de alcance e engajamento",
-        "enabled": true
-      },
-      {
-        "label": "Copywriting e legendas estratégicas",
-        "enabled": false
-      },
-      {
-        "label": "Produção de conteúdo com IA generativa",
-        "enabled": true
-      },
-      {
-        "label": "Gestão de comunidade e relacionamento",
-        "enabled": false
-      }
-    ],
-    "reels": [
-      {
-        "title": "3 dicas de\nCRM prático",
-        "mediaUrl": "",
-        "poster": ""
-      },
-      {
-        "title": "IA na rotina\nde Marketing",
-        "mediaUrl": "",
-        "poster": ""
-      },
-      {
-        "title": "Painel ATS\n24/7 no ar",
-        "mediaUrl": "",
-        "poster": ""
-      }
-    ],
-    "socials": [
-      {
-        "id": "linkedin",
-        "name": "LinkedIn",
-        "enabled": true,
-        "url": "https://www.linkedin.com"
-      },
-      {
-        "id": "instagram",
-        "name": "Instagram",
-        "enabled": true,
-        "url": "https://www.instagram.com"
-      },
-      {
-        "id": "tiktok",
-        "name": "TikTok",
-        "enabled": true,
-        "url": "https://www.tiktok.com"
-      },
-      {
-        "id": "youtube",
-        "name": "YouTube",
-        "enabled": true,
-        "url": "https://www.youtube.com"
-      },
-      {
-        "id": "facebook",
-        "name": "Facebook",
-        "enabled": true,
-        "url": ""
-      },
-      {
-        "id": "pinterest",
-        "name": "Pinterest",
-        "enabled": false,
-        "url": ""
-      },
-      {
-        "id": "whatsapp",
-        "name": "WhatsApp",
-        "enabled": false,
-        "url": ""
-      }
-    ]
-  },
-  "campaignIdea": {
-    "num": "10",
-    "title": "IDEIA DE CAMPANHA",
-    "sub": "Conceito estratégico de comunicação digital",
-    "conceptLabel": "CONCEITO",
-    "headline": "Menos ruído na jornada.\nMais valor em cada contato.",
-    "description": "Proposta omnichannel integrando conteúdo educativo, segmentação inteligente em CRM e peças de alta legibilidade para fortalecer o relacionamento com o público.",
-    "audienceLabel": "PÚBLICO-ALVO",
-    "audience": "Equipes comerciais, marketing e clientes digitais",
-    "phones": [
-      {
-        "theme": "dark",
-        "title": "Foco no que\nrealmente gera\nresultado",
-        "mediaUrl": "",
-        "poster": ""
-      },
-      {
-        "theme": "light",
-        "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
-        "mediaUrl": "",
-        "poster": ""
-      }
-    ],
-    "thumbs": [
-      {
-        "mediaUrl": "",
-        "caption": ""
-      },
-      {
-        "mediaUrl": "",
-        "caption": ""
-      },
-      {
-        "mediaUrl": "",
-        "caption": ""
-      },
-      {
-        "mediaUrl": "",
-        "caption": ""
-      }
-    ]
-  },
   "workProcess": {
     "num": "11",
     "title": "PROCESSO DE TRABALHO",
@@ -659,5 +408,351 @@
     "email": "kellychris@hotmail.com",
     "location": "Osasco, São Paulo (SP)",
     "linkedin": "https://www.linkedin.com"
-  }
+  },
+  "showcaseSections": [
+    {
+      "id": "work-mg-1",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC",
+      "sub": "Animações, vinhetas e comunicação interna",
+      "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
+      "mainPoster": "",
+      "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\nProjeto acadêmico (PBL: Planejamento Da Comunicação Publicitária)",
+      "subline": "Redoxon - Tripla Ação",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "ATUAÇÃO",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ]
+    },
+    {
+      "id": "work-1798501877034",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "",
+      "sub": "Cuidados capilares, demonstração de uso e locução ajustada",
+      "mainMediaUrl": "./assets/8635-propaganda-gel-cera.mp4",
+      "mainPoster": "",
+      "headline": "Vinheta comercial de 10s focada em prova visual e performance de produto.\nDemonstração prática de baby hair destacando brilho e fixação ultra forte com D-Pantenol.\nDireção de arte, avatar e ajuste fino de pronúncia assistidos por IA.",
+      "subline": "Gel Cera Ultra Forte",
+      "scenes": [],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        }
+      ]
+    },
+    {
+      "id": "work-1798501879302",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC (Cópia) (Cópia)",
+      "sub": "Animações, vinhetas e comunicação interna",
+      "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
+      "mainPoster": "",
+      "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\nProjeto acadêmico (PBL: Planejamento Da Comunicação Publicitária)",
+      "subline": "Redoxon - Tripla Ação",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "ATUAÇÃO",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ]
+    },
+    {
+      "id": "work-1798501882655",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC (Cópia) (Cópia) (Cópia)",
+      "sub": "Animações, vinhetas e comunicação interna",
+      "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
+      "mainPoster": "",
+      "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\nProjeto acadêmico (PBL: Planejamento Da Comunicação Publicitária)",
+      "subline": "Redoxon - Tripla Ação",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "ATUAÇÃO",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ]
+    },
+    {
+      "id": "work-cc-1",
+      "type": "contentCreator",
+      "num": "09",
+      "title": "CRIAÇÃO DE CONTEÚDO",
+      "sub": "Conteúdo vertical para redes sociais",
+      "activitiesTitle": "ATUAÇÃO",
+      "activities": [
+        {
+          "label": "Planejamento de pautas e calendário editorial",
+          "enabled": false
+        },
+        {
+          "label": "Roteiros curtos e objetivos para vídeos 9:16",
+          "enabled": true
+        },
+        {
+          "label": "Gravação, edição e adaptação por canal",
+          "enabled": false
+        },
+        {
+          "label": "Acompanhamento de alcance e engajamento",
+          "enabled": true
+        },
+        {
+          "label": "Copywriting e legendas estratégicas",
+          "enabled": false
+        },
+        {
+          "label": "Produção de conteúdo com IA generativa",
+          "enabled": true
+        },
+        {
+          "label": "Gestão de comunidade e relacionamento",
+          "enabled": false
+        }
+      ],
+      "reels": [
+        {
+          "title": "3 dicas de\nCRM prático",
+          "mediaUrl": "",
+          "poster": ""
+        },
+        {
+          "title": "IA na rotina\nde Marketing",
+          "mediaUrl": "",
+          "poster": ""
+        },
+        {
+          "title": "Painel ATS\n24/7 no ar",
+          "mediaUrl": "",
+          "poster": ""
+        }
+      ],
+      "socials": [
+        {
+          "id": "linkedin",
+          "name": "LinkedIn",
+          "enabled": true,
+          "url": "https://www.linkedin.com"
+        },
+        {
+          "id": "instagram",
+          "name": "Instagram",
+          "enabled": true,
+          "url": "https://www.instagram.com"
+        },
+        {
+          "id": "tiktok",
+          "name": "TikTok",
+          "enabled": true,
+          "url": "https://www.tiktok.com"
+        },
+        {
+          "id": "youtube",
+          "name": "YouTube",
+          "enabled": true,
+          "url": "https://www.youtube.com"
+        },
+        {
+          "id": "facebook",
+          "name": "Facebook",
+          "enabled": true,
+          "url": ""
+        },
+        {
+          "id": "pinterest",
+          "name": "Pinterest",
+          "enabled": false,
+          "url": ""
+        },
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "enabled": false,
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "work-ci-1",
+      "type": "campaignIdea",
+      "num": "10",
+      "title": "IDEIA DE CAMPANHA",
+      "sub": "Conceito estratégico de comunicação digital",
+      "conceptLabel": "CONCEITO",
+      "headline": "Menos ruído na jornada.\nMais valor em cada contato.",
+      "description": "Proposta omnichannel integrando conteúdo educativo, segmentação inteligente em CRM e peças de alta legibilidade para fortalecer o relacionamento com o público.",
+      "audienceLabel": "PÚBLICO-ALVO",
+      "audience": "Equipes comerciais, marketing e clientes digitais",
+      "phones": [
+        {
+          "theme": "dark",
+          "title": "Foco no que\nrealmente gera\nresultado",
+          "mediaUrl": "",
+          "poster": ""
+        },
+        {
+          "theme": "light",
+          "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
+          "mediaUrl": "",
+          "poster": ""
+        }
+      ],
+      "thumbs": [
+        {
+          "mediaUrl": "",
+          "caption": ""
+        },
+        {
+          "mediaUrl": "",
+          "caption": ""
+        },
+        {
+          "mediaUrl": "",
+          "caption": ""
+        },
+        {
+          "mediaUrl": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "work-ve-1",
+      "type": "videoEditing",
+      "num": "07",
+      "title": "EDIÇÃO DE VÍDEO",
+      "sub": "Produção audiovisual e vinhetas 16:9",
+      "mainMediaUrl": "./assets/4007-pbl---laborat-rio-de-edi--o-audiovisual-uninter.mp4",
+      "mainPoster": "",
+      "mainTitle": "Maggi – Meu Segredo",
+      "demoEnabled": false,
+      "demoLabel": "Ver Demonstração do Produto ↗",
+      "demoUrl": "",
+      "activitiesTitle": "ATUAÇÃO",
+      "activities": [
+        "Roteiro de TV",
+        "Cliente: Maggi – Meu Segredo",
+        "Peça: Merchandising / 30”",
+        "Título:  Peça merchandising para Maggi no programa Mais Você"
+      ],
+      "tools": [
+        {
+          "name": "CapCut",
+          "domain": "capcut.com",
+          "customLogo": ""
+        },
+        {
+          "name": "Celular Android",
+          "domain": "",
+          "customLogo": ""
+        }
+      ]
+    },
+    {
+      "id": "work-gd-1",
+      "type": "graphicDesign",
+      "num": "06",
+      "title": "DESIGN GRÁFICO",
+      "sub": "Peças promocionais, folders e editorial",
+      "pieces": [
+        {
+          "mediaUrl": "./assets/4930-1.jpg",
+          "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
+        },
+        {
+          "mediaUrl": "./assets/0030-3.jpg",
+          "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
+        },
+        {
+          "mediaUrl": "./assets/4898-4.jpg",
+          "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
+        },
+        {
+          "mediaUrl": "./assets/0266-6.jpg",
+          "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
+        },
+        {
+          "mediaUrl": "./assets/9684-cena-na-bancada.jpg",
+          "caption": "Projeto acadêmico (PBL Edição de Imagens Raster )"
+        },
+        {
+          "mediaUrl": "./assets/1943-6.jpg",
+          "caption": "Peça Publicitária"
+        },
+        {
+          "mediaUrl": "./assets/5396-8.jpg",
+          "caption": "Peça Publicitária"
+        },
+        {
+          "mediaUrl": "./assets/6903-folder-interno-com-sangria.jpg",
+          "caption": "Folder - Projeto acadêmico (PBL: Revista Fotopublicitária)"
+        },
+        {
+          "mediaUrl": "./assets/3850-folder-interno-com-sangria--1-.jpg",
+          "caption": "Anúncio - Projeto acadêmico (PBL: Revista Fotopublicitária)"
+        },
+        {
+          "mediaUrl": "./assets/9249-projeto-acad-mico--pbl-cria--o-e-edi--o-de-imagens-vetoriais-.jpg",
+          "caption": "Projeto acadêmico (PBL Criação e Edição de Imagens Vetoriais)"
+        }
+      ],
+      "deliverablesTitle": "O QUE FOI ENTREGUE",
+      "deliverables": [
+        "Peças promocionais e anúncios para campanhas digitais",
+        "Layouts estratégicos para redes sociais",
+        "Folders, revistas publicitárias"
+      ]
+    }
+  ]
 }
