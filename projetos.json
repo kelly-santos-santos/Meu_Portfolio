@@ -6,14 +6,14 @@
     "updated_at": "2026-12-28"
   },
   "hero": {
-    "curvedText": "criatividade • design • conteúdo",
+    "curvedText": "CRIATIVIDADE • ESTRATÉGIA • DADOS",
     "title": "PORTFÓLIO",
-    "role": "MARKETING ESTRATÉGICO, CRM & MÍDIA",
-    "name": "Kelly Santos e Santos",
-    "subName": "PUBLICIDADE, CRM & IA GENERATIVA",
-    "quote": "Bom conteúdo\nmuda atitudes.\nGrande conteúdo\ntransforma vidas.",
-    "phone": "(11) 99999-9999",
-    "whatsappUrl": "https://wa.me/5511999999999",
+    "role": "ANALISTA DE MARKETING E CRM | ESTRATÉGIA OMNICHANNEL",
+    "name": "Santos E Santos",
+    "subName": "Kelly Cristina",
+    "quote": "Transformo dados, criatividade e IA em campanhas e jornadas que conectam marcas a pessoas.",
+    "phone": "(11)981833974",
+    "whatsappUrl": "https://wa.me/5511981833974",
     "email": "kellychris@hotmail.com",
     "location": "Osasco, São Paulo (Híbrido)",
     "linkedinUrl": "https://www.linkedin.com",
@@ -23,28 +23,23 @@
     "num": "01",
     "title": "SOBRE MIM",
     "sub": "Perfil e posicionamento",
-    "bio": "Graduada em Comunicação Social, Publicidade e Propaganda (UNINTER), Técnica em Administração (ETEC) e certificada em Design Thinking. Atuo em CRM e Excelência Comercial LatAm no setor farmacêutico, conectando dados, criatividade e IA generativa.",
-    "photo": "./assets/kelly.jpeg",
+    "bio": "Profissional de marketing e CRM, formada em Publicidade e Propaganda, com visão estratégica de negócio construída \nno empreendedorismo e em multinacional. Uso dados para identificar oportunidades, definir prioridades e orientar \ndecisões. Atuo na estratégia omnicanal e na gestão de CRM, conectando marca, cliente e resultado comercial, em \nparceria com liderança, produto, áreas terapêuticas e Compliance. Acompanho o ciclo de amostras grátis e a \ngovernança de amostras no Veeva. Uso IA para ganhar agilidade em análises e conteúdo. Busco atuar em marketing \ne CRM unindo análise de dados, execução e estratégia, em ambientes orientados a dados e inovação.\n\nUno visão analítica, operação de CRM e IA generativa para estruturar campanhas, materiais de treinamento e jornadas orientadas a resultado.",
+    "photo": "./assets/29a08012-e047-41cc-84a5-5f1af3afd914.jpg!",
     "items": [
       {
-        "icon": "calendar",
-        "label": "Formação",
-        "value": "Publicidade e Propaganda (2026)"
+        "icon": "WhatsApp",
+        "label": "(11) 99999-9999",
+        "value": ""
       },
       {
-        "icon": "phone",
-        "label": "Telefone / WhatsApp",
-        "value": "(11) 99999-9999"
+        "icon": "E-mail",
+        "label": "kellychris@hotmail.com",
+        "value": ""
       },
       {
-        "icon": "mail",
-        "label": "E-mail",
-        "value": "kellychris@hotmail.com"
-      },
-      {
-        "icon": "pin",
-        "label": "Localização",
-        "value": "Osasco, São Paulo (SP)"
+        "icon": "Localização",
+        "label": "Osasco, São Paulo (SP)",
+        "value": ""
       }
     ]
   },
@@ -54,33 +49,93 @@
     "sub": "Base acadêmica e atuação profissional",
     "education": [
       {
-        "period": "Conclusão 2026",
-        "title": "Comunicação Social, Publicidade e Propaganda",
-        "org": "UNINTER • Centro Universitário Internacional"
+        "period": "Comunicação Social – Publicidade e Propaganda (Bacharelado)",
+        "title": "UNINTER – 2026."
       },
       {
-        "period": "2018 • 2025",
-        "title": "Técnico em Administração & Design Thinking",
-        "org": "ETEC (Centro Paula Souza) • Cruzeiro do Sul"
+        "period": "Certificação em Dados, pesquisa e tendências: como fazer MKT inteligente",
+        "title": "PUCRS – 2026"
+      },
+      {
+        "period": "Certificação em Métricas e Mensuração de Resultados no Ambiente Digital",
+        "title": "PUCRS – Jan/2027"
+      },
+      {
+        "period": "Certificação em Design Thinking",
+        "title": "Universidade Cruzeiro do Sul – 2025"
+      },
+      {
+        "period": "Administração (Técnico)",
+        "title": "Centro Paula Souza (ETEC) – 2018"
+      },
+      {
+        "period": "Atividades extracurriculares: participação em Empresa Júnior."
       }
     ],
     "experience": [
       {
-        "period": "2024 - Atual",
-        "role": "Assistente Administrativo Júnior (CRM LatAm)",
-        "org": "Bayer S.A. • Excelência Comercial Pharma",
-        "bullets": [
-          "Gestão de amostras grátis e inventários no Veeva Vault CRM",
-          "Atualização de dashboards e criação de treinamentos com Synthesia"
-        ]
+        "period": "Bayer S.A. – Divisão Farmacêutica",
+        "bullets": []
       },
       {
-        "period": "2021 - 2024",
-        "role": "Empreendedora (Varejo e E-commerce)",
-        "org": "Mania de Criar Personalizados",
-        "bullets": [
-          "Operação de CRM, experiência do cliente, social media e vendas online"
-        ]
+        "period": "Analista Jr – CRM e Excelência Comercial LatAm",
+        "role": "07/2026 – atual",
+        "bullets": []
+      },
+      {
+        "period": "Estagiária – CRM e Excelência Comercial LatAm",
+        "role": "08/2024 – 07/2026",
+        "bullets": []
+      },
+      {
+        "period": "Operação de CRM para a América Latina, com foco em dados, melhoria contínua e estratégia omnicanal",
+        "bullets": []
+      },
+      {
+        "period": "• Dados e relatórios: acompanho a performance comercial por meio de painéis de acompanhamento e relatórios,",
+        "bullets": []
+      },
+      {
+        "period": "traduzindo dados da Força de Vendas em planos de ação.",
+        "bullets": []
+      },
+      {
+        "period": "• Comunicação e capacitação: criei uma intranet com acesso direto aos resultados do time de CRM, newsletter,",
+        "bullets": []
+      },
+      {
+        "period": "vídeos de jornada e treinamentos do Veeva Vault CRM para a Força de Vendas e os times de produto.",
+        "bullets": []
+      },
+      {
+        "period": "• Alinhamento entre áreas: atuo com a Força de Vendas, times de produto, liderança e Compliance.",
+        "bullets": []
+      },
+      {
+        "period": "• Cultura: aliada no grupo de afinidade Bayafro, com foco em diversidade, equidade e inclusão;",
+        "bullets": []
+      },
+      {
+        "period": "Analista de Suporte",
+        "role": "Viasat",
+        "org": "02/2024 a 08/2024",
+        "bullets": []
+      },
+      {
+        "period": "• Experiência do cliente e dados: atendimento consultivo e resolução de problemas complexos, com registro e",
+        "bullets": []
+      },
+      {
+        "period": "triagem de interações no Salesforce, mantendo a base enriquecida e o histórico unificado do cliente.",
+        "bullets": []
+      },
+      {
+        "period": "• Gestão de incidentes e logística: ciclo completo de chamados até o escalonamento e planejamento de ordens",
+        "bullets": []
+      },
+      {
+        "period": "de serviço e visitas técnicas;",
+        "bullets": []
       }
     ]
   },
