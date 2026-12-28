@@ -339,15 +339,16 @@
     "sub": "Produção audiovisual e vinhetas 16:9",
     "mainMediaUrl": "./assets/4007-pbl---laborat-rio-de-edi--o-audiovisual-uninter.mp4",
     "mainPoster": "",
-    "mainTitle": "PAINEL ESTRATÉGICO",
-    "demoEnabled": true,
+    "mainTitle": "Peça merchandising para Maggi no programa Mais Você",
+    "demoEnabled": false,
     "demoLabel": "Ver Demonstração do Produto ↗",
-    "demoUrl": "https://sites.google.com/view/painel-de-candidaturas-modelo-/full-page-embed",
+    "demoUrl": "",
     "activitiesTitle": "ATUAÇÃO",
     "activities": [
-      "Edição de vídeos para LinkedIn, YouTube, Instagram e apresentações",
-      "Roteiro objetivo, cortes dinâmicos e ritmo envolvente",
-      "Inserção de motion, legendas e avatares com IA (Synthesia)"
+      "Roteiro de TV",
+      "Cliente: Maggi – Meu Segredo",
+      "Peça: Merchandising / 30”",
+      "Título:  Peça merchandising para Maggi no programa Mais Você"
     ],
     "tools": [
       {
