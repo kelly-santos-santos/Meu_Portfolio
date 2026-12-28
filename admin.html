@@ -3,182 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Privado | Kelly Santos e Santos</title>
+  <title>Admin Privado | Portfólio Editorial</title>
   <style>
     :root {
       --bg: #f6f3ec;
       --surface: #ffffff;
-      --ink: #1b1b18;
-      --muted: #5c5a52;
-      --line: #e4dfd3;
-      --pill: #efece4;
-      --accent: #2c2a26;
-      --ok: #166534;
-      --ok-bg: #dcfce7;
+      --ink: #2c2a24;
+      --muted: #5f5a4f;
+      --line: #e4ddd0;
+      --pill: #ede7da;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
     }
-    .serif { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.02em; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-    header.topbar {
+    header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(246, 243, 236, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(246, 243, 236, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      min-height: 68px; flex-wrap: wrap; padding: 8px 0;
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--ink); }
-
     .btn {
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
       padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn:hover { border-color: #b7afa0; }
     .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
     .btn.sm { padding: 6px 11px; font-size: 11px; }
 
-    section { padding: 60px 0; border-bottom: 1px solid var(--line); }
-    .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-    .sec-num { font-family: Georgia, serif; font-size: 28px; color: #8c8575; margin-bottom: 4px; }
-    h1.hero-title { font-family: Georgia, serif; font-size: clamp(42px, 6vw, 68px); font-weight: 400; line-height: 1.02; margin: 10px 0 12px; }
-    h2.sec-title { font-family: Georgia, serif; font-size: clamp(26px, 3.4vw, 38px); font-weight: 400; text-transform: uppercase; margin-bottom: 6px; }
-    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
-
-    .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: start; }
-    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
-
-    .tagline { font-family: Georgia, serif; font-style: italic; font-size: 22px; color: #2f2d28; margin: 14px 0 18px; }
-    .meta-list { list-style: none; font-size: 13px; color: var(--muted); display: grid; gap: 8px; margin-bottom: 18px; }
-    .meta-item { display: flex; align-items: center; gap: 8px; }
-    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .photo-frame {
-      width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
-      background: var(--pill); border: 1px solid var(--line); position: relative;
+    .layout {
+      max-width: 1280px; margin: 0 auto; padding: 24px;
+      display: grid; grid-template-columns: 330px 1fr; gap: 22px; align-items: start;
     }
-    .photo-frame.frame-4-3 { aspect-ratio: 4 / 3; }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
 
-    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    @media (max-width: 760px) { .exp-grid { grid-template-columns: 1fr; } }
-    .exp-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
-    .exp-item strong { display: block; font-size: 14px; }
-    .exp-item span { font-size: 12px; color: var(--muted); }
-
-    .ring-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .ring-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 14px; text-align: center; }
-    .ring {
-      width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 12px;
-      display: grid; place-items: center; font-weight: 700; font-size: 14px;
-      background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
-      position: relative;
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 18px;
     }
-    .ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface); }
-    .ring span { position: relative; z-index: 1; }
-    .ring-title { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
-
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      background: var(--pill); border: 1px solid var(--line); padding: 6px 12px;
-      border-radius: 999px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;
+    .gh-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d;
+      border-radius: 12px; padding: 11px; font-size: 12px; margin-bottom: 14px;
     }
-
-    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .pillar-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-    .pillar-card strong { display: block; font-family: Georgia, serif; font-size: 17px; margin-bottom: 6px; }
-    .pillar-card p { font-size: 13px; color: var(--muted); }
-
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-    .filter-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; cursor: pointer; }
-    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .case-card {
-      display: grid; grid-template-columns: minmax(290px, 0.98fr) 1.22fr;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
-      overflow: hidden; margin-bottom: 24px;
+    .tip {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+      border-radius: 10px; padding: 9px 11px; font-size: 12px; margin-bottom: 14px;
     }
-    @media (max-width: 880px) { .case-card { grid-template-columns: 1fr; } }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .case-media {
-      background: linear-gradient(180deg, #efece4 0%, #e4dfd3 100%);
-      padding: 16px; display: flex; flex-direction: column; gap: 12px; justify-content: space-between;
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .section-h {
+      font-family: Georgia, serif; font-size: 18px; font-weight: 500;
+      margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
     }
-    .case-stage {
-      width: 100%; border-radius: 14px; overflow: hidden;
-      background: #ece7dc; border: 1px solid var(--line);
-      aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
-    }
-    .case-stage img { width: 100%; height: 100%; display: block; }
-    .case-stage img.fit-contain { object-fit: contain; background: #f6f3ec; }
-    .case-stage img.fit-cover { object-fit: cover; object-position: center top; }
-    .thumbs-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .thumb-btn {
-      width: 48px; height: 34px; border-radius: 7px; overflow: hidden;
-      border: 2px solid transparent; cursor: pointer; background: #fff; padding: 0;
-    }
-    .thumb-btn.active { border-color: var(--ink); }
-    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .section-h:first-child { margin-top: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
-    .frame-videomaker {
-      background: #f2efe8; border: 1px solid #d5cfc1; border-radius: 16px; overflow: hidden;
-      box-shadow: 0 6px 20px rgba(27,27,24,0.06);
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block; font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin-bottom: 4px;
     }
-    .vm-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 12px; background: #e6e0d3; border-bottom: 1px solid #d5cfc1; font-size: 11px; font-weight: 700;
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--line); font-family: inherit; font-size: 12.5px; background: #fff;
     }
-    .vm-dots { display: flex; gap: 5px; }
-    .vm-dots i { width: 8px; height: 8px; border-radius: 50%; background: #9c9484; display: block; }
-    .vm-viewport { width: 100%; aspect-ratio: 16 / 9; background: #eae5da; position: relative; }
-    .vm-viewport video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .vm-timeline {
-      display: flex; gap: 4px; padding: 8px 12px; background: #ebe6db; border-top: 1px solid #d5cfc1;
+    .field textarea { min-height: 74px; resize: vertical; }
+    .upload-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
     }
-    .vm-timeline span { flex: 1; height: 6px; border-radius: 999px; background: #c5beae; }
-    .vm-timeline span:first-child { background: #2c2a26; }
-
-    .frame-celular-wrap { display: flex; justify-content: center; align-items: flex-start; padding: 6px 0; }
-    .frame-celular {
-      width: 100%; max-width: 260px; background: #faf8f4;
-      border: 6px solid #2c2a26; border-radius: 30px; overflow: hidden;
-      box-shadow: 0 10px 26px rgba(27,27,24,0.12);
+    .status-log {
+      margin-top: 10px; padding: 9px; border-radius: 10px; font-size: 11.5px;
+      background: var(--bg); border: 1px solid var(--line); color: var(--muted);
+      word-break: break-word; display: none;
     }
-    .cel-notch { width: 78px; height: 14px; background: #2c2a26; border-radius: 0 0 10px 10px; margin: 0 auto; }
-    .cel-viewport { width: 100%; aspect-ratio: 9 / 16; background: #eae5da; }
-    .cel-viewport video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cel-bar { height: 18px; display: flex; align-items: center; justify-content: center; background: #faf8f4; }
-    .cel-bar i { width: 68px; height: 4px; border-radius: 999px; background: #c5beae; display: block; }
-
-    .case-body { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
-    .case-summary { color: var(--muted); font-size: 14px; }
-    .case-details-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 12.5px;
-    }
-    @media (max-width: 640px) { .case-details-grid { grid-template-columns: 1fr; } }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-
-    .proc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
-    .proc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; text-align: center; }
-    .proc-num { width: 36px; height: 36px; border-radius: 50%; background: var(--pill); display: grid; place-items: center; margin: 0 auto 10px; font-family: Georgia, serif; }
-
-    .svg-ico { width: 15px; height: 15px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+    .status-log.show { display: block; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
@@ -186,140 +98,197 @@
     }
     .toast.show { display: block; }
   </style>
-  <style>
-    .admin-grid { display: grid; grid-template-columns: 320px 1fr; gap: 24px; padding: 28px 0 60px; }
-    @media (max-width: 920px) { .admin-grid { grid-template-columns: 1fr; } }
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-    .field { margin-bottom: 13px; }
-    .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
-    .field input, .field textarea, .field select {
-      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
-      background: #fff; font-family: inherit; font-size: 13px;
-    }
-    .field textarea { min-height: 76px; resize: vertical; }
-    .tip { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; }
-    .gh-box { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; border-radius: 12px; padding: 12px; font-size: 12px; margin-bottom: 14px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12px; cursor: pointer; }
-    .tab-btn.active { background: var(--ink); color: #fff; }
-    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .thumbs img { width: 84px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
-  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">ADMIN PRIVADO • PORTFÓLIO</div>
-      <div class="cta-row">
-        <a class="btn sm" href="./index.html" target="_blank">Ver Site Público ↗</a>
-        <button class="btn sm primary" id="btn-push">☁ Gravar projetos.json no GitHub</button>
-      </div>
+  <header>
+    <div class="brand">ADMIN PRIVADO • PORTFÓLIO 15 PAINÉIS</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn sm" href="./index.html" target="_blank">Ver Site Público ↗</a>
+      <button class="btn sm" id="btn-dl-json">Baixar projetos.json</button>
+      <button class="btn sm primary" id="btn-push">☁ Gravar projetos.json no GitHub</button>
     </div>
   </header>
 
-  <main class="container admin-grid">
-    <aside class="panel">
+  <main class="layout">
+    <!-- BARRA LATERAL: GITHUB + UPLOAD DIRETO + CURRÍCULO -->
+    <aside class="card">
       <div class="gh-box">
-        <strong>Sem gravar na máquina:</strong> seu token é usado apenas na memória desta aba para fazer commit de <code>projetos.json</code> no GitHub.
+        <strong>Tudo salvo no GitHub (sem depender da máquina):</strong><br>
+        Cole seu Token com permissão <em>Contents: Read &amp; Write</em>. Ao enviar uma imagem ou vídeo abaixo, o arquivo sobe direto para <code>assets/</code> no GitHub para não estourar o tamanho do JSON.
       </div>
       <div class="field"><label>Usuário GitHub</label><input id="gh-owner" value="kelly-santos-santos" /></div>
       <div class="field"><label>Repositório</label><input id="gh-repo" value="Meu_Portfolio" /></div>
       <div class="field"><label>Branch</label><input id="gh-branch" value="main" /></div>
-      <div class="field"><label>Token GitHub (Contents R/W)</label><input id="gh-token" type="password" placeholder="github_pat_..." /></div>
+      <div class="field"><label>Token GitHub (Contents R/W)</label><input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" /></div>
+      <div class="status-log" id="gh-status"></div>
 
       <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
-      <div class="field">
-        <label>Auto-preencher por Currículo (.txt, .md, .json ou texto)</label>
-        <input type="file" id="cv-file" accept=".txt,.md,.json" />
-        <textarea id="cv-text" placeholder="Cole aqui seu currículo ou resumo profissional..." style="margin-top:8px;"></textarea>
-        <button class="btn sm primary" id="btn-autofill" style="margin-top:8px;width:100%;justify-content:center;">⚡ Auto-preencher Campos</button>
-      </div>
 
       <div class="field">
-        <label>Assistente de Texto (IA)</label>
-        <select id="ai-mode">
-          <option value="tagline">Sugerir Tagline (CRM + IA)</option>
-          <option value="summary">Melhorar Resumo do Case</option>
-          <option value="impact">Fortalecer Impacto / Resultado</option>
-        </select>
-        <button class="btn sm" id="btn-ai-suggest" style="margin-top:6px;width:100%;justify-content:center;">✨ Gerar Sugestão</button>
-        <textarea id="ai-output" placeholder="Sugestão gerada aparecerá aqui..." style="margin-top:6px;"></textarea>
+        <label>Subir Imagem / Vídeo direto para assets/ no GitHub</label>
+        <input type="file" id="asset-file" accept="image/*,video/mp4" />
+        <button class="btn sm primary" id="btn-upload-asset" style="margin-top:8px;width:100%;justify-content:center;">⬆ Enviar arquivo para assets/</button>
+        <input id="asset-last-path" readonly placeholder="Caminho gerado aparecerá aqui (ex: ./assets/foto.jpg)" style="margin-top:8px;background:#f8f5ef;" />
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
+
+      <div class="field">
+        <label>Auto-preencher por Currículo (somente texto ou .txt/.md)</label>
+        <input type="file" id="cv-file" accept=".txt,.md,.json" />
+        <textarea id="cv-text" placeholder="Cole o texto do seu currículo aqui (não suba PDF bruto)..." style="margin-top:6px;"></textarea>
+        <button class="btn sm" id="btn-autofill" style="margin-top:6px;width:100%;justify-content:center;">⚡ Auto-preencher Sobre e Contato</button>
       </div>
     </aside>
 
-    <section class="panel" style="border:1px solid var(--line);padding:22px;">
+    <!-- ABAS DOS 15 PAINÉIS -->
+    <section class="card">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="t-perfil">1. Perfil &amp; Fotos</button>
-        <button class="tab-btn" data-tab="t-traj">2. Trajetória &amp; Skills</button>
-        <button class="tab-btn" data-tab="t-proj">3. Projetos &amp; Vídeos</button>
-        <button class="tab-btn" data-tab="t-json">4. JSON</button>
+        <button class="tab-btn active" data-pane="p-capa">Capa, 01 e 02</button>
+        <button class="tab-btn" data-pane="p-skills">03, 04 e 05</button>
+        <button class="tab-btn" data-pane="p-midia">06, 07 e 08</button>
+        <button class="tab-btn" data-pane="p-social">09, 10 e 11</button>
+        <button class="tab-btn" data-pane="p-final">12, 13 e Obrigada</button>
+        <button class="tab-btn" data-pane="p-json">JSON Completo</button>
       </div>
 
-      <div id="t-perfil">
-        <div class="tip">Medidas sugeridas: Hero &amp; Sobre <strong>1200×1500 px</strong> (4:5) • Encerramento <strong>1200×900 px</strong> (4:3).</div>
-        <div class="field"><label>Nome</label><input id="p-name" /></div>
-        <div class="field"><label>Eyebrow Topo</label><input id="p-eyebrow-top" /></div>
-        <div class="field"><label>Subtítulo</label><input id="p-eyebrow-sub" /></div>
-        <div class="field"><label>Tagline</label><input id="p-tagline" /></div>
-        <div class="field"><label>E-mail</label><input id="p-email" /></div>
-        <div class="field"><label>Localização</label><input id="p-location" /></div>
-        <div class="field"><label>Foco</label><input id="p-foco" /></div>
-        <div class="field"><label>LinkedIn</label><input id="p-linkedin" /></div>
-        <div class="field"><label>WhatsApp</label><input id="p-whatsapp" /></div>
-        <div class="field"><label>Sobre Parágrafo 1</label><textarea id="p-p1"></textarea></div>
-        <div class="field"><label>Sobre Parágrafo 2</label><textarea id="p-p2"></textarea></div>
-        <div class="field"><label>Mensagem Encerramento</label><textarea id="p-contato"></textarea></div>
-        <div class="field"><label>Foto Hero (1200×1500 px)</label><input type="file" accept="image/*" id="f-hero" /><input id="u-hero" /></div>
-        <div class="field"><label>Foto Sobre (1200×1500 px)</label><input type="file" accept="image/*" id="f-sobre" /><input id="u-sobre" /></div>
-        <div class="field"><label>Foto Encerramento (1200×900 px)</label><input type="file" accept="image/*" id="f-contato" /><input id="u-contato" /></div>
-        <button class="btn primary" id="apply-perfil">Aplicar Perfil</button>
-      </div>
-
-      <div id="t-traj" style="display:none;">
-        <div class="field"><label>Formação (1 por linha: Curso | Instituição | Ano)</label><textarea id="t-formacao"></textarea></div>
-        <div class="field"><label>Experiência (1 por linha: Cargo | Empresa | Período)</label><textarea id="t-exp"></textarea></div>
-        <div class="field"><label>Skills em Anel (1 por linha: 85 | Nome)</label><textarea id="t-skills"></textarea></div>
-        <div class="field"><label>Ferramentas (vírgula)</label><input id="t-ia" /></div>
-        <div class="field"><label>Soft Skills (vírgula)</label><input id="t-soft" /></div>
-        <div class="field"><label>O que eu faço (1 por linha: Título | Descrição)</label><textarea id="t-pillars"></textarea></div>
-        <div class="field"><label>Extras (11)</label><textarea id="t-extras"></textarea></div>
-        <div class="field"><label>Por que eu? (12)</label><textarea id="t-whyme"></textarea></div>
-        <button class="btn primary" id="apply-traj">Aplicar Trajetória</button>
-      </div>
-
-      <div id="t-proj" style="display:none;">
-        <div class="tip">Vídeos horizontais: <strong>1920×1080 / 1280×720 px</strong> (moldura videomaker). Verticais: <strong>1080×1920 px</strong> (moldura celular). Capas: <strong>1600×900 px</strong>.</div>
-        <div class="field"><label>Projeto</label><select id="pr-select"></select></div>
-        <div class="field"><label>Código</label><input id="pr-code" /></div>
-        <div class="field"><label>Título</label><input id="pr-title" /></div>
-        <div class="field"><label>Categoria</label><input id="pr-cat" /></div>
-        <div class="field"><label>Ano</label><input id="pr-year" /></div>
-        <div class="field"><label>Resumo</label><textarea id="pr-summary"></textarea></div>
-        <div class="field"><label>01. Cenário</label><textarea id="pr-cenario"></textarea></div>
-        <div class="field"><label>02. Papel</label><textarea id="pr-papel"></textarea></div>
-        <div class="field"><label>03. Processo</label><textarea id="pr-processo"></textarea></div>
-        <div class="field"><label>04. Entrega</label><textarea id="pr-entrega"></textarea></div>
-        <div class="field"><label>05. Impacto</label><textarea id="pr-impacto"></textarea></div>
-        <div class="field"><label>Tags (vírgula)</label><input id="pr-tags" /></div>
-        <div class="field"><label>Link Demo</label><input id="pr-link" /></div>
-        <div class="field"><label>Encaixe</label><select id="pr-fit"><option value="contain">Encaixar (sem corte)</option><option value="cover">Cobrir</option></select></div>
-        <div class="field"><label>Capa do Projeto (1600×900 px)</label><input type="file" accept="image/*" id="pr-cover-file" /><input id="pr-cover-url" /></div>
-        <div class="field"><label>Galeria Extra</label><input type="file" accept="image/*" multiple id="pr-gallery-file" /><div class="thumbs" id="pr-thumbs"></div></div>
-        <div class="field"><label>URL Vídeo Horizontal (16:9)</label><input id="pr-vid-h" placeholder="./assets/vinheta-16x9.mp4" /></div>
-        <div class="field"><label>URL Vídeo Vertical (9:16)</label><input id="pr-vid-v" placeholder="./assets/reels-9x16.mp4" /></div>
-        <div class="cta-row">
-          <button class="btn primary" id="apply-proj">Aplicar Projeto</button>
-          <button class="btn" id="new-proj">+ Novo Projeto</button>
-          <button class="btn danger" id="del-proj">Excluir</button>
+      <!-- ABA 1: CAPA, 01, 02 -->
+      <div class="pane active" id="p-capa">
+        <div class="tip">Medidas recomendadas: Foto Capa e Foto Sobre <strong>900×1200 px (3:4)</strong>. Use caminhos <code>./assets/arquivo.jpg</code>.</div>
+        <h3 class="section-h">Capa (Hero)</h3>
+        <div class="grid-2">
+          <div class="field"><label>Texto Curvo</label><input id="h-curved" /></div>
+          <div class="field"><label>Título Principal</label><input id="h-title" /></div>
+          <div class="field"><label>Cargo / Especialidade</label><input id="h-role" /></div>
+          <div class="field"><label>Nome</label><input id="h-name" /></div>
+          <div class="field"><label>Subtítulo abaixo do nome</label><input id="h-subname" /></div>
+          <div class="field"><label>Foto da Capa (caminho ou URL)</label><input id="h-photo" /></div>
+          <div class="field"><label>Telefone</label><input id="h-phone" /></div>
+          <div class="field"><label>Link WhatsApp</label><input id="h-wa" /></div>
+          <div class="field"><label>E-mail</label><input id="h-email" /></div>
+          <div class="field"><label>Localização</label><input id="h-loc" /></div>
         </div>
+        <div class="field"><label>Frase Cursiva (4 linhas)</label><textarea id="h-quote"></textarea></div>
+
+        <h3 class="section-h">01. Sobre Mim</h3>
+        <div class="grid-2">
+          <div class="field"><label>Título 01</label><input id="ab-title" /></div>
+          <div class="field"><label>Subtítulo 01</label><input id="ab-sub" /></div>
+        </div>
+        <div class="field"><label>Biografia</label><textarea id="ab-bio"></textarea></div>
+        <div class="field"><label>Foto Sobre Mim (caminho ou URL)</label><input id="ab-photo" /></div>
+        <div class="field"><label>Itens de Contato (1 por linha: icone | Rótulo | Valor) — icones: calendar, phone, mail, pin</label><textarea id="ab-items"></textarea></div>
+
+        <h3 class="section-h">02. Formação &amp; Experiência</h3>
+        <div class="field"><label>Formação (1 por linha: Período | Curso | Instituição)</label><textarea id="ee-edu"></textarea></div>
+        <div class="field"><label>Experiência (1 por linha: Período | Cargo | Empresa | Atividade 1 ; Atividade 2)</label><textarea id="ee-exp"></textarea></div>
+        <button class="btn primary" id="apply-1">Aplicar Capa, 01 e 02</button>
       </div>
 
-      <div id="t-json" style="display:none;">
-        <div class="cta-row" style="margin-bottom:10px;">
-          <button class="btn" id="dl-json">Baixar projetos.json</button>
-          <button class="btn" id="load-json">Aplicar JSON</button>
+      <!-- ABA 2: 03, 04, 05 -->
+      <div class="pane" id="p-skills">
+        <h3 class="section-h">03. Skills &amp; Ferramentas</h3>
+        <div class="field"><label>5 Programas (1 por linha: Sigla | Cor[pr,ai,ps,canva,cap,ae] | Nome | %)</label><textarea id="sk-progs"></textarea></div>
+        <div class="field"><label>2 Ferramentas de IA (1 por linha: Sigla | Cor[oa,gem] | Nome | %)</label><textarea id="sk-ai"></textarea></div>
+        <div class="field"><label>Soft Skills (1 por linha)</label><textarea id="sk-soft"></textarea></div>
+
+        <h3 class="section-h">04. O Que Eu Faço</h3>
+        <div class="field"><label>5 Blocos (1 por linha: icone[design,video,motion,mic,social] | Título | Subtítulo)</label><textarea id="wd-items"></textarea></div>
+        <div class="field"><label>Foto Horizontal Inferior (1200×450 px)</label><input id="wd-photo" /></div>
+
+        <h3 class="section-h">05. Visão Geral</h3>
+        <div class="field"><label>4 Blocos (1 por linha: icone[design,video,motion,creator] | Título)</label><textarea id="wo-items"></textarea></div>
+        <div class="field"><label>Texto de Visão Geral</label><textarea id="wo-desc"></textarea></div>
+        <button class="btn primary" id="apply-2">Aplicar 03, 04 e 05</button>
+      </div>
+
+      <!-- ABA 3: 06, 07, 08 -->
+      <div class="pane" id="p-midia">
+        <div class="tip">Medidas recomendadas: Posters (06): <strong>600×820 px (3:4)</strong> • Vídeos horizontais (07 e 08): <strong>1920×1080 ou 1280×720 px (16:9)</strong>.</div>
+        <h3 class="section-h">06. Design Gráfico</h3>
+        <div class="field"><label>4 Posters (1 por linha: Caminho da imagem | Legenda)</label><textarea id="gd-posters"></textarea></div>
+        <div class="field"><label>Entregas (1 por linha)</label><textarea id="gd-deliv"></textarea></div>
+
+        <h3 class="section-h">07. Edição de Vídeo (Moldura 16:9)</h3>
+        <div class="grid-2">
+          <div class="field"><label>URL Vídeo Principal (.mp4 opcional)</label><input id="ve-url" /></div>
+          <div class="field"><label>Capa / Poster Principal (16:9)</label><input id="ve-poster" /></div>
+          <div class="field"><label>Título sobre o player</label><input id="ve-title" /></div>
+          <div class="field"><label>Duração exibida</label><input id="ve-dur" /></div>
         </div>
-        <textarea id="json-raw" style="width:100%;min-height:380px;font-family:monospace;font-size:11px;"></textarea>
+        <div class="field"><label>4 Clipes Miniatura (1 por linha: Caminho thumb | Tempo | URL mp4 opcional)</label><textarea id="ve-clips"></textarea></div>
+        <div class="field"><label>Atividades (1 por linha)</label><textarea id="ve-act"></textarea></div>
+
+        <h3 class="section-h">08. Motion Graphic</h3>
+        <div class="grid-2">
+          <div class="field"><label>URL Vídeo Motion (.mp4 opcional)</label><input id="mg-url" /></div>
+          <div class="field"><label>Imagem / Poster (deixe vazio para usar card tipográfico)</label><input id="mg-poster" /></div>
+          <div class="field"><label>Título do Card Tipográfico</label><input id="mg-head" /></div>
+          <div class="field"><label>Subtítulo do Card</label><input id="mg-sub" /></div>
+        </div>
+        <div class="field"><label>4 Miniaturas de Cenas (1 por linha: Caminho imagem | Rótulo)</label><textarea id="mg-scenes"></textarea></div>
+        <div class="field"><label>Atividades (1 por linha)</label><textarea id="mg-act"></textarea></div>
+        <button class="btn primary" id="apply-3">Aplicar 06, 07 e 08</button>
+      </div>
+
+      <!-- ABA 4: 09, 10, 11 -->
+      <div class="pane" id="p-social">
+        <div class="tip">Medidas recomendadas: Vídeos e capas verticais nos celulares (09 e 10): <strong>1080×1920 px (9:16)</strong>.</div>
+        <h3 class="section-h">09. Criação de Conteúdo (3 Celulares)</h3>
+        <div class="field"><label>Atividades (1 por linha)</label><textarea id="cc-act"></textarea></div>
+        <div class="field"><label>3 Reels (1 por linha: Texto curto | Caminho poster | URL mp4 opcional)</label><textarea id="cc-reels"></textarea></div>
+        <div class="grid-2">
+          <div class="field"><label>LinkedIn / Facebook</label><input id="cc-fb" /></div>
+          <div class="field"><label>Instagram</label><input id="cc-ig" /></div>
+          <div class="field"><label>TikTok</label><input id="cc-tt" /></div>
+          <div class="field"><label>YouTube</label><input id="cc-yt" /></div>
+        </div>
+
+        <h3 class="section-h">10. Ideia de Campanha (2 Celulares)</h3>
+        <div class="field"><label>Headline da Campanha</label><textarea id="ci-head"></textarea></div>
+        <div class="field"><label>Descrição</label><textarea id="ci-desc"></textarea></div>
+        <div class="field"><label>Público-alvo</label><input id="ci-aud" /></div>
+        <div class="field"><label>2 Celulares (1 por linha: dark ou light | Texto | Poster | URL mp4 opcional)</label><textarea id="ci-phones"></textarea></div>
+        <div class="field"><label>4 Miniaturas Inferiores (1 caminho por linha)</label><textarea id="ci-thumbs"></textarea></div>
+
+        <h3 class="section-h">11. Processo de Trabalho</h3>
+        <div class="field"><label>6 Etapas (1 por linha: icone[search,plan,bulb,design,prod,check] | Título | Subtítulo)</label><textarea id="wp-steps"></textarea></div>
+        <div class="field"><label>Texto sobre seu método</label><textarea id="wp-text"></textarea></div>
+        <div class="field"><label>Foto do Processo (caminho ou URL)</label><input id="wp-photo" /></div>
+        <button class="btn primary" id="apply-4">Aplicar 09, 10 e 11</button>
+      </div>
+
+      <!-- ABA 5: 12, 13, OBRIGADA -->
+      <div class="pane" id="p-final">
+        <h3 class="section-h">12. Informações Extras</h3>
+        <div class="field"><label>Idiomas (1 por linha: Idioma | Nível de 1 a 5)</label><textarea id="ai-langs"></textarea></div>
+        <div class="field"><label>Interesses (1 por linha: icone[book,tv,plane,spark] | Nome)</label><textarea id="ai-int"></textarea></div>
+        <div class="field"><label>Personalidade (1 por linha)</label><textarea id="ai-pers"></textarea></div>
+        <div class="field"><label>Frase / Citação</label><input id="ai-quote" /></div>
+
+        <h3 class="section-h">13. Por Que Eu?</h3>
+        <div class="field"><label>6 Cards (1 por linha: icone[design,chat,users,clock,spark,heart] | Texto)</label><textarea id="wm-cards"></textarea></div>
+        <div class="field"><label>Frase de fechamento</label><input id="wm-foot" /></div>
+
+        <h3 class="section-h">Obrigada (Painel Final)</h3>
+        <div class="grid-2">
+          <div class="field"><label>Título</label><input id="ty-title" /></div>
+          <div class="field"><label>Foto Final (900×1200 px)</label><input id="ty-photo" /></div>
+          <div class="field"><label>Telefone</label><input id="ty-phone" /></div>
+          <div class="field"><label>WhatsApp URL</label><input id="ty-wa" /></div>
+          <div class="field"><label>E-mail</label><input id="ty-email" /></div>
+          <div class="field"><label>Localização</label><input id="ty-loc" /></div>
+        </div>
+        <div class="field"><label>Mensagem Parágrafo 1</label><textarea id="ty-m1"></textarea></div>
+        <div class="field"><label>Mensagem Parágrafo 2</label><textarea id="ty-m2"></textarea></div>
+        <button class="btn primary" id="apply-5">Aplicar 12, 13 e Obrigada</button>
+      </div>
+
+      <!-- ABA 6: JSON -->
+      <div class="pane" id="p-json">
+        <div class="tip">Você pode revisar ou colar um JSON inteiro aqui antes de gravar no GitHub.</div>
+        <button class="btn sm" id="btn-apply-raw" style="margin-bottom:10px;">Aplicar JSON editado abaixo</button>
+        <textarea id="json-raw" style="min-height:460px;font-family:monospace;font-size:11.5px;"></textarea>
       </div>
     </section>
   </main>
@@ -327,263 +296,396 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const ICONS = {
-      linkedin: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.67H6.12V17.34H8.34M7.23 9.76A1.29 1.29 0 1 0 7.24 7.18A1.29 1.29 0 0 0 7.23 9.76M18 17.34V13.68C18 11.72 16.95 10.52 15.27 10.52A2.14 2.14 0 0 0 13.34 11.58H13.3V10.67H11.17C11.2 11.27 11.17 17.34 11.17 17.34H13.39V13.62C13.39 13.42 13.4 13.22 13.46 13.07A1.53 1.53 0 0 1 14.9 12.04C15.94 12.04 16.36 12.83 16.36 13.99V17.34H18Z"/></svg>`,
-      whatsapp: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.14 6.44 2.14 11.9C2.14 13.65 2.6 15.35 3.47 16.86L2 22L7.27 20.62C8.73 21.42 10.37 21.84 12.04 21.84C17.5 21.84 21.94 17.4 21.94 11.94C21.94 9.29 20.91 6.8 19.04 4.93C17.17 3.06 14.69 2 12.04 2M17.24 15.17C17.01 15.82 15.9 16.41 15.36 16.49C14.88 16.56 14.25 16.59 13.56 16.37C13.15 16.24 12.62 16.07 11.95 15.78C9.15 14.57 7.32 11.77 7.18 11.58C7.04 11.39 6.03 10.05 6.03 8.67C6.03 7.29 6.75 6.61 7.01 6.33C7.27 6.05 7.58 5.98 7.77 5.98C7.96 5.98 8.15 5.98 8.31 5.99C8.48 6 8.71 5.92 8.94 6.47C9.18 7.04 9.74 8.42 9.81 8.56C9.88 8.7 9.93 8.86 9.84 9.05C9.74 9.24 9.7 9.36 9.56 9.52C9.42 9.68 9.26 9.88 9.13 10.01C8.98 10.16 8.83 10.32 9 10.61C9.17 10.9 9.75 11.84 10.61 12.61C11.72 13.6 12.65 13.91 12.94 14.05C13.23 14.19 13.4 14.17 13.57 13.98C13.74 13.79 14.29 13.15 14.48 12.87C14.67 12.59 14.86 12.64 15.12 12.73C15.38 12.83 16.77 13.51 17.05 13.65C17.33 13.79 17.52 13.86 17.59 13.98C17.66 14.1 17.66 14.67 17.24 15.17Z"/></svg>`,
-      mail: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H20A2 2 0 0 1 22 8V16A2 2 0 0 1 20 18H4A2 2 0 0 1 2 16V8A2 2 0 0 1 4 6M20 8L12 13L4 8V16H20V8M12 11L20 8H4L12 11Z"/></svg>`,
-      crm: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3M11 7H13V11H17V13H13V17H11V13H7V11H11V7Z"/></svg>`,
-      ai: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>`,
-      design: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A2.5 2.5 0 0 1 20 5.5C20 6.2 19.7 6.8 19.2 7.3L8.8 17.7L4 19L5.3 14.2L15.7 3.8C16.2 3.3 16.8 3 17.5 3Z"/></svg>`,
-      chart: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19H7V11H5V19M11 19H13V5H11V19M17 19H19V14H17V19Z"/></svg>`,
-      cloud: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 19H18.5A4.5 4.5 0 0 0 19.2 10.1A6 6 0 0 0 7.6 8.3A4 4 0 0 0 6.5 19Z"/></svg>`,
-      spark: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14H11L10 22L20 10H13L13 2Z"/></svg>`
-    };
-    function pickToolIcon(name = "") {
-      const k = name.toLowerCase();
-      if (k.includes("claude") || k.includes("gemini") || k.includes("gpt") || k.includes("copilot") || k.includes("ai") || k.includes("ia")) return ICONS.ai;
-      if (k.includes("canva") || k.includes("figma") || k.includes("design")) return ICONS.design;
-      if (k.includes("veeva") || k.includes("crm")) return ICONS.crm;
-      if (k.includes("salesforce") || k.includes("azure") || k.includes("cloud")) return ICONS.cloud;
-      if (k.includes("excel") || k.includes("dado") || k.includes("bi")) return ICONS.chart;
-      return ICONS.spark;
-    }
     let state = null;
-    let currentId = null;
 
-    function toast(m) {
+    function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = m; el.classList.add("show");
-      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 2600);
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove("show"), 2800);
     }
-    function readFile(file) {
-      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
-    }
-    function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
 
-    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
-      document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x === b));
-      ["t-perfil","t-traj","t-proj","t-json"].forEach(id => document.getElementById(id).style.display = id === b.dataset.tab ? "block" : "none");
+    function setStatus(msg) {
+      const el = document.getElementById("gh-status");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    function b64Utf8(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function fileToBase64Raw(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(",")[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === btn.dataset.pane));
+      };
     });
 
-    function syncAll() {
-      const p = state.profile;
-      document.getElementById("p-name").value = p.name || "";
-      document.getElementById("p-eyebrow-top").value = p.eyebrowTop || "";
-      document.getElementById("p-eyebrow-sub").value = p.eyebrowSub || "";
-      document.getElementById("p-tagline").value = p.tagline || "";
-      document.getElementById("p-email").value = p.email || "";
-      document.getElementById("p-location").value = p.location || "";
-      document.getElementById("p-foco").value = p.foco || "";
-      document.getElementById("p-linkedin").value = p.linkedin || "";
-      document.getElementById("p-whatsapp").value = p.whatsapp || "";
-      document.getElementById("p-p1").value = p.p1 || "";
-      document.getElementById("p-p2").value = p.p2 || "";
-      document.getElementById("p-contato").value = p.contatoMsg || "";
-      document.getElementById("u-hero").value = state.photos.hero || "";
-      document.getElementById("u-sobre").value = state.photos.sobre || "";
-      document.getElementById("u-contato").value = state.photos.contato || "";
+    function fillForms() {
+      const h = state.hero, ab = state.about, ee = state.eduExp, sk = state.skills;
+      const wd = state.whatIDo, wo = state.worksOverview, gd = state.graphicDesign;
+      const ve = state.videoEditing, mg = state.motionGraphic, cc = state.contentCreator;
+      const ci = state.campaignIdea, wp = state.workProcess, ai = state.additionalInfo;
+      const wm = state.whyMe, ty = state.thankYou;
 
-      document.getElementById("t-formacao").value = (p.formacao || []).join("\n");
-      document.getElementById("t-exp").value = (p.experiencia || []).join("\n");
-      document.getElementById("t-skills").value = (p.skills || []).map(s => `${s.pct} | ${s.label}`).join("\n");
-      document.getElementById("t-ia").value = (p.iaTools || []).join(", ");
-      document.getElementById("t-soft").value = (p.softSkills || []).join(", ");
-      document.getElementById("t-pillars").value = (p.pillars || []).join("\n");
-      document.getElementById("t-extras").value = p.extras || "";
-      document.getElementById("t-whyme").value = p.whyme || "";
+      document.getElementById("h-curved").value = h.curvedText || "";
+      document.getElementById("h-title").value = h.title || "";
+      document.getElementById("h-role").value = h.role || "";
+      document.getElementById("h-name").value = h.name || "";
+      document.getElementById("h-subname").value = h.subName || "";
+      document.getElementById("h-photo").value = h.photo || "";
+      document.getElementById("h-phone").value = h.phone || "";
+      document.getElementById("h-wa").value = h.whatsappUrl || "";
+      document.getElementById("h-email").value = h.email || "";
+      document.getElementById("h-loc").value = h.location || "";
+      document.getElementById("h-quote").value = h.quote || "";
 
-      const sel = document.getElementById("pr-select");
-      if (!state.projects.some(x => x.id === currentId)) currentId = state.projects[0]?.id;
-      sel.innerHTML = state.projects.map(pr => `<option value="${pr.id}" ${pr.id===currentId?"selected":""}>${pr.code} - ${pr.title}</option>`).join("");
-      loadProj(currentId);
+      document.getElementById("ab-title").value = ab.title || "";
+      document.getElementById("ab-sub").value = ab.sub || "";
+      document.getElementById("ab-bio").value = ab.bio || "";
+      document.getElementById("ab-photo").value = ab.photo || "";
+      document.getElementById("ab-items").value = (ab.items || []).map(i => `${i.icon} | ${i.label} | ${i.value}`).join("\n");
+
+      document.getElementById("ee-edu").value = (ee.education || []).map(e => `${e.period} | ${e.title} | ${e.org}`).join("\n");
+      document.getElementById("ee-exp").value = (ee.experience || []).map(e => `${e.period} | ${e.role} | ${e.org} | ${(e.bullets || []).join(" ; ")}`).join("\n");
+
+      document.getElementById("sk-progs").value = (sk.programs || []).map(p => `${p.badge} | ${p.color} | ${p.name.replace(/\n/g, " / ")} | ${p.pct}`).join("\n");
+      document.getElementById("sk-ai").value = (sk.aiTools || []).map(p => `${p.badge} | ${p.color} | ${p.name.replace(/\n/g, " / ")} | ${p.pct}`).join("\n");
+      document.getElementById("sk-soft").value = (sk.softSkills || []).join("\n");
+
+      document.getElementById("wd-items").value = (wd.items || []).map(i => `${i.icon} | ${i.title} | ${i.sub}`).join("\n");
+      document.getElementById("wd-photo").value = wd.photo || "";
+
+      document.getElementById("wo-items").value = (wo.items || []).map(i => `${i.icon} | ${i.title}`).join("\n");
+      document.getElementById("wo-desc").value = wo.description || "";
+
+      document.getElementById("gd-posters").value = (gd.posters || []).map(p => `${p.image} | ${p.caption || ""}`).join("\n");
+      document.getElementById("gd-deliv").value = (gd.deliverables || []).join("\n");
+
+      document.getElementById("ve-url").value = ve.mainVideoUrl || "";
+      document.getElementById("ve-poster").value = ve.mainPoster || "";
+      document.getElementById("ve-title").value = ve.mainTitle || "";
+      document.getElementById("ve-dur").value = ve.duration || "";
+      document.getElementById("ve-clips").value = (ve.clips || []).map(c => `${c.thumb} | ${c.time} | ${c.videoUrl || ""}`).join("\n");
+      document.getElementById("ve-act").value = (ve.activities || []).join("\n");
+
+      document.getElementById("mg-url").value = mg.mainVideoUrl || "";
+      document.getElementById("mg-poster").value = mg.mainPoster || "";
+      document.getElementById("mg-head").value = (mg.headline || "").replace(/\n/g, " / ");
+      document.getElementById("mg-sub").value = mg.subline || "";
+      document.getElementById("mg-scenes").value = (mg.scenes || []).map(s => `${s.thumb} | ${s.label || ""}`).join("\n");
+      document.getElementById("mg-act").value = (mg.activities || []).join("\n");
+
+      document.getElementById("cc-act").value = (cc.activities || []).join("\n");
+      document.getElementById("cc-reels").value = (cc.reels || []).map(r => `${(r.title || "").replace(/\n/g, " / ")} | ${r.poster || ""} | ${r.videoUrl || ""}`).join("\n");
+      document.getElementById("cc-fb").value = cc.socials?.facebook || "";
+      document.getElementById("cc-ig").value = cc.socials?.instagram || "";
+      document.getElementById("cc-tt").value = cc.socials?.tiktok || "";
+      document.getElementById("cc-yt").value = cc.socials?.youtube || "";
+
+      document.getElementById("ci-head").value = ci.headline || "";
+      document.getElementById("ci-desc").value = ci.description || "";
+      document.getElementById("ci-aud").value = ci.audience || "";
+      document.getElementById("ci-phones").value = (ci.phones || []).map(p => `${p.theme || "dark"} | ${(p.title || "").replace(/\n/g, " / ")} | ${p.poster || ""} | ${p.videoUrl || ""}`).join("\n");
+      document.getElementById("ci-thumbs").value = (ci.thumbs || []).join("\n");
+
+      document.getElementById("wp-steps").value = (wp.steps || []).map(s => `${s.icon} | ${s.title} | ${s.sub}`).join("\n");
+      document.getElementById("wp-text").value = wp.methodText || "";
+      document.getElementById("wp-photo").value = wp.photo || "";
+
+      document.getElementById("ai-langs").value = (ai.languages || []).map(l => `${l.name} | ${l.level}`).join("\n");
+      document.getElementById("ai-int").value = (ai.interests || []).map(i => `${i.icon} | ${i.label}`).join("\n");
+      document.getElementById("ai-pers").value = (ai.personality || []).join("\n");
+      document.getElementById("ai-quote").value = ai.quote || "";
+
+      document.getElementById("wm-cards").value = (wm.cards || []).map(c => `${c.icon} | ${c.text}`).join("\n");
+      document.getElementById("wm-foot").value = wm.footerText || "";
+
+      document.getElementById("ty-title").value = ty.title || "";
+      document.getElementById("ty-photo").value = ty.photo || "";
+      document.getElementById("ty-phone").value = ty.phone || "";
+      document.getElementById("ty-wa").value = ty.whatsappUrl || "";
+      document.getElementById("ty-email").value = ty.email || "";
+      document.getElementById("ty-loc").value = ty.location || "";
+      document.getElementById("ty-m1").value = ty.message1 || "";
+      document.getElementById("ty-m2").value = ty.message2 || "";
+
       document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     }
 
-    function loadProj(id) {
-      const pr = state.projects.find(x => x.id === id); if (!pr) return;
-      currentId = pr.id;
-      document.getElementById("pr-code").value = pr.code || "";
-      document.getElementById("pr-title").value = pr.title || "";
-      document.getElementById("pr-cat").value = pr.category || "";
-      document.getElementById("pr-year").value = pr.year || "";
-      document.getElementById("pr-summary").value = pr.summary || "";
-      document.getElementById("pr-cenario").value = pr.cenario || "";
-      document.getElementById("pr-papel").value = pr.papel || "";
-      document.getElementById("pr-processo").value = pr.processo || "";
-      document.getElementById("pr-entrega").value = pr.entrega || "";
-      document.getElementById("pr-impacto").value = pr.impacto || "";
-      document.getElementById("pr-tags").value = (pr.tags || []).join(", ");
-      document.getElementById("pr-link").value = pr.link || "";
-      document.getElementById("pr-fit").value = pr.fit || "contain";
-      document.getElementById("pr-cover-url").value = pr.cover || "";
-      const vh = (pr.videos || []).find(v => v.orientation === "horizontal");
-      const vv = (pr.videos || []).find(v => v.orientation === "vertical");
-      document.getElementById("pr-vid-h").value = vh?.url || "";
-      document.getElementById("pr-vid-v").value = vv?.url || "";
-      document.getElementById("pr-thumbs").innerHTML = (pr.gallery || []).map(src => `<img src="${src}" alt="" />`).join("");
-    }
+    const lines = id => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
 
-    document.getElementById("pr-select").onchange = e => loadProj(e.target.value);
-
-    async function bindFile(inputId, cb) {
-      document.getElementById(inputId).onchange = async e => { if (e.target.files?.[0]) { await cb(await readFile(e.target.files[0])); syncAll(); toast("Imagem carregada!"); } };
-    }
-    bindFile("f-hero", u => state.photos.hero = u);
-    bindFile("f-sobre", u => state.photos.sobre = u);
-    bindFile("f-contato", u => state.photos.contato = u);
-    bindFile("pr-cover-file", u => { const pr = state.projects.find(x => x.id === currentId); if (pr) pr.cover = u; });
-    document.getElementById("pr-gallery-file").onchange = async e => {
-      const pr = state.projects.find(x => x.id === currentId);
-      if (!pr || !e.target.files?.length) return;
-      const urls = await Promise.all([...e.target.files].map(readFile));
-      pr.gallery = [...(pr.gallery || []), ...urls];
-      syncAll(); toast("Galeria atualizada!");
-    };
-
-    document.getElementById("apply-perfil").onclick = () => {
-      const p = state.profile;
-      p.name = document.getElementById("p-name").value.trim();
-      p.eyebrowTop = document.getElementById("p-eyebrow-top").value.trim();
-      p.eyebrowSub = document.getElementById("p-eyebrow-sub").value.trim();
-      p.tagline = document.getElementById("p-tagline").value.trim();
-      p.email = document.getElementById("p-email").value.trim();
-      p.location = document.getElementById("p-location").value.trim();
-      p.foco = document.getElementById("p-foco").value.trim();
-      p.linkedin = document.getElementById("p-linkedin").value.trim();
-      p.whatsapp = document.getElementById("p-whatsapp").value.trim();
-      p.p1 = document.getElementById("p-p1").value.trim();
-      p.p2 = document.getElementById("p-p2").value.trim();
-      p.contatoMsg = document.getElementById("p-contato").value.trim();
-      state.photos.hero = document.getElementById("u-hero").value.trim();
-      state.photos.sobre = document.getElementById("u-sobre").value.trim();
-      state.photos.contato = document.getElementById("u-contato").value.trim();
-      syncAll(); toast("Perfil aplicado. Clique em Gravar no GitHub.");
-    };
-
-    document.getElementById("apply-traj").onclick = () => {
-      const p = state.profile;
-      p.formacao = document.getElementById("t-formacao").value.split("\n").map(s => s.trim()).filter(Boolean);
-      p.experiencia = document.getElementById("t-exp").value.split("\n").map(s => s.trim()).filter(Boolean);
-      p.skills = document.getElementById("t-skills").value.split("\n").map(s => s.trim()).filter(Boolean).map(l => {
-        const [pct, label] = l.split("|").map(x => (x || "").trim());
-        return { pct: Math.max(0, Math.min(100, Number(pct) || 0)), label: label || pct };
+    document.getElementById("apply-1").onclick = () => {
+      Object.assign(state.hero, {
+        curvedText: document.getElementById("h-curved").value.trim(),
+        title: document.getElementById("h-title").value.trim(),
+        role: document.getElementById("h-role").value.trim(),
+        name: document.getElementById("h-name").value.trim(),
+        subName: document.getElementById("h-subname").value.trim(),
+        photo: document.getElementById("h-photo").value.trim(),
+        phone: document.getElementById("h-phone").value.trim(),
+        whatsappUrl: document.getElementById("h-wa").value.trim(),
+        email: document.getElementById("h-email").value.trim(),
+        location: document.getElementById("h-loc").value.trim(),
+        quote: document.getElementById("h-quote").value.trim()
       });
-      p.iaTools = document.getElementById("t-ia").value.split(",").map(s => s.trim()).filter(Boolean);
-      p.softSkills = document.getElementById("t-soft").value.split(",").map(s => s.trim()).filter(Boolean);
-      p.pillars = document.getElementById("t-pillars").value.split("\n").map(s => s.trim()).filter(Boolean);
-      p.extras = document.getElementById("t-extras").value.trim();
-      p.whyme = document.getElementById("t-whyme").value.trim();
-      syncAll(); toast("Trajetória aplicada.");
-    };
-
-    document.getElementById("apply-proj").onclick = () => {
-      const pr = state.projects.find(x => x.id === currentId); if (!pr) return;
-      pr.code = document.getElementById("pr-code").value.trim();
-      pr.title = document.getElementById("pr-title").value.trim();
-      pr.category = document.getElementById("pr-cat").value.trim();
-      pr.year = document.getElementById("pr-year").value.trim();
-      pr.summary = document.getElementById("pr-summary").value.trim();
-      pr.cenario = document.getElementById("pr-cenario").value.trim();
-      pr.papel = document.getElementById("pr-papel").value.trim();
-      pr.processo = document.getElementById("pr-processo").value.trim();
-      pr.entrega = document.getElementById("pr-entrega").value.trim();
-      pr.impacto = document.getElementById("pr-impacto").value.trim();
-      pr.tags = document.getElementById("pr-tags").value.split(",").map(s => s.trim()).filter(Boolean);
-      pr.link = document.getElementById("pr-link").value.trim();
-      pr.fit = document.getElementById("pr-fit").value;
-      pr.cover = document.getElementById("pr-cover-url").value.trim() || pr.cover;
-      const vh = document.getElementById("pr-vid-h").value.trim();
-      const vv = document.getElementById("pr-vid-v").value.trim();
-      pr.videos = [
-        ...(vh ? [{ title: "Vinheta Horizontal (16:9)", orientation: "horizontal", url: vh, poster: pr.cover }] : []),
-        ...(vv ? [{ title: "Reels Vertical (9:16)", orientation: "vertical", url: vv, poster: pr.cover }] : [])
-      ];
-      syncAll(); toast("Projeto aplicado.");
-    };
-
-    document.getElementById("new-proj").onclick = () => {
-      const id = "p" + Date.now();
-      state.projects.unshift({
-        id, code: String(state.projects.length + 8).padStart(2,"0"), category: "Estratégia & CRM",
-        year: "2026", title: "Novo Projeto", summary: "", cenario: "", papel: "", processo: "",
-        entrega: "", impacto: "", tags: [], link: "", fit: "contain", cover: "./assets/kelly.jpeg", gallery: [], videos: []
+      state.about.title = document.getElementById("ab-title").value.trim();
+      state.about.sub = document.getElementById("ab-sub").value.trim();
+      state.about.bio = document.getElementById("ab-bio").value.trim();
+      state.about.photo = document.getElementById("ab-photo").value.trim();
+      state.about.items = lines("ab-items").map(l => {
+        const [icon, label, value] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "pin", label: label || "", value: value || "" };
       });
-      currentId = id; syncAll();
+      state.eduExp.education = lines("ee-edu").map(l => {
+        const [period, title, org] = l.split("|").map(x => (x || "").trim());
+        return { period, title, org };
+      });
+      state.eduExp.experience = lines("ee-exp").map(l => {
+        const [period, role, org, bul] = l.split("|").map(x => (x || "").trim());
+        return { period, role, org, bullets: (bul || "").split(";").map(b => b.trim()).filter(Boolean) };
+      });
+      fillForms();
+      toast("Capa, 01 e 02 aplicados! Clique em Gravar no GitHub.");
     };
 
-    document.getElementById("del-proj").onclick = () => {
-      if (state.projects.length <= 1) return toast("Mantenha ao menos 1 projeto.");
-      state.projects = state.projects.filter(x => x.id !== currentId);
-      currentId = state.projects[0]?.id; syncAll();
+    document.getElementById("apply-2").onclick = () => {
+      state.skills.programs = lines("sk-progs").map(l => {
+        const [badge, color, name, pct] = l.split("|").map(x => (x || "").trim());
+        return { badge, color: color || "pr", name: (name || "").replace(/\s*\/\s*/g, "\n"), pct: Number(pct) || 80 };
+      });
+      state.skills.aiTools = lines("sk-ai").map(l => {
+        const [badge, color, name, pct] = l.split("|").map(x => (x || "").trim());
+        return { badge, color: color || "oa", name: (name || "").replace(/\s*\/\s*/g, "\n"), pct: Number(pct) || 85 };
+      });
+      state.skills.softSkills = lines("sk-soft");
+      state.whatIDo.items = lines("wd-items").map(l => {
+        const [icon, title, sub] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "design", title, sub };
+      });
+      state.whatIDo.photo = document.getElementById("wd-photo").value.trim();
+      state.worksOverview.items = lines("wo-items").map(l => {
+        const [icon, title] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "design", title };
+      });
+      state.worksOverview.description = document.getElementById("wo-desc").value.trim();
+      fillForms();
+      toast("Seções 03, 04 e 05 aplicadas!");
+    };
+
+    document.getElementById("apply-3").onclick = () => {
+      state.graphicDesign.posters = lines("gd-posters").map(l => {
+        const [image, caption] = l.split("|").map(x => (x || "").trim());
+        return { image, caption: caption || "" };
+      });
+      state.graphicDesign.deliverables = lines("gd-deliv");
+
+      state.videoEditing.mainVideoUrl = document.getElementById("ve-url").value.trim();
+      state.videoEditing.mainPoster = document.getElementById("ve-poster").value.trim();
+      state.videoEditing.mainTitle = document.getElementById("ve-title").value.trim();
+      state.videoEditing.duration = document.getElementById("ve-dur").value.trim();
+      state.videoEditing.clips = lines("ve-clips").map(l => {
+        const [thumb, time, videoUrl] = l.split("|").map(x => (x || "").trim());
+        return { thumb, time: time || "00:15", videoUrl: videoUrl || "" };
+      });
+      state.videoEditing.activities = lines("ve-act");
+
+      state.motionGraphic.mainVideoUrl = document.getElementById("mg-url").value.trim();
+      state.motionGraphic.mainPoster = document.getElementById("mg-poster").value.trim();
+      state.motionGraphic.headline = document.getElementById("mg-head").value.trim().replace(/\s*\/\s*/g, "\n");
+      state.motionGraphic.subline = document.getElementById("mg-sub").value.trim();
+      state.motionGraphic.scenes = lines("mg-scenes").map(l => {
+        const [thumb, label] = l.split("|").map(x => (x || "").trim());
+        return { thumb, label: label || "" };
+      });
+      state.motionGraphic.activities = lines("mg-act");
+      fillForms();
+      toast("Seções 06, 07 e 08 aplicadas!");
+    };
+
+    document.getElementById("apply-4").onclick = () => {
+      state.contentCreator.activities = lines("cc-act");
+      state.contentCreator.reels = lines("cc-reels").map(l => {
+        const [title, poster, videoUrl] = l.split("|").map(x => (x || "").trim());
+        return { title: (title || "").replace(/\s*\/\s*/g, "\n"), poster: poster || "", videoUrl: videoUrl || "" };
+      });
+      state.contentCreator.socials = {
+        facebook: document.getElementById("cc-fb").value.trim(),
+        instagram: document.getElementById("cc-ig").value.trim(),
+        tiktok: document.getElementById("cc-tt").value.trim(),
+        youtube: document.getElementById("cc-yt").value.trim()
+      };
+      state.campaignIdea.headline = document.getElementById("ci-head").value.trim();
+      state.campaignIdea.description = document.getElementById("ci-desc").value.trim();
+      state.campaignIdea.audience = document.getElementById("ci-aud").value.trim();
+      state.campaignIdea.phones = lines("ci-phones").map(l => {
+        const [theme, title, poster, videoUrl] = l.split("|").map(x => (x || "").trim());
+        return { theme: theme === "light" ? "light" : "dark", title: (title || "").replace(/\s*\/\s*/g, "\n"), poster: poster || "", videoUrl: videoUrl || "" };
+      });
+      state.campaignIdea.thumbs = lines("ci-thumbs");
+      state.workProcess.steps = lines("wp-steps").map(l => {
+        const [icon, title, sub] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "check", title, sub };
+      });
+      state.workProcess.methodText = document.getElementById("wp-text").value.trim();
+      state.workProcess.photo = document.getElementById("wp-photo").value.trim();
+      fillForms();
+      toast("Seções 09, 10 e 11 aplicadas!");
+    };
+
+    document.getElementById("apply-5").onclick = () => {
+      state.additionalInfo.languages = lines("ai-langs").map(l => {
+        const [name, level] = l.split("|").map(x => (x || "").trim());
+        return { name, level: Math.max(1, Math.min(5, Number(level) || 3)) };
+      });
+      state.additionalInfo.interests = lines("ai-int").map(l => {
+        const [icon, label] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "book", label };
+      });
+      state.additionalInfo.personality = lines("ai-pers");
+      state.additionalInfo.quote = document.getElementById("ai-quote").value.trim();
+
+      state.whyMe.cards = lines("wm-cards").map(l => {
+        const [icon, text] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "spark", text };
+      });
+      state.whyMe.footerText = document.getElementById("wm-foot").value.trim();
+
+      Object.assign(state.thankYou, {
+        title: document.getElementById("ty-title").value.trim(),
+        photo: document.getElementById("ty-photo").value.trim(),
+        phone: document.getElementById("ty-phone").value.trim(),
+        whatsappUrl: document.getElementById("ty-wa").value.trim(),
+        email: document.getElementById("ty-email").value.trim(),
+        location: document.getElementById("ty-loc").value.trim(),
+        message1: document.getElementById("ty-m1").value.trim(),
+        message2: document.getElementById("ty-m2").value.trim()
+      });
+      fillForms();
+      toast("Seções 12, 13 e Obrigada aplicadas!");
+    };
+
+    document.getElementById("btn-apply-raw").onclick = () => {
+      try {
+        state = JSON.parse(document.getElementById("json-raw").value);
+        fillForms();
+        toast("JSON carregado com sucesso!");
+      } catch (e) {
+        alert("JSON inválido: " + e.message);
+      }
+    };
+
+    document.getElementById("btn-dl-json").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = "projetos.json";
+      a.click();
     };
 
     document.getElementById("cv-file").onchange = async e => {
-      if (!e.target.files?.[0]) return;
-      document.getElementById("cv-text").value = await e.target.files[0].text();
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (/\.pdf$/i.test(f.name)) {
+        return toast("PDF bruto não pode ser lido direto. Copie o texto do PDF e cole abaixo.");
+      }
+      document.getElementById("cv-text").value = await f.text();
     };
 
     document.getElementById("btn-autofill").onclick = () => {
       const txt = document.getElementById("cv-text").value.trim();
-      if (!txt) return toast("Envie ou cole o currículo primeiro.");
-      try {
-        const parsed = JSON.parse(txt);
-        state = { ...state, ...parsed };
-        syncAll(); return toast("JSON de currículo aplicado!");
-      } catch (_) {}
-      const lines = txt.split("\n").map(l => l.trim()).filter(Boolean);
-      const emailMatch = txt.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-      if (emailMatch) state.profile.email = emailMatch[0];
-      state.profile.p1 = lines.slice(0, 2).join(" ");
-      const expLines = lines.filter(l => /bayer|crm|marketing|analista|assistente|estágio|empreend/i.test(l));
-      if (expLines.length) state.profile.experiencia = expLines.slice(0, 4).map(l => `${l} | Currículo | 2024–2026`);
-      syncAll(); toast("Campos auto-preenchidos a partir do currículo!");
+      if (!txt) return toast("Cole o texto do currículo primeiro.");
+      if (txt.startsWith("%PDF")) return toast("Cole apenas texto puro, não o binário de PDF.");
+      const mail = txt.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+      if (mail) {
+        state.hero.email = mail[0];
+        state.thankYou.email = mail[0];
+      }
+      const cleanLines = txt.split("\n").map(l => l.trim()).filter(Boolean);
+      if (cleanLines.length) state.about.bio = cleanLines.slice(0, 3).join(" ");
+      fillForms();
+      toast("Sobre e e-mail preenchidos a partir do texto!");
     };
 
-    document.getElementById("btn-ai-suggest").onclick = () => {
-      const mode = document.getElementById("ai-mode").value;
-      const pr = state.projects.find(x => x.id === currentId) || state.projects[0];
-      const map = {
-        tagline: "Estruturo CRM, dados e IA generativa para acelerar decisões comerciais e jornadas de alto impacto.",
-        summary: `${pr?.title || "Projeto"}: arquitetura estratégica com automação, leitura de aderência e execução auditável para Marketing e CRM.`,
-        impact: "Ganho mensurável de velocidade operacional, padronização de entregas e maior aderência em processos estratégicos."
-      };
-      document.getElementById("ai-output").value = map[mode];
-    };
-
-    document.getElementById("dl-json").onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-      a.download = "projetos.json"; a.click();
-    };
-
-    document.getElementById("load-json").onclick = () => {
-      state = JSON.parse(document.getElementById("json-raw").value);
-      syncAll(); toast("JSON aplicado.");
-    };
-
-    document.getElementById("btn-push").onclick = async () => {
+    async function githubPut(path, base64Content, commitMsg) {
       const owner = document.getElementById("gh-owner").value.trim();
       const repo = document.getElementById("gh-repo").value.trim();
       const branch = document.getElementById("gh-branch").value.trim() || "main";
       const token = document.getElementById("gh-token").value.trim();
-      if (!token) return toast("Informe seu GitHub Token.");
-      const api = `https://api.github.com/repos/${owner}/${repo}/contents/projetos.json`;
-      const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+      if (!token) throw new Error("Informe seu Token GitHub na barra esquerda.");
+
+      const api = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
       let sha;
       const g = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers });
       if (g.ok) sha = (await g.json()).sha;
+
       const p = await fetch(api, {
-        method: "PUT", headers,
-        body: JSON.stringify({ message: "Atualiza projetos.json via Admin", content: b64(JSON.stringify(state, null, 2)), branch, ...(sha ? { sha } : {}) })
+        method: "PUT",
+        headers,
+        body: JSON.stringify({ message: commitMsg, content: base64Content, branch, ...(sha ? { sha } : {}) })
       });
-      toast(p.ok ? "Gravado no GitHub! Vercel atualizará em instantes." : "Falha ao gravar no GitHub.");
+      if (!p.ok) {
+        const errJson = await p.json().catch(() => ({}));
+        throw new Error(`HTTP ${p.status}: ${errJson.message || "Falha na API do GitHub"}`);
+      }
+      return p.json();
+    }
+
+    document.getElementById("btn-upload-asset").onclick = async () => {
+      const file = document.getElementById("asset-file").files?.[0];
+      if (!file) return toast("Selecione uma imagem ou vídeo primeiro.");
+      try {
+        const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, "-");
+        setStatus("Enviando assets/" + safeName + " para o GitHub...");
+        const rawB64 = await fileToBase64Raw(file);
+        await githubPut("assets/" + safeName, rawB64, "Upload via Admin: assets/" + safeName);
+        const relPath = "./assets/" + safeName;
+        document.getElementById("asset-last-path").value = relPath;
+        setStatus("Arquivo salvo em " + relPath + "! Copie esse caminho e cole no campo da imagem desejada.");
+        toast("Upload concluído em assets/!");
+      } catch (e) {
+        setStatus("Erro no upload: " + e.message);
+        toast("Erro ao subir arquivo.");
+      }
+    };
+
+    document.getElementById("btn-push").onclick = async () => {
+      try {
+        setStatus("Gravando projetos.json no GitHub...");
+        state.meta.updated_at = new Date().toISOString().slice(0, 10);
+        const jsonStr = JSON.stringify(state, null, 2);
+        await githubPut("projetos.json", b64Utf8(jsonStr), "Atualiza projetos.json via Admin");
+        setStatus("Gravado com sucesso no GitHub! A Vercel publicará automaticamente em ~1 minuto.");
+        toast("Gravado no GitHub!");
+      } catch (e) {
+        setStatus("Erro ao gravar: " + e.message);
+        toast("Falha ao gravar no GitHub.");
+      }
     };
 
     (async () => {
-      const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
-      state = await res.json();
-      currentId = state.projects[0]?.id;
-      syncAll();
+      try {
+        const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
+        state = await res.json();
+        fillForms();
+      } catch (e) {
+        setStatus("Não foi possível carregar projetos.json: " + e.message);
+      }
     })();
   </script>
 </body>

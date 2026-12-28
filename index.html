@@ -4,625 +4,1444 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kelly Santos e Santos | Portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f3ec;
+      --page-bg: #ebe6dc;
+      --panel-bg: #f8f5ef;
+      --panel-warm: #efe9de;
+      --panel-thank: #e7e0d3;
       --surface: #ffffff;
-      --ink: #1b1b18;
-      --muted: #5c5a52;
-      --line: #e4dfd3;
-      --pill: #efece4;
-      --accent: #2c2a26;
-      --ok: #166534;
-      --ok-bg: #dcfce7;
+      --ink: #2c2a24;
+      --ink-soft: #5f5a4f;
+      --taupe: #8f8470;
+      --taupe-light: #d8d0c0;
+      --line: #e4ddd0;
+      --ring-track: #e6e0d4;
+      --badge-bg: #ede7da;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--page-bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.45;
+      padding: clamp(8px, 1.8vw, 22px);
       overflow-x: hidden;
     }
-    img, video, svg { max-width: 100%; }
+    img, video, svg { max-width: 100%; display: block; }
 
-    .serif { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.02em; }
-    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px); }
-
-    header.topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(246, 243, 236, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      min-height: 68px; flex-wrap: wrap; padding: 10px 0;
-    }
-    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--ink); }
-
-    .btn {
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
-    }
-    .btn:hover { border-color: #b7afa0; }
-    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
-    .btn.sm { padding: 6px 11px; font-size: 11px; }
-
-    section { padding: clamp(40px, 6vw, 60px) 0; border-bottom: 1px solid var(--line); }
-    .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-    .sec-num { font-family: Georgia, serif; font-size: 28px; color: #8c8575; margin-bottom: 4px; }
-    h1.hero-title { font-family: Georgia, serif; font-size: clamp(38px, 6vw, 68px); font-weight: 400; line-height: 1.02; margin: 10px 0 12px; }
-    h2.sec-title { font-family: Georgia, serif; font-size: clamp(24px, 3.4vw, 38px); font-weight: 400; text-transform: uppercase; margin-bottom: 6px; }
-    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
-
-    .two-col {
+    /* Grid principal 3 colunas x 5 linhas (100% responsivo) */
+    .board {
+      max-width: 1460px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: clamp(24px, 4vw, 36px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1140px) {
+      .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 740px) {
+      .board { grid-template-columns: 1fr; }
+    }
+
+    /* Estilo base de cada slide/painel */
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 22px 22px 18px;
+      position: relative;
+      overflow: hidden;
+      min-height: 356px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .panel.flush-right { padding: 0; }
+
+    .sec-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 0.95;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.12;
+    }
+    .sec-sub {
+      font-size: 10.5px;
+      color: var(--taupe);
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+    .mini-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+    .underlined-label {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--taupe-light);
+      margin-bottom: 10px;
+    }
+    .body-text {
+      font-size: 10.8px;
+      color: var(--ink-soft);
+      line-height: 1.52;
+    }
+    .bullet-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      font-size: 10.2px;
+      color: var(--ink-soft);
+    }
+    .bullet-list li {
+      position: relative;
+      padding-left: 11px;
+      line-height: 1.38;
+    }
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--taupe);
+      font-weight: 700;
+    }
+    .ico { width: 13px; height: 13px; flex: 0 0 auto; color: var(--ink-soft); }
+    .ico-md { width: 20px; height: 20px; color: var(--taupe); }
+
+    /* ================= PAINEL 0: CAPA / HERO ================= */
+    .hero-panel {
+      background: linear-gradient(120deg, #f7f3ec 0%, #f1ebe0 55%, #e7dfd1 100%);
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      align-items: stretch;
+    }
+    .hero-left {
+      padding: 20px 10px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .curved-badge {
+      width: 112px;
+      height: 44px;
+      margin-bottom: -14px;
+      margin-left: -6px;
+    }
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(34px, 3.3vw, 46px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 0.98;
+      color: var(--ink);
+    }
+    .hero-role {
+      font-size: 9.2px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+    .hero-name-box { margin-bottom: 18px; }
+    .hero-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+    .hero-subname {
+      font-size: 9.2px;
+      color: var(--taupe);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .hero-quote {
+      font-family: "Caveat", cursive;
+      font-size: 18px;
+      line-height: 1.12;
+      color: var(--ink-soft);
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+    .contact-stack {
+      display: grid;
+      gap: 5px;
+      font-size: 9.8px;
+      color: var(--ink-soft);
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+      word-break: break-word;
+    }
+    .contact-row:hover { color: var(--ink); }
+    .hero-photo-col {
+      position: relative;
+      min-height: 320px;
+      overflow: hidden;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%);
+      mask-image: linear-gradient(to right, transparent 0%, black 22%);
+    }
+    @media (max-width: 480px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .hero-photo-col { min-height: 240px; }
+      .hero-photo {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
+      }
+    }
+
+    /* ================= PAINEL 01: SOBRE MIM ================= */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      height: 100%;
+      min-height: 356px;
+    }
+    .about-left {
+      padding: 22px 16px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .about-meta {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .meta-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .meta-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--badge-bg);
+      border: 1px solid var(--taupe-light);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .meta-info strong {
+      display: block;
+      font-size: 9px;
+      color: var(--taupe);
+      font-weight: 500;
+    }
+    .meta-info span {
+      font-size: 10px;
+      color: var(--ink);
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .about-photo-col {
+      position: relative;
+      min-height: 260px;
+      overflow: hidden;
+      border-left: 1px solid var(--line);
+    }
+    .about-photo-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    @media (max-width: 480px) {
+      .about-split { grid-template-columns: 1fr; }
+      .about-photo-col { border-left: none; border-top: 1px solid var(--line); min-height: 220px; }
+    }
+
+    /* ================= PAINEL 02: FORMAÇÃO & EXPERIÊNCIA ================= */
+    .edu-block { margin-bottom: 14px; }
+    .edu-item { margin-bottom: 8px; }
+    .timeline-item {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 12px;
+      border-left: 1px solid var(--taupe-light);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--taupe);
+    }
+    .tl-year { font-size: 9px; color: var(--taupe); font-weight: 600; }
+    .tl-title { font-size: 11px; font-weight: 700; color: var(--ink); }
+    .tl-org { font-size: 10px; color: var(--ink-soft); margin-bottom: 4px; }
+
+    /* ================= PAINEL 03: SKILLS & FERRAMENTAS ================= */
+    .prog-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .prog-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .app-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .app-badge.pr { background: #00005b; color: #9999ff; border: 1px solid #353588; }
+    .app-badge.ai { background: #330000; color: #ff9a00; border: 1px solid #592600; }
+    .app-badge.ps { background: #001e36; color: #31a8ff; border: 1px solid #003b6b; }
+    .app-badge.canva { background: linear-gradient(135deg, #00c4cc, #7d2ae8); border-radius: 50%; font-size: 8.5px; }
+    .app-badge.cap { background: #142b3c; color: #43e5c7; }
+    .app-badge.ae { background: #00005b; color: #d291ff; border: 1px solid #44237a; }
+    .app-badge.oa { background: #10a37f; color: #fff; border-radius: 50%; font-size: 10px; }
+    .app-badge.gem { background: #e8eef9; color: #4285f4; border-radius: 50%; font-size: 16px; }
+
+    .app-name {
+      font-size: 8.8px;
+      color: var(--ink-soft);
+      line-height: 1.15;
+      min-height: 20px;
+      white-space: pre-line;
+    }
+    .ring {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--ring-track) 0);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .ring::before {
+      content: "";
+      position: absolute;
+      inset: 3.5px;
+      border-radius: 50%;
+      background: var(--panel-bg);
+    }
+    .ring span {
+      position: relative;
+      z-index: 1;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .skills-bottom {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .skills-bottom-right {
+      border-left: 1px solid var(--line);
+      padding-left: 12px;
+    }
+    .ai-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    /* ================= PAINEL 04: O QUE EU FAÇO ================= */
+    .panel-04 { padding: 22px 0 0; }
+    .panel-04-top { padding: 0 22px 12px; }
+    .icon-boxes-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .icon-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .icon-square {
+      width: 44px;
+      height: 44px;
+      border-radius: 7px;
+      background: var(--badge-bg);
+      border: 1px solid var(--taupe-light);
+      display: grid;
+      place-items: center;
+    }
+    .icon-box strong {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .icon-box span {
+      font-size: 8px;
+      color: var(--taupe);
+      line-height: 1.15;
+    }
+    .what-photo-wrap {
+      width: 100%;
+      height: 158px;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+    }
+    .what-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ================= PAINEL 05: VISÃO GERAL ================= */
+    .icon-boxes-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+    .works-desc {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ================= PAINEL 06: DESIGN GRÁFICO ================= */
+    .poster-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .poster-card {
+      aspect-ratio: 3 / 4.1;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #e6dfd2;
+      position: relative;
+    }
+    .poster-card img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ================= PAINEL 07 & 08: VÍDEO / MOTION ================= */
+    .split-media {
+      display: grid;
+      grid-template-columns: 1.42fr 0.78fr;
+      gap: 14px;
       align-items: start;
     }
-
-    .tagline { font-family: Georgia, serif; font-style: italic; font-size: clamp(19px, 2.4vw, 22px); color: #2f2d28; margin: 14px 0 18px; }
-    .meta-list { list-style: none; font-size: 13px; color: var(--muted); display: grid; gap: 8px; margin-bottom: 18px; }
-    .meta-item { display: flex; align-items: center; gap: 8px; word-break: break-word; }
-    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .photo-frame {
-      width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
-      background: var(--pill); border: 1px solid var(--line); position: relative;
+    @media (max-width: 480px) {
+      .split-media { grid-template-columns: 1fr; }
     }
-    .photo-frame.frame-4-3 { aspect-ratio: 4 / 3; }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-
-    .exp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: clamp(18px, 3vw, 28px);
-    }
-    .exp-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
-    .exp-item strong { display: block; font-size: 14px; }
-    .exp-item span { font-size: 12px; color: var(--muted); }
-
-    .ring-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
-      gap: 14px; margin-bottom: 24px;
-    }
-    .ring-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 14px; text-align: center; }
-    .ring {
-      width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 12px;
-      display: grid; place-items: center; font-weight: 700; font-size: 14px;
-      background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
-      position: relative;
-    }
-    .ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface); }
-    .ring span { position: relative; z-index: 1; }
-    .ring-title { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
-
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      background: var(--pill); border: 1px solid var(--line); padding: 6px 12px;
-      border-radius: 999px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 14px;
-    }
-    .pillar-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-    .pillar-card strong { display: block; font-family: Georgia, serif; font-size: 17px; margin-bottom: 6px; }
-    .pillar-card p { font-size: 13px; color: var(--muted); }
-
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-    .filter-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; cursor: pointer; }
-    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    /* Card de projeto empilhado: 1) Vídeos no topo, 2) Textos no meio, 3) Imagem/miniaturas na base */
-    .case-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
+    .vm-player {
+      background: #f2ede3;
+      border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 28px;
-      width: 100%;
+      border: 1px solid var(--taupe-light);
+      box-shadow: 0 4px 12px rgba(44,42,36,0.08);
     }
-
-    /* 1. TOPO: Bloco de vídeos (16:9 + Mockup mobile) */
-    .case-videos-top {
-      background: linear-gradient(180deg, #f3efe6 0%, #eae4d7 100%);
-      border-bottom: 1px solid var(--line);
-      padding: clamp(16px, 3vw, 24px);
-    }
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-      gap: 20px;
-      align-items: center;
-    }
-
-    .frame-videomaker {
-      width: 100%;
-      background: #f2efe8; border: 1px solid #d5cfc1; border-radius: 16px; overflow: hidden;
-      box-shadow: 0 6px 20px rgba(27,27,24,0.06);
-    }
-    .vm-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 12px; background: #e6e0d3; border-bottom: 1px solid #d5cfc1; font-size: 11px; font-weight: 700;
-    }
-    .vm-dots { display: flex; gap: 5px; }
-    .vm-dots i { width: 8px; height: 8px; border-radius: 50%; background: #9c9484; display: block; }
-    .vm-viewport {
+    .vm-screen {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #eae5da;
       position: relative;
+      background: #e8e1d5;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
-    .vm-viewport video {
+    .vm-screen img, .vm-screen video {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      display: block;
+      object-fit: cover;
     }
-    .vm-timeline {
-      display: flex; gap: 4px; padding: 8px 12px; background: #ebe6db; border-top: 1px solid #d5cfc1;
+    .vm-overlay-title {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.55);
+      text-align: right;
     }
-    .vm-timeline span { flex: 1; height: 6px; border-radius: 999px; background: #c5beae; }
-    .vm-timeline span:first-child { background: #2c2a26; }
-
-    .frame-celular-wrap { display: flex; justify-content: center; align-items: center; padding: 4px 0; width: 100%; }
-    .frame-celular {
-      width: 100%; max-width: 260px; background: #faf8f4;
-      border: 6px solid #2c2a26; border-radius: 30px; overflow: hidden;
-      box-shadow: 0 10px 26px rgba(27,27,24,0.12);
-    }
-    .cel-notch { width: 78px; height: 14px; background: #2c2a26; border-radius: 0 0 10px 10px; margin: 0 auto; }
-    .cel-viewport {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      background: #eae5da;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .cel-viewport video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .cel-bar { height: 18px; display: flex; align-items: center; justify-content: center; background: #faf8f4; }
-    .cel-bar i { width: 68px; height: 4px; border-radius: 999px; background: #c5beae; display: block; }
-
-    /* 2. MEIO: Textos, detalhes e tags */
-    .case-body { padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 12px; }
-    .case-summary { color: var(--muted); font-size: 14px; }
-    .case-kv { font-size: 13px; color: #2b2b27; }
-    .case-details-grid {
+    .vm-play-btn {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      color: var(--ink);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-      gap: 10px;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 12.5px;
+      place-items: center;
+      font-size: 12px;
+      padding-left: 2px;
+      border: none;
+      cursor: pointer;
     }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .vm-controls {
+      height: 20px;
+      background: #23221e;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 9px;
+      color: #e6e0d3;
+      font-size: 8px;
+    }
+    .vm-bar {
+      flex: 1;
+      height: 3px;
+      background: #5b574d;
+      border-radius: 99px;
+      position: relative;
+    }
+    .vm-bar::after {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 44%;
+      background: #fff;
+      border-radius: 99px;
+    }
+    .vm-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .vm-thumb {
+      aspect-ratio: 16 / 10;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      background: #e6dfd2;
+      cursor: pointer;
+      padding: 0;
+    }
+    .vm-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .vm-thumb span {
+      position: absolute;
+      right: 3px;
+      bottom: 2px;
+      font-size: 7px;
+      color: #fff;
+      background: rgba(27,27,24,0.72);
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    .tools-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .tools-row .app-badge { width: 25px; height: 25px; font-size: 9.5px; }
 
-    /* 3. BASE: Imagem e miniaturas */
-    .case-media {
-      background: linear-gradient(180deg, #efece4 0%, #e4dfd3 100%);
-      border-top: 1px solid var(--line);
-      padding: clamp(16px, 3vw, 22px);
+    /* Motion Hero */
+    .motion-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #fbe8d3 0%, #f3d7b9 100%);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      position: relative;
+    }
+    .motion-stage video, .motion-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+    .motion-text { position: relative; z-index: 2; }
+    .motion-text strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      color: #4b3826;
+      line-height: 1.08;
+      white-space: pre-line;
+      display: block;
+    }
+    .motion-text span {
+      display: block;
+      font-size: 9.5px;
+      color: #7c6248;
+      margin-top: 5px;
+    }
+
+    /* ================= PAINEL 09: CRIAÇÃO DE CONTEÚDO ================= */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 0.58fr 1.42fr;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 480px) {
+      .creator-grid { grid-template-columns: 1fr; }
+    }
+    .phones-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .phone-frame {
+      background: #1d1c18;
+      border-radius: 14px;
+      padding: 4px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+    .phone-notch {
+      width: 26px;
+      height: 5px;
+      background: #1d1c18;
+      border-radius: 0 0 5px 5px;
+      margin: 0 auto 2px;
+    }
+    .phone-screen {
+      aspect-ratio: 9 / 16.5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #eae4d8;
+      position: relative;
+    }
+    .phone-screen img, .phone-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .phone-caption {
+      position: absolute;
+      inset: 12% 7% auto;
+      background: rgba(255,255,255,0.9);
+      border-radius: 6px;
+      padding: 5px 4px;
+      font-size: 8px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: pre-line;
+    }
+    .phone-caption.dark {
+      background: rgba(27,27,24,0.78);
+      color: #fff;
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .social-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .social-dot.fb { background: #1877f2; }
+    .social-dot.ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .social-dot.tt { background: #111; }
+    .social-dot.yt { background: #ff0000; }
+
+    /* ================= PAINEL 10: IDEIA DE CAMPANHA ================= */
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 480px) {
+      .campaign-grid { grid-template-columns: 1fr; }
+    }
+    .phones-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .camp-headline {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+
+    /* ================= PAINEL 11: PROCESSO DE TRABALHO ================= */
+    .panel-11 { padding: 22px 0 0; }
+    .panel-11-top { padding: 0 22px 12px; }
+    .process-6 {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      text-align: center;
+      margin-top: 6px;
+    }
+    @media (max-width: 480px) {
+      .process-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .proc-step {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      gap: 4px;
     }
-    .case-stage {
-      width: 100%;
-      border-radius: 14px;
+    .proc-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--badge-bg);
+      border: 1px solid var(--taupe-light);
+      display: grid;
+      place-items: center;
+    }
+    .proc-step strong { font-size: 8.8px; color: var(--ink); }
+    .proc-step span { font-size: 7.8px; color: var(--taupe); }
+    .proc-bottom {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 12px;
+      align-items: end;
+      padding-left: 22px;
+      margin-top: 10px;
+    }
+    .proc-text-box { padding-bottom: 18px; }
+    .proc-photo-wrap {
+      height: 138px;
       overflow: hidden;
-      background: #ece7dc;
-      border: 1px solid var(--line);
+      border-top-left-radius: 8px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .proc-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ================= PAINEL 12: INFORMAÇÕES EXTRAS ================= */
+    .info-split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 14px;
+      align-items: start;
+      height: 100%;
+    }
+    .info-right {
+      border-left: 1px solid var(--line);
+      padding-left: 14px;
+      position: relative;
+    }
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      margin-bottom: 6px;
+    }
+    .dots { display: flex; gap: 3px; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--taupe-light);
+    }
+    .dot.on { background: var(--ink); }
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .interest-item {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+      font-size: 9.2px;
+      color: var(--ink-soft);
     }
-    .case-stage img {
-      width: 100%;
-      height: auto;
-      max-height: 75vh;
-      display: block;
-      object-fit: contain;
-    }
-    .case-stage img.fit-contain { object-fit: contain; background: #f6f3ec; }
-    .case-stage img.fit-cover { object-fit: cover; object-position: center top; }
-    .thumbs-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .thumb-btn {
-      width: 54px; height: 38px; border-radius: 8px; overflow: hidden;
-      border: 2px solid transparent; cursor: pointer; background: #fff; padding: 0;
-    }
-    .thumb-btn.active { border-color: var(--ink); }
-    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .proc-grid {
+    .interest-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--badge-bg);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
-      gap: 14px;
+      place-items: center;
+      flex: 0 0 auto;
     }
-    .proc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; text-align: center; }
-    .proc-num { width: 36px; height: 36px; border-radius: 50%; background: var(--pill); display: grid; place-items: center; margin: 0 auto 10px; font-family: Georgia, serif; }
+    .quote-mini {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-top: 12px;
+      line-height: 1.3;
+    }
+    .botanical-svg {
+      width: 86px;
+      height: 92px;
+      margin: 4px 0 0 auto;
+      opacity: 0.6;
+    }
 
-    .svg-ico { width: 15px; height: 15px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 12px; z-index: 90; display: none;
+    /* ================= PAINEL 13: POR QUE EU? ================= */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 8px 0 14px;
     }
-    .toast.show { display: block; }
+    @media (max-width: 480px) {
+      .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .why-card {
+      background: var(--badge-bg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 88px;
+    }
+    .why-card span {
+      font-size: 9.4px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .why-foot {
+      text-align: center;
+      font-size: 10px;
+      color: var(--ink-soft);
+    }
+
+    /* ================= PAINEL 14: OBRIGADA ================= */
+    .thank-panel {
+      background: linear-gradient(135deg, #f3ede2 0%, var(--panel-thank) 100%);
+      padding: 0;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      align-items: stretch;
+      position: relative;
+    }
+    .thank-photo-col {
+      position: relative;
+      min-height: 320px;
+      overflow: hidden;
+    }
+    .thank-photo-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      -webkit-mask-image: linear-gradient(to left, transparent 0%, black 22%);
+      mask-image: linear-gradient(to left, transparent 0%, black 22%);
+    }
+    .thank-right {
+      padding: 24px 20px 20px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .thank-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      line-height: 1.02;
+      margin-bottom: 12px;
+    }
+    .thank-botanical {
+      position: absolute;
+      right: -10px;
+      bottom: 12px;
+      width: 96px;
+      height: 140px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    @media (max-width: 480px) {
+      .thank-panel { grid-template-columns: 1fr; }
+      .thank-photo-col { min-height: 220px; }
+      .thank-photo-col img { -webkit-mask-image: none; mask-image: none; }
+      .thank-right { padding: 20px; }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand" id="nav-brand">KELLY SANTOS E SANTOS</div>
-      <nav>
-        <a href="#sobre">Sobre</a>
-        <a href="#trajetoria">Trajetória</a>
-        <a href="#skills">Skills</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#processo">Processo</a>
-      </nav>
-      <a class="btn sm" href="#contato">Contato</a>
-    </div>
-  </header>
-
-  <main class="container">
-    <section id="topo">
-      <div class="two-col">
-        <div>
-          <div class="eyebrow" id="hero-eyebrow-top"></div>
-          <h1 class="hero-title">PORTFOLIO</h1>
-          <div class="eyebrow" id="hero-eyebrow-sub"></div>
-          <div style="font-weight:700; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;" id="hero-name"></div>
-          <p class="tagline" id="hero-tagline"></p>
-          <ul class="meta-list">
-            <li class="meta-item" id="hero-email"></li>
-            <li class="meta-item" id="hero-location"></li>
-          </ul>
-          <div class="cta-row">
-            <a class="btn primary" href="#projetos">Explorar Projetos ↓</a>
-            <a class="btn" id="hero-linkedin" href="#" target="_blank" rel="noopener"></a>
-            <a class="btn" id="hero-whatsapp" href="#" target="_blank" rel="noopener"></a>
-          </div>
-        </div>
-        <div class="photo-frame"><img id="img-hero" alt="Foto Hero" /></div>
-      </div>
-    </section>
-
-    <section id="sobre">
-      <div class="two-col">
-        <div>
-          <div class="sec-num">OI</div>
-          <h2 class="sec-title">SOBRE MIM</h2>
-          <div class="sec-sub">Perfil e Posicionamento</div>
-          <p id="sobre-p1" style="margin-bottom:14px;"></p>
-          <p id="sobre-p2" style="color:var(--muted); margin-bottom:20px;"></p>
-          <ul class="meta-list">
-            <li><strong>FOCO DE ATUAÇÃO:</strong> <span id="sobre-foco"></span></li>
-            <li><strong>LOCALIZAÇÃO:</strong> <span id="sobre-local"></span></li>
-            <li><strong>E-MAIL:</strong> <span id="sobre-email"></span></li>
-          </ul>
-        </div>
-        <div class="photo-frame"><img id="img-sobre" alt="Foto Sobre Mim" /></div>
-      </div>
-    </section>
-
-    <section id="trajetoria">
-      <div class="sec-num">02</div>
-      <h2 class="sec-title">FORMAÇÃO &amp; EXPERIÊNCIA</h2>
-      <div class="sec-sub">Base acadêmica e atuação prática</div>
-      <div class="exp-grid">
-        <div>
-          <div class="eyebrow">FORMAÇÃO &amp; CERTIFICAÇÕES</div>
-          <div id="formacao-list"></div>
-        </div>
-        <div>
-          <div class="eyebrow">EXPERIÊNCIA PROFISSIONAL</div>
-          <div id="experiencia-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="sec-num">03</div>
-      <h2 class="sec-title">SKILLS &amp; FERRAMENTAS</h2>
-      <div class="sec-sub">Stack técnico, ferramentas de IA e competências comportamentais</div>
-      <div class="ring-grid" id="skills-rings"></div>
-      <div class="exp-grid">
-        <div class="exp-item">
-          <div class="eyebrow">FERRAMENTAS DE IA &amp; ECOSSISTEMA</div>
-          <div class="chips-wrap" id="ia-chips"></div>
-        </div>
-        <div class="exp-item">
-          <div class="eyebrow">SOFT SKILLS</div>
-          <div class="chips-wrap" id="soft-chips"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="atuacao">
-      <div class="sec-num">04</div>
-      <h2 class="sec-title">O QUE EU FAÇO</h2>
-      <div class="sec-sub">Frentes de atuação que conectam estratégia, criação e resultado</div>
-      <div class="pillars-grid" id="pillars-grid"></div>
-    </section>
-
-    <section id="projetos">
-      <div class="sec-num">05</div>
-      <h2 class="sec-title">PROJETOS &amp; CASES</h2>
-      <div class="sec-sub">Selecione uma categoria para explorar os cases</div>
-      <div class="filter-bar" id="project-filters"></div>
-      <div id="projects-container"></div>
-    </section>
-
-    <section id="processo">
-      <div class="sec-num">10</div>
-      <h2 class="sec-title">PROCESSO DE TRABALHO</h2>
-      <div class="sec-sub">Como tiro ideias do papel do diagnóstico à entrega</div>
-      <div class="proc-grid" id="process-grid"></div>
-    </section>
-
-    <section id="contato" style="border-bottom:none;">
-      <div class="exp-grid" style="margin-bottom:36px;">
-        <div>
-          <div class="sec-num">11</div>
-          <h2 class="sec-title">INFORMAÇÕES EXTRAS</h2>
-          <div class="sec-sub">Idiomas e Filosofia de trabalho</div>
-          <div class="exp-item" id="extras-box"></div>
-        </div>
-        <div>
-          <div class="sec-num">12</div>
-          <h2 class="sec-title">POR QUE EU?</h2>
-          <div class="sec-sub">Diferenciais que levo para o time</div>
-          <div class="exp-item" id="whyme-box"></div>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div class="photo-frame frame-4-3"><img id="img-contato" alt="Foto Encerramento" /></div>
-        <div>
-          <div class="sec-num">OBRIGADA</div>
-          <p class="sec-sub" id="contato-msg"></p>
-          <div class="cta-row">
-            <button class="btn primary" id="copy-email"></button>
-            <a class="btn" id="contato-linkedin" href="#" target="_blank" rel="noopener"></a>
-            <a class="btn" id="contato-whatsapp" href="#" target="_blank" rel="noopener"></a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="toast" id="toast"></div>
+  <main class="board" id="board"></main>
 
   <script>
-    const ICONS = {
-      linkedin: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.67H6.12V17.34H8.34M7.23 9.76A1.29 1.29 0 1 0 7.24 7.18A1.29 1.29 0 0 0 7.23 9.76M18 17.34V13.68C18 11.72 16.95 10.52 15.27 10.52A2.14 2.14 0 0 0 13.34 11.58H13.3V10.67H11.17C11.2 11.27 11.17 17.34 11.17 17.34H13.39V13.62C13.39 13.42 13.4 13.22 13.46 13.07A1.53 1.53 0 0 1 14.9 12.04C15.94 12.04 16.36 12.83 16.36 13.99V17.34H18Z"/></svg>`,
-      whatsapp: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.14 6.44 2.14 11.9C2.14 13.65 2.6 15.35 3.47 16.86L2 22L7.27 20.62C8.73 21.42 10.37 21.84 12.04 21.84C17.5 21.84 21.94 17.4 21.94 11.94C21.94 9.29 20.91 6.8 19.04 4.93C17.17 3.06 14.69 2 12.04 2M17.24 15.17C17.01 15.82 15.9 16.41 15.36 16.49C14.88 16.56 14.25 16.59 13.56 16.37C13.15 16.24 12.62 16.07 11.95 15.78C9.15 14.57 7.32 11.77 7.18 11.58C7.04 11.39 6.03 10.05 6.03 8.67C6.03 7.29 6.75 6.61 7.01 6.33C7.27 6.05 7.58 5.98 7.77 5.98C7.96 5.98 8.15 5.98 8.31 5.99C8.48 6 8.71 5.92 8.94 6.47C9.18 7.04 9.74 8.42 9.81 8.56C9.88 8.7 9.93 8.86 9.84 9.05C9.74 9.24 9.7 9.36 9.56 9.52C9.42 9.68 9.26 9.88 9.13 10.01C8.98 10.16 8.83 10.32 9 10.61C9.17 10.9 9.75 11.84 10.61 12.61C11.72 13.6 12.65 13.91 12.94 14.05C13.23 14.19 13.4 14.17 13.57 13.98C13.74 13.79 14.29 13.15 14.48 12.87C14.67 12.59 14.86 12.64 15.12 12.73C15.38 12.83 16.77 13.51 17.05 13.65C17.33 13.79 17.52 13.86 17.59 13.98C17.66 14.1 17.66 14.67 17.24 15.17Z"/></svg>`,
-      mail: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H20A2 2 0 0 1 22 8V16A2 2 0 0 1 20 18H4A2 2 0 0 1 2 16V8A2 2 0 0 1 4 6M20 8L12 13L4 8V16H20V8M12 11L20 8H4L12 11Z"/></svg>`,
-      crm: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3M11 7H13V11H17V13H13V17H11V13H7V11H11V7Z"/></svg>`,
-      ai: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>`,
-      design: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A2.5 2.5 0 0 1 20 5.5C20 6.2 19.7 6.8 19.2 7.3L8.8 17.7L4 19L5.3 14.2L15.7 3.8C16.2 3.3 16.8 3 17.5 3Z"/></svg>`,
-      chart: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19H7V11H5V19M11 19H13V5H11V19M17 19H19V14H17V19Z"/></svg>`,
-      cloud: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 19H18.5A4.5 4.5 0 0 0 19.2 10.1A6 6 0 0 0 7.6 8.3A4 4 0 0 0 6.5 19Z"/></svg>`,
-      spark: `<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14H11L10 22L20 10H13L13 2Z"/></svg>`
+    const FALLBACK_SVG = (txt, bg = "#dfd8ca") =>
+      "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5f5a4f" font-family="Arial,sans-serif" font-size="22">${txt}</text></svg>`
+      );
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function norm(p = "") {
+      const s = String(p || "").trim();
+      if (!s) return "";
+      if (/^(https?:|data:|blob:)/i.test(s)) return s;
+      return s.replace(/^\.?\/?public\//i, "./");
+    }
+
+    const SVG_ICO = {
+      phone: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92z"/></svg>`,
+      mail: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
+      pin: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      calendar: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+      design: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>`,
+      video: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
+      motion: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>`,
+      mic: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>`,
+      social: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
+      creator: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
+      search: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      plan: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+      bulb: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`,
+      prod: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
+      check: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>`,
+      book: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+      tv: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
+      plane: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.3.8 5.2 3.1L7 13l-2.5-.5-.6.6 2 2 2 2 .6-.6L8 14l2.2-1.6 3.1 5.2.8-.3c.5-.2.8-.6.7-1.1z"/></svg>`,
+      spark: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>`,
+      chat: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      users: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>`,
+      clock: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      heart: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
     };
 
-    function pickToolIcon(name = "") {
-      const k = name.toLowerCase();
-      if (k.includes("claude") || k.includes("gemini") || k.includes("gpt") || k.includes("copilot") || k.includes("ai") || k.includes("ia")) return ICONS.ai;
-      if (k.includes("canva") || k.includes("figma") || k.includes("design")) return ICONS.design;
-      if (k.includes("veeva") || k.includes("crm")) return ICONS.crm;
-      if (k.includes("salesforce") || k.includes("azure") || k.includes("cloud")) return ICONS.cloud;
-      if (k.includes("excel") || k.includes("dado") || k.includes("bi")) return ICONS.chart;
-      return ICONS.spark;
+    const BOTANICAL_SVG = `<svg class="botanical-svg" viewBox="0 0 100 110" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true">
+      <path d="M52 104 C52 72, 50 42, 50 10" />
+      <path d="M51 78 C34 70, 24 58, 22 44 C36 46, 46 58, 51 70" />
+      <path d="M51 64 C68 56, 78 44, 80 30 C66 32, 56 44, 51 56" />
+      <path d="M50 48 C38 40, 32 28, 34 16 C44 20, 48 32, 50 42" />
+      <path d="M50 32 C60 25, 68 18, 70 8 C60 11, 54 20, 50 28" />
+    </svg>`;
+
+    function imgTag(src, alt, fallbackLabel, cls = "") {
+      const url = norm(src) || FALLBACK_SVG(fallbackLabel);
+      const fb = FALLBACK_SVG(fallbackLabel).replace(/'/g, "\\'");
+      return `<img class="${cls}" src="${esc(url)}" alt="${esc(alt)}" onerror="this.onerror=null;this.src='${fb}'" />`;
     }
 
-    // Normaliza caminhos para produção na Vercel (remove prefixos /public/ indevidos)
-    function normalizePath(path = "") {
-      const p = String(path || "").trim();
-      if (!p) return "";
-      if (/^(https?:|data:|blob:)/i.test(p)) return p;
-      return p.replace(/^\.?\/?public\//i, "./");
-    }
-
-    let state = null;
-    let activeFilter = "Todas";
-    const slideIdx = {};
-
-    function esc(s) {
-      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    }
-
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-
-    function renderVideoFrame(v) {
-      const posterUrl = normalizePath(v.poster);
-      const videoUrl = normalizePath(v.url);
-      const posterAttr = posterUrl ? ` poster="${esc(posterUrl)}"` : "";
-      const sourceHtml = videoUrl ? `<source src="${esc(videoUrl)}" type="video/mp4" />` : "";
-
-      if (v.orientation === "vertical") {
-        return `
-          <div class="frame-celular-wrap">
-            <div class="frame-celular">
-              <div class="cel-notch"></div>
-              <div class="cel-viewport"><video controls playsinline preload="metadata"${posterAttr}>${sourceHtml}</video></div>
-              <div class="cel-bar"><i></i></div>
-            </div>
-          </div>`;
+    function renderMediaBox(videoUrl, posterUrl, fallbackLabel, overlayHtml = "") {
+      const v = norm(videoUrl);
+      const p = norm(posterUrl);
+      if (v) {
+        return `<video controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(v)}" type="video/mp4" /></video>`;
       }
-      return `
-        <div class="frame-videomaker">
-          <div class="vm-topbar">
-            <span class="vm-dots"><i></i><i></i><i></i></span>
-            <span>${esc(v.title || "Timeline 16:9")}</span>
-          </div>
-          <div class="vm-viewport"><video controls playsinline preload="metadata"${posterAttr}>${sourceHtml}</video></div>
-          <div class="vm-timeline"><span></span><span></span><span></span><span></span></div>
-        </div>`;
+      return `${imgTag(p, fallbackLabel, fallbackLabel)}${overlayHtml}`;
     }
 
-    function renderAll() {
-      const p = state.profile;
-      document.getElementById("nav-brand").textContent = p.name;
-      document.getElementById("hero-eyebrow-top").textContent = p.eyebrowTop;
-      document.getElementById("hero-eyebrow-sub").textContent = p.eyebrowSub;
-      document.getElementById("hero-name").textContent = p.name;
-      document.getElementById("hero-tagline").textContent = p.tagline;
-      document.getElementById("hero-email").innerHTML = `${ICONS.mail} ${esc(p.email)}`;
-      document.getElementById("hero-location").textContent = `📍 ${p.location}`;
+    function renderBoard(d) {
+      const h = d.hero || {};
+      const ab = d.about || {};
+      const ee = d.eduExp || {};
+      const sk = d.skills || {};
+      const wd = d.whatIDo || {};
+      const wo = d.worksOverview || {};
+      const gd = d.graphicDesign || {};
+      const ve = d.videoEditing || {};
+      const mg = d.motionGraphic || {};
+      const cc = d.contentCreator || {};
+      const ci = d.campaignIdea || {};
+      const wp = d.workProcess || {};
+      const ai = d.additionalInfo || {};
+      const wm = d.whyMe || {};
+      const ty = d.thankYou || {};
 
-      const li = document.getElementById("hero-linkedin");
-      li.href = p.linkedin || "#"; li.innerHTML = `${ICONS.linkedin} LinkedIn ↗`;
-      const wa = document.getElementById("hero-whatsapp");
-      wa.href = p.whatsapp || "#"; wa.innerHTML = `${ICONS.whatsapp} WhatsApp ↗`;
+      document.title = `${h.name || "Portfólio"} | Portfólio`;
 
-      const cli = document.getElementById("contato-linkedin");
-      cli.href = p.linkedin || "#"; cli.innerHTML = `${ICONS.linkedin} LinkedIn ↗`;
-      const cwa = document.getElementById("contato-whatsapp");
-      cwa.href = p.whatsapp || "#"; cwa.innerHTML = `${ICONS.whatsapp} WhatsApp ↗`;
-      document.getElementById("copy-email").innerHTML = `${ICONS.mail} Copiar E-mail`;
-
-      document.getElementById("sobre-p1").textContent = p.p1;
-      document.getElementById("sobre-p2").textContent = p.p2;
-      document.getElementById("sobre-foco").textContent = p.foco;
-      document.getElementById("sobre-local").textContent = p.location;
-      document.getElementById("sobre-email").textContent = p.email;
-      document.getElementById("contato-msg").textContent = p.contatoMsg;
-
-      document.getElementById("img-hero").src = normalizePath(state.photos.hero);
-      document.getElementById("img-sobre").src = normalizePath(state.photos.sobre);
-      document.getElementById("img-contato").src = normalizePath(state.photos.contato);
-
-      document.getElementById("formacao-list").innerHTML = (p.formacao || []).map(l => {
-        const [t, i, y] = l.split("|").map(s => (s || "").trim());
-        return `<div class="exp-item"><strong>${esc(t)}</strong><span>${esc(i)} ${y ? "• " + esc(y) : ""}</span></div>`;
-      }).join("");
-
-      document.getElementById("experiencia-list").innerHTML = (p.experiencia || []).map(l => {
-        const [t, e, r] = l.split("|").map(s => (s || "").trim());
-        return `<div class="exp-item"><strong>${esc(t)}</strong><span>${esc(e)} ${r ? "• " + esc(r) : ""}</span></div>`;
-      }).join("");
-
-      document.getElementById("skills-rings").innerHTML = (p.skills || []).map(s => `
-        <div class="ring-card">
-          <div class="ring" style="--p:${Number(s.pct) || 0}"><span>${Number(s.pct) || 0}%</span></div>
-          <div class="ring-title">${pickToolIcon(s.label)}<span>${esc(s.label)}</span></div>
-        </div>`).join("");
-
-      document.getElementById("ia-chips").innerHTML = (p.iaTools || []).map(t => `<span class="chip">${pickToolIcon(t)} ${esc(t)}</span>`).join("");
-      document.getElementById("soft-chips").innerHTML = (p.softSkills || []).map(t => `<span class="chip">• ${esc(t)}</span>`).join("");
-
-      document.getElementById("pillars-grid").innerHTML = (p.pillars || []).map(l => {
-        const [t, d] = l.split("|").map(s => (s || "").trim());
-        return `<div class="pillar-card"><strong>${esc(t)}</strong><p>${esc(d)}</p></div>`;
-      }).join("");
-
-      document.getElementById("extras-box").textContent = p.extras || "";
-      document.getElementById("whyme-box").textContent = p.whyme || "";
-
-      document.getElementById("process-grid").innerHTML = [
-        ["01", "Pesquisa", "Dados, contexto e objetivo."],
-        ["02", "Planejamento", "Jornada, canais e métricas."],
-        ["03", "Conceito", "Narrativa e direção criativa."],
-        ["04", "Produção", "Execução com IA e CRM."],
-        ["05", "Evolução", "Teste, leitura e escala."]
-      ].map(([n,t,d]) => `<div class="proc-card"><div class="proc-num">${n}</div><strong>${t}</strong><p class="sec-sub" style="margin:6px 0 0;">${d}</p></div>`).join("");
-
-      const cats = ["Todas", ...new Set(state.projects.map(pr => pr.category).filter(Boolean))];
-      document.getElementById("project-filters").innerHTML = cats.map(c =>
-        `<button class="filter-btn ${c === activeFilter ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
-      ).join("");
-
-      const list = state.projects.filter(pr => activeFilter === "Todas" || pr.category === activeFilter);
-      document.getElementById("projects-container").innerHTML = list.map(pr => {
-        const media = [pr.cover, ...(pr.gallery || [])].map(normalizePath).filter(Boolean);
-        const idx = Math.min(slideIdx[pr.id] || 0, Math.max(0, media.length - 1));
-        const fit = pr.fit === "cover" ? "fit-cover" : "fit-contain";
-        const vids = (pr.videos || []).filter(v => v.url || v.poster);
-
-        return `
-          <article class="case-card">
-            ${vids.length ? `
-              <div class="case-videos-top">
-                <div class="videos-grid">${vids.map(renderVideoFrame).join("")}</div>
-              </div>` : ""}
-
-            <div class="case-body">
-              <div class="eyebrow"><span class="sec-num" style="font-size:18px;margin-right:6px;">${esc(pr.code)}</span>${esc(pr.category)} ${pr.year ? "• " + esc(pr.year) : ""}</div>
-              <h3 class="serif" style="font-size:24px;font-weight:400;">${esc(pr.title)}</h3>
-              <p class="case-summary">${esc(pr.summary)}</p>
-              <div class="case-details-grid">
-                <div><strong>01. Cenário:</strong> ${esc(pr.cenario)}</div>
-                <div><strong>02. Papel:</strong> ${esc(pr.papel)}</div>
-                <div><strong>03. Processo:</strong> ${esc(pr.processo)}</div>
-                <div><strong>04. Entrega:</strong> ${esc(pr.entrega)}</div>
+      document.getElementById("board").innerHTML = `
+        <!-- 0. CAPA / HERO -->
+        <article class="panel hero-panel">
+          <div class="hero-left">
+            <div>
+              <svg class="curved-badge" viewBox="0 0 180 60" aria-hidden="true">
+                <defs><path id="curvePath" d="M 10,50 A 80,44 0 0,1 170,50" /></defs>
+                <text fill="#5f5a4f" font-size="10.5" letter-spacing="2" font-family="Inter, sans-serif">
+                  <textPath href="#curvePath" startOffset="50%" text-anchor="middle">${esc(h.curvedText)}</textPath>
+                </text>
+              </svg>
+              <h1 class="hero-title">${esc(h.title)}</h1>
+              <div class="hero-role">${esc(h.role)}</div>
+              <div class="hero-name-box">
+                <div class="hero-name">${esc(h.name)}</div>
+                <div class="hero-subname">${esc(h.subName)}</div>
               </div>
-              <div class="case-kv"><strong>05. Impacto:</strong> ${esc(pr.impacto)}</div>
-              <div class="case-tags">${(pr.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-              <div class="cta-row" style="margin-top:8px;">
-                ${pr.link ? `<a class="btn primary sm" href="${esc(pr.link)}" target="_blank" rel="noopener">Abrir Demo ↗</a>` : ""}
+              <p class="hero-quote">${esc(h.quote)}</p>
+            </div>
+            <div class="contact-stack">
+              <a class="contact-row" href="${esc(h.whatsappUrl || '#')}" target="_blank" rel="noopener">${SVG_ICO.phone}<span>${esc(h.phone)}</span></a>
+              <a class="contact-row" href="mailto:${esc(h.email)}">${SVG_ICO.mail}<span>${esc(h.email)}</span></a>
+              <div class="contact-row">${SVG_ICO.pin}<span>${esc(h.location)}</span></div>
+            </div>
+          </div>
+          <div class="hero-photo-col">${imgTag(h.photo, h.name || "Foto Hero", "FOTO CAPA", "hero-photo")}</div>
+        </article>
+
+        <!-- 01. SOBRE MIM -->
+        <article class="panel flush-right">
+          <div class="about-split">
+            <div class="about-left">
+              <div>
+                <div class="sec-num">${esc(ab.num)}</div>
+                <h2 class="sec-title">${esc(ab.title)}</h2>
+                <div class="sec-sub">${esc(ab.sub)}</div>
+                <p class="body-text">${esc(ab.bio)}</p>
+              </div>
+              <div class="about-meta">
+                ${(ab.items || []).map(it => `
+                  <div class="meta-line">
+                    <div class="meta-icon">${SVG_ICO[it.icon] || SVG_ICO.pin}</div>
+                    <div class="meta-info"><strong>${esc(it.label)}</strong><span>${esc(it.value)}</span></div>
+                  </div>`).join("")}
               </div>
             </div>
+            <div class="about-photo-col">${imgTag(ab.photo, "Sobre Mim", "FOTO SOBRE")}</div>
+          </div>
+        </article>
 
-            ${media.length ? `
-              <div class="case-media">
-                <div class="case-stage"><img src="${esc(media[idx] || "")}" alt="${esc(pr.title)}" class="${fit}" /></div>
-                ${media.length > 1 ? `
-                  <div class="thumbs-row">
-                    ${media.map((src, i) => `<button type="button" class="thumb-btn ${i === idx ? "active" : ""}" onclick="setSlide('${pr.id}', ${i})" aria-label="Ver imagem ${i + 1}"><img src="${esc(src)}" alt="" /></button>`).join("")}
-                  </div>` : ""}
-              </div>` : ""}
-          </article>`;
-      }).join("");
+        <!-- 02. FORMAÇÃO & EXPERIÊNCIA -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(ee.num)}</div>
+            <h2 class="sec-title">${esc(ee.title)}</h2>
+            <div class="sec-sub">${esc(ee.sub)}</div>
+
+            <div class="edu-block">
+              <div class="underlined-label">FORMAÇÃO</div>
+              ${(ee.education || []).map(ed => `
+                <div class="edu-item">
+                  <div class="tl-year">${esc(ed.period)}</div>
+                  <div class="tl-title">${esc(ed.title)}</div>
+                  <div class="tl-org">${esc(ed.org)}</div>
+                </div>`).join("")}
+            </div>
+
+            <div>
+              <div class="underlined-label">EXPERIÊNCIA</div>
+              ${(ee.experience || []).map(ex => `
+                <div class="timeline-item">
+                  <div class="tl-year">${esc(ex.period)}</div>
+                  <div class="tl-title">${esc(ex.role)}</div>
+                  <div class="tl-org">${esc(ex.org)}</div>
+                  <ul class="bullet-list">${(ex.bullets || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+                </div>`).join("")}
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. SKILLS & FERRAMENTAS -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(sk.num)}</div>
+            <h2 class="sec-title">${esc(sk.title)}</h2>
+            <div class="sec-sub">${esc(sk.sub)}</div>
+
+            <div class="mini-label">PROGRAMAS</div>
+            <div class="prog-row">
+              ${(sk.programs || []).map(pr => `
+                <div class="prog-item">
+                  <div class="app-badge ${esc(pr.color || 'pr')}">${esc(pr.badge)}</div>
+                  <div class="app-name">${esc(pr.name)}</div>
+                  <div class="ring" style="--p:${Number(pr.pct) || 0}"><span>${Number(pr.pct) || 0}%</span></div>
+                </div>`).join("")}
+            </div>
+          </div>
+
+          <div class="skills-bottom">
+            <div>
+              <div class="mini-label">FERRAMENTAS DE IA</div>
+              <div class="ai-row">
+                ${(sk.aiTools || []).map(aiItem => `
+                  <div class="prog-item">
+                    <div class="app-badge ${esc(aiItem.color || 'oa')}">${esc(aiItem.badge)}</div>
+                    <div class="app-name">${esc(aiItem.name)}</div>
+                    <div class="ring" style="--p:${Number(aiItem.pct) || 0}"><span>${Number(aiItem.pct) || 0}%</span></div>
+                  </div>`).join("")}
+              </div>
+            </div>
+            <div class="skills-bottom-right">
+              <div class="mini-label">SOFT SKILLS</div>
+              <ul class="bullet-list">${(sk.softSkills || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04. O QUE EU FAÇO -->
+        <article class="panel panel-04">
+          <div class="panel-04-top">
+            <div class="sec-num">${esc(wd.num)}</div>
+            <h2 class="sec-title">${esc(wd.title)}</h2>
+            <div class="sec-sub">${esc(wd.sub)}</div>
+            <div class="icon-boxes-5">
+              ${(wd.items || []).map(it => `
+                <div class="icon-box">
+                  <div class="icon-square">${SVG_ICO[it.icon] || SVG_ICO.design}</div>
+                  <strong>${esc(it.title)}</strong>
+                  <span>${esc(it.sub)}</span>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="what-photo-wrap">${imgTag(wd.photo, "O que eu faço", "FOTO WORKSPACE")}</div>
+        </article>
+
+        <!-- 05. VISÃO GERAL -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(wo.num)}</div>
+            <h2 class="sec-title">${esc(wo.title)}</h2>
+            <div class="sec-sub">${esc(wo.sub)}</div>
+            <div class="icon-boxes-4">
+              ${(wo.items || []).map(it => `
+                <div class="icon-box">
+                  <div class="icon-square">${SVG_ICO[it.icon] || SVG_ICO.design}</div>
+                  <strong>${esc(it.title)}</strong>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="works-desc"><p class="body-text">${esc(wo.description)}</p></div>
+        </article>
+
+        <!-- 06. DESIGN GRÁFICO -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(gd.num)}</div>
+            <h2 class="sec-title">${esc(gd.title)}</h2>
+            <div class="sec-sub">${esc(gd.sub)}</div>
+            <div class="poster-row-4">
+              ${(gd.posters || []).slice(0, 4).map((p, idx) => `
+                <div class="poster-card">${imgTag(p.image, p.caption || "Peça " + (idx + 1), "PEÇA 0" + (idx + 1))}</div>`).join("")}
+            </div>
+          </div>
+          <div>
+            <div class="mini-label">${esc(gd.deliverablesTitle)}</div>
+            <ul class="bullet-list">${(gd.deliverables || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+          </div>
+        </article>
+
+        <!-- 07. EDIÇÃO DE VÍDEO -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(ve.num)}</div>
+            <h2 class="sec-title">${esc(ve.title)}</h2>
+            <div class="sec-sub">${esc(ve.sub)}</div>
+            <div class="split-media">
+              <div>
+                <div class="vm-player">
+                  <div class="vm-screen" id="ve-main-screen">
+                    ${renderMediaBox(ve.mainVideoUrl, ve.mainPoster, "VÍDEO 16:9", `<div class="vm-overlay-title">${esc(ve.mainTitle)}</div><div class="vm-play-btn" aria-hidden="true">▶</div>`)}
+                  </div>
+                  <div class="vm-controls">
+                    <span>▶</span><div class="vm-bar"></div><span>${esc(ve.duration || "00:15")}</span>
+                  </div>
+                </div>
+                <div class="vm-thumbs">
+                  ${(ve.clips || []).slice(0, 4).map((c, idx) => `
+                    <button type="button" class="vm-thumb" data-clip-idx="${idx}" title="Visualizar clipe ${idx + 1}">
+                      ${imgTag(c.thumb, "Clipe " + (idx + 1), "0" + (idx + 1))}
+                      <span>${esc(c.time)}</span>
+                    </button>`).join("")}
+                </div>
+              </div>
+              <div>
+                <div class="mini-label">${esc(ve.activitiesTitle)}</div>
+                <ul class="bullet-list">${(ve.activities || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+                <div class="mini-label" style="margin-top:12px;">Ferramentas</div>
+                <div class="tools-row">
+                  ${(ve.tools || []).map(t => `<div class="app-badge ${esc(t.color || 'pr')}">${esc(t.badge)}</div>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08. MOTION GRAPHIC -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(mg.num)}</div>
+            <h2 class="sec-title">${esc(mg.title)}</h2>
+            <div class="sec-sub">${esc(mg.sub)}</div>
+            <div class="split-media">
+              <div>
+                <div class="motion-stage">
+                  ${norm(mg.mainVideoUrl)
+                    ? `<video controls playsinline preload="metadata" ${norm(mg.mainPoster) ? `poster="${esc(norm(mg.mainPoster))}"` : ""}><source src="${esc(norm(mg.mainVideoUrl))}" type="video/mp4" /></video>`
+                    : `${norm(mg.mainPoster) ? imgTag(mg.mainPoster, "Motion", "MOTION 16:9") : `<div class="motion-text"><strong>${esc(mg.headline)}</strong><span>${esc(mg.subline)}</span></div>`}`}
+                </div>
+                <div class="vm-thumbs">
+                  ${(mg.scenes || []).slice(0, 4).map((s, idx) => `
+                    <div class="vm-thumb">${imgTag(s.thumb, s.label || "Cena " + (idx + 1), "CENA 0" + (idx + 1))}</div>`).join("")}
+                </div>
+              </div>
+              <div>
+                <div class="mini-label">${esc(mg.activitiesTitle)}</div>
+                <ul class="bullet-list">${(mg.activities || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+                <div class="mini-label" style="margin-top:12px;">Ferramentas</div>
+                <div class="tools-row">
+                  ${(mg.tools || []).map(t => `<div class="app-badge ${esc(t.color || 'ai')}">${esc(t.badge)}</div>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 09. CRIAÇÃO DE CONTEÚDO -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(cc.num)}</div>
+            <h2 class="sec-title">${esc(cc.title)}</h2>
+            <div class="sec-sub">${esc(cc.sub)}</div>
+            <div class="creator-grid">
+              <div>
+                <div class="mini-label">${esc(cc.activitiesTitle)}</div>
+                <ul class="bullet-list">${(cc.activities || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+              </div>
+              <div>
+                <div class="phones-3">
+                  ${(cc.reels || []).slice(0, 3).map((r, idx) => `
+                    <div class="phone-frame">
+                      <div class="phone-notch"></div>
+                      <div class="phone-screen">
+                        ${renderMediaBox(r.videoUrl, r.poster, "REELS 0" + (idx + 1), r.title ? `<div class="phone-caption">${esc(r.title)}</div>` : "")}
+                      </div>
+                    </div>`).join("")}
+                </div>
+                <div class="social-row">
+                  ${cc.socials?.facebook ? `<a class="social-dot fb" href="${esc(cc.socials.facebook)}" target="_blank" rel="noopener" aria-label="LinkedIn/Facebook">in</a>` : ""}
+                  ${cc.socials?.instagram ? `<a class="social-dot ig" href="${esc(cc.socials.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">ig</a>` : ""}
+                  ${cc.socials?.tiktok ? `<a class="social-dot tt" href="${esc(cc.socials.tiktok)}" target="_blank" rel="noopener" aria-label="TikTok">♪</a>` : ""}
+                  ${cc.socials?.youtube ? `<a class="social-dot yt" href="${esc(cc.socials.youtube)}" target="_blank" rel="noopener" aria-label="YouTube">▶</a>` : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. IDEIA DE CAMPANHA -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(ci.num)}</div>
+            <h2 class="sec-title">${esc(ci.title)}</h2>
+            <div class="sec-sub">${esc(ci.sub)}</div>
+            <div class="campaign-grid">
+              <div>
+                <div class="mini-label">${esc(ci.conceptLabel)}</div>
+                <div class="camp-headline">${esc(ci.headline)}</div>
+                <p class="body-text" style="margin-bottom:10px;">${esc(ci.description)}</p>
+                <div class="mini-label">${esc(ci.audienceLabel)}</div>
+                <p class="body-text">${esc(ci.audience)}</p>
+              </div>
+              <div>
+                <div class="phones-2">
+                  ${(ci.phones || []).slice(0, 2).map((ph, idx) => `
+                    <div class="phone-frame">
+                      <div class="phone-notch"></div>
+                      <div class="phone-screen">
+                        ${renderMediaBox(ph.videoUrl, ph.poster, "CAMP 0" + (idx + 1), ph.title ? `<div class="phone-caption ${ph.theme === 'dark' ? 'dark' : ''}">${esc(ph.title)}</div>` : "")}
+                      </div>
+                    </div>`).join("")}
+                </div>
+                <div class="vm-thumbs">
+                  ${(ci.thumbs || []).slice(0, 4).map((t, idx) => `<div class="vm-thumb">${imgTag(t, "Detalhe " + (idx + 1), "0" + (idx + 1))}</div>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11. PROCESSO DE TRABALHO -->
+        <article class="panel panel-11">
+          <div class="panel-11-top">
+            <div class="sec-num">${esc(wp.num)}</div>
+            <h2 class="sec-title">${esc(wp.title)}</h2>
+            <div class="sec-sub">${esc(wp.sub)}</div>
+            <div class="process-6">
+              ${(wp.steps || []).slice(0, 6).map(st => `
+                <div class="proc-step">
+                  <div class="proc-circle">${SVG_ICO[st.icon] || SVG_ICO.check}</div>
+                  <strong>${esc(st.title)}</strong>
+                  <span>${esc(st.sub)}</span>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="proc-bottom">
+            <div class="proc-text-box">
+              <div class="mini-label">${esc(wp.methodTitle)}</div>
+              <p class="body-text">${esc(wp.methodText)}</p>
+            </div>
+            <div class="proc-photo-wrap">${imgTag(wp.photo, "Processo", "PROCESSO")}</div>
+          </div>
+        </article>
+
+        <!-- 12. INFORMAÇÕES EXTRAS -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(ai.num)}</div>
+            <h2 class="sec-title">${esc(ai.title)}</h2>
+            <div class="sec-sub">${esc(ai.sub)}</div>
+            <div class="info-split">
+              <div>
+                <div class="mini-label">IDIOMAS</div>
+                ${(ai.languages || []).map(l => {
+                  const lv = Math.max(0, Math.min(5, Number(l.level) || 0));
+                  const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < lv ? 'on' : ''}"></i>`).join("");
+                  return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${dots}</span></div>`;
+                }).join("")}
+                <div class="mini-label" style="margin-top:14px;">INTERESSES</div>
+                <div class="interests-grid">
+                  ${(ai.interests || []).map(it => `
+                    <div class="interest-item">
+                      <div class="interest-ico">${SVG_ICO[it.icon] || SVG_ICO.book}</div>
+                      <span>${esc(it.label)}</span>
+                    </div>`).join("")}
+                </div>
+              </div>
+              <div class="info-right">
+                <div class="mini-label">PERSONALIDADE</div>
+                <ul class="bullet-list">${(ai.personality || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+                <p class="quote-mini">${esc(ai.quote)}</p>
+                ${BOTANICAL_SVG}
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13. POR QUE EU? -->
+        <article class="panel">
+          <div>
+            <div class="sec-num">${esc(wm.num)}</div>
+            <h2 class="sec-title">${esc(wm.title)}</h2>
+            <div class="sec-sub">${esc(wm.sub)}</div>
+            <div class="why-grid">
+              ${(wm.cards || []).slice(0, 6).map(c => `
+                <div class="why-card">
+                  ${SVG_ICO[c.icon] || SVG_ICO.spark}
+                  <span>${esc(c.text)}</span>
+                </div>`).join("")}
+            </div>
+          </div>
+          <p class="why-foot">${esc(wm.footerText)}</p>
+        </article>
+
+        <!-- 14. OBRIGADA -->
+        <article class="panel thank-panel">
+          <div class="thank-photo-col">${imgTag(ty.photo, "Obrigada", "FOTO FINAL")}</div>
+          <div class="thank-right">
+            <div>
+              <h2 class="thank-title">${esc(ty.title)}</h2>
+              <p class="body-text" style="margin-bottom:8px;">${esc(ty.message1)}</p>
+              <p class="body-text">${esc(ty.message2)}</p>
+            </div>
+            <div class="contact-stack">
+              <a class="contact-row" href="${esc(ty.whatsappUrl || '#')}" target="_blank" rel="noopener">${SVG_ICO.phone}<span>${esc(ty.phone)}</span></a>
+              <a class="contact-row" href="mailto:${esc(ty.email)}">${SVG_ICO.mail}<span>${esc(ty.email)}</span></a>
+              <div class="contact-row">${SVG_ICO.pin}<span>${esc(ty.location)}</span></div>
+            </div>
+          </div>
+          <svg class="thank-botanical" viewBox="0 0 100 140" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true">
+            <path d="M55 135 C52 95, 50 55, 52 10" />
+            <path d="M52 105 C32 95, 22 80, 20 62 C36 65, 48 80, 52 95" />
+            <path d="M52 84 C72 74, 82 58, 84 40 C68 44, 58 58, 52 74" />
+            <path d="M51 60 C36 50, 28 36, 30 20 C42 26, 48 40, 51 54" />
+          </svg>
+        </article>
+      `;
+
+      // Permite clicar nas miniaturas da seção 07 para trocar o vídeo/poster principal
+      document.querySelectorAll("[data-clip-idx]").forEach(btn => {
+        btn.onclick = () => {
+          const clip = (ve.clips || [])[Number(btn.dataset.clipIdx)];
+          if (!clip) return;
+          const stage = document.getElementById("ve-main-screen");
+          stage.innerHTML = renderMediaBox(
+            clip.videoUrl || ve.mainVideoUrl,
+            clip.thumb || ve.mainPoster,
+            "VÍDEO 16:9",
+            `<div class="vm-overlay-title">${esc(ve.mainTitle)}</div><div class="vm-play-btn" aria-hidden="true">▶</div>`
+          );
+        };
+      });
     }
-
-    window.setSlide = (id, i) => { slideIdx[id] = i; renderAll(); };
-    document.getElementById("project-filters").onclick = (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      activeFilter = btn.dataset.cat;
-      renderAll();
-    };
-    document.getElementById("copy-email").onclick = () => {
-      navigator.clipboard?.writeText(state.profile.email);
-      toast("E-mail copiado!");
-    };
 
     (async () => {
-      const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
-      state = await res.json();
-      renderAll();
+      try {
+        const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("JSON não encontrado");
+        const data = await res.json();
+        renderBoard(data);
+      } catch (e) {
+        document.getElementById("board").innerHTML = `<div class="panel"><h2 class="sec-title">Erro ao carregar projetos.json</h2><p class="body-text">${esc(e.message)}</p></div>`;
+      }
     })();
   </script>
 </body>
