@@ -351,18 +351,13 @@
     ],
     "tools": [
       {
-        "name": "Adobe Premiere Pro",
-        "domain": "premiere",
-        "customLogo": ""
-      },
-      {
-        "name": "Synthesia",
-        "domain": "synthesia.io",
-        "customLogo": ""
-      },
-      {
         "name": "CapCut",
         "domain": "capcut.com",
+        "customLogo": ""
+      },
+      {
+        "name": "Celular Android",
+        "domain": "",
         "customLogo": ""
       }
     ]
@@ -379,18 +374,6 @@
       {
         "mediaUrl": "",
         "label": "Cena 01"
-      },
-      {
-        "mediaUrl": "",
-        "label": "Cena 02"
-      },
-      {
-        "mediaUrl": "",
-        "label": "Cena 03"
-      },
-      {
-        "mediaUrl": "",
-        "label": "Cena 04"
       }
     ],
     "activitiesTitle": "ATUAÇÃO",
@@ -408,11 +391,6 @@
       {
         "name": "Adobe After Effects",
         "domain": "aftereffects",
-        "customLogo": ""
-      },
-      {
-        "name": "Adobe Premiere Pro",
-        "domain": "premiere",
         "customLogo": ""
       }
     ]
