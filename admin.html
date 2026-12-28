@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Privado | Portfólio Editorial</title>
+  <title>Admin Privado | Portfólio Kelly Santos</title>
   <style>
     :root {
       --bg: #f6f3ec;
       --surface: #ffffff;
-      --ink: #2c2a24;
-      --muted: #5f5a4f;
-      --line: #e4ddd0;
-      --pill: #ede7da;
+      --warm: #efe9de;
+      --ink: #1f1e1a;
+      --muted: #5e5a50;
+      --line: #e4ded1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -22,7 +22,7 @@
     }
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(246, 243, 236, 0.95);
+      background: rgba(246, 243, 236, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
       padding: 12px 24px;
@@ -35,42 +35,36 @@
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
     .btn.sm { padding: 6px 11px; font-size: 11px; }
 
     .layout {
-      max-width: 1280px; margin: 0 auto; padding: 24px;
-      display: grid; grid-template-columns: 330px 1fr; gap: 22px; align-items: start;
+      max-width: 1340px; margin: 0 auto; padding: 22px;
+      display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start;
     }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 18px;
-    }
-    .gh-box {
-      background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d;
-      border-radius: 12px; padding: 11px; font-size: 12px; margin-bottom: 14px;
-    }
-    .tip {
-      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
-      border-radius: 10px; padding: 9px 11px; font-size: 12px; margin-bottom: 14px;
-    }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .gh-box { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; border-radius: 12px; padding: 11px; font-size: 12px; margin-bottom: 14px; }
+    .tip { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-bottom: 14px; }
+
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
     .tab-btn {
       padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
       background: var(--bg); font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
     .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
     .pane { display: none; }
     .pane.active { display: block; }
-    .section-h {
-      font-family: Georgia, serif; font-size: 18px; font-weight: 500;
-      margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+
+    .sec-h {
+      font-family: Georgia, serif; font-size: 19px; font-weight: 500;
+      margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
     }
-    .section-h:first-child { margin-top: 0; }
+    .sec-h:first-child { margin-top: 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     .field { margin-bottom: 12px; }
     .field label {
@@ -82,11 +76,33 @@
       border: 1px solid var(--line); font-family: inherit; font-size: 12.5px; background: #fff;
     }
     .field textarea { min-height: 74px; resize: vertical; }
-    .upload-row {
-      display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+
+    .media-field-row {
+      display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center;
     }
+    .item-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .item-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .logo-preview-row { display: flex; align-items: center; gap: 10px; }
+    .logo-wrap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
+    .logo-wrap img, .logo-wrap .brand-svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .logo-md { width: 28px; height: 28px; border-radius: 6px; }
+    .logo-sm { width: 18px; height: 18px; border-radius: 4px; }
+    .logo-mono { width: 100%; height: 100%; display: grid; place-items: center; background: var(--warm); font-size: 10px; font-weight: 700; border-radius: 6px; border: 1px solid var(--line); }
+
+    .check-card {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+      padding: 9px 12px; margin-bottom: 8px; font-size: 13px;
+    }
+    .check-card input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--ink); cursor: pointer; flex: 0 0 auto; }
+
     .status-log {
-      margin-top: 10px; padding: 9px; border-radius: 10px; font-size: 11.5px;
+      margin-top: 10px; padding: 10px; border-radius: 10px; font-size: 11.5px;
       background: var(--bg); border: 1px solid var(--line); color: var(--muted);
       word-break: break-word; display: none;
     }
@@ -101,7 +117,7 @@
 </head>
 <body>
   <header>
-    <div class="brand">ADMIN PRIVADO • PORTFÓLIO 15 PAINÉIS</div>
+    <div class="brand">ADMIN PRIVADO • PORTFÓLIO COMPLETO</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <a class="btn sm" href="./index.html" target="_blank">Ver Site Público ↗</a>
       <button class="btn sm" id="btn-dl-json">Baixar projetos.json</button>
@@ -110,11 +126,11 @@
   </header>
 
   <main class="layout">
-    <!-- BARRA LATERAL: GITHUB + UPLOAD DIRETO + CURRÍCULO -->
+    <!-- BARRA LATERAL -->
     <aside class="card">
       <div class="gh-box">
-        <strong>Tudo salvo no GitHub (sem depender da máquina):</strong><br>
-        Cole seu Token com permissão <em>Contents: Read &amp; Write</em>. Ao enviar uma imagem ou vídeo abaixo, o arquivo sobe direto para <code>assets/</code> no GitHub para não estourar o tamanho do JSON.
+        <strong>100% salvo no GitHub (sem depender do computador):</strong><br>
+        Informe seu Token com permissão <em>Contents: Read &amp; Write</em>. Os botões <strong>⬆ Subir</strong> em cada campo enviam a imagem/vídeo direto para <code>assets/</code> no GitHub e preenchem o caminho automaticamente!
       </div>
       <div class="field"><label>Usuário GitHub</label><input id="gh-owner" value="kelly-santos-santos" /></div>
       <div class="field"><label>Repositório</label><input id="gh-repo" value="Meu_Portfolio" /></div>
@@ -123,207 +139,472 @@
       <div class="status-log" id="gh-status"></div>
 
       <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
-
-      <div class="field">
-        <label>Subir Imagem / Vídeo direto para assets/ no GitHub</label>
-        <input type="file" id="asset-file" accept="image/*,video/mp4" />
-        <button class="btn sm primary" id="btn-upload-asset" style="margin-top:8px;width:100%;justify-content:center;">⬆ Enviar arquivo para assets/</button>
-        <input id="asset-last-path" readonly placeholder="Caminho gerado aparecerá aqui (ex: ./assets/foto.jpg)" style="margin-top:8px;background:#f8f5ef;" />
-      </div>
-
-      <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
-
-      <div class="field">
-        <label>Auto-preencher por Currículo (somente texto ou .txt/.md)</label>
-        <input type="file" id="cv-file" accept=".txt,.md,.json" />
-        <textarea id="cv-text" placeholder="Cole o texto do seu currículo aqui (não suba PDF bruto)..." style="margin-top:6px;"></textarea>
-        <button class="btn sm" id="btn-autofill" style="margin-top:6px;width:100%;justify-content:center;">⚡ Auto-preencher Sobre e Contato</button>
+      <div class="tip" style="margin-bottom:0;">
+        <strong>Regra dos campos vazios:</strong> qualquer campo deixado em branco (e-mail, foto, link, botão de demo ou mídia) <strong>desaparece automaticamente</strong> na página oficial e o texto se ajusta sozinho.
       </div>
     </aside>
 
-    <!-- ABAS DOS 15 PAINÉIS -->
+    <!-- ABAS DE EDIÇÃO -->
     <section class="card">
       <div class="tabs">
-        <button class="tab-btn active" data-pane="p-capa">Capa, 01 e 02</button>
-        <button class="tab-btn" data-pane="p-skills">03, 04 e 05</button>
-        <button class="tab-btn" data-pane="p-midia">06, 07 e 08</button>
-        <button class="tab-btn" data-pane="p-social">09, 10 e 11</button>
-        <button class="tab-btn" data-pane="p-final">12, 13 e Obrigada</button>
-        <button class="tab-btn" data-pane="p-json">JSON Completo</button>
+        <button class="tab-btn active" data-pane="pane-inicio">Capa &amp; 01 Sobre</button>
+        <button class="tab-btn" data-pane="pane-traj">02 Trajetória</button>
+        <button class="tab-btn" data-pane="pane-skills">03 Skills &amp; 04 Atuação</button>
+        <button class="tab-btn" data-pane="pane-visao">05 Visão &amp; 06 Design</button>
+        <button class="tab-btn" data-pane="pane-video">07 Vídeo &amp; 08 Motion</button>
+        <button class="tab-btn" data-pane="pane-conteudo">09 Conteúdo &amp; 10 Campanha</button>
+        <button class="tab-btn" data-pane="pane-final">11 Processo, 12, 13 &amp; Obrigada</button>
+        <button class="tab-btn" data-pane="pane-json">JSON</button>
       </div>
 
-      <!-- ABA 1: CAPA, 01, 02 -->
-      <div class="pane active" id="p-capa">
-        <div class="tip">Medidas recomendadas: Foto Capa e Foto Sobre <strong>900×1200 px (3:4)</strong>. Use caminhos <code>./assets/arquivo.jpg</code>.</div>
-        <h3 class="section-h">Capa (Hero)</h3>
+      <!-- PANE 1: CAPA & SOBRE -->
+      <div class="pane active" id="pane-inicio">
+        <h3 class="sec-h">Topo &amp; Capa (Hero)</h3>
         <div class="grid-2">
-          <div class="field"><label>Texto Curvo</label><input id="h-curved" /></div>
+          <div class="field"><label>Marca no Topo</label><input id="nav-brand" /></div>
+          <div class="field"><label>Eyebrow Superior</label><input id="h-top" /></div>
           <div class="field"><label>Título Principal</label><input id="h-title" /></div>
-          <div class="field"><label>Cargo / Especialidade</label><input id="h-role" /></div>
+          <div class="field"><label>Subtítulo de Especialidade</label><input id="h-sub" /></div>
           <div class="field"><label>Nome</label><input id="h-name" /></div>
-          <div class="field"><label>Subtítulo abaixo do nome</label><input id="h-subname" /></div>
-          <div class="field"><label>Foto da Capa (caminho ou URL)</label><input id="h-photo" /></div>
-          <div class="field"><label>Telefone</label><input id="h-phone" /></div>
-          <div class="field"><label>Link WhatsApp</label><input id="h-wa" /></div>
-          <div class="field"><label>E-mail</label><input id="h-email" /></div>
-          <div class="field"><label>Localização</label><input id="h-loc" /></div>
+          <div class="field"><label>E-mail (deixe vazio para ocultar)</label><input id="h-email" /></div>
+          <div class="field"><label>Localização (vazio oculta)</label><input id="h-loc" /></div>
+          <div class="field"><label>Texto Botão Projetos</label><input id="h-explore" /></div>
+          <div class="field"><label>Link LinkedIn (vazio oculta)</label><input id="h-li" /></div>
+          <div class="field"><label>Link WhatsApp (vazio oculta)</label><input id="h-wa" /></div>
         </div>
-        <div class="field"><label>Frase Cursiva (4 linhas)</label><textarea id="h-quote"></textarea></div>
+        <div class="field"><label>Tagline em Itálico</label><textarea id="h-tag"></textarea></div>
+        <div class="field">
+          <label>Imagem da Capa (Sugestão: 1200×1500 px — vazio ajusta texto para largura total)</label>
+          <div class="media-field-row">
+            <input id="h-img" placeholder="./assets/kelly.jpeg" />
+            <button type="button" class="btn sm" onclick="uploadToInput('h-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('h-img')">Limpar</button>
+          </div>
+        </div>
 
-        <h3 class="section-h">01. Sobre Mim</h3>
+        <h3 class="sec-h">01. Sobre Mim</h3>
         <div class="grid-2">
-          <div class="field"><label>Título 01</label><input id="ab-title" /></div>
-          <div class="field"><label>Subtítulo 01</label><input id="ab-sub" /></div>
+          <div class="field"><label>Título</label><input id="ab-title" /></div>
+          <div class="field"><label>Subtítulo</label><input id="ab-sub" /></div>
         </div>
-        <div class="field"><label>Biografia</label><textarea id="ab-bio"></textarea></div>
-        <div class="field"><label>Foto Sobre Mim (caminho ou URL)</label><input id="ab-photo" /></div>
-        <div class="field"><label>Itens de Contato (1 por linha: icone | Rótulo | Valor) — icones: calendar, phone, mail, pin</label><textarea id="ab-items"></textarea></div>
-
-        <h3 class="section-h">02. Formação &amp; Experiência</h3>
-        <div class="field"><label>Formação (1 por linha: Período | Curso | Instituição)</label><textarea id="ee-edu"></textarea></div>
-        <div class="field"><label>Experiência (1 por linha: Período | Cargo | Empresa | Atividade 1 ; Atividade 2)</label><textarea id="ee-exp"></textarea></div>
-        <button class="btn primary" id="apply-1">Aplicar Capa, 01 e 02</button>
+        <div class="field"><label>Parágrafo 1</label><textarea id="ab-p1"></textarea></div>
+        <div class="field"><label>Parágrafo 2</label><textarea id="ab-p2"></textarea></div>
+        <div class="grid-3">
+          <div class="field"><label>Foco de Atuação</label><input id="ab-foco" /></div>
+          <div class="field"><label>Localização</label><input id="ab-loc" /></div>
+          <div class="field"><label>E-mail</label><input id="ab-email" /></div>
+        </div>
+        <div class="field">
+          <label>Foto Sobre Mim (Sugestão: 1200×1500 px — vazio expande texto)</label>
+          <div class="media-field-row">
+            <input id="ab-img" placeholder="Deixe vazio ou suba uma foto" />
+            <button type="button" class="btn sm" onclick="uploadToInput('ab-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('ab-img')">Limpar</button>
+          </div>
+        </div>
+        <button class="btn primary" id="save-inicio">Aplicar Capa &amp; Sobre</button>
       </div>
 
-      <!-- ABA 2: 03, 04, 05 -->
-      <div class="pane" id="p-skills">
-        <h3 class="section-h">03. Skills &amp; Ferramentas</h3>
-        <div class="field"><label>5 Programas (1 por linha: Sigla | Cor[pr,ai,ps,canva,cap,ae] | Nome | %)</label><textarea id="sk-progs"></textarea></div>
-        <div class="field"><label>2 Ferramentas de IA (1 por linha: Sigla | Cor[oa,gem] | Nome | %)</label><textarea id="sk-ai"></textarea></div>
+      <!-- PANE 2: 02 TRAJETÓRIA (com logos automáticos) -->
+      <div class="pane" id="pane-traj">
+        <div class="tip">Os logos oficiais de instituições e empresas são buscados <strong>automaticamente</strong> pelo nome ou domínio (ex: <code>bayer.com</code>, <code>uninter.com</code>). Se não encontrar automaticamente, clique em <strong>⬆ Logo</strong> para subir o logo oficial.</div>
+        <h3 class="sec-h">02. Formação &amp; Certificações</h3>
+        <div id="edu-editor"></div>
+        <button type="button" class="btn sm" id="add-edu" style="margin-bottom:18px;">+ Adicionar Formação</button>
+
+        <h3 class="sec-h">Experiência Profissional</h3>
+        <div id="exp-editor"></div>
+        <button type="button" class="btn sm" id="add-exp" style="margin-bottom:18px;">+ Adicionar Experiência</button>
+
+        <div class="field">
+          <label>Imagem Opcional da Seção 02 (vazio oculta)</label>
+          <div class="media-field-row">
+            <input id="tr-img" placeholder="Opcional" />
+            <button type="button" class="btn sm" onclick="uploadToInput('tr-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('tr-img')">Limpar</button>
+          </div>
+        </div>
+        <button class="btn primary" id="save-traj">Aplicar Trajetória</button>
+      </div>
+
+      <!-- PANE 3: 03 SKILLS & 04 ATUAÇÃO -->
+      <div class="pane" id="pane-skills">
+        <div class="tip">Logos oficiais dos programas e ferramentas de IA são carregados automaticamente (Canva, Figma, Excel, Veeva, Salesforce, Claude, Gemini, Copilot, etc.). Caso adicione algo novo e não encontre, informe o site (ex: <code>hubspot.com</code>) ou suba o logo.</div>
+        <h3 class="sec-h">03. Programas (com % e logo oficial)</h3>
+        <div id="progs-editor"></div>
+        <button type="button" class="btn sm" id="add-prog" style="margin-bottom:16px;">+ Adicionar Programa</button>
+
+        <h3 class="sec-h">Ferramentas de IA (com % e logo oficial)</h3>
+        <div id="ai-editor"></div>
+        <button type="button" class="btn sm" id="add-ai" style="margin-bottom:16px;">+ Adicionar IA</button>
+
+        <h3 class="sec-h">Ecossistema (Pills com logo oficial — opcional)</h3>
+        <div id="eco-editor"></div>
+        <button type="button" class="btn sm" id="add-eco" style="margin-bottom:16px;">+ Adicionar Ferramenta</button>
+
         <div class="field"><label>Soft Skills (1 por linha)</label><textarea id="sk-soft"></textarea></div>
+        <div class="field">
+          <label>Imagem Opcional da Seção 03</label>
+          <div class="media-field-row">
+            <input id="sk-img" placeholder="Opcional" />
+            <button type="button" class="btn sm" onclick="uploadToInput('sk-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('sk-img')">Limpar</button>
+          </div>
+        </div>
 
-        <h3 class="section-h">04. O Que Eu Faço</h3>
-        <div class="field"><label>5 Blocos (1 por linha: icone[design,video,motion,mic,social] | Título | Subtítulo)</label><textarea id="wd-items"></textarea></div>
-        <div class="field"><label>Foto Horizontal Inferior (1200×450 px)</label><input id="wd-photo" /></div>
-
-        <h3 class="section-h">05. Visão Geral</h3>
-        <div class="field"><label>4 Blocos (1 por linha: icone[design,video,motion,creator] | Título)</label><textarea id="wo-items"></textarea></div>
-        <div class="field"><label>Texto de Visão Geral</label><textarea id="wo-desc"></textarea></div>
-        <button class="btn primary" id="apply-2">Aplicar 03, 04 e 05</button>
+        <h3 class="sec-h">04. O Que Eu Faço (3 Cards)</h3>
+        <div id="wd-editor"></div>
+        <button type="button" class="btn sm" id="add-wd" style="margin-bottom:12px;">+ Adicionar Card</button>
+        <div class="field">
+          <label>Imagem Opcional da Seção 04</label>
+          <div class="media-field-row">
+            <input id="wd-img" placeholder="Opcional" />
+            <button type="button" class="btn sm" onclick="uploadToInput('wd-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('wd-img')">Limpar</button>
+          </div>
+        </div>
+        <button class="btn primary" id="save-skills">Aplicar 03 &amp; 04</button>
       </div>
 
-      <!-- ABA 3: 06, 07, 08 -->
-      <div class="pane" id="p-midia">
-        <div class="tip">Medidas recomendadas: Posters (06): <strong>600×820 px (3:4)</strong> • Vídeos horizontais (07 e 08): <strong>1920×1080 ou 1280×720 px (16:9)</strong>.</div>
-        <h3 class="section-h">06. Design Gráfico</h3>
-        <div class="field"><label>4 Posters (1 por linha: Caminho da imagem | Legenda)</label><textarea id="gd-posters"></textarea></div>
-        <div class="field"><label>Entregas (1 por linha)</label><textarea id="gd-deliv"></textarea></div>
-
-        <h3 class="section-h">07. Edição de Vídeo (Moldura 16:9)</h3>
-        <div class="grid-2">
-          <div class="field"><label>URL Vídeo Principal (.mp4 opcional)</label><input id="ve-url" /></div>
-          <div class="field"><label>Capa / Poster Principal (16:9)</label><input id="ve-poster" /></div>
-          <div class="field"><label>Título sobre o player</label><input id="ve-title" /></div>
-          <div class="field"><label>Duração exibida</label><input id="ve-dur" /></div>
+      <!-- PANE 4: 05 VISÃO & 06 DESIGN -->
+      <div class="pane" id="pane-visao">
+        <h3 class="sec-h">05. Visão Geral</h3>
+        <div class="field"><label>4 Pilares (1 por linha: icone[design,video,motion,creator] | Título)</label><textarea id="wo-pillars"></textarea></div>
+        <div class="field"><label>Entregas (1 por linha)</label><textarea id="wo-deliv"></textarea></div>
+        <div class="field">
+          <label>Imagem Opcional da Seção 05</label>
+          <div class="media-field-row">
+            <input id="wo-img" placeholder="Opcional" />
+            <button type="button" class="btn sm" onclick="uploadToInput('wo-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('wo-img')">Limpar</button>
+          </div>
         </div>
-        <div class="field"><label>4 Clipes Miniatura (1 por linha: Caminho thumb | Tempo | URL mp4 opcional)</label><textarea id="ve-clips"></textarea></div>
-        <div class="field"><label>Atividades (1 por linha)</label><textarea id="ve-act"></textarea></div>
 
-        <h3 class="section-h">08. Motion Graphic</h3>
-        <div class="grid-2">
-          <div class="field"><label>URL Vídeo Motion (.mp4 opcional)</label><input id="mg-url" /></div>
-          <div class="field"><label>Imagem / Poster (deixe vazio para usar card tipográfico)</label><input id="mg-poster" /></div>
-          <div class="field"><label>Título do Card Tipográfico</label><input id="mg-head" /></div>
-          <div class="field"><label>Subtítulo do Card</label><input id="mg-sub" /></div>
-        </div>
-        <div class="field"><label>4 Miniaturas de Cenas (1 por linha: Caminho imagem | Rótulo)</label><textarea id="mg-scenes"></textarea></div>
-        <div class="field"><label>Atividades (1 por linha)</label><textarea id="mg-act"></textarea></div>
-        <button class="btn primary" id="apply-3">Aplicar 06, 07 e 08</button>
+        <h3 class="sec-h">06. Design Gráfico (Peças — aceita Imagem ou Vídeo)</h3>
+        <div id="gd-pieces-editor"></div>
+        <button type="button" class="btn sm" id="add-gd-piece" style="margin-bottom:14px;">+ Adicionar Peça</button>
+        <div class="field"><label>O Que Foi Entregue (1 por linha)</label><textarea id="gd-deliv"></textarea></div>
+        <button class="btn primary" id="save-visao">Aplicar 05 &amp; 06</button>
       </div>
 
-      <!-- ABA 4: 09, 10, 11 -->
-      <div class="pane" id="p-social">
-        <div class="tip">Medidas recomendadas: Vídeos e capas verticais nos celulares (09 e 10): <strong>1080×1920 px (9:16)</strong>.</div>
-        <h3 class="section-h">09. Criação de Conteúdo (3 Celulares)</h3>
-        <div class="field"><label>Atividades (1 por linha)</label><textarea id="cc-act"></textarea></div>
-        <div class="field"><label>3 Reels (1 por linha: Texto curto | Caminho poster | URL mp4 opcional)</label><textarea id="cc-reels"></textarea></div>
-        <div class="grid-2">
-          <div class="field"><label>LinkedIn / Facebook</label><input id="cc-fb" /></div>
-          <div class="field"><label>Instagram</label><input id="cc-ig" /></div>
-          <div class="field"><label>TikTok</label><input id="cc-tt" /></div>
-          <div class="field"><label>YouTube</label><input id="cc-yt" /></div>
+      <!-- PANE 5: 07 VÍDEO & 08 MOTION -->
+      <div class="pane" id="pane-video">
+        <div class="tip">Todos os campos de vídeo abaixo aceitam <strong>Vídeo (.mp4 / YouTube) OU Imagem</strong> e se ajustam automaticamente sem cortes. Na seção 07, se você desmarcar ou apagar o link de Demonstração, o botão CTA desaparece no site oficial.</div>
+        <h3 class="sec-h">07. Edição de Vídeo (Vídeo/Imagem Principal + Demo Opcional)</h3>
+        <div class="field"><label>Título na moldura do player</label><input id="ve-title" /></div>
+        <div class="field">
+          <label>Vídeo Principal ou Imagem (Sugestão: 1920×1080 ou 1280×720 px)</label>
+          <div class="media-field-row">
+            <input id="ve-media" placeholder="./assets/vinheta.mp4 ou imagem ou link YouTube" />
+            <button type="button" class="btn sm" onclick="uploadToInput('ve-media','image/*,video/mp4,video/webm')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('ve-media')">Limpar</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Capa/Poster do Vídeo (opcional)</label>
+          <div class="media-field-row">
+            <input id="ve-poster" placeholder="Opcional para vídeos .mp4" />
+            <button type="button" class="btn sm" onclick="uploadToInput('ve-poster','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('ve-poster')">Limpar</button>
+          </div>
         </div>
 
-        <h3 class="section-h">10. Ideia de Campanha (2 Celulares)</h3>
+        <div class="check-card">
+          <input type="checkbox" id="ve-demo-on" />
+          <label for="ve-demo-on" style="cursor:pointer;font-weight:600;">Habilitar botão de Demonstração do Produto (desmarque para ocultar CTA)</label>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Texto do Botão Demo</label><input id="ve-demo-label" /></div>
+          <div class="field"><label>Link da Demonstração</label><input id="ve-demo-url" placeholder="https://..." /></div>
+        </div>
+        <div class="field"><label>Atuação (1 por linha)</label><textarea id="ve-act"></textarea></div>
+        <div class="field"><label>Ferramentas (com logo oficial)</label><div id="ve-tools-editor"></div><button type="button" class="btn sm" id="add-ve-tool">+ Ferramenta</button></div>
+
+        <h3 class="sec-h">08. Motion Graphic</h3>
+        <div class="field">
+          <label>Vídeo ou Imagem Principal do Motion (se vazio, mostra o card tipográfico abaixo)</label>
+          <div class="media-field-row">
+            <input id="mg-media" placeholder="./assets/motion.mp4 ou imagem" />
+            <button type="button" class="btn sm" onclick="uploadToInput('mg-media','image/*,video/mp4,video/webm')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('mg-media')">Limpar</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Headline do Card Tipográfico</label><textarea id="mg-head"></textarea></div>
+          <div class="field"><label>Subtítulo do Card Tipográfico</label><input id="mg-sub" /></div>
+        </div>
+        <div class="field"><label>Miniaturas / Cenas Extras (aceita imagem ou vídeo — vazias somem)</label><div id="mg-scenes-editor"></div><button type="button" class="btn sm" id="add-mg-scene">+ Cena</button></div>
+        <div class="field"><label>Atuação (1 por linha)</label><textarea id="mg-act"></textarea></div>
+        <div class="field"><label>Ferramentas (com logo oficial)</label><div id="mg-tools-editor"></div><button type="button" class="btn sm" id="add-mg-tool">+ Ferramenta</button></div>
+        <button class="btn primary" id="save-video">Aplicar 07 &amp; 08</button>
+      </div>
+
+      <!-- PANE 6: 09 CONTEÚDO & 10 CAMPANHA -->
+      <div class="pane" id="pane-conteudo">
+        <h3 class="sec-h">09. Criação de Conteúdo — Escolha com quais frentes você trabalha</h3>
+        <div id="cc-act-checks"></div>
+        <div style="display:flex;gap:8px;margin-bottom:18px;">
+          <input id="cc-new-act" placeholder="Adicionar outra frente de criação de conteúdo..." style="flex:1;padding:8px 11px;border-radius:10px;border:1px solid var(--line);" />
+          <button type="button" class="btn sm" id="add-cc-act">+ Adicionar</button>
+        </div>
+
+        <h3 class="sec-h">Redes Sociais Habilitadas (marque as caixinhas e informe seu link)</h3>
+        <div id="cc-socials-checks"></div>
+
+        <h3 class="sec-h">Celulares Verticais (aceita Vídeo ou Imagem — 1080×1920 px)</h3>
+        <div id="cc-reels-editor"></div>
+        <button type="button" class="btn sm" id="add-cc-reel" style="margin-bottom:18px;">+ Adicionar Celular</button>
+
+        <h3 class="sec-h">10. Ideia de Campanha</h3>
         <div class="field"><label>Headline da Campanha</label><textarea id="ci-head"></textarea></div>
         <div class="field"><label>Descrição</label><textarea id="ci-desc"></textarea></div>
         <div class="field"><label>Público-alvo</label><input id="ci-aud" /></div>
-        <div class="field"><label>2 Celulares (1 por linha: dark ou light | Texto | Poster | URL mp4 opcional)</label><textarea id="ci-phones"></textarea></div>
-        <div class="field"><label>4 Miniaturas Inferiores (1 caminho por linha)</label><textarea id="ci-thumbs"></textarea></div>
-
-        <h3 class="section-h">11. Processo de Trabalho</h3>
-        <div class="field"><label>6 Etapas (1 por linha: icone[search,plan,bulb,design,prod,check] | Título | Subtítulo)</label><textarea id="wp-steps"></textarea></div>
-        <div class="field"><label>Texto sobre seu método</label><textarea id="wp-text"></textarea></div>
-        <div class="field"><label>Foto do Processo (caminho ou URL)</label><input id="wp-photo" /></div>
-        <button class="btn primary" id="apply-4">Aplicar 09, 10 e 11</button>
+        <div class="field"><label>Celulares da Campanha (aceita Vídeo ou Imagem)</label><div id="ci-phones-editor"></div></div>
+        <div class="field"><label>Miniaturas Inferiores da Campanha (aceita Vídeo ou Imagem — vazias somem)</label><div id="ci-thumbs-editor"></div></div>
+        <button class="btn primary" id="save-conteudo">Aplicar 09 &amp; 10</button>
       </div>
 
-      <!-- ABA 5: 12, 13, OBRIGADA -->
-      <div class="pane" id="p-final">
-        <h3 class="section-h">12. Informações Extras</h3>
-        <div class="field"><label>Idiomas (1 por linha: Idioma | Nível de 1 a 5)</label><textarea id="ai-langs"></textarea></div>
-        <div class="field"><label>Interesses (1 por linha: icone[book,tv,plane,spark] | Nome)</label><textarea id="ai-int"></textarea></div>
+      <!-- PANE 7: 11 PROCESSO, 12, 13 & OBRIGADA -->
+      <div class="pane" id="pane-final">
+        <h3 class="sec-h">11. Processo de Trabalho</h3>
+        <div class="field"><label>6 Etapas (1 por linha: icone[search,plan,bulb,design,prod,check] | Título | Subtítulo)</label><textarea id="wp-steps"></textarea></div>
+        <div class="field"><label>Como conduzo os projetos</label><textarea id="wp-text"></textarea></div>
+        <div class="field">
+          <label>Imagem do Processo (vazio expande texto para largura total)</label>
+          <div class="media-field-row">
+            <input id="wp-img" placeholder="Opcional" />
+            <button type="button" class="btn sm" onclick="uploadToInput('wp-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('wp-img')">Limpar</button>
+          </div>
+        </div>
+
+        <h3 class="sec-h">12. Informações Extras</h3>
+        <div class="field"><label>Idiomas (1 por linha: Nome | Nível 1 a 5)</label><textarea id="ai-langs"></textarea></div>
+        <div class="field"><label>Interesses (1 por linha: icone[book,tv,plane,spark] | Rótulo)</label><textarea id="ai-ints"></textarea></div>
         <div class="field"><label>Personalidade (1 por linha)</label><textarea id="ai-pers"></textarea></div>
-        <div class="field"><label>Frase / Citação</label><input id="ai-quote" /></div>
+        <div class="field"><label>Citação</label><input id="ai-quote" /></div>
+        <div class="field">
+          <label>Imagem Opcional da Seção 12</label>
+          <div class="media-field-row">
+            <input id="ai-img" placeholder="Opcional" />
+            <button type="button" class="btn sm" onclick="uploadToInput('ai-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('ai-img')">Limpar</button>
+          </div>
+        </div>
 
-        <h3 class="section-h">13. Por Que Eu?</h3>
-        <div class="field"><label>6 Cards (1 por linha: icone[design,chat,users,clock,spark,heart] | Texto)</label><textarea id="wm-cards"></textarea></div>
+        <h3 class="sec-h">13. Por Que Eu?</h3>
+        <div class="field"><label>6 Diferenciais (1 por linha: icone[design,chat,users,clock,spark,heart] | Texto)</label><textarea id="wm-cards"></textarea></div>
         <div class="field"><label>Frase de fechamento</label><input id="wm-foot" /></div>
+        <div class="field">
+          <label>Imagem Opcional da Seção 13</label>
+          <div class="media-field-row">
+            <input id="wm-img" placeholder="Opcional" />
+            <button type="button" class="btn sm" onclick="uploadToInput('wm-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('wm-img')">Limpar</button>
+          </div>
+        </div>
 
-        <h3 class="section-h">Obrigada (Painel Final)</h3>
+        <h3 class="sec-h">14. Obrigada / Contato Final</h3>
         <div class="grid-2">
           <div class="field"><label>Título</label><input id="ty-title" /></div>
-          <div class="field"><label>Foto Final (900×1200 px)</label><input id="ty-photo" /></div>
-          <div class="field"><label>Telefone</label><input id="ty-phone" /></div>
-          <div class="field"><label>WhatsApp URL</label><input id="ty-wa" /></div>
-          <div class="field"><label>E-mail</label><input id="ty-email" /></div>
-          <div class="field"><label>Localização</label><input id="ty-loc" /></div>
+          <div class="field"><label>Telefone (vazio oculta)</label><input id="ty-phone" /></div>
+          <div class="field"><label>E-mail (vazio oculta)</label><input id="ty-email" /></div>
+          <div class="field"><label>Localização (vazio oculta)</label><input id="ty-loc" /></div>
+          <div class="field"><label>LinkedIn (vazio oculta)</label><input id="ty-li" /></div>
+          <div class="field"><label>WhatsApp (vazio oculta)</label><input id="ty-wa" /></div>
         </div>
         <div class="field"><label>Mensagem Parágrafo 1</label><textarea id="ty-m1"></textarea></div>
         <div class="field"><label>Mensagem Parágrafo 2</label><textarea id="ty-m2"></textarea></div>
-        <button class="btn primary" id="apply-5">Aplicar 12, 13 e Obrigada</button>
+        <div class="field">
+          <label>Foto Final (vazio expande texto)</label>
+          <div class="media-field-row">
+            <input id="ty-img" placeholder="./assets/kelly.jpeg" />
+            <button type="button" class="btn sm" onclick="uploadToInput('ty-img','image/*')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="clearInput('ty-img')">Limpar</button>
+          </div>
+        </div>
+        <button class="btn primary" id="save-final">Aplicar 11, 12, 13 &amp; Obrigada</button>
       </div>
 
-      <!-- ABA 6: JSON -->
-      <div class="pane" id="p-json">
-        <div class="tip">Você pode revisar ou colar um JSON inteiro aqui antes de gravar no GitHub.</div>
-        <button class="btn sm" id="btn-apply-raw" style="margin-bottom:10px;">Aplicar JSON editado abaixo</button>
-        <textarea id="json-raw" style="min-height:460px;font-family:monospace;font-size:11.5px;"></textarea>
+      <!-- PANE 8: JSON -->
+      <div class="pane" id="pane-json">
+        <button class="btn sm" id="btn-apply-raw" style="margin-bottom:10px;">Aplicar JSON colado</button>
+        <textarea id="json-raw" style="min-height:480px;font-family:monospace;font-size:11.5px;"></textarea>
       </div>
     </section>
   </main>
 
+  <input type="file" id="hidden-uploader" style="display:none;" />
   <div class="toast" id="toast"></div>
 
   <script>
+
+    // SVGs oficiais de marcas/programas principais (sem ícones genéricos)
+    const OFFICIAL_BRAND_SVGS = {
+      canva: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#3B6EF6"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#cg)"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14">Canva</text></svg>`,
+      figma: `<svg viewBox="0 0 38 57" class="brand-svg"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`,
+      excel: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="14" y="6" width="28" height="36" rx="4" fill="#185C37"/><path fill="#21A366" d="M14 6h14v12H14z"/><path fill="#107C41" d="M28 18h14v12H28z"/><path fill="#33C481" d="M28 6h14v12H28z"/><rect x="4" y="13" width="22" height="22" rx="3" fill="#107C41"/><path fill="#fff" d="M10.5 30l4.3-6.2-3.9-5.8h3.1l2.4 3.8 2.4-3.8h3l-3.9 5.8 4.3 6.2h-3.2l-2.6-4.1L13.7 30h-3.2z"/></svg>`,
+      powerbi: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="6" y="24" width="9" height="18" rx="2" fill="#E6AD10"/><rect x="19" y="15" width="9" height="27" rx="2" fill="#F2C811"/><rect x="32" y="6" width="9" height="36" rx="2" fill="#F9E154"/></svg>`,
+      premiere: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#00005B"/><text x="24" y="31" text-anchor="middle" fill="#9999FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Pr</text></svg>`,
+      illustrator: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#330000"/><text x="24" y="31" text-anchor="middle" fill="#FF9A00" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ai</text></svg>`,
+      photoshop: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#001E36"/><text x="24" y="31" text-anchor="middle" fill="#31A8FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ps</text></svg>`,
+      aftereffects: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#00005B"/><text x="24" y="31" text-anchor="middle" fill="#D291FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ae</text></svg>`,
+      gemini: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="#EEF3FC"/><path fill="url(#gg)" d="M24 8c1.2 9.5 6.5 14.8 16 16-9.5 1.2-14.8 6.5-16 16-1.2-9.5-6.5-14.8-16-16 9.5-1.2 14.8-6.5 16-16z"/></svg>`,
+      claude: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="12" fill="#D97757"/><path stroke="#FFF" stroke-width="3" stroke-linecap="round" d="M24 10v28M10 24h28M14 14l20 20M34 14L14 34"/></svg>`,
+      chatgpt: `<svg viewBox="0 0 48 48" class="brand-svg"><circle cx="24" cy="24" r="22" fill="#10A37F"/><path fill="none" stroke="#fff" stroke-width="2.4" d="M24 12a6 6 0 0 1 5.2 3l4.2 7.3a6 6 0 0 1-5.2 9h-8.4a6 6 0 0 1-5.2-9L18.8 15a6 6 0 0 1 5.2-3z"/><circle cx="24" cy="24" r="3.5" fill="#fff"/></svg>`,
+      salesforce: `<svg viewBox="0 0 48 48" class="brand-svg"><path fill="#00A1E0" d="M20 12c3.5 0 6.6 1.8 8.4 4.5 1.1-.5 2.4-.8 3.7-.8 5.2 0 9.4 4.1 9.4 9.2 0 4.9-3.9 9-8.9 9.2H14.5C9.8 34.1 6 30.3 6 25.6c0-4.1 2.9-7.6 6.8-8.3C14 14.2 16.8 12 20 12z"/><text x="24" y="26.5" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="8.5">salesforce</text></svg>`,
+      linkedin: `<svg viewBox="0 0 24 24" class="brand-svg"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.5 18.5v-8H5v8h2.5zM6.25 9.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19 18.5v-4.4c0-2.35-1.25-3.45-2.92-3.45-1.35 0-1.95.74-2.29 1.26v-1.41H11.3v8h2.49v-4.45c0-.24.02-.48.09-.65.19-.48.63-.97 1.37-.97.96 0 1.35.73 1.35 1.81v4.26H19z"/></svg>`,
+      whatsapp: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#25D366"/><path fill="#fff" d="M16.9 14.3c-.26-.13-1.56-.77-1.8-.86-.24-.09-.42-.13-.59.13-.18.26-.68.86-.83 1.03-.15.18-.31.2-.57.07-.26-.13-1.11-.41-2.12-1.31-.78-.7-1.31-1.56-1.46-1.82-.15-.26-.02-.4.11-.53.12-.12.26-.31.4-.46.13-.15.18-.26.26-.44.09-.18.04-.33-.02-.46-.07-.13-.59-1.43-.81-1.96-.21-.51-.43-.44-.59-.45h-.51c-.18 0-.46.07-.7.33-.24.26-.92.9-.92 2.2 0 1.3.95 2.55 1.08 2.73.13.18 1.86 2.84 4.51 3.98.63.27 1.12.43 1.51.55.63.2 1.21.17 1.66.1.51-.08 1.56-.64 1.78-1.25.22-.62.22-1.14.15-1.25-.06-.11-.24-.18-.5-.31z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" class="brand-svg"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" class="brand-svg"><rect width="24" height="24" rx="6" fill="#111"/><path fill="#25F4EE" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z" transform="translate(-0.5,-0.4)"/><path fill="#FE2C55" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z" transform="translate(0.5,0.4)"/><path fill="#fff" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" class="brand-svg"><rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0000"/><polygon points="10,8.5 16,12 10,15.5" fill="#fff"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M15.1 12.8l.4-2.5h-2.4V8.7c0-.7.3-1.3 1.4-1.3h1.1V5.2s-1-.2-1.9-.2c-2 0-3.2 1.2-3.2 3.3v2h-2.2v2.5h2.2v6h2.6v-6h2z"/></svg>`,
+      pinterest: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#E60023"/><path fill="#fff" d="M12.2 6C8.8 6 7 8.4 7 10.9c0 1.4.7 2.7 1.8 3.1.2.1.3 0 .4-.2l.3-1.1c0-.1 0-.2-.1-.3-.4-.5-.6-1.1-.6-1.8 0-1.9 1.4-3.5 3.6-3.5 1.9 0 3.1 1.2 3.1 2.9 0 2.1-1 3.7-2.4 3.7-.8 0-1.4-.6-1.2-1.4.2-.9.7-1.9.7-2.6 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.3 1.1-.1 2.4 0 2.6.1.1.2.1.3 0 .1-.2 1.1-1.4 1.4-2.6l.5-1.8c.3.5 1 .9 1.8.9 2.4 0 4.1-2.2 4.1-5.1C17.3 7.9 15.1 6 12.2 6z"/></svg>`
+    };
+
+    const BRAND_DOMAIN_MAP = [
+      { match: /veeva/i, domain: "veeva.com" },
+      { match: /salesforce|trailhead/i, svg: "salesforce", domain: "salesforce.com" },
+      { match: /excel/i, svg: "excel", domain: "microsoft.com" },
+      { match: /power\s*bi/i, svg: "powerbi", domain: "powerbi.microsoft.com" },
+      { match: /canva/i, svg: "canva", domain: "canva.com" },
+      { match: /figma/i, svg: "figma", domain: "figma.com" },
+      { match: /synthesia/i, domain: "synthesia.io" },
+      { match: /capcut/i, domain: "capcut.com" },
+      { match: /premiere|\bpr\b/i, svg: "premiere", domain: "adobe.com" },
+      { match: /illustrator|\bai\b/i, svg: "illustrator", domain: "adobe.com" },
+      { match: /photoshop|\bps\b/i, svg: "photoshop", domain: "adobe.com" },
+      { match: /after\s*effects|\bae\b/i, svg: "aftereffects", domain: "adobe.com" },
+      { match: /claude/i, svg: "claude", domain: "claude.ai" },
+      { match: /gemini/i, svg: "gemini", domain: "gemini.google.com" },
+      { match: /chatgpt|openai/i, svg: "chatgpt", domain: "chatgpt.com" },
+      { match: /copilot/i, domain: "copilot.microsoft.com" },
+      { match: /perplexity/i, domain: "perplexity.ai" },
+      { match: /azure/i, domain: "azure.microsoft.com" },
+      { match: /trello/i, domain: "trello.com" },
+      { match: /notion/i, domain: "notion.so" },
+      { match: /github/i, domain: "github.com" },
+      { match: /wix/i, domain: "wix.com" },
+      { match: /python/i, domain: "python.org" },
+      { match: /n8n/i, domain: "n8n.io" },
+      { match: /zapier/i, domain: "zapier.com" },
+      { match: /hubspot/i, domain: "hubspot.com" },
+      { match: /rd\s*station/i, domain: "rdstation.com" },
+      { match: /bayer/i, domain: "bayer.com" },
+      { match: /viasat/i, domain: "viasat.com" },
+      { match: /credsystem/i, domain: "credsystem.com.br" },
+      { match: /uninter/i, domain: "uninter.com" },
+      { match: /puc\s*-?\s*rs|pucrs/i, domain: "pucrs.br" },
+      { match: /puc\s*minas/i, domain: "pucminas.br" },
+      { match: /puc\s*-?\s*rio/i, domain: "puc-rio.br" },
+      { match: /mackenzie/i, domain: "mackenzie.br" },
+      { match: /cruzeiro\s*do\s*sul/i, domain: "cruzeirodosul.edu.br" },
+      { match: /etec|paula\s*souza/i, domain: "cps.sp.gov.br" },
+      { match: /bradesco/i, domain: "ev.org.br" },
+      { match: /nestl/i, domain: "nestle.com.br" },
+      { match: /hypera/i, domain: "hypera.com.br" },
+      { match: /eurofarma/i, domain: "eurofarma.com.br" },
+      { match: /cimed/i, domain: "cimedremedios.com.br" },
+      { match: /byd/i, domain: "byd.com" },
+      { match: /linkedin/i, svg: "linkedin", domain: "linkedin.com" },
+      { match: /whatsapp/i, svg: "whatsapp", domain: "whatsapp.com" },
+      { match: /instagram/i, svg: "instagram", domain: "instagram.com" },
+      { match: /tiktok/i, svg: "tiktok", domain: "tiktok.com" },
+      { match: /youtube/i, svg: "youtube", domain: "youtube.com" },
+      { match: /facebook/i, svg: "facebook", domain: "facebook.com" },
+      { match: /pinterest/i, svg: "pinterest", domain: "pinterest.com" }
+    ];
+
+    function normPath(p = "") {
+      const s = String(p || "").trim();
+      if (!s) return "";
+      if (/^(https?:|data:|blob:)/i.test(s)) return s;
+      return s.replace(/^\.?\/?public\//i, "./");
+    }
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function guessDomainFromName(name = "") {
+      const clean = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      for (const row of BRAND_DOMAIN_MAP) {
+        if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" };
+      }
+      // Tenta inferir domínio se for uma palavra única limpa de ferramenta conhecida
+      const token = clean.replace(/[^a-z0-9]/g, "");
+      if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) {
+        return { svg: null, domain: token + ".com" };
+      }
+      return { svg: null, domain: "" };
+    }
+
+    function renderOfficialLogo(name = "", explicitDomain = "", customLogo = "", sizeClass = "logo-md") {
+      const cLogo = normPath(customLogo);
+      if (cLogo) {
+        return `<span class="logo-wrap ${sizeClass}"><img src="${esc(cLogo)}" alt="${esc(name)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></span>`;
+      }
+      const domClean = String(explicitDomain || "").trim().toLowerCase();
+      if (domClean && OFFICIAL_BRAND_SVGS[domClean]) {
+        return `<span class="logo-wrap ${sizeClass}">${OFFICIAL_BRAND_SVGS[domClean]}</span>`;
+      }
+      const auto = guessDomainFromName(name);
+      if (auto.svg && OFFICIAL_BRAND_SVGS[auto.svg]) {
+        return `<span class="logo-wrap ${sizeClass}">${OFFICIAL_BRAND_SVGS[auto.svg]}</span>`;
+      }
+      const domain = (domClean && domClean.includes(".")) ? domClean.replace(/^https?:\/\//, "").split("/")[0] : auto.domain;
+      if (domain) {
+        const fav = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+        const initials = esc((name || domain).trim().slice(0, 2).toUpperCase());
+        return `<span class="logo-wrap ${sizeClass}"><img src="${fav}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<span class=\\'logo-mono\\'>${initials}</span>'" /></span>`;
+      }
+      return "";
+    }
+
+    function isVideoUrl(url = "") {
+      const u = String(url || "").trim().toLowerCase();
+      return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u);
+    }
+
+    function getEmbedVideoUrl(url = "") {
+      const u = String(url || "").trim();
+      const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+      return "";
+    }
+
+    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", extraClass = "") {
+      const m = normPath(mediaUrl);
+      const p = normPath(posterUrl);
+      if (!m) return "";
+      const ytEmbed = getEmbedVideoUrl(m);
+      if (ytEmbed) {
+        return `<iframe class="media-iframe ${extraClass}" src="${esc(ytEmbed)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      if (isVideoUrl(m)) {
+        return `<video class="media-fit ${extraClass}" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>`;
+      }
+      return `<img class="media-fit ${extraClass}" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />`;
+    }
+
+
     let state = null;
+    let uploadTarget = null;
 
     function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.remove("show"), 2800);
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 2800);
     }
-
     function setStatus(msg) {
       const el = document.getElementById("gh-status");
-      el.textContent = msg;
-      el.classList.add("show");
+      el.textContent = msg; el.classList.add("show");
     }
-
-    function b64Utf8(str) {
-      return btoa(unescape(encodeURIComponent(str)));
+    function b64Utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function fileToRawB64(file) {
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(file); });
     }
-
-    function fileToBase64Raw(file) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(String(r.result).split(",")[1]);
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
-    }
+    const getLines = id => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
@@ -332,345 +613,493 @@
       };
     });
 
-    function fillForms() {
-      const h = state.hero, ab = state.about, ee = state.eduExp, sk = state.skills;
-      const wd = state.whatIDo, wo = state.worksOverview, gd = state.graphicDesign;
-      const ve = state.videoEditing, mg = state.motionGraphic, cc = state.contentCreator;
-      const ci = state.campaignIdea, wp = state.workProcess, ai = state.additionalInfo;
-      const wm = state.whyMe, ty = state.thankYou;
-
-      document.getElementById("h-curved").value = h.curvedText || "";
-      document.getElementById("h-title").value = h.title || "";
-      document.getElementById("h-role").value = h.role || "";
-      document.getElementById("h-name").value = h.name || "";
-      document.getElementById("h-subname").value = h.subName || "";
-      document.getElementById("h-photo").value = h.photo || "";
-      document.getElementById("h-phone").value = h.phone || "";
-      document.getElementById("h-wa").value = h.whatsappUrl || "";
-      document.getElementById("h-email").value = h.email || "";
-      document.getElementById("h-loc").value = h.location || "";
-      document.getElementById("h-quote").value = h.quote || "";
-
-      document.getElementById("ab-title").value = ab.title || "";
-      document.getElementById("ab-sub").value = ab.sub || "";
-      document.getElementById("ab-bio").value = ab.bio || "";
-      document.getElementById("ab-photo").value = ab.photo || "";
-      document.getElementById("ab-items").value = (ab.items || []).map(i => `${i.icon} | ${i.label} | ${i.value}`).join("\n");
-
-      document.getElementById("ee-edu").value = (ee.education || []).map(e => `${e.period} | ${e.title} | ${e.org}`).join("\n");
-      document.getElementById("ee-exp").value = (ee.experience || []).map(e => `${e.period} | ${e.role} | ${e.org} | ${(e.bullets || []).join(" ; ")}`).join("\n");
-
-      document.getElementById("sk-progs").value = (sk.programs || []).map(p => `${p.badge} | ${p.color} | ${p.name.replace(/\n/g, " / ")} | ${p.pct}`).join("\n");
-      document.getElementById("sk-ai").value = (sk.aiTools || []).map(p => `${p.badge} | ${p.color} | ${p.name.replace(/\n/g, " / ")} | ${p.pct}`).join("\n");
-      document.getElementById("sk-soft").value = (sk.softSkills || []).join("\n");
-
-      document.getElementById("wd-items").value = (wd.items || []).map(i => `${i.icon} | ${i.title} | ${i.sub}`).join("\n");
-      document.getElementById("wd-photo").value = wd.photo || "";
-
-      document.getElementById("wo-items").value = (wo.items || []).map(i => `${i.icon} | ${i.title}`).join("\n");
-      document.getElementById("wo-desc").value = wo.description || "";
-
-      document.getElementById("gd-posters").value = (gd.posters || []).map(p => `${p.image} | ${p.caption || ""}`).join("\n");
-      document.getElementById("gd-deliv").value = (gd.deliverables || []).join("\n");
-
-      document.getElementById("ve-url").value = ve.mainVideoUrl || "";
-      document.getElementById("ve-poster").value = ve.mainPoster || "";
-      document.getElementById("ve-title").value = ve.mainTitle || "";
-      document.getElementById("ve-dur").value = ve.duration || "";
-      document.getElementById("ve-clips").value = (ve.clips || []).map(c => `${c.thumb} | ${c.time} | ${c.videoUrl || ""}`).join("\n");
-      document.getElementById("ve-act").value = (ve.activities || []).join("\n");
-
-      document.getElementById("mg-url").value = mg.mainVideoUrl || "";
-      document.getElementById("mg-poster").value = mg.mainPoster || "";
-      document.getElementById("mg-head").value = (mg.headline || "").replace(/\n/g, " / ");
-      document.getElementById("mg-sub").value = mg.subline || "";
-      document.getElementById("mg-scenes").value = (mg.scenes || []).map(s => `${s.thumb} | ${s.label || ""}`).join("\n");
-      document.getElementById("mg-act").value = (mg.activities || []).join("\n");
-
-      document.getElementById("cc-act").value = (cc.activities || []).join("\n");
-      document.getElementById("cc-reels").value = (cc.reels || []).map(r => `${(r.title || "").replace(/\n/g, " / ")} | ${r.poster || ""} | ${r.videoUrl || ""}`).join("\n");
-      document.getElementById("cc-fb").value = cc.socials?.facebook || "";
-      document.getElementById("cc-ig").value = cc.socials?.instagram || "";
-      document.getElementById("cc-tt").value = cc.socials?.tiktok || "";
-      document.getElementById("cc-yt").value = cc.socials?.youtube || "";
-
-      document.getElementById("ci-head").value = ci.headline || "";
-      document.getElementById("ci-desc").value = ci.description || "";
-      document.getElementById("ci-aud").value = ci.audience || "";
-      document.getElementById("ci-phones").value = (ci.phones || []).map(p => `${p.theme || "dark"} | ${(p.title || "").replace(/\n/g, " / ")} | ${p.poster || ""} | ${p.videoUrl || ""}`).join("\n");
-      document.getElementById("ci-thumbs").value = (ci.thumbs || []).join("\n");
-
-      document.getElementById("wp-steps").value = (wp.steps || []).map(s => `${s.icon} | ${s.title} | ${s.sub}`).join("\n");
-      document.getElementById("wp-text").value = wp.methodText || "";
-      document.getElementById("wp-photo").value = wp.photo || "";
-
-      document.getElementById("ai-langs").value = (ai.languages || []).map(l => `${l.name} | ${l.level}`).join("\n");
-      document.getElementById("ai-int").value = (ai.interests || []).map(i => `${i.icon} | ${i.label}`).join("\n");
-      document.getElementById("ai-pers").value = (ai.personality || []).join("\n");
-      document.getElementById("ai-quote").value = ai.quote || "";
-
-      document.getElementById("wm-cards").value = (wm.cards || []).map(c => `${c.icon} | ${c.text}`).join("\n");
-      document.getElementById("wm-foot").value = wm.footerText || "";
-
-      document.getElementById("ty-title").value = ty.title || "";
-      document.getElementById("ty-photo").value = ty.photo || "";
-      document.getElementById("ty-phone").value = ty.phone || "";
-      document.getElementById("ty-wa").value = ty.whatsappUrl || "";
-      document.getElementById("ty-email").value = ty.email || "";
-      document.getElementById("ty-loc").value = ty.location || "";
-      document.getElementById("ty-m1").value = ty.message1 || "";
-      document.getElementById("ty-m2").value = ty.message2 || "";
-
-      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
-    }
-
-    const lines = id => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
-
-    document.getElementById("apply-1").onclick = () => {
-      Object.assign(state.hero, {
-        curvedText: document.getElementById("h-curved").value.trim(),
-        title: document.getElementById("h-title").value.trim(),
-        role: document.getElementById("h-role").value.trim(),
-        name: document.getElementById("h-name").value.trim(),
-        subName: document.getElementById("h-subname").value.trim(),
-        photo: document.getElementById("h-photo").value.trim(),
-        phone: document.getElementById("h-phone").value.trim(),
-        whatsappUrl: document.getElementById("h-wa").value.trim(),
-        email: document.getElementById("h-email").value.trim(),
-        location: document.getElementById("h-loc").value.trim(),
-        quote: document.getElementById("h-quote").value.trim()
-      });
-      state.about.title = document.getElementById("ab-title").value.trim();
-      state.about.sub = document.getElementById("ab-sub").value.trim();
-      state.about.bio = document.getElementById("ab-bio").value.trim();
-      state.about.photo = document.getElementById("ab-photo").value.trim();
-      state.about.items = lines("ab-items").map(l => {
-        const [icon, label, value] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "pin", label: label || "", value: value || "" };
-      });
-      state.eduExp.education = lines("ee-edu").map(l => {
-        const [period, title, org] = l.split("|").map(x => (x || "").trim());
-        return { period, title, org };
-      });
-      state.eduExp.experience = lines("ee-exp").map(l => {
-        const [period, role, org, bul] = l.split("|").map(x => (x || "").trim());
-        return { period, role, org, bullets: (bul || "").split(";").map(b => b.trim()).filter(Boolean) };
-      });
-      fillForms();
-      toast("Capa, 01 e 02 aplicados! Clique em Gravar no GitHub.");
-    };
-
-    document.getElementById("apply-2").onclick = () => {
-      state.skills.programs = lines("sk-progs").map(l => {
-        const [badge, color, name, pct] = l.split("|").map(x => (x || "").trim());
-        return { badge, color: color || "pr", name: (name || "").replace(/\s*\/\s*/g, "\n"), pct: Number(pct) || 80 };
-      });
-      state.skills.aiTools = lines("sk-ai").map(l => {
-        const [badge, color, name, pct] = l.split("|").map(x => (x || "").trim());
-        return { badge, color: color || "oa", name: (name || "").replace(/\s*\/\s*/g, "\n"), pct: Number(pct) || 85 };
-      });
-      state.skills.softSkills = lines("sk-soft");
-      state.whatIDo.items = lines("wd-items").map(l => {
-        const [icon, title, sub] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "design", title, sub };
-      });
-      state.whatIDo.photo = document.getElementById("wd-photo").value.trim();
-      state.worksOverview.items = lines("wo-items").map(l => {
-        const [icon, title] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "design", title };
-      });
-      state.worksOverview.description = document.getElementById("wo-desc").value.trim();
-      fillForms();
-      toast("Seções 03, 04 e 05 aplicadas!");
-    };
-
-    document.getElementById("apply-3").onclick = () => {
-      state.graphicDesign.posters = lines("gd-posters").map(l => {
-        const [image, caption] = l.split("|").map(x => (x || "").trim());
-        return { image, caption: caption || "" };
-      });
-      state.graphicDesign.deliverables = lines("gd-deliv");
-
-      state.videoEditing.mainVideoUrl = document.getElementById("ve-url").value.trim();
-      state.videoEditing.mainPoster = document.getElementById("ve-poster").value.trim();
-      state.videoEditing.mainTitle = document.getElementById("ve-title").value.trim();
-      state.videoEditing.duration = document.getElementById("ve-dur").value.trim();
-      state.videoEditing.clips = lines("ve-clips").map(l => {
-        const [thumb, time, videoUrl] = l.split("|").map(x => (x || "").trim());
-        return { thumb, time: time || "00:15", videoUrl: videoUrl || "" };
-      });
-      state.videoEditing.activities = lines("ve-act");
-
-      state.motionGraphic.mainVideoUrl = document.getElementById("mg-url").value.trim();
-      state.motionGraphic.mainPoster = document.getElementById("mg-poster").value.trim();
-      state.motionGraphic.headline = document.getElementById("mg-head").value.trim().replace(/\s*\/\s*/g, "\n");
-      state.motionGraphic.subline = document.getElementById("mg-sub").value.trim();
-      state.motionGraphic.scenes = lines("mg-scenes").map(l => {
-        const [thumb, label] = l.split("|").map(x => (x || "").trim());
-        return { thumb, label: label || "" };
-      });
-      state.motionGraphic.activities = lines("mg-act");
-      fillForms();
-      toast("Seções 06, 07 e 08 aplicadas!");
-    };
-
-    document.getElementById("apply-4").onclick = () => {
-      state.contentCreator.activities = lines("cc-act");
-      state.contentCreator.reels = lines("cc-reels").map(l => {
-        const [title, poster, videoUrl] = l.split("|").map(x => (x || "").trim());
-        return { title: (title || "").replace(/\s*\/\s*/g, "\n"), poster: poster || "", videoUrl: videoUrl || "" };
-      });
-      state.contentCreator.socials = {
-        facebook: document.getElementById("cc-fb").value.trim(),
-        instagram: document.getElementById("cc-ig").value.trim(),
-        tiktok: document.getElementById("cc-tt").value.trim(),
-        youtube: document.getElementById("cc-yt").value.trim()
-      };
-      state.campaignIdea.headline = document.getElementById("ci-head").value.trim();
-      state.campaignIdea.description = document.getElementById("ci-desc").value.trim();
-      state.campaignIdea.audience = document.getElementById("ci-aud").value.trim();
-      state.campaignIdea.phones = lines("ci-phones").map(l => {
-        const [theme, title, poster, videoUrl] = l.split("|").map(x => (x || "").trim());
-        return { theme: theme === "light" ? "light" : "dark", title: (title || "").replace(/\s*\/\s*/g, "\n"), poster: poster || "", videoUrl: videoUrl || "" };
-      });
-      state.campaignIdea.thumbs = lines("ci-thumbs");
-      state.workProcess.steps = lines("wp-steps").map(l => {
-        const [icon, title, sub] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "check", title, sub };
-      });
-      state.workProcess.methodText = document.getElementById("wp-text").value.trim();
-      state.workProcess.photo = document.getElementById("wp-photo").value.trim();
-      fillForms();
-      toast("Seções 09, 10 e 11 aplicadas!");
-    };
-
-    document.getElementById("apply-5").onclick = () => {
-      state.additionalInfo.languages = lines("ai-langs").map(l => {
-        const [name, level] = l.split("|").map(x => (x || "").trim());
-        return { name, level: Math.max(1, Math.min(5, Number(level) || 3)) };
-      });
-      state.additionalInfo.interests = lines("ai-int").map(l => {
-        const [icon, label] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "book", label };
-      });
-      state.additionalInfo.personality = lines("ai-pers");
-      state.additionalInfo.quote = document.getElementById("ai-quote").value.trim();
-
-      state.whyMe.cards = lines("wm-cards").map(l => {
-        const [icon, text] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "spark", text };
-      });
-      state.whyMe.footerText = document.getElementById("wm-foot").value.trim();
-
-      Object.assign(state.thankYou, {
-        title: document.getElementById("ty-title").value.trim(),
-        photo: document.getElementById("ty-photo").value.trim(),
-        phone: document.getElementById("ty-phone").value.trim(),
-        whatsappUrl: document.getElementById("ty-wa").value.trim(),
-        email: document.getElementById("ty-email").value.trim(),
-        location: document.getElementById("ty-loc").value.trim(),
-        message1: document.getElementById("ty-m1").value.trim(),
-        message2: document.getElementById("ty-m2").value.trim()
-      });
-      fillForms();
-      toast("Seções 12, 13 e Obrigada aplicadas!");
-    };
-
-    document.getElementById("btn-apply-raw").onclick = () => {
-      try {
-        state = JSON.parse(document.getElementById("json-raw").value);
-        fillForms();
-        toast("JSON carregado com sucesso!");
-      } catch (e) {
-        alert("JSON inválido: " + e.message);
-      }
-    };
-
-    document.getElementById("btn-dl-json").onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-      a.download = "projetos.json";
-      a.click();
-    };
-
-    document.getElementById("cv-file").onchange = async e => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      if (/\.pdf$/i.test(f.name)) {
-        return toast("PDF bruto não pode ser lido direto. Copie o texto do PDF e cole abaixo.");
-      }
-      document.getElementById("cv-text").value = await f.text();
-    };
-
-    document.getElementById("btn-autofill").onclick = () => {
-      const txt = document.getElementById("cv-text").value.trim();
-      if (!txt) return toast("Cole o texto do currículo primeiro.");
-      if (txt.startsWith("%PDF")) return toast("Cole apenas texto puro, não o binário de PDF.");
-      const mail = txt.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-      if (mail) {
-        state.hero.email = mail[0];
-        state.thankYou.email = mail[0];
-      }
-      const cleanLines = txt.split("\n").map(l => l.trim()).filter(Boolean);
-      if (cleanLines.length) state.about.bio = cleanLines.slice(0, 3).join(" ");
-      fillForms();
-      toast("Sobre e e-mail preenchidos a partir do texto!");
-    };
-
     async function githubPut(path, base64Content, commitMsg) {
       const owner = document.getElementById("gh-owner").value.trim();
       const repo = document.getElementById("gh-repo").value.trim();
       const branch = document.getElementById("gh-branch").value.trim() || "main";
       const token = document.getElementById("gh-token").value.trim();
-      if (!token) throw new Error("Informe seu Token GitHub na barra esquerda.");
+      if (!token) throw new Error("Informe seu Token GitHub na coluna esquerda.");
 
       const api = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-      const headers = {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json"
-      };
+      const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
       let sha;
       const g = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers });
       if (g.ok) sha = (await g.json()).sha;
-
       const p = await fetch(api, {
-        method: "PUT",
-        headers,
+        method: "PUT", headers,
         body: JSON.stringify({ message: commitMsg, content: base64Content, branch, ...(sha ? { sha } : {}) })
       });
       if (!p.ok) {
-        const errJson = await p.json().catch(() => ({}));
-        throw new Error(`HTTP ${p.status}: ${errJson.message || "Falha na API do GitHub"}`);
+        const err = await p.json().catch(() => ({}));
+        throw new Error(`HTTP ${p.status}: ${err.message || "Falha na API do GitHub"}`);
       }
       return p.json();
     }
 
-    document.getElementById("btn-upload-asset").onclick = async () => {
-      const file = document.getElementById("asset-file").files?.[0];
-      if (!file) return toast("Selecione uma imagem ou vídeo primeiro.");
+    window.uploadToInput = (inputId, accept = "image/*", onDone = null) => {
+      uploadTarget = { inputId, onDone };
+      const up = document.getElementById("hidden-uploader");
+      up.accept = accept;
+      up.value = "";
+      up.click();
+    };
+    window.clearInput = (inputId) => {
+      const el = document.getElementById(inputId);
+      if (el) el.value = "";
+    };
+
+    document.getElementById("hidden-uploader").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !uploadTarget) return;
       try {
-        const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, "-");
-        setStatus("Enviando assets/" + safeName + " para o GitHub...");
-        const rawB64 = await fileToBase64Raw(file);
-        await githubPut("assets/" + safeName, rawB64, "Upload via Admin: assets/" + safeName);
-        const relPath = "./assets/" + safeName;
-        document.getElementById("asset-last-path").value = relPath;
-        setStatus("Arquivo salvo em " + relPath + "! Copie esse caminho e cole no campo da imagem desejada.");
+        const safe = Date.now().toString().slice(-4) + "-" + file.name.toLowerCase().replace(/[^a-z0-9._-]/g, "-");
+        setStatus("Enviando assets/" + safe + " para o GitHub...");
+        const b64 = await fileToRawB64(file);
+        await githubPut("assets/" + safe, b64, "Upload via Admin: assets/" + safe);
+        const rel = "./assets/" + safe;
+        if (uploadTarget.inputId) {
+          const inp = document.getElementById(uploadTarget.inputId);
+          if (inp) inp.value = rel;
+        }
+        if (uploadTarget.onDone) uploadTarget.onDone(rel);
+        setStatus("Arquivo salvo em " + rel + "! Lembre de clicar em Aplicar e depois Gravar projetos.json no GitHub.");
         toast("Upload concluído em assets/!");
-      } catch (e) {
-        setStatus("Erro no upload: " + e.message);
-        toast("Erro ao subir arquivo.");
+      } catch (err) {
+        setStatus("Erro no upload: " + err.message);
+        toast("Erro no upload (verifique o Token).");
       }
+    };
+
+    function renderEditors() {
+      const h = state.hero, ab = state.about, tr = state.trajetoria, sk = state.skills;
+      const wd = state.whatIDo, wo = state.worksOverview, gd = state.graphicDesign;
+      const ve = state.videoEditing, mg = state.motionGraphic, cc = state.contentCreator;
+      const ci = state.campaignIdea, wp = state.workProcess, ai = state.additionalInfo;
+      const wm = state.whyMe, ty = state.thankYou;
+
+      // Capa & Sobre
+      document.getElementById("nav-brand").value = state.nav?.brand || "";
+      document.getElementById("h-top").value = h.eyebrowTop || "";
+      document.getElementById("h-title").value = h.title || "";
+      document.getElementById("h-sub").value = h.eyebrowSub || "";
+      document.getElementById("h-name").value = h.name || "";
+      document.getElementById("h-email").value = h.email || "";
+      document.getElementById("h-loc").value = h.location || "";
+      document.getElementById("h-explore").value = h.exploreLabel || "";
+      document.getElementById("h-li").value = h.linkedin || "";
+      document.getElementById("h-wa").value = h.whatsapp || "";
+      document.getElementById("h-tag").value = h.tagline || "";
+      document.getElementById("h-img").value = h.image || "";
+
+      document.getElementById("ab-title").value = ab.title || "";
+      document.getElementById("ab-sub").value = ab.sub || "";
+      document.getElementById("ab-p1").value = ab.p1 || "";
+      document.getElementById("ab-p2").value = ab.p2 || "";
+      document.getElementById("ab-foco").value = ab.foco || "";
+      document.getElementById("ab-loc").value = ab.location || "";
+      document.getElementById("ab-email").value = ab.email || "";
+      document.getElementById("ab-img").value = ab.image || "";
+
+      // 02 Trajetória
+      document.getElementById("tr-img").value = tr.image || "";
+      document.getElementById("edu-editor").innerHTML = (tr.education || []).map((e, i) => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="logo-preview-row">${renderOfficialLogo(e.institution || e.title, e.domain, e.customLogo, "logo-md") || '<span style="font-size:11px;color:#991b1b;">Sem logo automático</span>'}<strong>Formação ${i + 1}</strong></div>
+            <button type="button" class="btn sm danger" onclick="removeArr('trajetoria.education',${i})">Remover</button>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Curso / Certificação</label><input value="${esc(e.title)}" onchange="setField('trajetoria.education',${i},'title',this.value)" /></div>
+            <div class="field"><label>Instituição</label><input value="${esc(e.institution)}" onchange="setField('trajetoria.education',${i},'institution',this.value,true)" /></div>
+            <div class="field"><label>Ano / Período</label><input value="${esc(e.period)}" onchange="setField('trajetoria.education',${i},'period',this.value)" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Site/Domínio p/ Logo Automático (ex: uninter.com)</label><input value="${esc(e.domain || '')}" onchange="setField('trajetoria.education',${i},'domain',this.value,true)" /></div>
+            <div class="field"><label>Logo Personalizado (caso não encontre)</label>
+              <div class="media-field-row">
+                <input value="${esc(e.customLogo || '')}" onchange="setField('trajetoria.education',${i},'customLogo',this.value,true)" />
+                <button type="button" class="btn sm" onclick="uploadArrLogo('trajetoria.education',${i},'customLogo')">⬆ Logo</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join("");
+
+      document.getElementById("exp-editor").innerHTML = (tr.experience || []).map((e, i) => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="logo-preview-row">${renderOfficialLogo(e.company || e.role, e.domain, e.customLogo, "logo-md") || '<span style="font-size:11px;color:#991b1b;">Sem logo automático</span>'}<strong>Experiência ${i + 1}</strong></div>
+            <button type="button" class="btn sm danger" onclick="removeArr('trajetoria.experience',${i})">Remover</button>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Cargo</label><input value="${esc(e.role)}" onchange="setField('trajetoria.experience',${i},'role',this.value)" /></div>
+            <div class="field"><label>Empresa</label><input value="${esc(e.company)}" onchange="setField('trajetoria.experience',${i},'company',this.value,true)" /></div>
+            <div class="field"><label>Período</label><input value="${esc(e.period)}" onchange="setField('trajetoria.experience',${i},'period',this.value)" /></div>
+          </div>
+          <div class="field"><label>Descrição (opcional)</label><input value="${esc(e.details || '')}" onchange="setField('trajetoria.experience',${i},'details',this.value)" /></div>
+          <div class="grid-2">
+            <div class="field"><label>Site/Domínio p/ Logo Automático (ex: bayer.com)</label><input value="${esc(e.domain || '')}" onchange="setField('trajetoria.experience',${i},'domain',this.value,true)" /></div>
+            <div class="field"><label>Logo Personalizado (caso não encontre)</label>
+              <div class="media-field-row">
+                <input value="${esc(e.customLogo || '')}" onchange="setField('trajetoria.experience',${i},'customLogo',this.value,true)" />
+                <button type="button" class="btn sm" onclick="uploadArrLogo('trajetoria.experience',${i},'customLogo')">⬆ Logo</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join("");
+
+      // 03 Skills & 04 Atuação
+      const renderLogoSkillList = (arrPath, list, withPct) => (list || []).map((it, i) => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="logo-preview-row">${renderOfficialLogo(it.name, it.domain, it.customLogo, "logo-md") || '<span style="font-size:11px;color:#991b1b;">Sem logo</span>'}<strong>${esc(it.name || 'Item')}</strong></div>
+            <button type="button" class="btn sm danger" onclick="removeArr('${arrPath}',${i})">Remover</button>
+          </div>
+          <div class="${withPct ? 'grid-3' : 'grid-2'}">
+            <div class="field"><label>Nome</label><input value="${esc(it.name)}" onchange="setField('${arrPath}',${i},'name',this.value,true)" /></div>
+            ${withPct ? `<div class="field"><label>Nível (%)</label><input type="number" min="0" max="100" value="${Number(it.pct)||0}" onchange="setField('${arrPath}',${i},'pct',Number(this.value))" /></div>` : ""}
+            <div class="field"><label>Domínio/Chave (ex: canva.com)</label><input value="${esc(it.domain || '')}" onchange="setField('${arrPath}',${i},'domain',this.value,true)" /></div>
+          </div>
+          <div class="field" style="margin-bottom:0;"><label>Logo Personalizado (caso não encontre automaticamente)</label>
+            <div class="media-field-row">
+              <input value="${esc(it.customLogo || '')}" onchange="setField('${arrPath}',${i},'customLogo',this.value,true)" />
+              <button type="button" class="btn sm" onclick="uploadArrLogo('${arrPath}',${i},'customLogo')">⬆ Logo</button>
+            </div>
+          </div>
+        </div>`).join("");
+
+      document.getElementById("progs-editor").innerHTML = renderLogoSkillList("skills.programs", sk.programs, true);
+      document.getElementById("ai-editor").innerHTML = renderLogoSkillList("skills.aiTools", sk.aiTools, true);
+      document.getElementById("eco-editor").innerHTML = renderLogoSkillList("skills.ecosystem", sk.ecosystem, false);
+      document.getElementById("sk-soft").value = (sk.softSkills || []).join("\n");
+      document.getElementById("sk-img").value = sk.image || "";
+
+      document.getElementById("wd-editor").innerHTML = (wd.cards || []).map((c, i) => `
+        <div class="item-box">
+          <div class="item-top"><strong>Card ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('whatIDo.cards',${i})">Remover</button></div>
+          <div class="grid-2">
+            <div class="field"><label>Título</label><input value="${esc(c.title)}" onchange="setField('whatIDo.cards',${i},'title',this.value)" /></div>
+            <div class="field"><label>Descrição</label><input value="${esc(c.desc)}" onchange="setField('whatIDo.cards',${i},'desc',this.value)" /></div>
+          </div>
+        </div>`).join("");
+      document.getElementById("wd-img").value = wd.image || "";
+
+      // 05 & 06
+      document.getElementById("wo-pillars").value = (wo.pillars || []).map(p => `${p.icon} | ${p.title}`).join("\n");
+      document.getElementById("wo-deliv").value = (wo.deliverables || []).join("\n");
+      document.getElementById("wo-img").value = wo.image || "";
+
+      document.getElementById("gd-pieces-editor").innerHTML = (gd.pieces || []).map((p, i) => `
+        <div class="item-box">
+          <div class="item-top"><strong>Peça ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('graphicDesign.pieces',${i})">Remover</button></div>
+          <div class="grid-2">
+            <div class="field"><label>Imagem ou Vídeo (sem cortes)</label>
+              <div class="media-field-row">
+                <input value="${esc(p.mediaUrl || '')}" onchange="setField('graphicDesign.pieces',${i},'mediaUrl',this.value)" />
+                <button type="button" class="btn sm" onclick="uploadArrMedia('graphicDesign.pieces',${i},'mediaUrl')">⬆ Subir</button>
+              </div>
+            </div>
+            <div class="field"><label>Legenda (opcional)</label><input value="${esc(p.caption || '')}" onchange="setField('graphicDesign.pieces',${i},'caption',this.value)" /></div>
+          </div>
+        </div>`).join("");
+      document.getElementById("gd-deliv").value = (gd.deliverables || []).join("\n");
+
+      // 07 Vídeo & 08 Motion
+      document.getElementById("ve-title").value = ve.mainTitle || "";
+      document.getElementById("ve-media").value = ve.mainMediaUrl || "";
+      document.getElementById("ve-poster").value = ve.mainPoster || "";
+      document.getElementById("ve-demo-on").checked = Boolean(ve.demoEnabled);
+      document.getElementById("ve-demo-label").value = ve.demoLabel || "";
+      document.getElementById("ve-demo-url").value = ve.demoUrl || "";
+      document.getElementById("ve-act").value = (ve.activities || []).join("\n");
+      document.getElementById("ve-tools-editor").innerHTML = renderLogoSkillList("videoEditing.tools", ve.tools, false);
+
+      document.getElementById("mg-media").value = mg.mainMediaUrl || "";
+      document.getElementById("mg-head").value = mg.headline || "";
+      document.getElementById("mg-sub").value = mg.subline || "";
+      document.getElementById("mg-act").value = (mg.activities || []).join("\n");
+      document.getElementById("mg-scenes-editor").innerHTML = (mg.scenes || []).map((s, i) => `
+        <div class="item-box">
+          <div class="item-top"><strong>Cena ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('motionGraphic.scenes',${i})">Remover</button></div>
+          <div class="grid-2">
+            <div class="field"><label>Imagem ou Vídeo</label>
+              <div class="media-field-row">
+                <input value="${esc(s.mediaUrl || '')}" onchange="setField('motionGraphic.scenes',${i},'mediaUrl',this.value)" />
+                <button type="button" class="btn sm" onclick="uploadArrMedia('motionGraphic.scenes',${i},'mediaUrl')">⬆ Subir</button>
+              </div>
+            </div>
+            <div class="field"><label>Rótulo</label><input value="${esc(s.label || '')}" onchange="setField('motionGraphic.scenes',${i},'label',this.value)" /></div>
+          </div>
+        </div>`).join("");
+      document.getElementById("mg-tools-editor").innerHTML = renderLogoSkillList("motionGraphic.tools", mg.tools, false);
+
+      // 09 Conteúdo & 10 Campanha
+      document.getElementById("cc-act-checks").innerHTML = (cc.activities || []).map((a, i) => `
+        <div class="check-card">
+          <input type="checkbox" ${a.enabled ? "checked" : ""} onchange="setField('contentCreator.activities',${i},'enabled',this.checked)" />
+          <input value="${esc(a.label)}" onchange="setField('contentCreator.activities',${i},'label',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" />
+          <button type="button" class="btn sm danger" onclick="removeArr('contentCreator.activities',${i})">×</button>
+        </div>`).join("");
+
+      document.getElementById("cc-socials-checks").innerHTML = (cc.socials || []).map((s, i) => `
+        <div class="check-card">
+          <input type="checkbox" ${s.enabled ? "checked" : ""} onchange="setField('contentCreator.socials',${i},'enabled',this.checked)" />
+          ${renderOfficialLogo(s.name, s.id, "", "logo-sm")}
+          <strong style="min-width:85px;font-size:12.5px;">${esc(s.name)}</strong>
+          <input value="${esc(s.url || '')}" placeholder="https://..." onchange="setField('contentCreator.socials',${i},'url',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" />
+        </div>`).join("");
+
+      document.getElementById("cc-reels-editor").innerHTML = (cc.reels || []).map((r, i) => `
+        <div class="item-box">
+          <div class="item-top"><strong>Celular ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('contentCreator.reels',${i})">Remover</button></div>
+          <div class="grid-2">
+            <div class="field"><label>Título no Celular (opcional)</label><input value="${esc((r.title||'').replace(/\n/g,' / '))}" onchange="setField('contentCreator.reels',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div>
+            <div class="field"><label>Vídeo ou Imagem (aceita ambos)</label>
+              <div class="media-field-row">
+                <input value="${esc(r.mediaUrl || '')}" onchange="setField('contentCreator.reels',${i},'mediaUrl',this.value)" />
+                <button type="button" class="btn sm" onclick="uploadArrMedia('contentCreator.reels',${i},'mediaUrl')">⬆ Subir</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join("");
+
+      document.getElementById("ci-head").value = ci.headline || "";
+      document.getElementById("ci-desc").value = ci.description || "";
+      document.getElementById("ci-aud").value = ci.audience || "";
+      document.getElementById("ci-phones-editor").innerHTML = (ci.phones || []).map((ph, i) => `
+        <div class="item-box">
+          <div class="grid-3">
+            <div class="field"><label>Estilo do Texto</label>
+              <select onchange="setField('campaignIdea.phones',${i},'theme',this.value)">
+                <option value="dark" ${ph.theme==='dark'?'selected':''}>Escuro</option>
+                <option value="light" ${ph.theme==='light'?'selected':''}>Claro</option>
+              </select>
+            </div>
+            <div class="field"><label>Texto</label><input value="${esc((ph.title||'').replace(/\n/g,' / '))}" onchange="setField('campaignIdea.phones',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div>
+            <div class="field"><label>Vídeo ou Imagem</label>
+              <div class="media-field-row">
+                <input value="${esc(ph.mediaUrl || '')}" onchange="setField('campaignIdea.phones',${i},'mediaUrl',this.value)" />
+                <button type="button" class="btn sm" onclick="uploadArrMedia('campaignIdea.phones',${i},'mediaUrl')">⬆ Subir</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join("");
+
+      document.getElementById("ci-thumbs-editor").innerHTML = (ci.thumbs || []).map((t, i) => `
+        <div class="item-box">
+          <div class="media-field-row">
+            <input value="${esc(t.mediaUrl || '')}" placeholder="Miniatura ${i + 1} (imagem ou vídeo)" onchange="setField('campaignIdea.thumbs',${i},'mediaUrl',this.value)" />
+            <button type="button" class="btn sm" onclick="uploadArrMedia('campaignIdea.thumbs',${i},'mediaUrl')">⬆ Subir</button>
+            <button type="button" class="btn sm danger" onclick="setField('campaignIdea.thumbs',${i},'mediaUrl','',true)">Limpar</button>
+          </div>
+        </div>`).join("");
+
+      // 11, 12, 13, Obrigada
+      document.getElementById("wp-steps").value = (wp.steps || []).map(s => `${s.icon} | ${s.title} | ${s.sub}`).join("\n");
+      document.getElementById("wp-text").value = wp.methodText || "";
+      document.getElementById("wp-img").value = wp.image || "";
+
+      document.getElementById("ai-langs").value = (ai.languages || []).map(l => `${l.name} | ${l.level}`).join("\n");
+      document.getElementById("ai-ints").value = (ai.interests || []).map(i => `${i.icon} | ${i.label}`).join("\n");
+      document.getElementById("ai-pers").value = (ai.personality || []).join("\n");
+      document.getElementById("ai-quote").value = ai.quote || "";
+      document.getElementById("ai-img").value = ai.image || "";
+
+      document.getElementById("wm-cards").value = (wm.cards || []).map(c => `${c.icon} | ${c.text}`).join("\n");
+      document.getElementById("wm-foot").value = wm.footerText || "";
+      document.getElementById("wm-img").value = wm.image || "";
+
+      document.getElementById("ty-title").value = ty.title || "";
+      document.getElementById("ty-phone").value = ty.phone || "";
+      document.getElementById("ty-email").value = ty.email || "";
+      document.getElementById("ty-loc").value = ty.location || "";
+      document.getElementById("ty-li").value = ty.linkedin || "";
+      document.getElementById("ty-wa").value = ty.whatsapp || "";
+      document.getElementById("ty-m1").value = ty.message1 || "";
+      document.getElementById("ty-m2").value = ty.message2 || "";
+      document.getElementById("ty-img").value = ty.image || "";
+
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+    }
+
+    function getByPath(path) {
+      return path.split(".").reduce((acc, k) => acc[k], state);
+    }
+    window.setField = (arrPath, idx, key, val, rerender = false) => {
+      const arr = getByPath(arrPath);
+      if (arr && arr[idx]) arr[idx][key] = val;
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      if (rerender) renderEditors();
+    };
+    window.removeArr = (arrPath, idx) => {
+      const arr = getByPath(arrPath);
+      if (arr) arr.splice(idx, 1);
+      renderEditors();
+    };
+    window.uploadArrLogo = (arrPath, idx, key) => {
+      uploadToInput(null, "image/*", (rel) => { setField(arrPath, idx, key, rel, true); });
+    };
+    window.uploadArrMedia = (arrPath, idx, key) => {
+      uploadToInput(null, "image/*,video/mp4,video/webm", (rel) => { setField(arrPath, idx, key, rel, true); });
+    };
+
+    // Botões de adicionar itens
+    document.getElementById("add-edu").onclick = () => { state.trajetoria.education.push({ title: "", institution: "", period: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-exp").onclick = () => { state.trajetoria.experience.push({ role: "", company: "", period: "", details: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-prog").onclick = () => { state.skills.programs.push({ name: "", pct: 80, domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-ai").onclick = () => { state.skills.aiTools.push({ name: "", pct: 85, domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-eco").onclick = () => { state.skills.ecosystem.push({ name: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-wd").onclick = () => { state.whatIDo.cards.push({ title: "", desc: "" }); renderEditors(); };
+    document.getElementById("add-gd-piece").onclick = () => { state.graphicDesign.pieces.push({ mediaUrl: "", caption: "" }); renderEditors(); };
+    document.getElementById("add-ve-tool").onclick = () => { state.videoEditing.tools.push({ name: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-mg-scene").onclick = () => { state.motionGraphic.scenes.push({ mediaUrl: "", label: "" }); renderEditors(); };
+    document.getElementById("add-mg-tool").onclick = () => { state.motionGraphic.tools.push({ name: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-cc-act").onclick = () => {
+      const v = document.getElementById("cc-new-act").value.trim();
+      if (!v) return;
+      state.contentCreator.activities.push({ label: v, enabled: true });
+      document.getElementById("cc-new-act").value = "";
+      renderEditors();
+    };
+    document.getElementById("add-cc-reel").onclick = () => { state.contentCreator.reels.push({ title: "", mediaUrl: "", poster: "" }); renderEditors(); };
+
+    // Aplicar cada aba
+    document.getElementById("save-inicio").onclick = () => {
+      state.nav.brand = document.getElementById("nav-brand").value.trim();
+      Object.assign(state.hero, {
+        eyebrowTop: document.getElementById("h-top").value.trim(),
+        title: document.getElementById("h-title").value.trim(),
+        eyebrowSub: document.getElementById("h-sub").value.trim(),
+        name: document.getElementById("h-name").value.trim(),
+        email: document.getElementById("h-email").value.trim(),
+        location: document.getElementById("h-loc").value.trim(),
+        exploreLabel: document.getElementById("h-explore").value.trim(),
+        linkedin: document.getElementById("h-li").value.trim(),
+        whatsapp: document.getElementById("h-wa").value.trim(),
+        tagline: document.getElementById("h-tag").value.trim(),
+        image: document.getElementById("h-img").value.trim()
+      });
+      Object.assign(state.about, {
+        title: document.getElementById("ab-title").value.trim(),
+        sub: document.getElementById("ab-sub").value.trim(),
+        p1: document.getElementById("ab-p1").value.trim(),
+        p2: document.getElementById("ab-p2").value.trim(),
+        foco: document.getElementById("ab-foco").value.trim(),
+        location: document.getElementById("ab-loc").value.trim(),
+        email: document.getElementById("ab-email").value.trim(),
+        image: document.getElementById("ab-img").value.trim()
+      });
+      renderEditors(); toast("Capa e Sobre aplicados!");
+    };
+
+    document.getElementById("save-traj").onclick = () => {
+      state.trajetoria.image = document.getElementById("tr-img").value.trim();
+      renderEditors(); toast("Trajetória aplicada!");
+    };
+
+    document.getElementById("save-skills").onclick = () => {
+      state.skills.softSkills = getLines("sk-soft");
+      state.skills.image = document.getElementById("sk-img").value.trim();
+      state.whatIDo.image = document.getElementById("wd-img").value.trim();
+      renderEditors(); toast("Seções 03 e 04 aplicadas!");
+    };
+
+    document.getElementById("save-visao").onclick = () => {
+      state.worksOverview.pillars = getLines("wo-pillars").map(l => {
+        const [icon, title] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "design", title: title || "" };
+      });
+      state.worksOverview.deliverables = getLines("wo-deliv");
+      state.worksOverview.image = document.getElementById("wo-img").value.trim();
+      state.graphicDesign.deliverables = getLines("gd-deliv");
+      renderEditors(); toast("Seções 05 e 06 aplicadas!");
+    };
+
+    document.getElementById("save-video").onclick = () => {
+      Object.assign(state.videoEditing, {
+        mainTitle: document.getElementById("ve-title").value.trim(),
+        mainMediaUrl: document.getElementById("ve-media").value.trim(),
+        mainPoster: document.getElementById("ve-poster").value.trim(),
+        demoEnabled: document.getElementById("ve-demo-on").checked,
+        demoLabel: document.getElementById("ve-demo-label").value.trim(),
+        demoUrl: document.getElementById("ve-demo-url").value.trim(),
+        activities: getLines("ve-act")
+      });
+      Object.assign(state.motionGraphic, {
+        mainMediaUrl: document.getElementById("mg-media").value.trim(),
+        headline: document.getElementById("mg-head").value.trim(),
+        subline: document.getElementById("mg-sub").value.trim(),
+        activities: getLines("mg-act")
+      });
+      renderEditors(); toast("Seções 07 e 08 aplicadas!");
+    };
+
+    document.getElementById("save-conteudo").onclick = () => {
+      state.campaignIdea.headline = document.getElementById("ci-head").value.trim();
+      state.campaignIdea.description = document.getElementById("ci-desc").value.trim();
+      state.campaignIdea.audience = document.getElementById("ci-aud").value.trim();
+      renderEditors(); toast("Seções 09 e 10 aplicadas!");
+    };
+
+    document.getElementById("save-final").onclick = () => {
+      state.workProcess.steps = getLines("wp-steps").map(l => {
+        const [icon, title, sub] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "check", title: title || "", sub: sub || "" };
+      });
+      state.workProcess.methodText = document.getElementById("wp-text").value.trim();
+      state.workProcess.image = document.getElementById("wp-img").value.trim();
+
+      state.additionalInfo.languages = getLines("ai-langs").map(l => {
+        const [name, level] = l.split("|").map(x => (x || "").trim());
+        return { name, level: Math.max(1, Math.min(5, Number(level) || 3)) };
+      });
+      state.additionalInfo.interests = getLines("ai-ints").map(l => {
+        const [icon, label] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "book", label: label || "" };
+      });
+      state.additionalInfo.personality = getLines("ai-pers");
+      state.additionalInfo.quote = document.getElementById("ai-quote").value.trim();
+      state.additionalInfo.image = document.getElementById("ai-img").value.trim();
+
+      state.whyMe.cards = getLines("wm-cards").map(l => {
+        const [icon, text] = l.split("|").map(x => (x || "").trim());
+        return { icon: icon || "spark", text: text || "" };
+      });
+      state.whyMe.footerText = document.getElementById("wm-foot").value.trim();
+      state.whyMe.image = document.getElementById("wm-img").value.trim();
+
+      Object.assign(state.thankYou, {
+        title: document.getElementById("ty-title").value.trim(),
+        phone: document.getElementById("ty-phone").value.trim(),
+        email: document.getElementById("ty-email").value.trim(),
+        location: document.getElementById("ty-loc").value.trim(),
+        linkedin: document.getElementById("ty-li").value.trim(),
+        whatsapp: document.getElementById("ty-wa").value.trim(),
+        message1: document.getElementById("ty-m1").value.trim(),
+        message2: document.getElementById("ty-m2").value.trim(),
+        image: document.getElementById("ty-img").value.trim()
+      });
+      renderEditors(); toast("Seções 11, 12, 13 e Obrigada aplicadas!");
+    };
+
+    document.getElementById("btn-apply-raw").onclick = () => {
+      try {
+        state = JSON.parse(document.getElementById("json-raw").value);
+        renderEditors(); toast("JSON aplicado!");
+      } catch (e) { alert("JSON inválido: " + e.message); }
+    };
+
+    document.getElementById("btn-dl-json").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = "projetos.json"; a.click();
     };
 
     document.getElementById("btn-push").onclick = async () => {
       try {
         setStatus("Gravando projetos.json no GitHub...");
         state.meta.updated_at = new Date().toISOString().slice(0, 10);
-        const jsonStr = JSON.stringify(state, null, 2);
-        await githubPut("projetos.json", b64Utf8(jsonStr), "Atualiza projetos.json via Admin");
-        setStatus("Gravado com sucesso no GitHub! A Vercel publicará automaticamente em ~1 minuto.");
+        await githubPut("projetos.json", b64Utf8(JSON.stringify(state, null, 2)), "Atualiza projetos.json via Admin");
+        setStatus("Gravado com sucesso no GitHub! A Vercel atualizará automaticamente em ~1 minuto.");
         toast("Gravado no GitHub!");
       } catch (e) {
         setStatus("Erro ao gravar: " + e.message);
@@ -682,9 +1111,9 @@
       try {
         const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
         state = await res.json();
-        fillForms();
+        renderEditors();
       } catch (e) {
-        setStatus("Não foi possível carregar projetos.json: " + e.message);
+        setStatus("Erro ao carregar projetos.json: " + e.message);
       }
     })();
   </script>

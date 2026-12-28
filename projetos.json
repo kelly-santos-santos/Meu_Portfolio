@@ -5,221 +5,206 @@
     "branch": "main",
     "updated_at": "2026-12-28"
   },
+  "nav": {
+    "brand": "KELLY SANTOS E SANTOS",
+    "ctaLabel": "Contato",
+    "ctaHref": "#contato"
+  },
   "hero": {
-    "curvedText": "CRIATIVIDADE • ESTRATÉGIA • DADOS",
-    "title": "PORTFÓLIO",
-    "role": "ANALISTA DE MARKETING E CRM | ESTRATÉGIA OMNICHANNEL",
-    "name": "Santos E Santos",
-    "subName": "Kelly Cristina",
-    "quote": "Transformo dados, criatividade e IA em campanhas e jornadas que conectam marcas a pessoas.",
-    "phone": "(11)981833974",
-    "whatsappUrl": "https://wa.me/5511981833974",
+    "eyebrowTop": "CRIATIVIDADE • ESTRATÉGIA • DADOS",
+    "title": "PORTFOLIO",
+    "eyebrowSub": "MARKETING ESTRATÉGICO • CRM • CRIAÇÃO & IA",
+    "name": "KELLY SANTOS E SANTOS",
+    "tagline": "Transformo dados, criatividade e IA em campanhas e jornadas que conectam marcas a pessoas.",
     "email": "kellychris@hotmail.com",
-    "location": "Osasco, São Paulo (Híbrido)",
-    "linkedinUrl": "https://www.linkedin.com",
-    "photo": "./assets/29a08012-e047-41cc-84a5-5f1af3afd914.jpg"
+    "location": "São Paulo | Híbrido",
+    "exploreLabel": "Explorar Projetos ↓",
+    "linkedin": "https://www.linkedin.com",
+    "whatsapp": "https://wa.me/5511999999999",
+    "image": "./assets/kelly.jpeg"
   },
   "about": {
-    "num": "01",
+    "num": "OI",
     "title": "SOBRE MIM",
-    "sub": "Perfil e posicionamento",
-    "bio": "Profissional de marketing e CRM, formada em Publicidade e Propaganda, com visão estratégica de negócio construída \nno empreendedorismo e em multinacional. Uso dados para identificar oportunidades, definir prioridades e orientar \ndecisões. Atuo na estratégia omnicanal e na gestão de CRM, conectando marca, cliente e resultado comercial, em \nparceria com liderança, produto, áreas terapêuticas e Compliance. Acompanho o ciclo de amostras grátis e a \ngovernança de amostras no Veeva. Uso IA para ganhar agilidade em análises e conteúdo. Busco atuar em marketing \ne CRM unindo análise de dados, execução e estratégia, em ambientes orientados a dados e inovação.\n\nUno visão analítica, operação de CRM e IA generativa para estruturar campanhas, materiais de treinamento e jornadas orientadas a resultado.",
-    "photo": "./assets/b83da3ad-c37b-43c2-80f5-90b76e5b916f.jpg",
-    "items": [
-      {
-        "icon": "WhatsApp",
-        "label": "(11) 99999-9999",
-        "value": ""
-      },
-      {
-        "icon": "E-mail",
-        "label": "kellychris@hotmail.com",
-        "value": ""
-      },
-      {
-        "icon": "Localização",
-        "label": "Osasco, São Paulo (SP)",
-        "value": ""
-      }
-    ]
+    "sub": "Perfil e Posicionamento",
+    "p1": "Profissional de marketing e CRM, formada em Publicidade e Propaganda, com visão estratégica de negócio construída no empreendedorismo e em multinacional. Uso dados para identificar oportunidades, definir prioridades e orientar decisões. Atuo na estratégia omnicanal e na gestão de CRM, conectando marca, cliente e resultado comercial, em parceria com liderança, produto, áreas terapêuticas e Compliance. Acompanho o ciclo de amostras grátis e a governança de amostras no Veeva. Uso IA para ganhar agilidade em análises e conteúdo. Busco atuar em marketing e CRM unindo análise de dados, execução e estratégia, em ambientes orientados a dados e inovação.",
+    "p2": "Uno visão analítica, operação de CRM e IA generativa para estruturar campanhas, materiais de treinamento e jornadas orientadas a resultado.",
+    "foco": "Marketing Estratégico • CRM • Criação & IA",
+    "location": "São Paulo | Híbrido",
+    "email": "kellychris@hotmail.com",
+    "image": ""
   },
-  "eduExp": {
+  "trajetoria": {
     "num": "02",
     "title": "FORMAÇÃO & EXPERIÊNCIA",
-    "sub": "Base acadêmica e atuação profissional",
+    "sub": "Base acadêmica e atuação prática",
+    "image": "",
     "education": [
       {
-        "period": "Comunicação Social – Publicidade e Propaganda (Bacharelado)",
-        "title": "UNINTER – 2026.",
-        "org": "undefined"
+        "title": "Comunicação Social - Publicidade e Propaganda (Bacharelado)",
+        "institution": "UNINTER",
+        "period": "2026",
+        "domain": "uninter.com",
+        "customLogo": ""
       },
       {
-        "period": "Certificação em Dados, pesquisa e tendências: como fazer MKT inteligente",
-        "title": "PUCRS – 2026",
-        "org": "undefined"
+        "title": "Certificação em Dados, pesquisa e tendências: como fazer MKT inteligente",
+        "institution": "PUCRS",
+        "period": "Em andamento",
+        "domain": "pucrs.br",
+        "customLogo": ""
       },
       {
-        "period": "Certificação em Métricas e Mensuração de Resultados no Ambiente Digital",
-        "title": "PUCRS – Jan/2027",
-        "org": "undefined"
+        "title": "Certificação em Métricas e Mensuração de Resultados no Ambiente Digital",
+        "institution": "PUCRS",
+        "period": "Em andamento",
+        "domain": "pucrs.br",
+        "customLogo": ""
       },
       {
-        "period": "Certificação em Design Thinking",
-        "title": "Universidade Cruzeiro do Sul – 2025",
-        "org": "undefined"
+        "title": "Certificação em Design Thinking",
+        "institution": "Universidade Cruzeiro do Sul",
+        "period": "2025",
+        "domain": "cruzeirodosul.edu.br",
+        "customLogo": ""
       },
       {
-        "period": "Administração (Técnico)",
-        "title": "Centro Paula Souza (ETEC) – 2018",
-        "org": "undefined"
+        "title": "Administração (Técnico)",
+        "institution": "Centro Paula Souza (ETEC)",
+        "period": "2018",
+        "domain": "cps.sp.gov.br",
+        "customLogo": ""
       },
       {
-        "period": "Atividades extracurriculares: participação em Empresa Júnior.",
-        "title": "undefined",
-        "org": "undefined"
+        "title": "Atividades extracurriculares: participação em Empresa Júnior",
+        "institution": "ETEC",
+        "period": "2018",
+        "domain": "cps.sp.gov.br",
+        "customLogo": ""
       }
     ],
     "experience": [
       {
-        "period": "Bayer S.A. – Divisão Farmacêutica",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
+        "role": "Assistente Administrativo Júnior - CRM LatAm",
+        "company": "Bayer S.A. - Divisão Farmacêutica",
+        "period": "08/2024 - Atual",
+        "details": "Gestão do ciclo de amostras grátis no Veeva Vault CRM, atualização de dashboards comerciais e criação de treinamentos com Synthesia.",
+        "domain": "bayer.com",
+        "customLogo": ""
       },
       {
-        "period": "Analista Jr – CRM e Excelência Comercial LatAm",
-        "role": "07/2026 – atual",
-        "org": "undefined",
-        "bullets": []
+        "role": "Analista de Suporte",
+        "company": "Viasat",
+        "period": "02/2024 - 08/2024",
+        "details": "Atendimento técnico, experiência do cliente, Salesforce CRM e Field Service Management (FSM).",
+        "domain": "viasat.com",
+        "customLogo": ""
       },
       {
-        "period": "Estagiária – CRM e Excelência Comercial LatAm",
-        "role": "08/2024 – 07/2026",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "Operação de CRM para a América Latina, com foco em dados, melhoria contínua e estratégia omnicanal",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "• Dados e relatórios: acompanho a performance comercial por meio de painéis de acompanhamento e relatórios,",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "traduzindo dados da Força de Vendas em planos de ação.",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "• Comunicação e capacitação: criei uma intranet com acesso direto aos resultados do time de CRM, newsletter,",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "vídeos de jornada e treinamentos do Veeva Vault CRM para a Força de Vendas e os times de produto.",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "• Alinhamento entre áreas: atuo com a Força de Vendas, times de produto, liderança e Compliance.",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "• Cultura: aliada no grupo de afinidade Bayafro, com foco em diversidade, equidade e inclusão;",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "Analista de Suporte",
-        "role": "Viasat",
-        "org": "02/2024 a 08/2024",
-        "bullets": []
-      },
-      {
-        "period": "• Experiência do cliente e dados: atendimento consultivo e resolução de problemas complexos, com registro e",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "triagem de interações no Salesforce, mantendo a base enriquecida e o histórico unificado do cliente.",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "• Gestão de incidentes e logística: ciclo completo de chamados até o escalonamento e planejamento de ordens",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
-      },
-      {
-        "period": "de serviço e visitas técnicas;",
-        "role": "undefined",
-        "org": "undefined",
-        "bullets": []
+        "role": "Empreendedora",
+        "company": "Mania de Criar Personalizados (MCP)",
+        "period": "04/2021 - 01/2024",
+        "details": "Gestão de varejo e e-commerce, CRM, experiência do cliente, redes sociais e operação digital.",
+        "domain": "",
+        "customLogo": ""
       }
     ]
   },
   "skills": {
     "num": "03",
     "title": "SKILLS & FERRAMENTAS",
-    "sub": "Competências técnicas e plataformas que utilizo",
+    "sub": "Competências técnicas, plataformas e inteligência artificial",
+    "image": "",
     "programs": [
       {
-        "badge": "Vv",
-        "color": "pr",
-        "name": "Veeva Vault\nCRM",
-        "pct": 90
+        "name": "Veeva Vault CRM",
+        "pct": 90,
+        "domain": "veeva.com",
+        "customLogo": ""
       },
       {
-        "badge": "Sf",
-        "color": "ai",
-        "name": "Salesforce\n& FSM",
-        "pct": 85
+        "name": "Salesforce & FSM",
+        "pct": 85,
+        "domain": "salesforce.com",
+        "customLogo": ""
       },
       {
-        "badge": "Ex",
-        "color": "ps",
-        "name": "Excel &\nDados",
-        "pct": 90
+        "name": "Excel & Dados",
+        "pct": 90,
+        "domain": "excel",
+        "customLogo": ""
       },
       {
-        "badge": "Canva",
-        "color": "canva",
-        "name": "Canva\nPro",
-        "pct": 95
+        "name": "Canva Pro",
+        "pct": 95,
+        "domain": "canva.com",
+        "customLogo": ""
       },
       {
-        "badge": "Sy",
-        "color": "cap",
-        "name": "Synthesia\n& Figma",
-        "pct": 85
+        "name": "Synthesia",
+        "pct": 85,
+        "domain": "synthesia.io",
+        "customLogo": ""
+      },
+      {
+        "name": "Figma",
+        "pct": 65,
+        "domain": "figma.com",
+        "customLogo": ""
+      },
+      {
+        "name": "CapCut",
+        "pct": 70,
+        "domain": "capcut.com",
+        "customLogo": ""
       }
     ],
     "aiTools": [
       {
-        "badge": "IA",
-        "color": "oa",
-        "name": "Claude &\nChatGPT",
-        "pct": 90
+        "name": "Claude",
+        "pct": 90,
+        "domain": "claude.ai",
+        "customLogo": ""
       },
       {
-        "badge": "✦",
-        "color": "gem",
-        "name": "Gemini &\nCopilot",
-        "pct": 85
+        "name": "Gemini",
+        "pct": 90,
+        "domain": "gemini.google.com",
+        "customLogo": ""
+      },
+      {
+        "name": "Copilot",
+        "pct": 85,
+        "domain": "copilot.microsoft.com",
+        "customLogo": ""
+      },
+      {
+        "name": "Perplexity",
+        "pct": 85,
+        "domain": "perplexity.ai",
+        "customLogo": ""
+      }
+    ],
+    "ecosystem": [
+      {
+        "name": "Azure DevOps",
+        "domain": "azure.microsoft.com",
+        "customLogo": ""
+      },
+      {
+        "name": "Trello",
+        "domain": "trello.com",
+        "customLogo": ""
+      },
+      {
+        "name": "Notion",
+        "domain": "notion.so",
+        "customLogo": ""
+      },
+      {
+        "name": "Power BI",
+        "domain": "powerbi",
+        "customLogo": ""
       }
     ],
     "softSkills": [
@@ -234,41 +219,29 @@
   "whatIDo": {
     "num": "04",
     "title": "O QUE EU FAÇO",
-    "sub": "Frentes que conectam estratégia e criação",
-    "items": [
+    "sub": "Frentes de atuação que conectam estratégia, criação e resultado",
+    "image": "",
+    "cards": [
       {
-        "icon": "design",
-        "title": "Design Gráfico",
-        "sub": "Peças e identidade"
+        "title": "CRM e Jornada",
+        "desc": "Governança de dados, réguas omnichannel, acompanhamento de KPIs e retenção."
       },
       {
-        "icon": "video",
-        "title": "Edição de Vídeo",
-        "sub": "Vinhetas e cortes"
+        "title": "Inteligência de Mercado",
+        "desc": "Análise de cenários, estruturação de funis e leitura de aderência e Customer Experience (CX)."
       },
       {
-        "icon": "motion",
-        "title": "Motion & IA",
-        "sub": "Animações ágeis"
-      },
-      {
-        "icon": "mic",
-        "title": "CRM & Jornada",
-        "sub": "Réguas e dados"
-      },
-      {
-        "icon": "social",
-        "title": "Social Media",
-        "sub": "Conteúdo digital"
+        "title": "Criação e IA",
+        "desc": "Campanhas, desenvolvimento de materiais e fluxos ágeis."
       }
-    ],
-    "photo": "./assets/kelly.jpeg"
+    ]
   },
   "worksOverview": {
     "num": "05",
     "title": "VISÃO GERAL",
     "sub": "Panorama dos trabalhos desenvolvidos",
-    "items": [
+    "image": "",
+    "pillars": [
       {
         "icon": "design",
         "title": "Design Gráfico"
@@ -286,31 +259,36 @@
         "title": "Criação de Conteúdo"
       }
     ],
-    "description": "Seleção de projetos acadêmicos, autorais e corporativos que unem visão de negócio, governança de CRM, inteligência artificial generativa e direção criativa. Cada entrega é estruturada com foco em clareza, consistência visual e resultado mensurável."
+    "deliverablesTitle": "O QUE FOI ENTREGUE",
+    "deliverables": [
+      "Peças promocionais e anúncios para campanhas digitais",
+      "Layouts e carrosséis estratégicos para redes sociais",
+      "Folders, revistas publicitárias e materiais de treinamento"
+    ]
   },
   "graphicDesign": {
     "num": "06",
     "title": "DESIGN GRÁFICO",
     "sub": "Peças promocionais, folders e editorial",
-    "posters": [
+    "pieces": [
       {
-        "image": "./assets/kelly.jpeg",
-        "caption": "Campanha Produto 01"
+        "mediaUrl": "",
+        "caption": "Peça 01"
       },
       {
-        "image": "./assets/kelly.jpeg",
-        "caption": "Editorial & Social 02"
+        "mediaUrl": "",
+        "caption": "Peça 02"
       },
       {
-        "image": "./assets/kelly.jpeg",
-        "caption": "Peça Conceito 03"
+        "mediaUrl": "",
+        "caption": "Peça 03"
       },
       {
-        "image": "./assets/kelly.jpeg",
-        "caption": "Folder Digital 04"
+        "mediaUrl": "",
+        "caption": "Peça 04"
       }
     ],
-    "deliverablesTitle": "O que foi entregue",
+    "deliverablesTitle": "O QUE FOI ENTREGUE",
     "deliverables": [
       "Peças promocionais e anúncios para campanhas digitais",
       "Layouts e carrosséis estratégicos para redes sociais",
@@ -321,33 +299,13 @@
     "num": "07",
     "title": "EDIÇÃO DE VÍDEO",
     "sub": "Produção audiovisual e vinhetas 16:9",
-    "mainVideoUrl": "",
-    "mainPoster": "./assets/kelly.jpeg",
+    "mainMediaUrl": "",
+    "mainPoster": "",
     "mainTitle": "PAINEL ESTRATÉGICO",
-    "duration": "00:15",
-    "clips": [
-      {
-        "thumb": "./assets/kelly.jpeg",
-        "time": "00:10",
-        "videoUrl": ""
-      },
-      {
-        "thumb": "./assets/kelly.jpeg",
-        "time": "00:15",
-        "videoUrl": ""
-      },
-      {
-        "thumb": "./assets/kelly.jpeg",
-        "time": "00:30",
-        "videoUrl": ""
-      },
-      {
-        "thumb": "./assets/kelly.jpeg",
-        "time": "00:45",
-        "videoUrl": ""
-      }
-    ],
-    "activitiesTitle": "Atuação",
+    "demoEnabled": true,
+    "demoLabel": "Ver Demonstração do Produto ↗",
+    "demoUrl": "https://sites.google.com/view/painel-de-candidaturas-modelo-/full-page-embed",
+    "activitiesTitle": "ATUAÇÃO",
     "activities": [
       "Edição de vídeos para LinkedIn, YouTube, Instagram e apresentações",
       "Roteiro objetivo, cortes dinâmicos e ritmo envolvente",
@@ -355,12 +313,19 @@
     ],
     "tools": [
       {
-        "badge": "Pr",
-        "color": "pr"
+        "name": "Adobe Premiere Pro",
+        "domain": "premiere",
+        "customLogo": ""
       },
       {
-        "badge": "Sy",
-        "color": "cap"
+        "name": "Synthesia",
+        "domain": "synthesia.io",
+        "customLogo": ""
+      },
+      {
+        "name": "CapCut",
+        "domain": "capcut.com",
+        "customLogo": ""
       }
     ]
   },
@@ -368,29 +333,29 @@
     "num": "08",
     "title": "MOTION GRAPHIC",
     "sub": "Animações, vinhetas e comunicação interna",
-    "mainVideoUrl": "",
+    "mainMediaUrl": "",
     "mainPoster": "",
     "headline": "SEGUIMOS JUNTOS\nEM 2027!",
     "subline": "Vinheta corporativa • CRM Commercial Excellence",
     "scenes": [
       {
-        "thumb": "./assets/kelly.jpeg",
+        "mediaUrl": "",
         "label": "Cena 01"
       },
       {
-        "thumb": "./assets/kelly.jpeg",
+        "mediaUrl": "",
         "label": "Cena 02"
       },
       {
-        "thumb": "./assets/kelly.jpeg",
+        "mediaUrl": "",
         "label": "Cena 03"
       },
       {
-        "thumb": "./assets/kelly.jpeg",
+        "mediaUrl": "",
         "label": "Cena 04"
       }
     ],
-    "activitiesTitle": "Atuação",
+    "activitiesTitle": "ATUAÇÃO",
     "activities": [
       "Criação de vinhetas curtas e infográficos animados",
       "Animações de apoio para comunicação interna e treinamentos",
@@ -398,16 +363,19 @@
     ],
     "tools": [
       {
-        "badge": "Ai",
-        "color": "ai"
+        "name": "Adobe Illustrator",
+        "domain": "illustrator",
+        "customLogo": ""
       },
       {
-        "badge": "Ae",
-        "color": "ae"
+        "name": "Adobe After Effects",
+        "domain": "aftereffects",
+        "customLogo": ""
       },
       {
-        "badge": "Pr",
-        "color": "pr"
+        "name": "Adobe Premiere Pro",
+        "domain": "premiere",
+        "customLogo": ""
       }
     ]
   },
@@ -415,65 +383,139 @@
     "num": "09",
     "title": "CRIAÇÃO DE CONTEÚDO",
     "sub": "Conteúdo vertical para redes sociais",
-    "activitiesTitle": "Atuação",
+    "activitiesTitle": "ATUAÇÃO",
     "activities": [
-      "Planejamento de pautas e calendário editorial",
-      "Roteiros curtos e objetivos para vídeos 9:16",
-      "Gravação, edição e adaptação por canal",
-      "Acompanhamento de alcance e engajamento"
+      {
+        "label": "Planejamento de pautas e calendário editorial",
+        "enabled": true
+      },
+      {
+        "label": "Roteiros curtos e objetivos para vídeos 9:16",
+        "enabled": true
+      },
+      {
+        "label": "Gravação, edição e adaptação por canal",
+        "enabled": true
+      },
+      {
+        "label": "Acompanhamento de alcance e engajamento",
+        "enabled": true
+      },
+      {
+        "label": "Copywriting e legendas estratégicas",
+        "enabled": false
+      },
+      {
+        "label": "Produção de conteúdo com IA generativa",
+        "enabled": false
+      },
+      {
+        "label": "Gestão de comunidade e relacionamento",
+        "enabled": false
+      }
     ],
     "reels": [
       {
         "title": "3 dicas de\nCRM prático",
-        "poster": "./assets/kelly.jpeg",
-        "videoUrl": ""
+        "mediaUrl": "",
+        "poster": ""
       },
       {
         "title": "IA na rotina\nde Marketing",
-        "poster": "./assets/kelly.jpeg",
-        "videoUrl": ""
+        "mediaUrl": "",
+        "poster": ""
       },
       {
         "title": "Painel ATS\n24/7 no ar",
-        "poster": "./assets/kelly.jpeg",
-        "videoUrl": ""
+        "mediaUrl": "",
+        "poster": ""
       }
     ],
-    "socials": {
-      "facebook": "https://www.linkedin.com",
-      "instagram": "https://www.instagram.com",
-      "tiktok": "https://www.tiktok.com",
-      "youtube": "https://www.youtube.com"
-    }
+    "socials": [
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "enabled": true,
+        "url": "https://www.linkedin.com"
+      },
+      {
+        "id": "instagram",
+        "name": "Instagram",
+        "enabled": true,
+        "url": "https://www.instagram.com"
+      },
+      {
+        "id": "tiktok",
+        "name": "TikTok",
+        "enabled": true,
+        "url": "https://www.tiktok.com"
+      },
+      {
+        "id": "youtube",
+        "name": "YouTube",
+        "enabled": true,
+        "url": "https://www.youtube.com"
+      },
+      {
+        "id": "facebook",
+        "name": "Facebook",
+        "enabled": false,
+        "url": ""
+      },
+      {
+        "id": "pinterest",
+        "name": "Pinterest",
+        "enabled": false,
+        "url": ""
+      },
+      {
+        "id": "whatsapp",
+        "name": "WhatsApp",
+        "enabled": false,
+        "url": ""
+      }
+    ]
   },
   "campaignIdea": {
     "num": "10",
     "title": "IDEIA DE CAMPANHA",
     "sub": "Conceito estratégico de comunicação digital",
-    "conceptLabel": "Conceito",
+    "conceptLabel": "CONCEITO",
     "headline": "Menos ruído na jornada.\nMais valor em cada contato.",
     "description": "Proposta omnichannel integrando conteúdo educativo, segmentação inteligente em CRM e peças de alta legibilidade para fortalecer o relacionamento com o público.",
-    "audienceLabel": "Público-alvo",
+    "audienceLabel": "PÚBLICO-ALVO",
     "audience": "Equipes comerciais, marketing e clientes digitais",
     "phones": [
       {
         "theme": "dark",
         "title": "Foco no que\nrealmente gera\nresultado",
-        "poster": "./assets/kelly.jpeg",
-        "videoUrl": ""
+        "mediaUrl": "",
+        "poster": ""
       },
       {
         "theme": "light",
         "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
-        "poster": "./assets/kelly.jpeg",
-        "videoUrl": ""
+        "mediaUrl": "",
+        "poster": ""
       }
     ],
     "thumbs": [
-      "./assets/kelly.jpeg",
-      "./assets/kelly.jpeg",
-      "./assets/kelly.jpeg",
-      "./assets/kelly.jpeg"
+      {
+        "mediaUrl": "",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "",
+        "caption": ""
+      }
     ]
   },
   "workProcess": {
@@ -512,14 +554,15 @@
         "sub": "Qualidade"
       }
     ],
-    "methodTitle": "Como conduzo os projetos",
+    "methodTitle": "COMO CONDUZO OS PROJETOS",
     "methodText": "Começo pelo entendimento claro do objetivo e do público, organizo o plano em entregas rastreáveis e valido cada etapa com foco em qualidade, consistência de marca e impacto real.",
-    "photo": "./assets/kelly.jpeg"
+    "image": ""
   },
   "additionalInfo": {
     "num": "12",
     "title": "INFORMAÇÕES EXTRAS",
     "sub": "Idiomas, perfil e interesses",
+    "image": "",
     "languages": [
       {
         "name": "Português",
@@ -564,6 +607,7 @@
     "num": "13",
     "title": "POR QUE EU?",
     "sub": "Diferenciais que levo para o time",
+    "image": "",
     "cards": [
       {
         "icon": "design",
@@ -596,11 +640,11 @@
     "title": "OBRIGADA",
     "message1": "Muito obrigada por dedicar seu tempo para conhecer o meu portfólio.",
     "message2": "Será um prazer contribuir com projetos de Marketing, CRM, Conteúdo e IA junto à sua equipe.",
-    "photo": "./assets/kelly.jpeg",
-    "phone": "(11) 99999-9999",
-    "whatsappUrl": "https://wa.me/5511999999999",
+    "image": "./assets/kelly.jpeg",
+    "phone": "",
+    "whatsapp": "https://wa.me/5511999999999",
     "email": "kellychris@hotmail.com",
     "location": "Osasco, São Paulo (SP)",
-    "linkedinUrl": "https://www.linkedin.com"
+    "linkedin": "https://www.linkedin.com"
   }
 }

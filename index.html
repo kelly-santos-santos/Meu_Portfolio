@@ -6,1005 +6,725 @@
   <title>Kelly Santos e Santos | Portfólio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --page-bg: #ebe6dc;
-      --panel-bg: #f8f5ef;
-      --panel-warm: #efe9de;
-      --panel-thank: #e7e0d3;
+      --bg: #f6f3ec;
       --surface: #ffffff;
-      --ink: #2c2a24;
-      --ink-soft: #5f5a4f;
-      --taupe: #8f8470;
-      --taupe-light: #d8d0c0;
-      --line: #e4ddd0;
-      --ring-track: #e6e0d4;
-      --badge-bg: #ede7da;
+      --warm: #efe9de;
+      --warm-strong: #e7dfd1;
+      --ink: #1f1e1a;
+      --muted: #5e5a50;
+      --taupe: #8d8473;
+      --line: #e4ded1;
+      --pill: #efece4;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--page-bg);
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.45;
-      padding: clamp(8px, 1.8vw, 22px);
+      line-height: 1.58;
       overflow-x: hidden;
     }
-    img, video, svg { max-width: 100%; display: block; }
+    img, video, svg, iframe { max-width: 100%; display: block; }
 
-    /* Grid principal 3 colunas x 5 linhas (100% responsivo) */
-    .board {
-      max-width: 1460px;
-      margin: 0 auto;
+    .serif { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 28px); }
+
+    /* Topbar (1.jpg) */
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; min-height: 68px; flex-wrap: wrap; padding: 10px 0;
+    }
+    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+    nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    nav a:hover { color: var(--ink); }
+
+    .btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color .2s, transform .15s;
+    }
+    .btn:hover { border-color: #b7afa0; transform: translateY(-1px); }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.sm { padding: 7px 14px; font-size: 11.5px; }
+
+    /* Seções empilhadas verticalmente (uma sob a outra, na ordem exata 1.jpg -> 8.jpg) */
+    section.band {
+      padding: clamp(44px, 6vw, 68px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section.band:last-of-type { border-bottom: none; }
+
+    .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--taupe); margin-bottom: 8px; }
+    .sec-num { font-family: "Cormorant Garamond", Georgia, serif; font-size: 36px; font-weight: 500; color: var(--taupe); line-height: 1; margin-bottom: 4px; }
+    h1.hero-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(44px, 6.5vw, 72px); font-weight: 500; line-height: 0.98; letter-spacing: 0.03em; margin: 10px 0 12px; }
+    h2.sec-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 3.8vw, 42px); font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.08; margin-bottom: 6px; }
+    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+    .mini-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+
+    /* Layout fluido que expande automaticamente para 100% quando não há imagem */
+    .split-auto {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: clamp(24px, 4vw, 44px);
+      align-items: center;
     }
-    @media (max-width: 1140px) {
-      .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 740px) {
-      .board { grid-template-columns: 1fr; }
+    .split-auto.single-col {
+      grid-template-columns: 1fr;
     }
 
-    /* Estilo base de cada slide/painel */
-    .panel {
-      background: var(--panel-bg);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 22px 22px 18px;
-      position: relative;
+    /* Mídia sem corte (object-fit: contain, proporção natural preservada) */
+    .media-box {
+      width: 100%;
+      border-radius: 22px;
       overflow: hidden;
-      min-height: 356px;
+      background: var(--warm);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .media-fit {
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+    }
+    .media-iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      display: block;
+    }
+
+    /* Logos oficiais automáticos */
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      overflow: hidden;
+    }
+    .logo-wrap img, .logo-wrap .brand-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-sm { width: 16px; height: 16px; border-radius: 4px; }
+    .logo-md { width: 28px; height: 28px; border-radius: 6px; }
+    .logo-lg { width: 46px; height: 46px; border-radius: 12px; }
+    .logo-mono {
+      width: 100%; height: 100%;
+      display: grid; place-items: center;
+      background: var(--warm); color: var(--ink);
+      font-size: 11px; font-weight: 700; border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    /* HERO (1.jpg) */
+    .tagline { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(21px, 2.5vw, 26px); color: #2f2d28; margin: 14px 0 18px; line-height: 1.35; }
+    .meta-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; margin-bottom: 20px; }
+    .meta-item { display: flex; align-items: center; gap: 9px; word-break: break-word; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    /* 02 FORMAÇÃO & EXPERIÊNCIA (2.jpg) */
+    .two-col-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+    .traj-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .traj-card-body { flex: 1; min-width: 0; }
+    .traj-card strong { display: block; font-size: 14px; color: var(--ink); line-height: 1.35; }
+    .traj-card .sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .traj-card .desc { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.48; }
+
+    /* 03 SKILLS & FERRAMENTAS (3.jpg + 2.jpg) */
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .prog-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    .panel.flush-right { padding: 0; }
+    .prog-name { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.25; }
+    .ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 13.5px; color: var(--ink);
+      background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
+      position: relative;
+    }
+    .ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--surface); }
+    .ring span { position: relative; z-index: 1; }
 
-    .sec-num {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 32px;
-      font-weight: 500;
-      line-height: 0.95;
-      color: var(--ink);
-      margin-bottom: 4px;
+    .skills-lower {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
     }
-    .sec-title {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink);
-      line-height: 1.12;
-    }
-    .sec-sub {
-      font-size: 10.5px;
-      color: var(--taupe);
-      margin-top: 2px;
-      margin-bottom: 14px;
-    }
-    .mini-label {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 7px;
-    }
-    .underlined-label {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--taupe);
-      padding-bottom: 3px;
-      border-bottom: 1px solid var(--taupe-light);
-      margin-bottom: 10px;
-    }
-    .body-text {
-      font-size: 10.8px;
-      color: var(--ink-soft);
-      line-height: 1.52;
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+      gap: 14px;
     }
     .bullet-list {
       list-style: none;
       display: grid;
-      gap: 4px;
-      font-size: 10.2px;
-      color: var(--ink-soft);
-    }
-    .bullet-list li {
-      position: relative;
-      padding-left: 11px;
-      line-height: 1.38;
-    }
-    .bullet-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--taupe);
-      font-weight: 700;
-    }
-    .ico { width: 13px; height: 13px; flex: 0 0 auto; color: var(--ink-soft); }
-    .ico-md { width: 20px; height: 20px; color: var(--taupe); }
-
-    /* ================= PAINEL 0: CAPA / HERO ================= */
-    .hero-panel {
-      background: linear-gradient(120deg, #f7f3ec 0%, #f1ebe0 55%, #e7dfd1 100%);
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1.04fr 0.96fr;
-      align-items: stretch;
-    }
-    .hero-left {
-      padding: 20px 10px 18px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 2;
-    }
-    .curved-badge {
-      width: 112px;
-      height: 44px;
-      margin-bottom: -14px;
-      margin-left: -6px;
-    }
-    .hero-title {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(34px, 3.3vw, 46px);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      line-height: 0.98;
-      color: var(--ink);
-    }
-    .hero-role {
-      font-size: 9.2px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-top: 6px;
-      margin-bottom: 18px;
-    }
-    .hero-name-box { margin-bottom: 18px; }
-    .hero-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: 0.03em;
-    }
-    .hero-subname {
-      font-size: 9.2px;
-      color: var(--taupe);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-    .hero-quote {
-      font-family: "Caveat", cursive;
-      font-size: 18px;
-      line-height: 1.12;
-      color: var(--ink-soft);
-      white-space: pre-line;
-      margin-bottom: 18px;
-    }
-    .contact-stack {
-      display: grid;
-      gap: 5px;
-      font-size: 9.8px;
-      color: var(--ink-soft);
-    }
-    .contact-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: inherit;
-      word-break: break-word;
-    }
-    .contact-row:hover { color: var(--ink); }
-    .hero-photo-col {
-      position: relative;
-      min-height: 320px;
-      overflow: hidden;
-    }
-    .hero-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%);
-      mask-image: linear-gradient(to right, transparent 0%, black 22%);
-    }
-    @media (max-width: 480px) {
-      .hero-panel { grid-template-columns: 1fr; }
-      .hero-photo-col { min-height: 240px; }
-      .hero-photo {
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
-        mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
-      }
-    }
-
-    /* ================= PAINEL 01: SOBRE MIM ================= */
-    .about-split {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      height: 100%;
-      min-height: 356px;
-    }
-    .about-left {
-      padding: 22px 16px 18px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .about-meta {
-      display: grid;
-      gap: 9px;
-      margin-top: 14px;
-    }
-    .meta-line {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .meta-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--badge-bg);
-      border: 1px solid var(--taupe-light);
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-    }
-    .meta-info strong {
-      display: block;
-      font-size: 9px;
-      color: var(--taupe);
-      font-weight: 500;
-    }
-    .meta-info span {
-      font-size: 10px;
-      color: var(--ink);
-      font-weight: 500;
-      word-break: break-word;
-    }
-    .about-photo-col {
-      position: relative;
-      min-height: 260px;
-      overflow: hidden;
-      border-left: 1px solid var(--line);
-    }
-    .about-photo-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-    @media (max-width: 480px) {
-      .about-split { grid-template-columns: 1fr; }
-      .about-photo-col { border-left: none; border-top: 1px solid var(--line); min-height: 220px; }
-    }
-
-    /* ================= PAINEL 02: FORMAÇÃO & EXPERIÊNCIA ================= */
-    .edu-block { margin-bottom: 14px; }
-    .edu-item { margin-bottom: 8px; }
-    .timeline-item {
-      position: relative;
-      padding-left: 14px;
-      margin-bottom: 12px;
-      border-left: 1px solid var(--taupe-light);
-    }
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -4px;
-      top: 4px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--taupe);
-    }
-    .tl-year { font-size: 9px; color: var(--taupe); font-weight: 600; }
-    .tl-title { font-size: 11px; font-weight: 700; color: var(--ink); }
-    .tl-org { font-size: 10px; color: var(--ink-soft); margin-bottom: 4px; }
-
-    /* ================= PAINEL 03: SKILLS & FERRAMENTAS ================= */
-    .prog-row {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .prog-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-    .app-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.02em;
-    }
-    .app-badge.pr { background: #00005b; color: #9999ff; border: 1px solid #353588; }
-    .app-badge.ai { background: #330000; color: #ff9a00; border: 1px solid #592600; }
-    .app-badge.ps { background: #001e36; color: #31a8ff; border: 1px solid #003b6b; }
-    .app-badge.canva { background: linear-gradient(135deg, #00c4cc, #7d2ae8); border-radius: 50%; font-size: 8.5px; }
-    .app-badge.cap { background: #142b3c; color: #43e5c7; }
-    .app-badge.ae { background: #00005b; color: #d291ff; border: 1px solid #44237a; }
-    .app-badge.oa { background: #10a37f; color: #fff; border-radius: 50%; font-size: 10px; }
-    .app-badge.gem { background: #e8eef9; color: #4285f4; border-radius: 50%; font-size: 16px; }
-
-    .app-name {
-      font-size: 8.8px;
-      color: var(--ink-soft);
-      line-height: 1.15;
-      min-height: 20px;
-      white-space: pre-line;
-    }
-    .ring {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--ring-track) 0);
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-    .ring::before {
-      content: "";
-      position: absolute;
-      inset: 3.5px;
-      border-radius: 50%;
-      background: var(--panel-bg);
-    }
-    .ring span {
-      position: relative;
-      z-index: 1;
-      font-size: 9.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .skills-bottom {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-    .skills-bottom-right {
-      border-left: 1px solid var(--line);
-      padding-left: 12px;
-    }
-    .ai-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-
-    /* ================= PAINEL 04: O QUE EU FAÇO ================= */
-    .panel-04 { padding: 22px 0 0; }
-    .panel-04-top { padding: 0 22px 12px; }
-    .icon-boxes-5 {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .icon-box {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-    .icon-square {
-      width: 44px;
-      height: 44px;
-      border-radius: 7px;
-      background: var(--badge-bg);
-      border: 1px solid var(--taupe-light);
-      display: grid;
-      place-items: center;
-    }
-    .icon-box strong {
-      font-size: 9px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-    .icon-box span {
-      font-size: 8px;
-      color: var(--taupe);
-      line-height: 1.15;
-    }
-    .what-photo-wrap {
-      width: 100%;
-      height: 158px;
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-    }
-    .what-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* ================= PAINEL 05: VISÃO GERAL ================= */
-    .icon-boxes-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin: 18px 0 22px;
-    }
-    .works-desc {
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    /* ================= PAINEL 06: DESIGN GRÁFICO ================= */
-    .poster-row-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--muted);
     }
-    .poster-card {
-      aspect-ratio: 3 / 4.1;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #e6dfd2;
-      position: relative;
-    }
-    .poster-card img { width: 100%; height: 100%; object-fit: cover; }
+    .bullet-list li { position: relative; padding-left: 16px; line-height: 1.5; }
+    .bullet-list li::before { content: "•"; position: absolute; left: 0; color: var(--taupe); font-weight: 700; }
 
-    /* ================= PAINEL 07 & 08: VÍDEO / MOTION ================= */
-    .split-media {
+    .eco-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--pill); border: 1px solid var(--line);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px;
+      display: inline-flex; align-items: center; gap: 7px; color: var(--ink);
+    }
+
+    /* 04 O QUE EU FAÇO (3.jpg) */
+    .cards-3 {
       display: grid;
-      grid-template-columns: 1.42fr 0.78fr;
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
+    }
+    .white-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .white-card strong { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .white-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* 05 VISÃO GERAL (4.jpg) */
+    .pillars-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .pillar-icon-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .icon-square {
+      width: 60px; height: 60px; border-radius: 14px;
+      background: var(--warm); border: 1px solid #d9d1c2;
+      display: grid; place-items: center; color: var(--taupe);
+    }
+    .icon-square svg { width: 26px; height: 26px; }
+    .pillar-icon-item strong { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+
+    /* 06 DESIGN GRÁFICO (4.jpg) */
+    .pieces-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .piece-card {
+      background: var(--warm);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .piece-stage {
+      width: 100%;
+      background: #e5dfd3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .piece-stage .media-fit { max-height: 380px; }
+    .piece-caption {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+
+    /* 07 EDIÇÃO DE VÍDEO & 08 MOTION GRAPHIC (5.jpg) */
+    .media-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: clamp(20px, 3.5vw, 36px);
       align-items: start;
     }
-    @media (max-width: 480px) {
-      .split-media { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .media-split { grid-template-columns: 1fr; }
     }
-    .vm-player {
-      background: #f2ede3;
-      border-radius: 8px;
+    .media-split.single-col { grid-template-columns: 1fr; }
+
+    /* Moldura Videomaker sem fundo preto */
+    .vm-frame {
+      background: var(--warm);
+      border: 1px solid #d5cdc0;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--taupe-light);
-      box-shadow: 0 4px 12px rgba(44,42,36,0.08);
+      box-shadow: 0 8px 24px rgba(31, 30, 26, 0.06);
     }
-    .vm-screen {
+    .vm-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: #e8e1d4; border-bottom: 1px solid #d5cdc0;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted);
+    }
+    .vm-dots { display: flex; gap: 6px; }
+    .vm-dots i { width: 9px; height: 9px; border-radius: 50%; background: #a89f8e; display: block; }
+    .vm-stage {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      background: #ede7dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
-      background: #e8e1d5;
+      min-height: 240px;
+    }
+    .vm-stage .media-fit { max-height: 460px; }
+    .vm-timeline {
+      display: flex; gap: 6px; padding: 10px 14px;
+      background: #e9e3d7; border-top: 1px solid #d5cdc0;
+    }
+    .vm-timeline span { flex: 1; height: 6px; border-radius: 999px; background: #ccc4b4; }
+    .vm-timeline span:first-child { background: var(--ink); }
+
+    /* Motion card */
+    .motion-card-stage {
+      width: 100%;
+      min-height: 250px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #fbe8d3 0%, #f3d8ba 100%);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .vm-screen img, .vm-screen video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .vm-overlay-title {
-      position: absolute;
-      right: 12px;
-      top: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #fff;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.55);
-      text-align: right;
-    }
-    .vm-play-btn {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.9);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      padding-left: 2px;
-      border: none;
-      cursor: pointer;
-    }
-    .vm-controls {
-      height: 20px;
-      background: #23221e;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 0 9px;
-      color: #e6e0d3;
-      font-size: 8px;
-    }
-    .vm-bar {
-      flex: 1;
-      height: 3px;
-      background: #5b574d;
-      border-radius: 99px;
-      position: relative;
-    }
-    .vm-bar::after {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 44%;
-      background: #fff;
-      border-radius: 99px;
-    }
-    .vm-thumbs {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
-      margin-top: 8px;
-    }
-    .vm-thumb {
-      aspect-ratio: 16 / 10;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      position: relative;
-      background: #e6dfd2;
-      cursor: pointer;
-      padding: 0;
-    }
-    .vm-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .vm-thumb span {
-      position: absolute;
-      right: 3px;
-      bottom: 2px;
-      font-size: 7px;
-      color: #fff;
-      background: rgba(27,27,24,0.72);
-      padding: 0 3px;
-      border-radius: 2px;
-    }
-    .tools-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-    .tools-row .app-badge { width: 25px; height: 25px; font-size: 9.5px; }
-
-    /* Motion Hero */
-    .motion-stage {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: linear-gradient(135deg, #fbe8d3 0%, #f3d7b9 100%);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
       text-align: center;
-      padding: 12px;
-      position: relative;
+      padding: 24px;
     }
-    .motion-stage video, .motion-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: absolute;
-      inset: 0;
-    }
-    .motion-text { position: relative; z-index: 2; }
-    .motion-text strong {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 20px;
-      color: #4b3826;
-      line-height: 1.08;
-      white-space: pre-line;
-      display: block;
-    }
-    .motion-text span {
-      display: block;
-      font-size: 9.5px;
-      color: #7c6248;
-      margin-top: 5px;
-    }
+    .motion-card-stage.has-media { padding: 0; background: #ede7dc; }
+    .motion-headline { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 3.6vw, 42px); font-weight: 500; color: #4a3726; line-height: 1.08; white-space: pre-line; }
+    .motion-subline { font-size: 13px; color: #7a6149; margin-top: 8px; }
 
-    /* ================= PAINEL 09: CRIAÇÃO DE CONTEÚDO ================= */
-    .creator-grid {
+    .scenes-row {
       display: grid;
-      grid-template-columns: 0.58fr 1.42fr;
-      gap: 12px;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+      gap: 10px;
+      margin-top: 12px;
     }
-    @media (max-width: 480px) {
-      .creator-grid { grid-template-columns: 1fr; }
-    }
-    .phones-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .phone-frame {
-      background: #1d1c18;
-      border-radius: 14px;
-      padding: 4px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
-    }
-    .phone-notch {
-      width: 26px;
-      height: 5px;
-      background: #1d1c18;
-      border-radius: 0 0 5px 5px;
-      margin: 0 auto 2px;
-    }
-    .phone-screen {
-      aspect-ratio: 9 / 16.5;
+    .scene-thumb {
+      background: #e5dfd3;
+      border: 1px solid var(--line);
       border-radius: 10px;
       overflow: hidden;
-      background: #eae4d8;
-      position: relative;
-    }
-    .phone-screen img, .phone-screen video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .phone-caption {
-      position: absolute;
-      inset: 12% 7% auto;
-      background: rgba(255,255,255,0.9);
-      border-radius: 6px;
-      padding: 5px 4px;
-      font-size: 8px;
-      font-weight: 700;
-      text-align: center;
-      color: var(--ink);
-      line-height: 1.2;
-      white-space: pre-line;
-    }
-    .phone-caption.dark {
-      background: rgba(27,27,24,0.78);
-      color: #fff;
-    }
-    .social-row {
       display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
     }
-    .social-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 9.5px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .social-dot.fb { background: #1877f2; }
-    .social-dot.ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
-    .social-dot.tt { background: #111; }
-    .social-dot.yt { background: #ff0000; }
+    .scene-thumb .media-fit { max-height: 140px; }
 
-    /* ================= PAINEL 10: IDEIA DE CAMPANHA ================= */
-    .campaign-grid {
+    .tools-logos-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .tool-badge-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+    }
+
+    /* 09 CRIAÇÃO DE CONTEÚDO & 10 IDEIA DE CAMPANHA (6.jpg) */
+    .phones-grid {
       display: grid;
-      grid-template-columns: 0.86fr 1.14fr;
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 16px;
       align-items: start;
     }
-    @media (max-width: 480px) {
-      .campaign-grid { grid-template-columns: 1fr; }
+    .phone-mockup {
+      width: 100%;
+      max-width: 260px;
+      margin: 0 auto;
+      background: #1d1c18;
+      border-radius: 28px;
+      padding: 8px;
+      box-shadow: 0 12px 26px rgba(31,30,26,0.12);
     }
-    .phones-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .camp-headline {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--ink);
-      margin-bottom: 8px;
-      white-space: pre-line;
-    }
-
-    /* ================= PAINEL 11: PROCESSO DE TRABALHO ================= */
-    .panel-11 { padding: 22px 0 0; }
-    .panel-11-top { padding: 0 22px 12px; }
-    .process-6 {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 6px;
-      text-align: center;
-      margin-top: 6px;
-    }
-    @media (max-width: 480px) {
-      .process-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    .proc-step {
+    .phone-notch { width: 64px; height: 10px; background: #1d1c18; border-radius: 0 0 8px 8px; margin: 0 auto 4px; }
+    .phone-screen {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #ece6da;
+      min-height: 310px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-    }
-    .proc-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      background: var(--badge-bg);
-      border: 1px solid var(--taupe-light);
-      display: grid;
-      place-items: center;
-    }
-    .proc-step strong { font-size: 8.8px; color: var(--ink); }
-    .proc-step span { font-size: 7.8px; color: var(--taupe); }
-    .proc-bottom {
-      display: grid;
-      grid-template-columns: 1fr 0.95fr;
-      gap: 12px;
-      align-items: end;
-      padding-left: 22px;
-      margin-top: 10px;
-    }
-    .proc-text-box { padding-bottom: 18px; }
-    .proc-photo-wrap {
-      height: 138px;
-      overflow: hidden;
-      border-top-left-radius: 8px;
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-    }
-    .proc-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* ================= PAINEL 12: INFORMAÇÕES EXTRAS ================= */
-    .info-split {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 14px;
-      align-items: start;
-      height: 100%;
-    }
-    .info-right {
-      border-left: 1px solid var(--line);
-      padding-left: 14px;
+      justify-content: center;
       position: relative;
+    }
+    .phone-screen .media-fit { max-height: 440px; }
+    .phone-overlay-title {
+      position: absolute;
+      top: 16px; left: 12px; right: 12px;
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      white-space: pre-line;
+      pointer-events: none;
+    }
+    .phone-overlay-title.dark { background: rgba(31,30,26,0.84); color: #fff; }
+    .phone-overlay-title.static { position: static; margin: 14px; }
+
+    .social-icons-bar {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px;
+    }
+    .social-link-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 7px; transition: transform .15s;
+    }
+    .social-link-btn:hover { transform: translateY(-2px); }
+
+    .camp-headline { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.25; margin-bottom: 12px; white-space: pre-line; }
+
+    /* 11 PROCESSO DE TRABALHO (7.jpg) */
+    .steps-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+      gap: 14px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .step-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .step-item strong { font-size: 13.5px; color: var(--ink); }
+    .step-item span { font-size: 12px; color: var(--taupe); }
+
+    /* 12 INFORMAÇÕES EXTRAS (7.jpg) */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 32px;
+      align-items: start;
     }
     .lang-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 14px; padding: 6px 0;
     }
-    .dots { display: flex; gap: 3px; }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--taupe-light);
-    }
+    .dots { display: flex; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #dad2c2; }
     .dot.on { background: var(--ink); }
     .interests-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      margin-top: 8px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px;
     }
-    .interest-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 9.2px;
-      color: var(--ink-soft);
+    .interest-pill {
+      display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
     }
     .interest-ico {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      background: var(--badge-bg);
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
+      width: 30px; height: 30px; border-radius: 8px; background: var(--warm);
+      border: 1px solid var(--line); display: grid; place-items: center; color: var(--taupe);
     }
-    .quote-mini {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-size: 12.5px;
-      color: var(--ink);
-      margin-top: 12px;
-      line-height: 1.3;
+    .quote-serif {
+      font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+      font-size: 19px; color: var(--ink); margin-top: 16px; line-height: 1.38;
     }
-    .botanical-svg {
-      width: 86px;
-      height: 92px;
-      margin: 4px 0 0 auto;
-      opacity: 0.6;
-    }
+    .botanical-art { width: 96px; height: 110px; margin: 10px 0 0 auto; opacity: 0.48; }
 
-    /* ================= PAINEL 13: POR QUE EU? ================= */
+    /* 13 POR QUE EU? (8.jpg) */
     .why-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin: 8px 0 14px;
-    }
-    @media (max-width: 480px) {
-      .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
     }
     .why-card {
-      background: var(--badge-bg);
+      background: var(--warm);
       border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 12px 8px;
+      border-radius: 14px;
+      padding: 24px 18px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 88px;
+      gap: 10px;
     }
-    .why-card span {
-      font-size: 9.4px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-    .why-foot {
-      text-align: center;
-      font-size: 10px;
-      color: var(--ink-soft);
-    }
+    .why-card svg { width: 24px; height: 24px; color: var(--taupe); }
+    .why-card span { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .why-foot { text-align: center; font-size: 14px; color: var(--muted); }
 
-    /* ================= PAINEL 14: OBRIGADA ================= */
-    .thank-panel {
-      background: linear-gradient(135deg, #f3ede2 0%, var(--panel-thank) 100%);
-      padding: 0;
-      display: grid;
-      grid-template-columns: 0.94fr 1.06fr;
-      align-items: stretch;
+    /* 14 OBRIGADA (8.jpg) */
+    .thank-band {
+      background: linear-gradient(135deg, #f1ece2 0%, var(--warm-strong) 100%);
+      border-top: 1px solid var(--line);
       position: relative;
-    }
-    .thank-photo-col {
-      position: relative;
-      min-height: 320px;
       overflow: hidden;
-    }
-    .thank-photo-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      -webkit-mask-image: linear-gradient(to left, transparent 0%, black 22%);
-      mask-image: linear-gradient(to left, transparent 0%, black 22%);
-    }
-    .thank-right {
-      padding: 24px 20px 20px 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 2;
     }
     .thank-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(28px, 3vw, 38px);
+      font-size: clamp(38px, 5vw, 56px);
       font-weight: 500;
       letter-spacing: 0.05em;
-      line-height: 1.02;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .thank-botanical {
-      position: absolute;
-      right: -10px;
-      bottom: 12px;
-      width: 96px;
-      height: 140px;
-      opacity: 0.25;
-      pointer-events: none;
+      position: absolute; right: 16px; bottom: 8px;
+      width: 120px; height: 160px; opacity: 0.22; pointer-events: none;
     }
-    @media (max-width: 480px) {
-      .thank-panel { grid-template-columns: 1fr; }
-      .thank-photo-col { min-height: 220px; }
-      .thank-photo-col img { -webkit-mask-image: none; mask-image: none; }
-      .thank-right { padding: 20px; }
+    .sec-optional-media { margin-top: 24px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 12px; z-index: 90; display: none;
     }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <main class="board" id="board"></main>
+  <header class="topbar" id="topbar"></header>
+  <main id="app"></main>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const FALLBACK_SVG = (txt, bg = "#dfd8ca") =>
-      "data:image/svg+xml;utf8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5f5a4f" font-family="Arial,sans-serif" font-size="22">${txt}</text></svg>`
-      );
 
-    function esc(v) {
-      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-    function norm(p = "") {
+    // SVGs oficiais de marcas/programas principais (sem ícones genéricos)
+    const OFFICIAL_BRAND_SVGS = {
+      canva: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#3B6EF6"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#cg)"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14">Canva</text></svg>`,
+      figma: `<svg viewBox="0 0 38 57" class="brand-svg"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`,
+      excel: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="14" y="6" width="28" height="36" rx="4" fill="#185C37"/><path fill="#21A366" d="M14 6h14v12H14z"/><path fill="#107C41" d="M28 18h14v12H28z"/><path fill="#33C481" d="M28 6h14v12H28z"/><rect x="4" y="13" width="22" height="22" rx="3" fill="#107C41"/><path fill="#fff" d="M10.5 30l4.3-6.2-3.9-5.8h3.1l2.4 3.8 2.4-3.8h3l-3.9 5.8 4.3 6.2h-3.2l-2.6-4.1L13.7 30h-3.2z"/></svg>`,
+      powerbi: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="6" y="24" width="9" height="18" rx="2" fill="#E6AD10"/><rect x="19" y="15" width="9" height="27" rx="2" fill="#F2C811"/><rect x="32" y="6" width="9" height="36" rx="2" fill="#F9E154"/></svg>`,
+      premiere: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#00005B"/><text x="24" y="31" text-anchor="middle" fill="#9999FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Pr</text></svg>`,
+      illustrator: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#330000"/><text x="24" y="31" text-anchor="middle" fill="#FF9A00" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ai</text></svg>`,
+      photoshop: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#001E36"/><text x="24" y="31" text-anchor="middle" fill="#31A8FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ps</text></svg>`,
+      aftereffects: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#00005B"/><text x="24" y="31" text-anchor="middle" fill="#D291FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ae</text></svg>`,
+      gemini: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="#EEF3FC"/><path fill="url(#gg)" d="M24 8c1.2 9.5 6.5 14.8 16 16-9.5 1.2-14.8 6.5-16 16-1.2-9.5-6.5-14.8-16-16 9.5-1.2 14.8-6.5 16-16z"/></svg>`,
+      claude: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="12" fill="#D97757"/><path stroke="#FFF" stroke-width="3" stroke-linecap="round" d="M24 10v28M10 24h28M14 14l20 20M34 14L14 34"/></svg>`,
+      chatgpt: `<svg viewBox="0 0 48 48" class="brand-svg"><circle cx="24" cy="24" r="22" fill="#10A37F"/><path fill="none" stroke="#fff" stroke-width="2.4" d="M24 12a6 6 0 0 1 5.2 3l4.2 7.3a6 6 0 0 1-5.2 9h-8.4a6 6 0 0 1-5.2-9L18.8 15a6 6 0 0 1 5.2-3z"/><circle cx="24" cy="24" r="3.5" fill="#fff"/></svg>`,
+      salesforce: `<svg viewBox="0 0 48 48" class="brand-svg"><path fill="#00A1E0" d="M20 12c3.5 0 6.6 1.8 8.4 4.5 1.1-.5 2.4-.8 3.7-.8 5.2 0 9.4 4.1 9.4 9.2 0 4.9-3.9 9-8.9 9.2H14.5C9.8 34.1 6 30.3 6 25.6c0-4.1 2.9-7.6 6.8-8.3C14 14.2 16.8 12 20 12z"/><text x="24" y="26.5" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="8.5">salesforce</text></svg>`,
+      linkedin: `<svg viewBox="0 0 24 24" class="brand-svg"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.5 18.5v-8H5v8h2.5zM6.25 9.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19 18.5v-4.4c0-2.35-1.25-3.45-2.92-3.45-1.35 0-1.95.74-2.29 1.26v-1.41H11.3v8h2.49v-4.45c0-.24.02-.48.09-.65.19-.48.63-.97 1.37-.97.96 0 1.35.73 1.35 1.81v4.26H19z"/></svg>`,
+      whatsapp: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#25D366"/><path fill="#fff" d="M16.9 14.3c-.26-.13-1.56-.77-1.8-.86-.24-.09-.42-.13-.59.13-.18.26-.68.86-.83 1.03-.15.18-.31.2-.57.07-.26-.13-1.11-.41-2.12-1.31-.78-.7-1.31-1.56-1.46-1.82-.15-.26-.02-.4.11-.53.12-.12.26-.31.4-.46.13-.15.18-.26.26-.44.09-.18.04-.33-.02-.46-.07-.13-.59-1.43-.81-1.96-.21-.51-.43-.44-.59-.45h-.51c-.18 0-.46.07-.7.33-.24.26-.92.9-.92 2.2 0 1.3.95 2.55 1.08 2.73.13.18 1.86 2.84 4.51 3.98.63.27 1.12.43 1.51.55.63.2 1.21.17 1.66.1.51-.08 1.56-.64 1.78-1.25.22-.62.22-1.14.15-1.25-.06-.11-.24-.18-.5-.31z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" class="brand-svg"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" class="brand-svg"><rect width="24" height="24" rx="6" fill="#111"/><path fill="#25F4EE" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z" transform="translate(-0.5,-0.4)"/><path fill="#FE2C55" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z" transform="translate(0.5,0.4)"/><path fill="#fff" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" class="brand-svg"><rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0000"/><polygon points="10,8.5 16,12 10,15.5" fill="#fff"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M15.1 12.8l.4-2.5h-2.4V8.7c0-.7.3-1.3 1.4-1.3h1.1V5.2s-1-.2-1.9-.2c-2 0-3.2 1.2-3.2 3.3v2h-2.2v2.5h2.2v6h2.6v-6h2z"/></svg>`,
+      pinterest: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#E60023"/><path fill="#fff" d="M12.2 6C8.8 6 7 8.4 7 10.9c0 1.4.7 2.7 1.8 3.1.2.1.3 0 .4-.2l.3-1.1c0-.1 0-.2-.1-.3-.4-.5-.6-1.1-.6-1.8 0-1.9 1.4-3.5 3.6-3.5 1.9 0 3.1 1.2 3.1 2.9 0 2.1-1 3.7-2.4 3.7-.8 0-1.4-.6-1.2-1.4.2-.9.7-1.9.7-2.6 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.3 1.1-.1 2.4 0 2.6.1.1.2.1.3 0 .1-.2 1.1-1.4 1.4-2.6l.5-1.8c.3.5 1 .9 1.8.9 2.4 0 4.1-2.2 4.1-5.1C17.3 7.9 15.1 6 12.2 6z"/></svg>`
+    };
+
+    const BRAND_DOMAIN_MAP = [
+      { match: /veeva/i, domain: "veeva.com" },
+      { match: /salesforce|trailhead/i, svg: "salesforce", domain: "salesforce.com" },
+      { match: /excel/i, svg: "excel", domain: "microsoft.com" },
+      { match: /power\s*bi/i, svg: "powerbi", domain: "powerbi.microsoft.com" },
+      { match: /canva/i, svg: "canva", domain: "canva.com" },
+      { match: /figma/i, svg: "figma", domain: "figma.com" },
+      { match: /synthesia/i, domain: "synthesia.io" },
+      { match: /capcut/i, domain: "capcut.com" },
+      { match: /premiere|\bpr\b/i, svg: "premiere", domain: "adobe.com" },
+      { match: /illustrator|\bai\b/i, svg: "illustrator", domain: "adobe.com" },
+      { match: /photoshop|\bps\b/i, svg: "photoshop", domain: "adobe.com" },
+      { match: /after\s*effects|\bae\b/i, svg: "aftereffects", domain: "adobe.com" },
+      { match: /claude/i, svg: "claude", domain: "claude.ai" },
+      { match: /gemini/i, svg: "gemini", domain: "gemini.google.com" },
+      { match: /chatgpt|openai/i, svg: "chatgpt", domain: "chatgpt.com" },
+      { match: /copilot/i, domain: "copilot.microsoft.com" },
+      { match: /perplexity/i, domain: "perplexity.ai" },
+      { match: /azure/i, domain: "azure.microsoft.com" },
+      { match: /trello/i, domain: "trello.com" },
+      { match: /notion/i, domain: "notion.so" },
+      { match: /github/i, domain: "github.com" },
+      { match: /wix/i, domain: "wix.com" },
+      { match: /python/i, domain: "python.org" },
+      { match: /n8n/i, domain: "n8n.io" },
+      { match: /zapier/i, domain: "zapier.com" },
+      { match: /hubspot/i, domain: "hubspot.com" },
+      { match: /rd\s*station/i, domain: "rdstation.com" },
+      { match: /bayer/i, domain: "bayer.com" },
+      { match: /viasat/i, domain: "viasat.com" },
+      { match: /credsystem/i, domain: "credsystem.com.br" },
+      { match: /uninter/i, domain: "uninter.com" },
+      { match: /puc\s*-?\s*rs|pucrs/i, domain: "pucrs.br" },
+      { match: /puc\s*minas/i, domain: "pucminas.br" },
+      { match: /puc\s*-?\s*rio/i, domain: "puc-rio.br" },
+      { match: /mackenzie/i, domain: "mackenzie.br" },
+      { match: /cruzeiro\s*do\s*sul/i, domain: "cruzeirodosul.edu.br" },
+      { match: /etec|paula\s*souza/i, domain: "cps.sp.gov.br" },
+      { match: /bradesco/i, domain: "ev.org.br" },
+      { match: /nestl/i, domain: "nestle.com.br" },
+      { match: /hypera/i, domain: "hypera.com.br" },
+      { match: /eurofarma/i, domain: "eurofarma.com.br" },
+      { match: /cimed/i, domain: "cimedremedios.com.br" },
+      { match: /byd/i, domain: "byd.com" },
+      { match: /linkedin/i, svg: "linkedin", domain: "linkedin.com" },
+      { match: /whatsapp/i, svg: "whatsapp", domain: "whatsapp.com" },
+      { match: /instagram/i, svg: "instagram", domain: "instagram.com" },
+      { match: /tiktok/i, svg: "tiktok", domain: "tiktok.com" },
+      { match: /youtube/i, svg: "youtube", domain: "youtube.com" },
+      { match: /facebook/i, svg: "facebook", domain: "facebook.com" },
+      { match: /pinterest/i, svg: "pinterest", domain: "pinterest.com" }
+    ];
+
+    function normPath(p = "") {
       const s = String(p || "").trim();
       if (!s) return "";
       if (/^(https?:|data:|blob:)/i.test(s)) return s;
       return s.replace(/^\.?\/?public\//i, "./");
     }
 
-    const SVG_ICO = {
-      phone: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92z"/></svg>`,
-      mail: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
-      pin: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
-      calendar: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
-      design: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>`,
-      video: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
-      motion: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>`,
-      mic: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>`,
-      social: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
-      creator: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
-      search: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
-      plan: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
-      bulb: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`,
-      prod: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
-      check: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>`,
-      book: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
-      tv: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
-      plane: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.3.8 5.2 3.1L7 13l-2.5-.5-.6.6 2 2 2 2 .6-.6L8 14l2.2-1.6 3.1 5.2.8-.3c.5-.2.8-.6.7-1.1z"/></svg>`,
-      spark: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>`,
-      chat: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
-      users: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>`,
-      clock: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      heart: `<svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function guessDomainFromName(name = "") {
+      const clean = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      for (const row of BRAND_DOMAIN_MAP) {
+        if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" };
+      }
+      // Tenta inferir domínio se for uma palavra única limpa de ferramenta conhecida
+      const token = clean.replace(/[^a-z0-9]/g, "");
+      if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) {
+        return { svg: null, domain: token + ".com" };
+      }
+      return { svg: null, domain: "" };
+    }
+
+    function renderOfficialLogo(name = "", explicitDomain = "", customLogo = "", sizeClass = "logo-md") {
+      const cLogo = normPath(customLogo);
+      if (cLogo) {
+        return `<span class="logo-wrap ${sizeClass}"><img src="${esc(cLogo)}" alt="${esc(name)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></span>`;
+      }
+      const domClean = String(explicitDomain || "").trim().toLowerCase();
+      if (domClean && OFFICIAL_BRAND_SVGS[domClean]) {
+        return `<span class="logo-wrap ${sizeClass}">${OFFICIAL_BRAND_SVGS[domClean]}</span>`;
+      }
+      const auto = guessDomainFromName(name);
+      if (auto.svg && OFFICIAL_BRAND_SVGS[auto.svg]) {
+        return `<span class="logo-wrap ${sizeClass}">${OFFICIAL_BRAND_SVGS[auto.svg]}</span>`;
+      }
+      const domain = (domClean && domClean.includes(".")) ? domClean.replace(/^https?:\/\//, "").split("/")[0] : auto.domain;
+      if (domain) {
+        const fav = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+        const initials = esc((name || domain).trim().slice(0, 2).toUpperCase());
+        return `<span class="logo-wrap ${sizeClass}"><img src="${fav}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<span class=\\'logo-mono\\'>${initials}</span>'" /></span>`;
+      }
+      return "";
+    }
+
+    function isVideoUrl(url = "") {
+      const u = String(url || "").trim().toLowerCase();
+      return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u);
+    }
+
+    function getEmbedVideoUrl(url = "") {
+      const u = String(url || "").trim();
+      const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+      return "";
+    }
+
+    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", extraClass = "") {
+      const m = normPath(mediaUrl);
+      const p = normPath(posterUrl);
+      if (!m) return "";
+      const ytEmbed = getEmbedVideoUrl(m);
+      if (ytEmbed) {
+        return `<iframe class="media-iframe ${extraClass}" src="${esc(ytEmbed)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      if (isVideoUrl(m)) {
+        return `<video class="media-fit ${extraClass}" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>`;
+      }
+      return `<img class="media-fit ${extraClass}" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />`;
+    }
+
+
+    const UI_ICO = {
+      mail: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
+      pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      phone: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92z"/></svg>`,
+      design: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>`,
+      video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
+      motion: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>`,
+      creator: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
+      search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      plan: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+      bulb: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`,
+      prod: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
+      check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>`,
+      book: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+      tv: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
+      plane: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.3.8 5.2 3.1L7 13l-2.5-.5-.6.6 2 2 2 2 .6-.6L8 14l2.2-1.6 3.1 5.2.8-.3c.5-.2.8-.6.7-1.1z"/></svg>`,
+      spark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>`,
+      chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>`,
+      clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
     };
 
-    const BOTANICAL_SVG = `<svg class="botanical-svg" viewBox="0 0 100 110" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true">
-      <path d="M52 104 C52 72, 50 42, 50 10" />
-      <path d="M51 78 C34 70, 24 58, 22 44 C36 46, 46 58, 51 70" />
-      <path d="M51 64 C68 56, 78 44, 80 30 C66 32, 56 44, 51 56" />
-      <path d="M50 48 C38 40, 32 28, 34 16 C44 20, 48 32, 50 42" />
-      <path d="M50 32 C60 25, 68 18, 70 8 C60 11, 54 20, 50 28" />
+    const BOTANICAL = `<svg class="botanical-art" viewBox="0 0 100 120" fill="none" stroke="#6f6657" stroke-width="1.2" aria-hidden="true">
+      <path d="M52 114 C52 80, 50 45, 50 10" />
+      <path d="M51 86 C34 78, 24 64, 22 48 C36 50, 46 64, 51 76" />
+      <path d="M51 70 C68 62, 78 48, 80 32 C66 34, 56 48, 51 62" />
+      <path d="M50 52 C38 44, 32 30, 34 18 C44 22, 48 34, 50 46" />
+      <path d="M50 36 C60 28, 68 20, 70 10 C60 13, 54 22, 50 30" />
     </svg>`;
 
-    function imgTag(src, alt, fallbackLabel, cls = "") {
-      const url = norm(src) || FALLBACK_SVG(fallbackLabel);
-      const fb = FALLBACK_SVG(fallbackLabel).replace(/'/g, "\\'");
-      return `<img class="${cls}" src="${esc(url)}" alt="${esc(alt)}" onerror="this.onerror=null;this.src='${fb}'" />`;
-    }
+    const has = v => String(v ?? "").trim().length > 0;
 
-    function renderMediaBox(videoUrl, posterUrl, fallbackLabel, overlayHtml = "") {
-      const v = norm(videoUrl);
-      const p = norm(posterUrl);
-      if (v) {
-        return `<video controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(v)}" type="video/mp4" /></video>`;
-      }
-      return `${imgTag(p, fallbackLabel, fallbackLabel)}${overlayHtml}`;
-    }
-
-    function renderBoard(d) {
+    function renderPortfolio(d) {
+      const nav = d.nav || {};
       const h = d.hero || {};
       const ab = d.about || {};
-      const ee = d.eduExp || {};
+      const tr = d.trajetoria || {};
       const sk = d.skills || {};
       const wd = d.whatIDo || {};
       const wo = d.worksOverview || {};
@@ -1018,394 +738,547 @@
       const wm = d.whyMe || {};
       const ty = d.thankYou || {};
 
-      document.title = `${h.name || "Portfólio"} | Portfólio`;
+      document.title = `${h.name || nav.brand || "Portfólio"} | Portfólio`;
 
-      document.getElementById("board").innerHTML = `
-        <!-- 0. CAPA / HERO -->
-        <article class="panel hero-panel">
-          <div class="hero-left">
-            <div>
-              <svg class="curved-badge" viewBox="0 0 180 60" aria-hidden="true">
-                <defs><path id="curvePath" d="M 10,50 A 80,44 0 0,1 170,50" /></defs>
-                <text fill="#5f5a4f" font-size="10.5" letter-spacing="2" font-family="Inter, sans-serif">
-                  <textPath href="#curvePath" startOffset="50%" text-anchor="middle">${esc(h.curvedText)}</textPath>
-                </text>
-              </svg>
-              <h1 class="hero-title">${esc(h.title)}</h1>
-              <div class="hero-role">${esc(h.role)}</div>
-              <div class="hero-name-box">
-                <div class="hero-name">${esc(h.name)}</div>
-                <div class="hero-subname">${esc(h.subName)}</div>
-              </div>
-              <p class="hero-quote">${esc(h.quote)}</p>
-            </div>
-            <div class="contact-stack">
-              <a class="contact-row" href="${esc(h.whatsappUrl || '#')}" target="_blank" rel="noopener">${SVG_ICO.phone}<span>${esc(h.phone)}</span></a>
-              <a class="contact-row" href="mailto:${esc(h.email)}">${SVG_ICO.mail}<span>${esc(h.email)}</span></a>
-              <div class="contact-row">${SVG_ICO.pin}<span>${esc(h.location)}</span></div>
-            </div>
-          </div>
-          <div class="hero-photo-col">${imgTag(h.photo, h.name || "Foto Hero", "FOTO CAPA", "hero-photo")}</div>
-        </article>
+      // Topbar
+      document.getElementById("topbar").innerHTML = `
+        <div class="container topbar-inner">
+          <div class="brand">${esc(nav.brand || h.name || "")}</div>
+          <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#trajetoria">Trajetória</a>
+            <a href="#skills">Skills</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#processo">Processo</a>
+          </nav>
+          ${has(nav.ctaLabel) ? `<a class="btn sm" href="${esc(nav.ctaHref || '#contato')}">${esc(nav.ctaLabel)}</a>` : ""}
+        </div>`;
 
-        <!-- 01. SOBRE MIM -->
-        <article class="panel flush-right">
-          <div class="about-split">
-            <div class="about-left">
+      const sections = [];
+
+      // 0. HERO (1.jpg)
+      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa");
+      sections.push(`
+        <section class="band" id="topo">
+          <div class="container">
+            <div class="split-auto ${heroMedia ? "" : "single-col"}">
               <div>
-                <div class="sec-num">${esc(ab.num)}</div>
-                <h2 class="sec-title">${esc(ab.title)}</h2>
-                <div class="sec-sub">${esc(ab.sub)}</div>
-                <p class="body-text">${esc(ab.bio)}</p>
-              </div>
-              <div class="about-meta">
-                ${(ab.items || []).map(it => `
-                  <div class="meta-line">
-                    <div class="meta-icon">${SVG_ICO[it.icon] || SVG_ICO.pin}</div>
-                    <div class="meta-info"><strong>${esc(it.label)}</strong><span>${esc(it.value)}</span></div>
-                  </div>`).join("")}
-              </div>
-            </div>
-            <div class="about-photo-col">${imgTag(ab.photo, "Sobre Mim", "FOTO SOBRE")}</div>
-          </div>
-        </article>
-
-        <!-- 02. FORMAÇÃO & EXPERIÊNCIA -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(ee.num)}</div>
-            <h2 class="sec-title">${esc(ee.title)}</h2>
-            <div class="sec-sub">${esc(ee.sub)}</div>
-
-            <div class="edu-block">
-              <div class="underlined-label">FORMAÇÃO</div>
-              ${(ee.education || []).map(ed => `
-                <div class="edu-item">
-                  <div class="tl-year">${esc(ed.period)}</div>
-                  <div class="tl-title">${esc(ed.title)}</div>
-                  <div class="tl-org">${esc(ed.org)}</div>
-                </div>`).join("")}
-            </div>
-
-            <div>
-              <div class="underlined-label">EXPERIÊNCIA</div>
-              ${(ee.experience || []).map(ex => `
-                <div class="timeline-item">
-                  <div class="tl-year">${esc(ex.period)}</div>
-                  <div class="tl-title">${esc(ex.role)}</div>
-                  <div class="tl-org">${esc(ex.org)}</div>
-                  <ul class="bullet-list">${(ex.bullets || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul>
-                </div>`).join("")}
-            </div>
-          </div>
-        </article>
-
-        <!-- 03. SKILLS & FERRAMENTAS -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(sk.num)}</div>
-            <h2 class="sec-title">${esc(sk.title)}</h2>
-            <div class="sec-sub">${esc(sk.sub)}</div>
-
-            <div class="mini-label">PROGRAMAS</div>
-            <div class="prog-row">
-              ${(sk.programs || []).map(pr => `
-                <div class="prog-item">
-                  <div class="app-badge ${esc(pr.color || 'pr')}">${esc(pr.badge)}</div>
-                  <div class="app-name">${esc(pr.name)}</div>
-                  <div class="ring" style="--p:${Number(pr.pct) || 0}"><span>${Number(pr.pct) || 0}%</span></div>
-                </div>`).join("")}
-            </div>
-          </div>
-
-          <div class="skills-bottom">
-            <div>
-              <div class="mini-label">FERRAMENTAS DE IA</div>
-              <div class="ai-row">
-                ${(sk.aiTools || []).map(aiItem => `
-                  <div class="prog-item">
-                    <div class="app-badge ${esc(aiItem.color || 'oa')}">${esc(aiItem.badge)}</div>
-                    <div class="app-name">${esc(aiItem.name)}</div>
-                    <div class="ring" style="--p:${Number(aiItem.pct) || 0}"><span>${Number(aiItem.pct) || 0}%</span></div>
-                  </div>`).join("")}
-              </div>
-            </div>
-            <div class="skills-bottom-right">
-              <div class="mini-label">SOFT SKILLS</div>
-              <ul class="bullet-list">${(sk.softSkills || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- 04. O QUE EU FAÇO -->
-        <article class="panel panel-04">
-          <div class="panel-04-top">
-            <div class="sec-num">${esc(wd.num)}</div>
-            <h2 class="sec-title">${esc(wd.title)}</h2>
-            <div class="sec-sub">${esc(wd.sub)}</div>
-            <div class="icon-boxes-5">
-              ${(wd.items || []).map(it => `
-                <div class="icon-box">
-                  <div class="icon-square">${SVG_ICO[it.icon] || SVG_ICO.design}</div>
-                  <strong>${esc(it.title)}</strong>
-                  <span>${esc(it.sub)}</span>
-                </div>`).join("")}
-            </div>
-          </div>
-          <div class="what-photo-wrap">${imgTag(wd.photo, "O que eu faço", "FOTO WORKSPACE")}</div>
-        </article>
-
-        <!-- 05. VISÃO GERAL -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(wo.num)}</div>
-            <h2 class="sec-title">${esc(wo.title)}</h2>
-            <div class="sec-sub">${esc(wo.sub)}</div>
-            <div class="icon-boxes-4">
-              ${(wo.items || []).map(it => `
-                <div class="icon-box">
-                  <div class="icon-square">${SVG_ICO[it.icon] || SVG_ICO.design}</div>
-                  <strong>${esc(it.title)}</strong>
-                </div>`).join("")}
-            </div>
-          </div>
-          <div class="works-desc"><p class="body-text">${esc(wo.description)}</p></div>
-        </article>
-
-        <!-- 06. DESIGN GRÁFICO -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(gd.num)}</div>
-            <h2 class="sec-title">${esc(gd.title)}</h2>
-            <div class="sec-sub">${esc(gd.sub)}</div>
-            <div class="poster-row-4">
-              ${(gd.posters || []).slice(0, 4).map((p, idx) => `
-                <div class="poster-card">${imgTag(p.image, p.caption || "Peça " + (idx + 1), "PEÇA 0" + (idx + 1))}</div>`).join("")}
-            </div>
-          </div>
-          <div>
-            <div class="mini-label">${esc(gd.deliverablesTitle)}</div>
-            <ul class="bullet-list">${(gd.deliverables || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul>
-          </div>
-        </article>
-
-        <!-- 07. EDIÇÃO DE VÍDEO -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(ve.num)}</div>
-            <h2 class="sec-title">${esc(ve.title)}</h2>
-            <div class="sec-sub">${esc(ve.sub)}</div>
-            <div class="split-media">
-              <div>
-                <div class="vm-player">
-                  <div class="vm-screen" id="ve-main-screen">
-                    ${renderMediaBox(ve.mainVideoUrl, ve.mainPoster, "VÍDEO 16:9", `<div class="vm-overlay-title">${esc(ve.mainTitle)}</div><div class="vm-play-btn" aria-hidden="true">▶</div>`)}
-                  </div>
-                  <div class="vm-controls">
-                    <span>▶</span><div class="vm-bar"></div><span>${esc(ve.duration || "00:15")}</span>
-                  </div>
-                </div>
-                <div class="vm-thumbs">
-                  ${(ve.clips || []).slice(0, 4).map((c, idx) => `
-                    <button type="button" class="vm-thumb" data-clip-idx="${idx}" title="Visualizar clipe ${idx + 1}">
-                      ${imgTag(c.thumb, "Clipe " + (idx + 1), "0" + (idx + 1))}
-                      <span>${esc(c.time)}</span>
-                    </button>`).join("")}
+                ${has(h.eyebrowTop) ? `<div class="eyebrow">${esc(h.eyebrowTop)}</div>` : ""}
+                ${has(h.title) ? `<h1 class="hero-title">${esc(h.title)}</h1>` : ""}
+                ${has(h.eyebrowSub) ? `<div class="eyebrow">${esc(h.eyebrowSub)}</div>` : ""}
+                ${has(h.name) ? `<div style="font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;">${esc(h.name)}</div>` : ""}
+                ${has(h.tagline) ? `<p class="tagline">${esc(h.tagline)}</p>` : ""}
+                ${(has(h.email) || has(h.location)) ? `
+                  <ul class="meta-list">
+                    ${has(h.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(h.email)}</span></li>` : ""}
+                    ${has(h.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(h.location)}</span></li>` : ""}
+                  </ul>` : ""}
+                <div class="cta-row">
+                  ${has(h.exploreLabel) ? `<a class="btn primary" href="#projetos">${esc(h.exploreLabel)}</a>` : ""}
+                  ${has(h.linkedin) ? `<a class="btn" href="${esc(h.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}
+                  ${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}
                 </div>
               </div>
-              <div>
-                <div class="mini-label">${esc(ve.activitiesTitle)}</div>
-                <ul class="bullet-list">${(ve.activities || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
-                <div class="mini-label" style="margin-top:12px;">Ferramentas</div>
-                <div class="tools-row">
-                  ${(ve.tools || []).map(t => `<div class="app-badge ${esc(t.color || 'pr')}">${esc(t.badge)}</div>`).join("")}
-                </div>
-              </div>
+              ${heroMedia ? `<div class="media-box media-removable">${heroMedia}</div>` : ""}
             </div>
           </div>
-        </article>
+        </section>`);
 
-        <!-- 08. MOTION GRAPHIC -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(mg.num)}</div>
-            <h2 class="sec-title">${esc(mg.title)}</h2>
-            <div class="sec-sub">${esc(mg.sub)}</div>
-            <div class="split-media">
-              <div>
-                <div class="motion-stage">
-                  ${norm(mg.mainVideoUrl)
-                    ? `<video controls playsinline preload="metadata" ${norm(mg.mainPoster) ? `poster="${esc(norm(mg.mainPoster))}"` : ""}><source src="${esc(norm(mg.mainVideoUrl))}" type="video/mp4" /></video>`
-                    : `${norm(mg.mainPoster) ? imgTag(mg.mainPoster, "Motion", "MOTION 16:9") : `<div class="motion-text"><strong>${esc(mg.headline)}</strong><span>${esc(mg.subline)}</span></div>`}`}
+      // 01. SOBRE MIM (1.jpg)
+      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim");
+      if (has(ab.p1) || has(ab.p2) || aboutMedia) {
+        sections.push(`
+          <section class="band" id="sobre">
+            <div class="container">
+              <div class="split-auto ${aboutMedia ? "" : "single-col"}">
+                <div>
+                  ${has(ab.num) ? `<div class="sec-num">${esc(ab.num)}</div>` : ""}
+                  ${has(ab.title) ? `<h2 class="sec-title">${esc(ab.title)}</h2>` : ""}
+                  ${has(ab.sub) ? `<div class="sec-sub">${esc(ab.sub)}</div>` : ""}
+                  ${has(ab.p1) ? `<p style="margin-bottom:14px;color:var(--ink);font-size:14.5px;">${esc(ab.p1)}</p>` : ""}
+                  ${has(ab.p2) ? `<p style="margin-bottom:20px;color:var(--muted);font-size:14px;">${esc(ab.p2)}</p>` : ""}
+                  ${(has(ab.foco) || has(ab.location) || has(ab.email)) ? `
+                    <ul class="meta-list" style="margin-bottom:0;">
+                      ${has(ab.foco) ? `<li><strong>FOCO DE ATUAÇÃO:</strong> ${esc(ab.foco)}</li>` : ""}
+                      ${has(ab.location) ? `<li><strong>LOCALIZAÇÃO:</strong> ${esc(ab.location)}</li>` : ""}
+                      ${has(ab.email) ? `<li><strong>E-MAIL:</strong> ${esc(ab.email)}</li>` : ""}
+                    </ul>` : ""}
                 </div>
-                <div class="vm-thumbs">
-                  ${(mg.scenes || []).slice(0, 4).map((s, idx) => `
-                    <div class="vm-thumb">${imgTag(s.thumb, s.label || "Cena " + (idx + 1), "CENA 0" + (idx + 1))}</div>`).join("")}
-                </div>
-              </div>
-              <div>
-                <div class="mini-label">${esc(mg.activitiesTitle)}</div>
-                <ul class="bullet-list">${(mg.activities || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
-                <div class="mini-label" style="margin-top:12px;">Ferramentas</div>
-                <div class="tools-row">
-                  ${(mg.tools || []).map(t => `<div class="app-badge ${esc(t.color || 'ai')}">${esc(t.badge)}</div>`).join("")}
-                </div>
+                ${aboutMedia ? `<div class="media-box media-removable">${aboutMedia}</div>` : ""}
               </div>
             </div>
-          </div>
-        </article>
+          </section>`);
+      }
 
-        <!-- 09. CRIAÇÃO DE CONTEÚDO -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(cc.num)}</div>
-            <h2 class="sec-title">${esc(cc.title)}</h2>
-            <div class="sec-sub">${esc(cc.sub)}</div>
-            <div class="creator-grid">
-              <div>
-                <div class="mini-label">${esc(cc.activitiesTitle)}</div>
-                <ul class="bullet-list">${(cc.activities || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+      // 02. FORMAÇÃO & EXPERIÊNCIA (2.jpg)
+      const eduList = (tr.education || []).filter(e => has(e.title));
+      const expList = (tr.experience || []).filter(e => has(e.role));
+      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória");
+      if (eduList.length || expList.length) {
+        sections.push(`
+          <section class="band" id="trajetoria">
+            <div class="container">
+              ${has(tr.num) ? `<div class="sec-num">${esc(tr.num)}</div>` : ""}
+              ${has(tr.title) ? `<h2 class="sec-title">${esc(tr.title)}</h2>` : ""}
+              ${has(tr.sub) ? `<div class="sec-sub">${esc(tr.sub)}</div>` : ""}
+              <div class="two-col-cards">
+                ${eduList.length ? `
+                  <div>
+                    <div class="mini-label">FORMAÇÃO &amp; CERTIFICAÇÕES</div>
+                    ${eduList.map(e => `
+                      <div class="traj-card">
+                        ${renderOfficialLogo(e.institution || e.title, e.domain, e.customLogo, "logo-md")}
+                        <div class="traj-card-body">
+                          <strong>${esc(e.title)}</strong>
+                          ${(has(e.institution) || has(e.period)) ? `<span class="sub">${esc([e.institution, e.period].filter(has).join(" • "))}</span>` : ""}
+                        </div>
+                      </div>`).join("")}
+                  </div>` : ""}
+                ${expList.length ? `
+                  <div>
+                    <div class="mini-label">EXPERIÊNCIA PROFISSIONAL</div>
+                    ${expList.map(e => `
+                      <div class="traj-card">
+                        ${renderOfficialLogo(e.company || e.role, e.domain, e.customLogo, "logo-md")}
+                        <div class="traj-card-body">
+                          <strong>${esc(e.role)}</strong>
+                          ${(has(e.company) || has(e.period)) ? `<span class="sub">${esc([e.company, e.period].filter(has).join(" • "))}</span>` : ""}
+                          ${has(e.details) ? `<span class="desc">${esc(e.details)}</span>` : ""}
+                        </div>
+                      </div>`).join("")}
+                  </div>` : ""}
               </div>
-              <div>
-                <div class="phones-3">
-                  ${(cc.reels || []).slice(0, 3).map((r, idx) => `
-                    <div class="phone-frame">
-                      <div class="phone-notch"></div>
-                      <div class="phone-screen">
-                        ${renderMediaBox(r.videoUrl, r.poster, "REELS 0" + (idx + 1), r.title ? `<div class="phone-caption">${esc(r.title)}</div>` : "")}
+              ${trajMedia ? `<div class="media-box sec-optional-media media-removable">${trajMedia}</div>` : ""}
+            </div>
+          </section>`);
+      }
+
+      // 03. SKILLS & FERRAMENTAS (3.jpg + 2.jpg)
+      const progs = (sk.programs || []).filter(p => has(p.name));
+      const aiTools = (sk.aiTools || []).filter(a => has(a.name));
+      const eco = (sk.ecosystem || []).filter(e => has(e.name));
+      const softs = (sk.softSkills || []).filter(has);
+      const skillsMedia = renderAutoMedia(sk.image, "", "Skills");
+      if (progs.length || aiTools.length || eco.length || softs.length) {
+        sections.push(`
+          <section class="band" id="skills">
+            <div class="container">
+              ${has(sk.num) ? `<div class="sec-num">${esc(sk.num)}</div>` : ""}
+              ${has(sk.title) ? `<h2 class="sec-title">${esc(sk.title)}</h2>` : ""}
+              ${has(sk.sub) ? `<div class="sec-sub">${esc(sk.sub)}</div>` : ""}
+              ${progs.length ? `
+                <div class="mini-label">PROGRAMAS</div>
+                <div class="prog-grid">
+                  ${progs.map(p => `
+                    <div class="prog-card">
+                      ${renderOfficialLogo(p.name, p.domain, p.customLogo, "logo-lg")}
+                      <div class="prog-name">${esc(p.name)}</div>
+                      <div class="ring" style="--p:${Math.max(0, Math.min(100, Number(p.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(p.pct) || 0))}%</span></div>
+                    </div>`).join("")}
+                </div>` : ""}
+              ${(aiTools.length || softs.length) ? `
+                <div class="skills-lower">
+                  ${aiTools.length ? `
+                    <div>
+                      <div class="mini-label">FERRAMENTAS DE IA</div>
+                      <div class="ai-grid">
+                        ${aiTools.map(a => `
+                          <div class="prog-card">
+                            ${renderOfficialLogo(a.name, a.domain, a.customLogo, "logo-lg")}
+                            <div class="prog-name">${esc(a.name)}</div>
+                            <div class="ring" style="--p:${Math.max(0, Math.min(100, Number(a.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(a.pct) || 0))}%</span></div>
+                          </div>`).join("")}
                       </div>
+                    </div>` : ""}
+                  ${softs.length ? `
+                    <div style="border-left:${aiTools.length ? '1px solid var(--line)' : 'none'};padding-left:${aiTools.length ? '24px' : '0'};">
+                      <div class="mini-label">SOFT SKILLS</div>
+                      <ul class="bullet-list">${softs.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+                    </div>` : ""}
+                </div>` : ""}
+              ${eco.length ? `
+                <div class="eco-box">
+                  <div class="mini-label">ECOSSISTEMA &amp; GESTÃO</div>
+                  <div class="chips-wrap">
+                    ${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}
+                  </div>
+                </div>` : ""}
+              ${skillsMedia ? `<div class="media-box sec-optional-media media-removable">${skillsMedia}</div>` : ""}
+            </div>
+          </section>`);
+      }
+
+      // 04. O QUE EU FAÇO (3.jpg)
+      const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
+      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço");
+      if (wdCards.length || wdMedia) {
+        sections.push(`
+          <section class="band" id="atuacao">
+            <div class="container">
+              ${has(wd.num) ? `<div class="sec-num">${esc(wd.num)}</div>` : ""}
+              ${has(wd.title) ? `<h2 class="sec-title">${esc(wd.title)}</h2>` : ""}
+              ${has(wd.sub) ? `<div class="sec-sub">${esc(wd.sub)}</div>` : ""}
+              ${wdCards.length ? `
+                <div class="cards-3">
+                  ${wdCards.map(c => `
+                    <div class="white-card">
+                      ${has(c.title) ? `<strong>${esc(c.title)}</strong>` : ""}
+                      ${has(c.desc) ? `<p>${esc(c.desc)}</p>` : ""}
                     </div>`).join("")}
-                </div>
-                <div class="social-row">
-                  ${cc.socials?.facebook ? `<a class="social-dot fb" href="${esc(cc.socials.facebook)}" target="_blank" rel="noopener" aria-label="LinkedIn/Facebook">in</a>` : ""}
-                  ${cc.socials?.instagram ? `<a class="social-dot ig" href="${esc(cc.socials.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">ig</a>` : ""}
-                  ${cc.socials?.tiktok ? `<a class="social-dot tt" href="${esc(cc.socials.tiktok)}" target="_blank" rel="noopener" aria-label="TikTok">♪</a>` : ""}
-                  ${cc.socials?.youtube ? `<a class="social-dot yt" href="${esc(cc.socials.youtube)}" target="_blank" rel="noopener" aria-label="YouTube">▶</a>` : ""}
-                </div>
-              </div>
+                </div>` : ""}
+              ${wdMedia ? `<div class="media-box sec-optional-media media-removable">${wdMedia}</div>` : ""}
             </div>
-          </div>
-        </article>
+          </section>`);
+      }
 
-        <!-- 10. IDEIA DE CAMPANHA -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(ci.num)}</div>
-            <h2 class="sec-title">${esc(ci.title)}</h2>
-            <div class="sec-sub">${esc(ci.sub)}</div>
-            <div class="campaign-grid">
-              <div>
-                <div class="mini-label">${esc(ci.conceptLabel)}</div>
-                <div class="camp-headline">${esc(ci.headline)}</div>
-                <p class="body-text" style="margin-bottom:10px;">${esc(ci.description)}</p>
-                <div class="mini-label">${esc(ci.audienceLabel)}</div>
-                <p class="body-text">${esc(ci.audience)}</p>
-              </div>
-              <div>
-                <div class="phones-2">
-                  ${(ci.phones || []).slice(0, 2).map((ph, idx) => `
-                    <div class="phone-frame">
-                      <div class="phone-notch"></div>
-                      <div class="phone-screen">
-                        ${renderMediaBox(ph.videoUrl, ph.poster, "CAMP 0" + (idx + 1), ph.title ? `<div class="phone-caption ${ph.theme === 'dark' ? 'dark' : ''}">${esc(ph.title)}</div>` : "")}
-                      </div>
+      // 05. VISÃO GERAL (4.jpg)
+      const woPillars = (wo.pillars || []).filter(p => has(p.title));
+      const woDeliv = (wo.deliverables || []).filter(has);
+      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral");
+      if (woPillars.length || woDeliv.length || woMedia) {
+        sections.push(`
+          <section class="band" id="projetos">
+            <div class="container">
+              ${has(wo.num) ? `<div class="sec-num">${esc(wo.num)}</div>` : ""}
+              ${has(wo.title) ? `<h2 class="sec-title">${esc(wo.title)}</h2>` : ""}
+              ${has(wo.sub) ? `<div class="sec-sub">${esc(wo.sub)}</div>` : ""}
+              ${woPillars.length ? `
+                <div class="pillars-4">
+                  ${woPillars.map(p => `
+                    <div class="pillar-icon-item">
+                      <div class="icon-square">${UI_ICO[p.icon] || UI_ICO.design}</div>
+                      <strong>${esc(p.title)}</strong>
                     </div>`).join("")}
-                </div>
-                <div class="vm-thumbs">
-                  ${(ci.thumbs || []).slice(0, 4).map((t, idx) => `<div class="vm-thumb">${imgTag(t, "Detalhe " + (idx + 1), "0" + (idx + 1))}</div>`).join("")}
-                </div>
-              </div>
+                </div>` : ""}
+              ${woDeliv.length ? `
+                <div>
+                  ${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}
+                  <ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+                </div>` : ""}
+              ${woMedia ? `<div class="media-box sec-optional-media media-removable">${woMedia}</div>` : ""}
             </div>
-          </div>
-        </article>
+          </section>`);
+      }
 
-        <!-- 11. PROCESSO DE TRABALHO -->
-        <article class="panel panel-11">
-          <div class="panel-11-top">
-            <div class="sec-num">${esc(wp.num)}</div>
-            <h2 class="sec-title">${esc(wp.title)}</h2>
-            <div class="sec-sub">${esc(wp.sub)}</div>
-            <div class="process-6">
-              ${(wp.steps || []).slice(0, 6).map(st => `
-                <div class="proc-step">
-                  <div class="proc-circle">${SVG_ICO[st.icon] || SVG_ICO.check}</div>
-                  <strong>${esc(st.title)}</strong>
-                  <span>${esc(st.sub)}</span>
-                </div>`).join("")}
-            </div>
-          </div>
-          <div class="proc-bottom">
-            <div class="proc-text-box">
-              <div class="mini-label">${esc(wp.methodTitle)}</div>
-              <p class="body-text">${esc(wp.methodText)}</p>
-            </div>
-            <div class="proc-photo-wrap">${imgTag(wp.photo, "Processo", "PROCESSO")}</div>
-          </div>
-        </article>
-
-        <!-- 12. INFORMAÇÕES EXTRAS -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(ai.num)}</div>
-            <h2 class="sec-title">${esc(ai.title)}</h2>
-            <div class="sec-sub">${esc(ai.sub)}</div>
-            <div class="info-split">
-              <div>
-                <div class="mini-label">IDIOMAS</div>
-                ${(ai.languages || []).map(l => {
-                  const lv = Math.max(0, Math.min(5, Number(l.level) || 0));
-                  const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < lv ? 'on' : ''}"></i>`).join("");
-                  return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${dots}</span></div>`;
-                }).join("")}
-                <div class="mini-label" style="margin-top:14px;">INTERESSES</div>
-                <div class="interests-grid">
-                  ${(ai.interests || []).map(it => `
-                    <div class="interest-item">
-                      <div class="interest-ico">${SVG_ICO[it.icon] || SVG_ICO.book}</div>
-                      <span>${esc(it.label)}</span>
+      // 06. DESIGN GRÁFICO (4.jpg)
+      const gdPieces = (gd.pieces || []).filter(p => has(p.mediaUrl));
+      const gdDeliv = (gd.deliverables || []).filter(has);
+      if (gdPieces.length || gdDeliv.length) {
+        sections.push(`
+          <section class="band" id="design-grafico">
+            <div class="container">
+              ${has(gd.num) ? `<div class="sec-num">${esc(gd.num)}</div>` : ""}
+              ${has(gd.title) ? `<h2 class="sec-title">${esc(gd.title)}</h2>` : ""}
+              ${has(gd.sub) ? `<div class="sec-sub">${esc(gd.sub)}</div>` : ""}
+              ${gdPieces.length ? `
+                <div class="pieces-grid">
+                  ${gdPieces.map((p, i) => `
+                    <div class="piece-card media-removable">
+                      <div class="piece-stage">${renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)))}</div>
+                      ${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}
                     </div>`).join("")}
+                </div>` : ""}
+              ${gdDeliv.length ? `
+                <div>
+                  ${has(gd.deliverablesTitle) ? `<div class="mini-label">${esc(gd.deliverablesTitle)}</div>` : ""}
+                  <ul class="bullet-list">${gdDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+                </div>` : ""}
+            </div>
+          </section>`);
+      }
+
+      // 07. EDIÇÃO DE VÍDEO (5.jpg — SEM vários tempos, apenas vídeo/imagem principal + CTA opcional de Demo)
+      const veMedia = renderAutoMedia(ve.mainMediaUrl, ve.mainPoster, ve.mainTitle || "Edição de Vídeo");
+      const veAct = (ve.activities || []).filter(has);
+      const veTools = (ve.tools || []).filter(t => has(t.name));
+      const showDemo = Boolean(ve.demoEnabled) && has(ve.demoUrl);
+      if (veMedia || veAct.length || veTools.length || showDemo) {
+        sections.push(`
+          <section class="band" id="edicao-video">
+            <div class="container">
+              ${has(ve.num) ? `<div class="sec-num">${esc(ve.num)}</div>` : ""}
+              ${has(ve.title) ? `<h2 class="sec-title">${esc(ve.title)}</h2>` : ""}
+              ${has(ve.sub) ? `<div class="sec-sub">${esc(ve.sub)}</div>` : ""}
+              <div class="media-split ${veMedia ? "" : "single-col"}">
+                ${veMedia ? `
+                  <div class="vm-frame media-removable">
+                    <div class="vm-topbar">
+                      <span class="vm-dots"><i></i><i></i><i></i></span>
+                      <span>${esc(ve.mainTitle || "VÍDEO PRINCIPAL")}</span>
+                    </div>
+                    <div class="vm-stage">${veMedia}</div>
+                    <div class="vm-timeline"><span></span><span></span><span></span><span></span></div>
+                  </div>` : ""}
+                <div>
+                  ${veAct.length ? `
+                    ${has(ve.activitiesTitle) ? `<div class="mini-label">${esc(ve.activitiesTitle)}</div>` : ""}
+                    <ul class="bullet-list" style="margin-bottom:20px;">${veAct.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+                  ${veTools.length ? `
+                    <div class="mini-label">FERRAMENTAS</div>
+                    <div class="tools-logos-row" style="margin-bottom:20px;">
+                      ${veTools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}
+                    </div>` : ""}
+                  ${showDemo ? `<a class="btn primary" href="${esc(ve.demoUrl)}" target="_blank" rel="noopener">${esc(ve.demoLabel || "Ver Demonstração do Produto ↗")}</a>` : ""}
                 </div>
               </div>
-              <div class="info-right">
-                <div class="mini-label">PERSONALIDADE</div>
-                <ul class="bullet-list">${(ai.personality || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-                <p class="quote-mini">${esc(ai.quote)}</p>
-                ${BOTANICAL_SVG}
+            </div>
+          </section>`);
+      }
+
+      // 08. MOTION GRAPHIC (5.jpg)
+      const mgMedia = renderAutoMedia(mg.mainMediaUrl, mg.mainPoster, mg.headline || "Motion Graphic");
+      const mgScenes = (mg.scenes || []).filter(s => has(s.mediaUrl));
+      const mgAct = (mg.activities || []).filter(has);
+      const mgTools = (mg.tools || []).filter(t => has(t.name));
+      const hasMgLeft = Boolean(mgMedia) || has(mg.headline) || mgScenes.length > 0;
+      if (hasMgLeft || mgAct.length || mgTools.length) {
+        sections.push(`
+          <section class="band" id="motion-graphic">
+            <div class="container">
+              ${has(mg.num) ? `<div class="sec-num">${esc(mg.num)}</div>` : ""}
+              ${has(mg.title) ? `<h2 class="sec-title">${esc(mg.title)}</h2>` : ""}
+              ${has(mg.sub) ? `<div class="sec-sub">${esc(mg.sub)}</div>` : ""}
+              <div class="media-split ${hasMgLeft ? "" : "single-col"}">
+                ${hasMgLeft ? `
+                  <div>
+                    ${mgMedia
+                      ? `<div class="motion-card-stage has-media media-removable">${mgMedia}</div>`
+                      : (has(mg.headline) ? `
+                        <div class="motion-card-stage">
+                          <div>
+                            <div class="motion-headline">${esc(mg.headline)}</div>
+                            ${has(mg.subline) ? `<div class="motion-subline">${esc(mg.subline)}</div>` : ""}
+                          </div>
+                        </div>` : "")}
+                    ${mgScenes.length ? `
+                      <div class="scenes-row">
+                        ${mgScenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)))}</div>`).join("")}
+                      </div>` : ""}
+                  </div>` : ""}
+                <div>
+                  ${mgAct.length ? `
+                    ${has(mg.activitiesTitle) ? `<div class="mini-label">${esc(mg.activitiesTitle)}</div>` : ""}
+                    <ul class="bullet-list" style="margin-bottom:20px;">${mgAct.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+                  ${mgTools.length ? `
+                    <div class="mini-label">FERRAMENTAS</div>
+                    <div class="tools-logos-row">
+                      ${mgTools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}
+                    </div>` : ""}
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </section>`);
+      }
 
-        <!-- 13. POR QUE EU? -->
-        <article class="panel">
-          <div>
-            <div class="sec-num">${esc(wm.num)}</div>
-            <h2 class="sec-title">${esc(wm.title)}</h2>
-            <div class="sec-sub">${esc(wm.sub)}</div>
-            <div class="why-grid">
-              ${(wm.cards || []).slice(0, 6).map(c => `
-                <div class="why-card">
-                  ${SVG_ICO[c.icon] || SVG_ICO.spark}
-                  <span>${esc(c.text)}</span>
-                </div>`).join("")}
+      // 09. CRIAÇÃO DE CONTEÚDO (6.jpg — Caixinhas habilitáveis de atuação e redes sociais)
+      const ccAct = (cc.activities || []).filter(a => a && a.enabled && has(a.label));
+      const ccReels = (cc.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
+      const ccSocials = (cc.socials || []).filter(s => s && s.enabled && has(s.url));
+      if (ccAct.length || ccReels.length || ccSocials.length) {
+        sections.push(`
+          <section class="band" id="criacao-conteudo">
+            <div class="container">
+              ${has(cc.num) ? `<div class="sec-num">${esc(cc.num)}</div>` : ""}
+              ${has(cc.title) ? `<h2 class="sec-title">${esc(cc.title)}</h2>` : ""}
+              ${has(cc.sub) ? `<div class="sec-sub">${esc(cc.sub)}</div>` : ""}
+              <div class="media-split ${(ccReels.length || ccSocials.length) && ccAct.length ? "" : "single-col"}" style="grid-template-columns:${(ccReels.length || ccSocials.length) && ccAct.length ? 'minmax(0, 0.72fr) minmax(0, 1.48fr)' : '1fr'};">
+                ${ccAct.length ? `
+                  <div>
+                    ${has(cc.activitiesTitle) ? `<div class="mini-label">${esc(cc.activitiesTitle)}</div>` : ""}
+                    <ul class="bullet-list">${ccAct.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>
+                  </div>` : ""}
+                ${(ccReels.length || ccSocials.length) ? `
+                  <div>
+                    ${ccReels.length ? `
+                      <div class="phones-grid">
+                        ${ccReels.map((r, i) => {
+                          const m = renderAutoMedia(r.mediaUrl, r.poster, r.title || ("Conteúdo " + (i + 1)));
+                          return `
+                            <div class="phone-mockup">
+                              <div class="phone-notch"></div>
+                              <div class="phone-screen">
+                                ${m}
+                                ${has(r.title) ? `<div class="phone-overlay-title ${m ? "" : "static"}">${esc(r.title)}</div>` : ""}
+                              </div>
+                            </div>`;
+                        }).join("")}
+                      </div>` : ""}
+                    ${ccSocials.length ? `
+                      <div class="social-icons-bar">
+                        ${ccSocials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}
+                      </div>` : ""}
+                  </div>` : ""}
+              </div>
             </div>
-          </div>
-          <p class="why-foot">${esc(wm.footerText)}</p>
-        </article>
+          </section>`);
+      }
 
-        <!-- 14. OBRIGADA -->
-        <article class="panel thank-panel">
-          <div class="thank-photo-col">${imgTag(ty.photo, "Obrigada", "FOTO FINAL")}</div>
-          <div class="thank-right">
-            <div>
-              <h2 class="thank-title">${esc(ty.title)}</h2>
-              <p class="body-text" style="margin-bottom:8px;">${esc(ty.message1)}</p>
-              <p class="body-text">${esc(ty.message2)}</p>
+      // 10. IDEIA DE CAMPANHA (6.jpg)
+      const ciPhones = (ci.phones || []).filter(p => has(p.mediaUrl) || has(p.title));
+      const ciThumbs = (ci.thumbs || []).filter(t => has(t.mediaUrl));
+      const hasCiLeft = has(ci.headline) || has(ci.description) || has(ci.audience);
+      const hasCiRight = ciPhones.length > 0 || ciThumbs.length > 0;
+      if (hasCiLeft || hasCiRight) {
+        sections.push(`
+          <section class="band" id="ideia-campanha">
+            <div class="container">
+              ${has(ci.num) ? `<div class="sec-num">${esc(ci.num)}</div>` : ""}
+              ${has(ci.title) ? `<h2 class="sec-title">${esc(ci.title)}</h2>` : ""}
+              ${has(ci.sub) ? `<div class="sec-sub">${esc(ci.sub)}</div>` : ""}
+              <div class="media-split ${hasCiLeft && hasCiRight ? "" : "single-col"}" style="grid-template-columns:${hasCiLeft && hasCiRight ? 'minmax(0, 0.9fr) minmax(0, 1.15fr)' : '1fr'};">
+                ${hasCiLeft ? `
+                  <div>
+                    ${has(ci.conceptLabel) ? `<div class="mini-label">${esc(ci.conceptLabel)}</div>` : ""}
+                    ${has(ci.headline) ? `<div class="camp-headline">${esc(ci.headline)}</div>` : ""}
+                    ${has(ci.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(ci.description)}</p>` : ""}
+                    ${has(ci.audience) ? `
+                      ${has(ci.audienceLabel) ? `<div class="mini-label">${esc(ci.audienceLabel)}</div>` : ""}
+                      <p style="color:var(--muted);font-size:14px;">${esc(ci.audience)}</p>` : ""}
+                  </div>` : ""}
+                ${hasCiRight ? `
+                  <div>
+                    ${ciPhones.length ? `
+                      <div class="phones-grid">
+                        ${ciPhones.map((ph, i) => {
+                          const m = renderAutoMedia(ph.mediaUrl, ph.poster, ph.title || ("Campanha " + (i + 1)));
+                          return `
+                            <div class="phone-mockup">
+                              <div class="phone-notch"></div>
+                              <div class="phone-screen">
+                                ${m}
+                                ${has(ph.title) ? `<div class="phone-overlay-title ${ph.theme === 'dark' ? 'dark' : ''} ${m ? "" : "static"}">${esc(ph.title)}</div>` : ""}
+                              </div>
+                            </div>`;
+                        }).join("")}
+                      </div>` : ""}
+                    ${ciThumbs.length ? `
+                      <div class="scenes-row">
+                        ${ciThumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)))}</div>`).join("")}
+                      </div>` : ""}
+                  </div>` : ""}
+              </div>
             </div>
-            <div class="contact-stack">
-              <a class="contact-row" href="${esc(ty.whatsappUrl || '#')}" target="_blank" rel="noopener">${SVG_ICO.phone}<span>${esc(ty.phone)}</span></a>
-              <a class="contact-row" href="mailto:${esc(ty.email)}">${SVG_ICO.mail}<span>${esc(ty.email)}</span></a>
-              <div class="contact-row">${SVG_ICO.pin}<span>${esc(ty.location)}</span></div>
+          </section>`);
+      }
+
+      // 11. PROCESSO DE TRABALHO (7.jpg)
+      const wpSteps = (wp.steps || []).filter(s => has(s.title));
+      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho");
+      if (wpSteps.length || has(wp.methodText) || wpMedia) {
+        sections.push(`
+          <section class="band" id="processo">
+            <div class="container">
+              ${has(wp.num) ? `<div class="sec-num">${esc(wp.num)}</div>` : ""}
+              ${has(wp.title) ? `<h2 class="sec-title">${esc(wp.title)}</h2>` : ""}
+              ${has(wp.sub) ? `<div class="sec-sub">${esc(wp.sub)}</div>` : ""}
+              ${wpSteps.length ? `
+                <div class="steps-6">
+                  ${wpSteps.map(s => `
+                    <div class="step-item">
+                      <div class="icon-square">${UI_ICO[s.icon] || UI_ICO.check}</div>
+                      <strong>${esc(s.title)}</strong>
+                      ${has(s.sub) ? `<span>${esc(s.sub)}</span>` : ""}
+                    </div>`).join("")}
+                </div>` : ""}
+              ${(has(wp.methodText) || wpMedia) ? `
+                <div class="split-auto ${has(wp.methodText) && wpMedia ? "" : "single-col"}">
+                  ${has(wp.methodText) ? `
+                    <div>
+                      ${has(wp.methodTitle) ? `<div class="mini-label">${esc(wp.methodTitle)}</div>` : ""}
+                      <p style="color:var(--muted);font-size:14.5px;">${esc(wp.methodText)}</p>
+                    </div>` : ""}
+                  ${wpMedia ? `<div class="media-box media-removable">${wpMedia}</div>` : ""}
+                </div>` : ""}
+            </div>
+          </section>`);
+      }
+
+      // 12. INFORMAÇÕES EXTRAS (7.jpg)
+      const langs = (ai.languages || []).filter(l => has(l.name));
+      const ints = (ai.interests || []).filter(i => has(i.label));
+      const pers = (ai.personality || []).filter(has);
+      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras");
+      if (langs.length || ints.length || pers.length || has(ai.quote) || aiMedia) {
+        sections.push(`
+          <section class="band" id="extras">
+            <div class="container">
+              ${has(ai.num) ? `<div class="sec-num">${esc(ai.num)}</div>` : ""}
+              ${has(ai.title) ? `<h2 class="sec-title">${esc(ai.title)}</h2>` : ""}
+              ${has(ai.sub) ? `<div class="sec-sub">${esc(ai.sub)}</div>` : ""}
+              <div class="extras-grid">
+                ${(langs.length || ints.length) ? `
+                  <div>
+                    ${langs.length ? `
+                      <div class="mini-label">IDIOMAS</div>
+                      <div style="margin-bottom:22px;">
+                        ${langs.map(l => {
+                          const lv = Math.max(0, Math.min(5, Number(l.level) || 0));
+                          const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < lv ? 'on' : ''}"></i>`).join("");
+                          return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${dots}</span></div>`;
+                        }).join("")}
+                      </div>` : ""}
+                    ${ints.length ? `
+                      <div class="mini-label">INTERESSES</div>
+                      <div class="interests-grid">
+                        ${ints.map(it => `<div class="interest-pill"><div class="interest-ico">${UI_ICO[it.icon] || UI_ICO.book}</div><span>${esc(it.label)}</span></div>`).join("")}
+                      </div>` : ""}
+                  </div>` : ""}
+                ${(pers.length || has(ai.quote)) ? `
+                  <div style="border-left:${(langs.length || ints.length) ? '1px solid var(--line)' : 'none'};padding-left:${(langs.length || ints.length) ? '28px' : '0'};">
+                    ${pers.length ? `
+                      <div class="mini-label">PERSONALIDADE</div>
+                      <ul class="bullet-list">${pers.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+                    ${has(ai.quote) ? `<p class="quote-serif">${esc(ai.quote)}</p>` : ""}
+                    ${BOTANICAL}
+                  </div>` : ""}
+              </div>
+              ${aiMedia ? `<div class="media-box sec-optional-media media-removable">${aiMedia}</div>` : ""}
+            </div>
+          </section>`);
+      }
+
+      // 13. POR QUE EU? (8.jpg)
+      const wmCards = (wm.cards || []).filter(c => has(c.text));
+      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu");
+      if (wmCards.length || has(wm.footerText) || wmMedia) {
+        sections.push(`
+          <section class="band" id="por-que-eu">
+            <div class="container">
+              ${has(wm.num) ? `<div class="sec-num">${esc(wm.num)}</div>` : ""}
+              ${has(wm.title) ? `<h2 class="sec-title">${esc(wm.title)}</h2>` : ""}
+              ${has(wm.sub) ? `<div class="sec-sub">${esc(wm.sub)}</div>` : ""}
+              ${wmCards.length ? `
+                <div class="why-grid">
+                  ${wmCards.map(c => `<div class="why-card">${UI_ICO[c.icon] || UI_ICO.spark}<span>${esc(c.text)}</span></div>`).join("")}
+                </div>` : ""}
+              ${has(wm.footerText) ? `<p class="why-foot">${esc(wm.footerText)}</p>` : ""}
+              ${wmMedia ? `<div class="media-box sec-optional-media media-removable">${wmMedia}</div>` : ""}
+            </div>
+          </section>`);
+      }
+
+      // 14. OBRIGADA / CONTATO (8.jpg)
+      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada");
+      sections.push(`
+        <section class="band thank-band" id="contato">
+          <div class="container">
+            <div class="split-auto ${tyMedia ? "" : "single-col"}">
+              ${tyMedia ? `<div class="media-box media-removable">${tyMedia}</div>` : ""}
+              <div>
+                ${has(ty.title) ? `<h2 class="thank-title">${esc(ty.title)}</h2>` : ""}
+                ${has(ty.message1) ? `<p style="color:var(--muted);font-size:15px;margin-bottom:10px;">${esc(ty.message1)}</p>` : ""}
+                ${has(ty.message2) ? `<p style="color:var(--muted);font-size:15px;margin-bottom:24px;">${esc(ty.message2)}</p>` : ""}
+                <ul class="meta-list" style="margin-bottom:20px;">
+                  ${has(ty.phone) ? `<li class="meta-item">${UI_ICO.phone}<span>${esc(ty.phone)}</span></li>` : ""}
+                  ${has(ty.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(ty.email)}</span></li>` : ""}
+                  ${has(ty.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(ty.location)}</span></li>` : ""}
+                </ul>
+                <div class="cta-row">
+                  ${has(ty.email) ? `<button class="btn primary" id="copy-email-btn">${UI_ICO.mail}<span>Copiar E-mail</span></button>` : ""}
+                  ${has(ty.linkedin) ? `<a class="btn" href="${esc(ty.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}
+                  ${has(ty.whatsapp) ? `<a class="btn" href="${esc(ty.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}
+                </div>
+              </div>
             </div>
           </div>
           <svg class="thank-botanical" viewBox="0 0 100 140" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true">
@@ -1414,33 +1287,31 @@
             <path d="M52 84 C72 74, 82 58, 84 40 C68 44, 58 58, 52 74" />
             <path d="M51 60 C36 50, 28 36, 30 20 C42 26, 48 40, 51 54" />
           </svg>
-        </article>
-      `;
+        </section>`);
 
-      // Permite clicar nas miniaturas da seção 07 para trocar o vídeo/poster principal
-      document.querySelectorAll("[data-clip-idx]").forEach(btn => {
-        btn.onclick = () => {
-          const clip = (ve.clips || [])[Number(btn.dataset.clipIdx)];
-          if (!clip) return;
-          const stage = document.getElementById("ve-main-screen");
-          stage.innerHTML = renderMediaBox(
-            clip.videoUrl || ve.mainVideoUrl,
-            clip.thumb || ve.mainPoster,
-            "VÍDEO 16:9",
-            `<div class="vm-overlay-title">${esc(ve.mainTitle)}</div><div class="vm-play-btn" aria-hidden="true">▶</div>`
-          );
+      document.getElementById("app").innerHTML = sections.join("");
+
+      const copyBtn = document.getElementById("copy-email-btn");
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(ty.email);
+          const el = document.getElementById("toast");
+          el.textContent = "E-mail copiado!";
+          el.classList.add("show");
+          clearTimeout(window.__tt);
+          window.__tt = setTimeout(() => el.classList.remove("show"), 2200);
         };
-      });
+      }
     }
 
     (async () => {
       try {
         const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("JSON não encontrado");
+        if (!res.ok) throw new Error("Arquivo projetos.json não encontrado na raiz.");
         const data = await res.json();
-        renderBoard(data);
+        renderPortfolio(data);
       } catch (e) {
-        document.getElementById("board").innerHTML = `<div class="panel"><h2 class="sec-title">Erro ao carregar projetos.json</h2><p class="body-text">${esc(e.message)}</p></div>`;
+        document.getElementById("app").innerHTML = `<div class="container" style="padding:60px 24px;"><h2 class="sec-title">Erro ao carregar portfólio</h2><p style="color:var(--muted);">${esc(e.message)}</p></div>`;
       }
     })();
   </script>
