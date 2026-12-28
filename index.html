@@ -11,146 +11,194 @@
       --ink: #1b1b18;
       --muted: #5c5a52;
       --line: #e4dfd3;
-      --accent: #2c2a26;
       --pill: #efece4;
-      --radius: 18px;
+      --accent: #2c2a26;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
     }
+
+    /* Trava visual: controles de edição ficam invisíveis para visitantes */
+    body:not(.editor-unlocked) .editor-only { display: none !important; }
+
     .serif { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.02em; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* Topbar */
     header.topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(246, 243, 236, 0.92);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 243, 236, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      height: 68px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      min-height: 68px; flex-wrap: wrap; padding: 8px 0;
     }
     .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--ink); }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
     .btn {
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
       padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
+    .btn:hover { border-color: #bdb5a3; }
     .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
     .btn.sm { padding: 6px 11px; font-size: 11px; }
 
-    /* Sections */
-    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
-    .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .sec-num { font-family: Georgia, serif; font-size: 28px; color: #8c8575; margin-bottom: 4px; }
-    h1.hero-title { font-family: Georgia, serif; font-size: clamp(42px, 6vw, 68px); font-weight: 400; line-height: 1.02; margin: 10px 0 14px; }
-    h2.sec-title { font-family: Georgia, serif; font-size: clamp(28px, 3.6vw, 40px); font-weight: 400; text-transform: uppercase; margin-bottom: 6px; }
-    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    h1.hero-title { font-family: Georgia, serif; font-size: clamp(40px, 6vw, 66px); font-weight: 400; line-height: 1.02; margin: 10px 0 12px; }
+    h2.sec-title { font-family: Georgia, serif; font-size: clamp(26px, 3.4vw, 38px); font-weight: 400; text-transform: uppercase; margin-bottom: 6px; }
+    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
 
-    /* Hero & About grids */
-    .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: start; }
     @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
-    .tagline { font-family: Georgia, serif; font-style: italic; font-size: 22px; color: #2f2d28; margin: 14px 0 20px; }
-    .meta-list { list-style: none; font-size: 13px; color: var(--muted); display: grid; gap: 6px; margin-bottom: 20px; }
+
+    .tagline { font-family: Georgia, serif; font-style: italic; font-size: 22px; color: #2f2d28; margin: 14px 0 18px; }
+    .meta-list { list-style: none; font-size: 13px; color: var(--muted); display: grid; gap: 6px; margin-bottom: 18px; }
     .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .photo-frame {
       width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
-      background: var(--pill); border: 1px solid var(--line); position: relative;
+      background: #e9e4d8; border: 1px solid var(--line); position: relative;
+      display: flex; align-items: center; justify-content: center;
     }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .photo-tag {
       position: absolute; left: 12px; bottom: 12px;
-      background: rgba(27,27,24,0.78); color: #fff; font-size: 11px;
+      background: rgba(27,27,24,0.82); color: #fff; font-size: 11px;
       padding: 4px 10px; border-radius: 999px;
     }
 
-    /* Formação & Experiência */
-    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
     @media (max-width: 760px) { .exp-grid { grid-template-columns: 1fr; } }
     .exp-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
     .exp-item strong { display: block; font-size: 14px; }
     .exp-item span { font-size: 12px; color: var(--muted); }
 
-    /* Skills */
     .ring-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .ring-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 18px 14px; text-align: center;
-    }
+    .ring-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 14px; text-align: center; }
     .ring {
       width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 12px;
       display: grid; place-items: center; font-weight: 700; font-size: 14px;
       background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
       position: relative;
     }
-    .ring::before {
-      content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface);
-    }
+    .ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface); }
     .ring span { position: relative; z-index: 1; }
     .ring-label { font-size: 12px; color: var(--muted); word-break: break-word; }
-
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { background: var(--pill); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 12px; }
 
-    /* Projects */
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-    .filter-btn {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--surface); font-size: 12px; cursor: pointer;
-    }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .pillar-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .pillar-card strong { display: block; font-family: Georgia, serif; font-size: 17px; margin-bottom: 6px; }
+    .pillar-card p { font-size: 13px; color: var(--muted); }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; cursor: pointer; }
     .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     .case-card {
-      display: grid; grid-template-columns: 1fr 1.15fr; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 22px; overflow: hidden; margin-bottom: 22px;
+      display: grid; grid-template-columns: minmax(280px, 0.95fr) 1.25fr;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; margin-bottom: 22px; align-items: stretch;
     }
-    @media (max-width: 820px) { .case-card { grid-template-columns: 1fr; } }
-    .case-media { background: #232824; min-height: 290px; position: relative; }
-    .case-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .case-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    @media (max-width: 860px) { .case-card { grid-template-columns: 1fr; } }
+    .case-media {
+      background: #1d2226; position: relative; min-height: 280px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .case-media-stage {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 12px;
+    }
+    .case-media-stage img {
+      width: 100%; height: 100%; max-height: 430px; border-radius: 12px;
+    }
+    .case-media-stage img.fit-cover { object-fit: cover; }
+    .case-media-stage img.fit-contain { object-fit: contain; background: #14181c; }
+    .case-media-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 14px; background: rgba(15, 23, 42, 0.78); color: #fff; font-size: 11px; flex-wrap: wrap;
+    }
+    .thumbs-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .thumb-btn {
+      width: 44px; height: 32px; border-radius: 6px; overflow: hidden;
+      border: 2px solid transparent; cursor: pointer; background: #000; padding: 0;
+    }
+    .thumb-btn.active { border-color: #fff; }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .case-body { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
     .case-summary { color: var(--muted); font-size: 14px; }
-    .case-kv { font-size: 13px; color: #333; }
+    .case-kv { font-size: 13px; color: #2b2b27; }
+    .case-details-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+      font-size: 12.5px;
+    }
+    @media (max-width: 640px) { .case-details-grid { grid-template-columns: 1fr; } }
     .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
-    /* Process */
-    .proc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-    .proc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-align: center; }
-    .proc-num { width: 38px; height: 38px; border-radius: 50%; background: var(--pill); display: grid; place-items: center; margin: 0 auto 10px; font-family: Georgia, serif; }
+    .proc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
+    .proc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; text-align: center; }
+    .proc-num { width: 36px; height: 36px; border-radius: 50%; background: var(--pill); display: grid; place-items: center; margin: 0 auto 10px; font-family: Georgia, serif; }
 
-    /* Editor Drawer */
+    /* Drawer Editor */
     .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 60;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 70;
       display: none; justify-content: flex-end;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: min(680px, 100vw); height: 100%; background: var(--bg);
+      width: min(760px, 100vw); height: 100%; background: var(--bg);
       overflow-y: auto; padding: 24px; border-left: 1px solid var(--line);
     }
-    .drawer h3 { font-family: Georgia, serif; font-size: 22px; margin-bottom: 14px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+    .drawer h3 { font-family: Georgia, serif; font-size: 22px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .tab-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12px; cursor: pointer; }
+    .tab-btn.active { background: var(--ink); color: #fff; }
+
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
     .field input, .field textarea, .field select {
       width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
       background: #fff; font-family: inherit; font-size: 13px;
     }
-    .field textarea { min-height: 82px; resize: vertical; }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .size-tip {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+      border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px;
+    }
+    .gh-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d;
+      border-radius: 12px; padding: 12px; font-size: 12px; margin-bottom: 14px;
+    }
     .gallery-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .gallery-thumbs img { width: 76px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12px; cursor: pointer; }
-    .tab-btn.active { background: var(--ink); color: #fff; }
+    .thumb-wrap { position: relative; }
+    .thumb-wrap img { width: 88px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+    .thumb-del {
+      position: absolute; top: -6px; right: -6px; width: 20px; height: 20px;
+      border-radius: 50%; border: none; background: #991b1b; color: #fff; font-size: 11px; cursor: pointer;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 12px; z-index: 90; display: none;
+    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
@@ -165,7 +213,8 @@
         <a href="#processo">Processo</a>
       </nav>
       <div class="top-actions">
-        <button class="btn sm primary" id="open-editor">✎ Editar Portfólio</button>
+        <button class="btn sm primary editor-only" id="open-editor">✎ Editar Tudo</button>
+        <button class="btn sm editor-only" id="quick-gh-save">☁ Salvar no GitHub</button>
         <a class="btn sm" href="#contato">Contato</a>
       </div>
     </div>
@@ -176,24 +225,24 @@
     <section id="topo">
       <div class="two-col">
         <div>
-          <div class="eyebrow">CRIATIVIDADE • ESTRATÉGIA • DADOS</div>
-          <h1 class="hero-title">PORTFOLIO</h1>
-          <div class="eyebrow" style="margin-top:8px;">MARKETING ESTRATÉGICO • CRM • CRIAÇÃO &amp; IA</div>
-          <div style="font-weight:700; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;" id="hero-name">KELLY SANTOS E SANTOS</div>
-          <p class="tagline" id="hero-tagline">Transformo dados, criatividade e IA em campanhas e jornadas que conectam marcas a pessoas.</p>
+          <div class="eyebrow" id="hero-eyebrow-top">CRIATIVIDADE • ESTRATÉGIA • DADOS</div>
+          <h1 class="hero-title" id="hero-main-title">PORTFOLIO</h1>
+          <div class="eyebrow" id="hero-eyebrow-sub">MARKETING ESTRATÉGICO • CRM • CRIAÇÃO &amp; IA</div>
+          <div style="font-weight:700; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;" id="hero-name"></div>
+          <p class="tagline" id="hero-tagline"></p>
           <ul class="meta-list">
-            <li id="hero-email">✉ kellychris@hotmail.com</li>
-            <li id="hero-location">📍 São Paulo | Híbrido</li>
+            <li id="hero-email"></li>
+            <li id="hero-location"></li>
           </ul>
           <div class="cta-row">
             <a class="btn primary" href="#projetos">Explorar Projetos ↓</a>
-            <a class="btn" id="hero-linkedin" href="https://www.linkedin.com" target="_blank">LinkedIn ↗</a>
+            <a class="btn" id="hero-linkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn" id="hero-cv" href="#trajetoria">Currículo</a>
           </div>
         </div>
-        <div class="photo-frame">
-          <img id="img-hero" alt="Foto principal do Hero" />
-          <span class="photo-tag">Foto Hero (independente)</span>
+        <div class="photo-frame" id="frame-hero">
+          <img id="img-hero" alt="Foto Hero" />
+          <span class="photo-tag editor-only">Hero • Sugestão: 1200×1500 px (4:5)</span>
         </div>
       </div>
     </section>
@@ -213,14 +262,14 @@
             <li><strong>E-MAIL:</strong> <span id="sobre-email"></span></li>
           </ul>
         </div>
-        <div class="photo-frame">
-          <img id="img-sobre" alt="Foto da seção Sobre Mim" />
-          <span class="photo-tag">Foto Sobre (independente)</span>
+        <div class="photo-frame" id="frame-sobre">
+          <img id="img-sobre" alt="Foto Sobre Mim" />
+          <span class="photo-tag editor-only">Sobre • Sugestão: 1200×1500 px (4:5)</span>
         </div>
       </div>
     </section>
 
-    <!-- FORMAÇÃO & EXPERIÊNCIA -->
+    <!-- 02 FORMAÇÃO & EXPERIÊNCIA -->
     <section id="trajetoria">
       <div class="sec-num">02</div>
       <h2 class="sec-title">FORMAÇÃO &amp; EXPERIÊNCIA</h2>
@@ -237,7 +286,7 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- 03 SKILLS -->
     <section id="skills">
       <div class="sec-num">03</div>
       <h2 class="sec-title">SKILLS &amp; FERRAMENTAS</h2>
@@ -255,95 +304,129 @@
       </div>
     </section>
 
-    <!-- PROJETOS -->
+    <!-- 04 O QUE EU FAÇO -->
+    <section id="atuacao">
+      <div class="sec-num">04</div>
+      <h2 class="sec-title">O QUE EU FAÇO</h2>
+      <div class="sec-sub">Frentes de atuação que conectam estratégia, criação e resultado</div>
+      <div class="pillars-grid" id="pillars-grid"></div>
+    </section>
+
+    <!-- 05 PROJETOS & CASES -->
     <section id="projetos">
       <div class="sec-num">05</div>
       <h2 class="sec-title">PROJETOS &amp; CASES</h2>
-      <div class="sec-sub">Cada projeto possui capa própria, galeria sem repetição e estudo de caso completo</div>
+      <div class="sec-sub">Selecione um filtro para explorar os cases</div>
       <div class="filter-bar" id="project-filters"></div>
       <div id="projects-container"></div>
     </section>
 
-    <!-- PROCESSO -->
+    <!-- 10 PROCESSO -->
     <section id="processo">
       <div class="sec-num">10</div>
       <h2 class="sec-title">PROCESSO DE TRABALHO</h2>
       <div class="sec-sub">Como tiro ideias do papel do diagnóstico à entrega</div>
-      <div class="proc-grid">
-        <div class="proc-card"><div class="proc-num">01</div><strong>Pesquisa</strong><p class="sec-sub" style="margin:6px 0 0;">Dados, contexto e objetivo.</p></div>
-        <div class="proc-card"><div class="proc-num">02</div><strong>Planejamento</strong><p class="sec-sub" style="margin:6px 0 0;">Jornada, canais e métricas.</p></div>
-        <div class="proc-card"><div class="proc-num">03</div><strong>Conceito</strong><p class="sec-sub" style="margin:6px 0 0;">Narrativa e direção criativa.</p></div>
-        <div class="proc-card"><div class="proc-num">04</div><strong>Produção</strong><p class="sec-sub" style="margin:6px 0 0;">Execução com IA e CRM.</p></div>
-        <div class="proc-card"><div class="proc-num">05</div><strong>Evolução</strong><p class="sec-sub" style="margin:6px 0 0;">Teste, leitura e escala.</p></div>
-      </div>
+      <div class="proc-grid" id="process-grid"></div>
     </section>
 
-    <!-- CONTATO -->
+    <!-- 11 & 12 EXTRAS + CONTATO -->
     <section id="contato" style="border-bottom:none;">
+      <div class="exp-grid" style="margin-bottom:36px;">
+        <div>
+          <div class="sec-num">11</div>
+          <h2 class="sec-title">INFORMAÇÕES EXTRAS</h2>
+          <div class="sec-sub">Idiomas &amp; Filosofia de trabalho</div>
+          <div class="exp-item" id="extras-box"></div>
+        </div>
+        <div>
+          <div class="sec-num">12</div>
+          <h2 class="sec-title">POR QUE EU?</h2>
+          <div class="sec-sub">Diferenciais que levo para o time</div>
+          <div class="exp-item" id="whyme-box"></div>
+        </div>
+      </div>
+
       <div class="two-col">
-        <div class="photo-frame" style="aspect-ratio:4/3;">
-          <img id="img-contato" alt="Foto do encerramento" />
-          <span class="photo-tag">Foto Encerramento (independente)</span>
+        <div class="photo-frame" id="frame-contato" style="aspect-ratio:4/3;">
+          <img id="img-contato" alt="Foto Encerramento" />
+          <span class="photo-tag editor-only">Encerramento • Sugestão: 1200×900 px (4:3)</span>
         </div>
         <div>
           <div class="sec-num">OBRIGADA</div>
-          <p class="sec-sub">Vamos conversar sobre Marketing, CRM, Dados e IA.</p>
+          <p class="sec-sub" id="contato-msg"></p>
           <div class="cta-row">
             <button class="btn primary" id="copy-email">Copiar E-mail</button>
-            <a class="btn" href="https://www.linkedin.com" target="_blank">LinkedIn ↗</a>
+            <a class="btn" id="contato-linkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn" id="contato-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp ↗</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- EDITOR COMPLETO -->
-  <div class="drawer-backdrop" id="drawer">
+  <!-- DRAWER DE EDIÇÃO PRIVADO (?edit=1) -->
+  <div class="drawer-backdrop editor-only" id="drawer">
     <div class="drawer">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3>Editor Completo do Portfólio</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h3>Editor Privado (Salva no GitHub)</h3>
         <button class="btn sm" id="close-editor">Fechar</button>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" data-tab="tab-fotos">1. Fotos por Seção</button>
-        <button class="tab-btn" data-tab="tab-perfil">2. Perfil &amp; Trajetória</button>
+        <button class="tab-btn active" data-tab="tab-perfil">1. Perfil &amp; Fotos</button>
+        <button class="tab-btn" data-tab="tab-trajetoria">2. Trajetória &amp; Skills</button>
         <button class="tab-btn" data-tab="tab-projetos">3. Projetos &amp; Galeria</button>
-        <button class="tab-btn" data-tab="tab-json">4. Backup JSON</button>
+        <button class="tab-btn" data-tab="tab-github">4. Salvar no GitHub</button>
       </div>
 
-      <div id="tab-fotos">
-        <div class="field">
-          <label>Foto do Hero (Topo)</label>
-          <input type="file" accept="image/*" data-photo-slot="hero" />
+      <!-- TAB 1: PERFIL & FOTOS -->
+      <div id="tab-perfil">
+        <div class="size-tip">
+          <strong>Medidas recomendadas:</strong> Hero &amp; Sobre: <strong>1200×1500 px</strong> (4:5) &nbsp;|&nbsp; Encerramento: <strong>1200×900 px</strong> (4:3).
         </div>
-        <div class="field">
-          <label>Foto da Seção Sobre Mim</label>
-          <input type="file" accept="image/*" data-photo-slot="sobre" />
-        </div>
-        <div class="field">
-          <label>Foto do Encerramento / Contato</label>
-          <input type="file" accept="image/*" data-photo-slot="contato" />
-        </div>
-      </div>
-
-      <div id="tab-perfil" style="display:none;">
+        <div class="field"><label>Nome / Marca</label><input id="ed-name" /></div>
+        <div class="field"><label>Eyebrow Superior</label><input id="ed-eyebrow-top" /></div>
+        <div class="field"><label>Subtítulo de Especialidade</label><input id="ed-eyebrow-sub" /></div>
         <div class="field"><label>Tagline do Hero</label><input id="ed-tagline" /></div>
+        <div class="field"><label>E-mail</label><input id="ed-email" /></div>
+        <div class="field"><label>Localização</label><input id="ed-location" /></div>
+        <div class="field"><label>Foco de Atuação</label><input id="ed-foco" /></div>
+        <div class="field"><label>Link LinkedIn</label><input id="ed-linkedin" /></div>
+        <div class="field"><label>Link WhatsApp</label><input id="ed-whatsapp" /></div>
         <div class="field"><label>Sobre — Parágrafo 1</label><textarea id="ed-p1"></textarea></div>
         <div class="field"><label>Sobre — Parágrafo 2</label><textarea id="ed-p2"></textarea></div>
-        <div class="field"><label>Formação (1 por linha: Título | Instituição | Ano)</label><textarea id="ed-formacao"></textarea></div>
-        <div class="field"><label>Experiência (1 por linha: Cargo | Empresa | Período)</label><textarea id="ed-experiencia"></textarea></div>
-        <div class="field"><label>Ferramentas de IA (separadas por vírgula)</label><input id="ed-ia" /></div>
-        <button class="btn primary" id="save-perfil">Salvar Perfil &amp; Trajetória</button>
+        <div class="field"><label>Mensagem do Encerramento</label><textarea id="ed-contato-msg"></textarea></div>
+
+        <div class="field"><label>Foto do Hero (arquivo ou URL)</label><input type="file" accept="image/*" data-slot="hero" /><input id="ed-url-hero" placeholder="URL ou caminho..." style="margin-top:6px;" /></div>
+        <div class="field"><label>Foto do Sobre Mim (arquivo ou URL)</label><input type="file" accept="image/*" data-slot="sobre" /><input id="ed-url-sobre" placeholder="URL ou caminho..." style="margin-top:6px;" /></div>
+        <div class="field"><label>Foto do Encerramento (arquivo ou URL)</label><input type="file" accept="image/*" data-slot="contato" /><input id="ed-url-contato" placeholder="URL ou caminho..." style="margin-top:6px;" /></div>
+        <button class="btn primary" id="save-perfil">Aplicar Perfil &amp; Fotos</button>
       </div>
 
+      <!-- TAB 2: TRAJETÓRIA & SKILLS -->
+      <div id="tab-trajetoria" style="display:none;">
+        <div class="field"><label>Formação (1 por linha: Título | Instituição | Ano)</label><textarea id="ed-formacao"></textarea></div>
+        <div class="field"><label>Experiência (1 por linha: Cargo | Empresa | Período)</label><textarea id="ed-experiencia"></textarea></div>
+        <div class="field"><label>Skills em Anel (1 por linha: 85 | Nome curto)</label><textarea id="ed-skills"></textarea></div>
+        <div class="field"><label>Ferramentas de IA (separadas por vírgula)</label><input id="ed-ia" /></div>
+        <div class="field"><label>Soft Skills (separadas por vírgula)</label><input id="ed-soft" /></div>
+        <div class="field"><label>O que eu faço (1 por linha: Título | Descrição)</label><textarea id="ed-pillars"></textarea></div>
+        <div class="field"><label>Idiomas &amp; Filosofia (11. Extras)</label><textarea id="ed-extras"></textarea></div>
+        <div class="field"><label>Por que eu? (12. Diferenciais)</label><textarea id="ed-whyme"></textarea></div>
+        <button class="btn primary" id="save-trajetoria">Aplicar Trajetória &amp; Skills</button>
+      </div>
+
+      <!-- TAB 3: PROJETOS -->
       <div id="tab-projetos" style="display:none;">
-        <div class="field">
-          <label>Selecionar Projeto para Editar</label>
-          <select id="ed-proj-select"></select>
+        <div class="size-tip">
+          <strong>Medidas recomendadas:</strong> Capa / Dashboard: <strong>1280×720 px</strong> ou <strong>1600×900 px</strong> (16:9). Use <strong>Encaixar</strong> para prints de tela.
         </div>
-        <div class="field"><label>Título</label><input id="ed-proj-title" /></div>
-        <div class="field"><label>Categoria</label><input id="ed-proj-cat" /></div>
+        <div class="field"><label>Selecionar Projeto</label><select id="ed-proj-select"></select></div>
+        <div class="field"><label>Código / Número</label><input id="ed-proj-code" /></div>
+        <div class="field"><label>Título do Projeto</label><input id="ed-proj-title" /></div>
+        <div class="field"><label>Categoria (filtro)</label><input id="ed-proj-cat" /></div>
+        <div class="field"><label>Origem / Tipo</label><input id="ed-proj-origin" /></div>
+        <div class="field"><label>Ano</label><input id="ed-proj-year" /></div>
         <div class="field"><label>Resumo Curto</label><textarea id="ed-proj-summary"></textarea></div>
         <div class="field"><label>01. O Cenário / Desafio</label><textarea id="ed-proj-cenario"></textarea></div>
         <div class="field"><label>02. Meu Papel</label><textarea id="ed-proj-papel"></textarea></div>
@@ -353,52 +436,81 @@
         <div class="field"><label>Tags (separadas por vírgula)</label><input id="ed-proj-tags" /></div>
         <div class="field"><label>Link de Demo / Vídeo</label><input id="ed-proj-link" /></div>
         <div class="field">
-          <label>Capa do Projeto (imagem única)</label>
-          <input type="file" accept="image/*" id="ed-proj-cover-file" />
+          <label>Modo de Adaptação da Imagem</label>
+          <select id="ed-proj-fit">
+            <option value="contain">Encaixar inteiro (prints/dashboards)</option>
+            <option value="cover">Preencher área (fotos/capas artísticas)</option>
+          </select>
         </div>
         <div class="field">
-          <label>Galeria Extra do Projeto (múltiplas fotos sem repetir)</label>
+          <label>Capa do Projeto (upload ou URL)</label>
+          <input type="file" accept="image/*" id="ed-proj-cover-file" />
+          <input id="ed-proj-cover-url" placeholder="URL ou caminho da capa..." style="margin-top:6px;" />
+        </div>
+        <div class="field">
+          <label>Galeria do Projeto (múltiplas imagens)</label>
           <input type="file" accept="image/*" multiple id="ed-proj-gallery-files" />
           <div class="gallery-thumbs" id="ed-proj-thumbs"></div>
         </div>
         <div class="cta-row">
-          <button class="btn primary" id="save-proj">Salvar Projeto</button>
+          <button class="btn primary" id="save-proj">Aplicar Projeto</button>
           <button class="btn" id="new-proj">+ Novo Projeto</button>
+          <button class="btn danger" id="del-proj">Excluir Projeto</button>
         </div>
       </div>
 
-      <div id="tab-json" style="display:none;">
-        <p class="sec-sub">Exporte para commitar no GitHub ou importe um JSON salvo.</p>
-        <div class="cta-row" style="margin-bottom:12px;">
-          <button class="btn primary" id="export-json">Baixar portfolio-data.json</button>
-          <button class="btn" id="reset-data">Restaurar padrão</button>
+      <!-- TAB 4: SALVAR DIRETO NO GITHUB -->
+      <div id="tab-github" style="display:none;">
+        <div class="gh-box">
+          <strong>Persistência real na nuvem (funciona ao trocar de computador):</strong><br/>
+          Ao clicar em <strong>☁ Gravar portfolio-data.json no GitHub</strong>, seus dados (textos, projetos e imagens) são gravados direto no repositório <code>kelly-santos-santos/Meu_Portfolio</code>, e a Vercel publica automaticamente. Seu token é pedido apenas na hora e <strong>não fica salvo</strong> no código nem no computador.
         </div>
-        <textarea id="json-box" style="width:100%; min-height:260px; font-family:monospace; font-size:11px;"></textarea>
+        <div class="field"><label>Usuário GitHub</label><input id="gh-owner" value="kelly-santos-santos" /></div>
+        <div class="field"><label>Repositório</label><input id="gh-repo" value="Meu_Portfolio" /></div>
+        <div class="field"><label>Branch</label><input id="gh-branch" value="main" /></div>
+        <div class="field"><label>Caminho do arquivo JSON</label><input id="gh-path" value="portfolio-data.json" /></div>
+        <div class="field">
+          <label>GitHub Personal Access Token (permissão: Contents Read &amp; Write)</label>
+          <input id="gh-token" type="password" placeholder="github_pat_... (usado apenas neste clique)" />
+        </div>
+        <div class="cta-row" style="margin-bottom:14px;">
+          <button class="btn primary" id="btn-push-github">☁ Gravar portfolio-data.json no GitHub</button>
+          <button class="btn" id="export-json">Baixar JSON</button>
+          <button class="btn" id="import-json">Aplicar JSON colado</button>
+        </div>
+        <textarea id="json-box" style="width:100%; min-height:220px; font-family:monospace; font-size:11px;"></textarea>
       </div>
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = "kelly_portfolio_v2";
+  <div class="toast" id="toast"></div>
 
-    // Placeholders SVG distintos por slot para evitar repetição visual antes do upload
+  <script>
+    const DATA_URL = "./portfolio-data.json";
+    const EDIT_PIN_SESSION = "kelly_editor_unlocked_session";
+
     const svgSlot = (label, bg) =>
       "data:image/svg+xml;utf8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="28">${label}</text></svg>`
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="38">${label}</text></svg>`
       );
 
     const DEFAULT_DATA = {
       photos: {
         hero: svgSlot("FOTO HERO", "#2c2a26"),
         sobre: svgSlot("FOTO SOBRE", "#4a463f"),
-        contato: svgSlot("FOTO CONTATO", "#1f3a3d")
+        contato: svgSlot("FOTO ENCERRAMENTO", "#1f3a3d")
       },
       profile: {
         name: "KELLY SANTOS E SANTOS",
+        eyebrowTop: "CRIATIVIDADE • ESTRATÉGIA • DADOS",
+        eyebrowSub: "MARKETING ESTRATÉGICO • CRM • CRIAÇÃO & IA",
         tagline: "Transformo dados, criatividade e IA em campanhas e jornadas que conectam marcas a pessoas.",
         email: "kellychris@hotmail.com",
         location: "São Paulo | Híbrido",
         foco: "Marketing Estratégico • CRM • Criação & IA",
+        linkedin: "https://www.linkedin.com",
+        whatsapp: "https://wa.me/5511999999999",
+        contatoMsg: "Obrigada por visitar meu portfólio. Será um prazer conversar sobre novos desafios em Marketing, CRM e Criação.",
         p1: "Graduada em Comunicação Social — Publicidade e Propaganda (UNINTER), Técnica em Administração (ETEC) e certificada em Design Thinking. Atuo em CRM & Excelência Comercial LatAm no setor farmacêutico.",
         p2: "Uno visão analítica, operação de CRM e IA generativa para estruturar campanhas, materiais de treinamento e jornadas orientadas a resultado.",
         formacao: [
@@ -418,13 +530,19 @@
           { pct: 85, label: "Salesforce & Jornada" }
         ],
         iaTools: ["Claude", "Gemini", "Perplexity", "Copilot", "Synthesia", "Canva Pro", "Azure DevOps", "Trello", "Notion"],
-        softSkills: ["Pensamento Analítico", "Comunicação Estratégica", "Design Thinking", "Organização & Gestão", "Adaptabilidade"]
+        softSkills: ["Pensamento Analítico", "Comunicação Estratégica", "Design Thinking", "Organização & Gestão", "Adaptabilidade"],
+        pillars: [
+          "CRM & Jornada | Segmentação, réguas omnichannel, governança e retenção.",
+          "Inteligência de Mercado | Leitura de KPIs, análises ATS e apoio a decisões.",
+          "Criação & IA | Campanhas, apresentações, vídeos e fluxos ágeis."
+        ],
+        extras: "Português (Nativo) • Inglês e Espanhol (em evolução para leitura corporativa).",
+        whyme: "Execução rigorosa, visão de negócio e autonomia para tirar projetos do zero."
       },
       projects: [
         {
-          id: "p1",
-          code: "06",
-          category: "CRM & Inteligência de Mercado",
+          id: "p1", code: "06", category: "CRM & Inteligência de Mercado",
+          origin: "Projeto Autoral", year: "2026",
           title: "Painel Estratégico de Candidaturas — CRM, Inteligência de Mercado & IA",
           summary: "Sistema integrado de monitoramento e análise de vagas com score ATS, habilidades estratégicas e cartas personalizadas.",
           cenario: "Consolidar processos seletivos em múltiplos portais sem perder prazos ou aderência.",
@@ -434,42 +552,59 @@
           impacto: "Redução de tempo de triagem e maior consistência na candidatura.",
           tags: ["CRM", "IA", "ATS Gupy", "Dashboard"],
           link: "./painel_portfolio_modelo.html",
+          fit: "contain",
           cover: svgSlot("CAPA PAINEL", "#1254a6"),
-          gallery: []
-        },
-        {
-          id: "p2",
-          code: "07",
-          category: "Campanhas & IA",
-          title: "Campanha Audiovisual com IA para Saúde Preventiva",
-          summary: "Conceito criativo, roteiro e produção audiovisual apoiada por IA generativa.",
-          cenario: "Reduzir o tempo de prototipagem de peças promocionais.",
-          papel: "Direção criativa, roteiro e curadoria visual.",
-          processo: "Storyboarding, testes de prompt e revisão de consistência.",
-          entrega: "Vinheta promocional e materiais de apoio.",
-          impacto: "Agilidade na validação criativa com o time.",
-          tags: ["Roteiro", "IA Generativa", "Canva Pro"],
-          link: "",
-          cover: svgSlot("CAPA CAMPANHA", "#2f4858"),
           gallery: []
         }
       ]
     };
 
-    let state = loadState();
+    let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
     let activeFilter = "Todas";
-    let editingProjId = null;
+    let editingProjId = state.projects[0]?.id || null;
+    const activeSlideByProj = {};
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return { ...DEFAULT_DATA, ...JSON.parse(raw) };
-      } catch (e) {}
-      return structuredClone(DEFAULT_DATA);
+    // Ativa o modo de edição apenas se ?edit=1 estiver na URL e usuário confirmar
+    function initEditorVisibility() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("edit") === "1") {
+        if (sessionStorage.getItem(EDIT_PIN_SESSION) === "1") {
+          document.body.classList.add("editor-unlocked");
+        } else {
+          const ok = window.confirm("Ativar modo de edição privado nesta sessão?");
+          if (ok) {
+            sessionStorage.setItem(EDIT_PIN_SESSION, "1");
+            document.body.classList.add("editor-unlocked");
+          }
+        }
+      }
     }
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    // Carrega sempre a fonte oficial do GitHub (portfolio-data.json)
+    async function loadFromGitHubJson() {
+      try {
+        const res = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const parsed = await res.json();
+          state = {
+            photos: { ...DEFAULT_DATA.photos, ...(parsed.photos || {}) },
+            profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
+            projects: Array.isArray(parsed.projects) && parsed.projects.length ? parsed.projects : DEFAULT_DATA.projects
+          };
+          editingProjId = state.projects[0]?.id || null;
+        }
+      } catch (e) {
+        // Sem JSON ainda no repo: usa padrão
+      }
       renderAll();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function readFileAsDataUrl(file) {
@@ -481,12 +616,76 @@
       });
     }
 
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function pushToGitHub() {
+      const owner = document.getElementById("gh-owner").value.trim();
+      const repo = document.getElementById("gh-repo").value.trim();
+      const branch = document.getElementById("gh-branch").value.trim() || "main";
+      const path = document.getElementById("gh-path").value.trim() || "portfolio-data.json";
+      const token = document.getElementById("gh-token").value.trim();
+
+      if (!token) {
+        switchTab("tab-github");
+        document.getElementById("drawer").classList.add("open");
+        return toast("Cole seu GitHub Token na aba 4 para gravar.");
+      }
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        toast("Gravando no GitHub...");
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (getRes.ok) {
+          const info = await getRes.json();
+          sha = info.sha;
+        }
+
+        const content = utf8ToBase64(JSON.stringify(state, null, 2));
+        const body = {
+          message: "Atualiza portfolio-data.json via editor privado",
+          content,
+          branch,
+          ...(sha ? { sha } : {})
+        };
+
+        const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+        if (!putRes.ok) {
+          const err = await putRes.text();
+          throw new Error(err || `HTTP ${putRes.status}`);
+        }
+        toast("Gravado no GitHub! A Vercel atualizará em instantes.");
+      } catch (e) {
+        alert("Erro ao gravar no GitHub:\n" + e.message);
+      }
+    }
+
     function renderAll() {
       const p = state.profile;
+      document.getElementById("nav-brand").textContent = p.name;
+      document.getElementById("hero-eyebrow-top").textContent = p.eyebrowTop;
+      document.getElementById("hero-eyebrow-sub").textContent = p.eyebrowSub;
       document.getElementById("hero-name").textContent = p.name;
       document.getElementById("hero-tagline").textContent = p.tagline;
       document.getElementById("hero-email").textContent = "✉ " + p.email;
       document.getElementById("hero-location").textContent = "📍 " + p.location;
+      document.getElementById("hero-linkedin").href = p.linkedin || "#";
+      document.getElementById("contato-linkedin").href = p.linkedin || "#";
+      document.getElementById("contato-whatsapp").href = p.whatsapp || "#";
+      document.getElementById("contato-msg").textContent = p.contatoMsg;
+
       document.getElementById("sobre-p1").textContent = p.p1;
       document.getElementById("sobre-p2").textContent = p.p2;
       document.getElementById("sobre-foco").textContent = p.foco;
@@ -497,78 +696,163 @@
       document.getElementById("img-sobre").src = state.photos.sobre;
       document.getElementById("img-contato").src = state.photos.contato;
 
-      document.getElementById("formacao-list").innerHTML = p.formacao.map(line => {
+      document.getElementById("formacao-list").innerHTML = (p.formacao || []).map(line => {
         const [t, inst, yr] = line.split("|").map(s => (s || "").trim());
-        return `<div class="exp-item"><strong>${t}</strong><span>${inst || ""} ${yr ? "• " + yr : ""}</span></div>`;
+        return `<div class="exp-item"><strong>${esc(t)}</strong><span>${esc(inst)} ${yr ? "• " + esc(yr) : ""}</span></div>`;
       }).join("");
 
-      document.getElementById("experiencia-list").innerHTML = p.experiencia.map(line => {
+      document.getElementById("experiencia-list").innerHTML = (p.experiencia || []).map(line => {
         const [t, emp, per] = line.split("|").map(s => (s || "").trim());
-        return `<div class="exp-item"><strong>${t}</strong><span>${emp || ""} ${per ? "• " + per : ""}</span></div>`;
+        return `<div class="exp-item"><strong>${esc(t)}</strong><span>${esc(emp)} ${per ? "• " + esc(per) : ""}</span></div>`;
       }).join("");
 
-      document.getElementById("skills-rings").innerHTML = p.skills.map(s => `
+      document.getElementById("skills-rings").innerHTML = (p.skills || []).map(s => `
         <div class="ring-card">
-          <div class="ring" style="--p:${s.pct}"><span>${s.pct}%</span></div>
-          <div class="ring-label">${s.label}</div>
+          <div class="ring" style="--p:${Number(s.pct) || 0}"><span>${Number(s.pct) || 0}%</span></div>
+          <div class="ring-label">${esc(s.label)}</div>
         </div>
       `).join("");
 
-      document.getElementById("ia-chips").innerHTML = p.iaTools.map(t => `<span class="chip">${t}</span>`).join("");
-      document.getElementById("soft-chips").innerHTML = p.softSkills.map(t => `<span class="chip">• ${t}</span>`).join("");
+      document.getElementById("ia-chips").innerHTML = (p.iaTools || []).map(t => `<span class="chip">${esc(t)}</span>`).join("");
+      document.getElementById("soft-chips").innerHTML = (p.softSkills || []).map(t => `<span class="chip">• ${esc(t)}</span>`).join("");
 
-      const cats = ["Todas", ...new Set(state.projects.map(pr => pr.category))];
+      document.getElementById("pillars-grid").innerHTML = (p.pillars || []).map(line => {
+        const [t, d] = line.split("|").map(s => (s || "").trim());
+        return `<div class="pillar-card"><strong>${esc(t)}</strong><p>${esc(d)}</p></div>`;
+      }).join("");
+
+      document.getElementById("extras-box").textContent = p.extras || "";
+      document.getElementById("whyme-box").textContent = p.whyme || "";
+
+      document.getElementById("process-grid").innerHTML = [
+        ["01", "Pesquisa", "Dados, contexto e objetivo."],
+        ["02", "Planejamento", "Jornada, canais e métricas."],
+        ["03", "Conceito", "Narrativa e direção criativa."],
+        ["04", "Produção", "Execução com IA e CRM."],
+        ["05", "Evolução", "Teste, leitura e escala."]
+      ].map(([n, t, d]) => `<div class="proc-card"><div class="proc-num">${n}</div><strong>${t}</strong><p class="sec-sub" style="margin:6px 0 0;">${d}</p></div>`).join("");
+
+      const cats = ["Todas", ...new Set(state.projects.map(pr => pr.category).filter(Boolean))];
       document.getElementById("project-filters").innerHTML = cats.map(c =>
-        `<button class="filter-btn ${c === activeFilter ? "active" : ""}" data-cat="${c}">${c}</button>`
+        `<button class="filter-btn ${c === activeFilter ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
       ).join("");
 
-      const list = state.projects.filter(pr => activeFilter === "Todas" || pr.category === activeFilter);
-      document.getElementById("projects-container").innerHTML = list.map(pr => `
-        <article class="case-card">
-          <div class="case-media">
-            <img src="${pr.cover}" alt="${pr.title}" />
-            ${pr.gallery?.length ? `<span class="photo-tag">+${pr.gallery.length} foto(s) na galeria</span>` : ""}
-          </div>
-          <div class="case-body">
-            <div class="eyebrow"><span class="sec-num" style="font-size:18px; margin-right:6px;">${pr.code || ""}</span>${pr.category}</div>
-            <h3 class="serif" style="font-size:24px; font-weight:400;">${pr.title}</h3>
-            <p class="case-summary">${pr.summary}</p>
-            <div class="case-kv"><strong>Desafio:</strong> ${pr.cenario}</div>
-            <div class="case-kv"><strong>Resultado:</strong> ${pr.impacto}</div>
-            <div class="case-tags">${(pr.tags || []).map(t => `<span class="chip">${t}</span>`).join("")}</div>
-            <div class="cta-row" style="margin-top:6px;">
-              ${pr.link ? `<a class="btn primary sm" href="${pr.link}" target="_blank">Abrir Demo ↗</a>` : ""}
-              <button class="btn sm" onclick="openProjectInEditor('${pr.id}')">Editar Case</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
+      const visibleProjects = state.projects.filter(pr => activeFilter === "Todas" || pr.category === activeFilter);
+      document.getElementById("projects-container").innerHTML = visibleProjects.map(pr => {
+        const mediaList = [pr.cover, ...(pr.gallery || [])].filter(Boolean);
+        const idx = Math.min(activeSlideByProj[pr.id] || 0, Math.max(0, mediaList.length - 1));
+        const activeImg = mediaList[idx] || "";
+        const fitClass = pr.fit === "cover" ? "fit-cover" : "fit-contain";
 
-      syncEditorInputs();
+        return `
+          <article class="case-card">
+            <div class="case-media">
+              <div class="case-media-stage">
+                <img src="${esc(activeImg)}" alt="${esc(pr.title)}" class="${fitClass}" />
+              </div>
+              <div class="case-media-bar">
+                <div class="thumbs-row">
+                  ${mediaList.map((src, i) => `
+                    <button type="button" class="thumb-btn ${i === idx ? "active" : ""}" onclick="setSlide('${pr.id}', ${i})" title="Imagem ${i + 1}">
+                      <img src="${esc(src)}" alt="" />
+                    </button>
+                  `).join("")}
+                </div>
+                <button type="button" class="btn sm editor-only" onclick="toggleFit('${pr.id}')">
+                  Encaixe: ${pr.fit === "cover" ? "Cobrir" : "Encaixar"}
+                </button>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="eyebrow"><span class="sec-num" style="font-size:18px; margin-right:6px;">${esc(pr.code)}</span>${esc(pr.category)} ${pr.origin ? "• " + esc(pr.origin) : ""} ${pr.year ? "• " + esc(pr.year) : ""}</div>
+              <h3 class="serif" style="font-size:24px; font-weight:400;">${esc(pr.title)}</h3>
+              <p class="case-summary">${esc(pr.summary)}</p>
+              <div class="case-details-grid">
+                <div><strong>01. Cenário:</strong> ${esc(pr.cenario)}</div>
+                <div><strong>02. Papel:</strong> ${esc(pr.papel)}</div>
+                <div><strong>03. Processo:</strong> ${esc(pr.processo)}</div>
+                <div><strong>04. Entrega:</strong> ${esc(pr.entrega)}</div>
+              </div>
+              <div class="case-kv"><strong>05. Impacto:</strong> ${esc(pr.impacto)}</div>
+              <div class="case-tags">${(pr.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+              <div class="cta-row" style="margin-top:6px;">
+                ${pr.link ? `<a class="btn primary sm" href="${esc(pr.link)}" target="_blank" rel="noopener">Abrir Demo ↗</a>` : ""}
+                <button class="btn sm editor-only" onclick="openProjectInEditor('${pr.id}')">✎ Editar Case</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      syncForms();
     }
 
-    function syncEditorInputs() {
+    window.setSlide = (id, idx) => { activeSlideByProj[id] = idx; renderAll(); };
+    window.toggleFit = (id) => {
+      const pr = state.projects.find(x => x.id === id);
+      if (!pr) return;
+      pr.fit = pr.fit === "cover" ? "contain" : "cover";
+      renderAll();
+      toast("Encaixe alterado. Clique em Salvar no GitHub para persistir.");
+    };
+    window.openProjectInEditor = (id) => {
+      editingProjId = id;
+      document.getElementById("drawer").classList.add("open");
+      switchTab("tab-projetos");
+      loadProjectForm(id);
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      ["tab-perfil", "tab-trajetoria", "tab-projetos", "tab-github"].forEach(id => {
+        document.getElementById(id).style.display = id === tabId ? "block" : "none";
+      });
+    }
+
+    function syncForms() {
       const p = state.profile;
-      document.getElementById("ed-tagline").value = p.tagline;
-      document.getElementById("ed-p1").value = p.p1;
-      document.getElementById("ed-p2").value = p.p2;
-      document.getElementById("ed-formacao").value = p.formacao.join("\n");
-      document.getElementById("ed-experiencia").value = p.experiencia.join("\n");
-      document.getElementById("ed-ia").value = p.iaTools.join(", ");
+      document.getElementById("ed-name").value = p.name || "";
+      document.getElementById("ed-eyebrow-top").value = p.eyebrowTop || "";
+      document.getElementById("ed-eyebrow-sub").value = p.eyebrowSub || "";
+      document.getElementById("ed-tagline").value = p.tagline || "";
+      document.getElementById("ed-email").value = p.email || "";
+      document.getElementById("ed-location").value = p.location || "";
+      document.getElementById("ed-foco").value = p.foco || "";
+      document.getElementById("ed-linkedin").value = p.linkedin || "";
+      document.getElementById("ed-whatsapp").value = p.whatsapp || "";
+      document.getElementById("ed-p1").value = p.p1 || "";
+      document.getElementById("ed-p2").value = p.p2 || "";
+      document.getElementById("ed-contato-msg").value = p.contatoMsg || "";
+      document.getElementById("ed-url-hero").value = state.photos.hero || "";
+      document.getElementById("ed-url-sobre").value = state.photos.sobre || "";
+      document.getElementById("ed-url-contato").value = state.photos.contato || "";
+
+      document.getElementById("ed-formacao").value = (p.formacao || []).join("\n");
+      document.getElementById("ed-experiencia").value = (p.experiencia || []).join("\n");
+      document.getElementById("ed-skills").value = (p.skills || []).map(s => `${s.pct} | ${s.label}`).join("\n");
+      document.getElementById("ed-ia").value = (p.iaTools || []).join(", ");
+      document.getElementById("ed-soft").value = (p.softSkills || []).join(", ");
+      document.getElementById("ed-pillars").value = (p.pillars || []).join("\n");
+      document.getElementById("ed-extras").value = p.extras || "";
+      document.getElementById("ed-whyme").value = p.whyme || "";
 
       const sel = document.getElementById("ed-proj-select");
-      if (!editingProjId && state.projects[0]) editingProjId = state.projects[0].id;
-      sel.innerHTML = state.projects.map(pr => `<option value="${pr.id}" ${pr.id === editingProjId ? "selected" : ""}>${pr.title}</option>`).join("");
+      if (!state.projects.some(x => x.id === editingProjId)) editingProjId = state.projects[0]?.id || null;
+      sel.innerHTML = state.projects.map(pr => `<option value="${pr.id}" ${pr.id === editingProjId ? "selected" : ""}>${esc(pr.code)} — ${esc(pr.title)}</option>`).join("");
       loadProjectForm(editingProjId);
+
       document.getElementById("json-box").value = JSON.stringify(state, null, 2);
     }
 
     function loadProjectForm(id) {
-      const pr = state.projects.find(x => x.id === id) || state.projects[0];
+      const pr = state.projects.find(x => x.id === id);
       if (!pr) return;
       editingProjId = pr.id;
+      document.getElementById("ed-proj-code").value = pr.code || "";
       document.getElementById("ed-proj-title").value = pr.title || "";
       document.getElementById("ed-proj-cat").value = pr.category || "";
+      document.getElementById("ed-proj-origin").value = pr.origin || "";
+      document.getElementById("ed-proj-year").value = pr.year || "";
       document.getElementById("ed-proj-summary").value = pr.summary || "";
       document.getElementById("ed-proj-cenario").value = pr.cenario || "";
       document.getElementById("ed-proj-papel").value = pr.papel || "";
@@ -577,46 +861,75 @@
       document.getElementById("ed-proj-impacto").value = pr.impacto || "";
       document.getElementById("ed-proj-tags").value = (pr.tags || []).join(", ");
       document.getElementById("ed-proj-link").value = pr.link || "";
-      document.getElementById("ed-proj-thumbs").innerHTML = (pr.gallery || []).map(src => `<img src="${src}" />`).join("");
+      document.getElementById("ed-proj-fit").value = pr.fit || "contain";
+      document.getElementById("ed-proj-cover-url").value = pr.cover || "";
+
+      document.getElementById("ed-proj-thumbs").innerHTML = (pr.gallery || []).map((src, i) => `
+        <div class="thumb-wrap">
+          <img src="${esc(src)}" alt="" />
+          <button type="button" class="thumb-del" onclick="removeGalleryImg('${pr.id}', ${i})">×</button>
+        </div>
+      `).join("");
     }
 
-    window.openProjectInEditor = (id) => {
-      editingProjId = id;
-      document.getElementById("drawer").classList.add("open");
-      document.querySelector('[data-tab="tab-projetos"]').click();
-      loadProjectForm(id);
+    window.removeGalleryImg = (id, idx) => {
+      const pr = state.projects.find(x => x.id === id);
+      if (!pr) return;
+      pr.gallery.splice(idx, 1);
+      renderAll();
     };
 
-    // Eventos
     document.getElementById("open-editor").onclick = () => document.getElementById("drawer").classList.add("open");
     document.getElementById("close-editor").onclick = () => document.getElementById("drawer").classList.remove("open");
+    document.getElementById("quick-gh-save").onclick = pushToGitHub;
+    document.getElementById("btn-push-github").onclick = pushToGitHub;
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        ["tab-fotos", "tab-perfil", "tab-projetos", "tab-json"].forEach(id => {
-          document.getElementById(id).style.display = id === btn.dataset.tab ? "block" : "none";
-        });
-      };
-    });
-
-    document.querySelectorAll("[data-photo-slot]").forEach(inp => {
+    document.querySelectorAll("[data-slot]").forEach(inp => {
       inp.onchange = async () => {
         if (!inp.files?.[0]) return;
-        state.photos[inp.dataset.photoSlot] = await readFileAsDataUrl(inp.files[0]);
-        saveState();
+        state.photos[inp.dataset.slot] = await readFileAsDataUrl(inp.files[0]);
+        renderAll();
+        toast("Foto aplicada na tela. Clique em Salvar no GitHub para gravar.");
       };
     });
 
     document.getElementById("save-perfil").onclick = () => {
-      state.profile.tagline = document.getElementById("ed-tagline").value.trim();
-      state.profile.p1 = document.getElementById("ed-p1").value.trim();
-      state.profile.p2 = document.getElementById("ed-p2").value.trim();
-      state.profile.formacao = document.getElementById("ed-formacao").value.split("\n").map(s => s.trim()).filter(Boolean);
-      state.profile.experiencia = document.getElementById("ed-experiencia").value.split("\n").map(s => s.trim()).filter(Boolean);
-      state.profile.iaTools = document.getElementById("ed-ia").value.split(",").map(s => s.trim()).filter(Boolean);
-      saveState();
+      const p = state.profile;
+      p.name = document.getElementById("ed-name").value.trim();
+      p.eyebrowTop = document.getElementById("ed-eyebrow-top").value.trim();
+      p.eyebrowSub = document.getElementById("ed-eyebrow-sub").value.trim();
+      p.tagline = document.getElementById("ed-tagline").value.trim();
+      p.email = document.getElementById("ed-email").value.trim();
+      p.location = document.getElementById("ed-location").value.trim();
+      p.foco = document.getElementById("ed-foco").value.trim();
+      p.linkedin = document.getElementById("ed-linkedin").value.trim();
+      p.whatsapp = document.getElementById("ed-whatsapp").value.trim();
+      p.p1 = document.getElementById("ed-p1").value.trim();
+      p.p2 = document.getElementById("ed-p2").value.trim();
+      p.contatoMsg = document.getElementById("ed-contato-msg").value.trim();
+      if (document.getElementById("ed-url-hero").value.trim()) state.photos.hero = document.getElementById("ed-url-hero").value.trim();
+      if (document.getElementById("ed-url-sobre").value.trim()) state.photos.sobre = document.getElementById("ed-url-sobre").value.trim();
+      if (document.getElementById("ed-url-contato").value.trim()) state.photos.contato = document.getElementById("ed-url-contato").value.trim();
+      renderAll();
+      toast("Perfil aplicado! Vá em 'Salvar no GitHub' para gravar definitivo.");
+    };
+
+    document.getElementById("save-trajetoria").onclick = () => {
+      const p = state.profile;
+      p.formacao = document.getElementById("ed-formacao").value.split("\n").map(s => s.trim()).filter(Boolean);
+      p.experiencia = document.getElementById("ed-experiencia").value.split("\n").map(s => s.trim()).filter(Boolean);
+      p.skills = document.getElementById("ed-skills").value.split("\n").map(s => s.trim()).filter(Boolean).map(line => {
+        const [pct, lbl] = line.split("|").map(x => (x || "").trim());
+        return { pct: Math.max(0, Math.min(100, Number(pct) || 0)), label: lbl || pct };
+      });
+      p.iaTools = document.getElementById("ed-ia").value.split(",").map(s => s.trim()).filter(Boolean);
+      p.softSkills = document.getElementById("ed-soft").value.split(",").map(s => s.trim()).filter(Boolean);
+      p.pillars = document.getElementById("ed-pillars").value.split("\n").map(s => s.trim()).filter(Boolean);
+      p.extras = document.getElementById("ed-extras").value.trim();
+      p.whyme = document.getElementById("ed-whyme").value.trim();
+      renderAll();
+      toast("Trajetória aplicada! Salve no GitHub para persistir.");
     };
 
     document.getElementById("ed-proj-select").onchange = (e) => loadProjectForm(e.target.value);
@@ -625,7 +938,8 @@
       const pr = state.projects.find(x => x.id === editingProjId);
       if (!pr || !e.target.files?.[0]) return;
       pr.cover = await readFileAsDataUrl(e.target.files[0]);
-      saveState();
+      renderAll();
+      toast("Capa aplicada! Salve no GitHub para persistir.");
     };
 
     document.getElementById("ed-proj-gallery-files").onchange = async (e) => {
@@ -633,14 +947,18 @@
       if (!pr || !e.target.files?.length) return;
       const urls = await Promise.all([...e.target.files].map(readFileAsDataUrl));
       pr.gallery = [...(pr.gallery || []), ...urls];
-      saveState();
+      renderAll();
+      toast("Galeria atualizada! Salve no GitHub para persistir.");
     };
 
     document.getElementById("save-proj").onclick = () => {
       const pr = state.projects.find(x => x.id === editingProjId);
       if (!pr) return;
+      pr.code = document.getElementById("ed-proj-code").value.trim();
       pr.title = document.getElementById("ed-proj-title").value.trim();
       pr.category = document.getElementById("ed-proj-cat").value.trim();
+      pr.origin = document.getElementById("ed-proj-origin").value.trim();
+      pr.year = document.getElementById("ed-proj-year").value.trim();
       pr.summary = document.getElementById("ed-proj-summary").value.trim();
       pr.cenario = document.getElementById("ed-proj-cenario").value.trim();
       pr.papel = document.getElementById("ed-proj-papel").value.trim();
@@ -649,19 +967,30 @@
       pr.impacto = document.getElementById("ed-proj-impacto").value.trim();
       pr.tags = document.getElementById("ed-proj-tags").value.split(",").map(s => s.trim()).filter(Boolean);
       pr.link = document.getElementById("ed-proj-link").value.trim();
-      saveState();
+      pr.fit = document.getElementById("ed-proj-fit").value;
+      const coverUrl = document.getElementById("ed-proj-cover-url").value.trim();
+      if (coverUrl) pr.cover = coverUrl;
+      renderAll();
+      toast("Projeto aplicado! Salve no GitHub para persistir.");
     };
 
     document.getElementById("new-proj").onclick = () => {
       const id = "p" + Date.now();
       const code = String(state.projects.length + 6).padStart(2, "0");
       state.projects.unshift({
-        id, code, category: "Estratégia & CRM", title: "Novo Case",
-        summary: "", cenario: "", papel: "", processo: "", entrega: "", impacto: "",
-        tags: [], link: "", cover: svgSlot("NOVA CAPA", "#3a4f41"), gallery: []
+        id, code, category: "Estratégia & CRM", origin: "Projeto Autoral", year: "2026",
+        title: "Novo Projeto", summary: "", cenario: "", papel: "", processo: "", entrega: "", impacto: "",
+        tags: [], link: "", fit: "contain", cover: svgSlot("NOVA CAPA", "#3a4f41"), gallery: []
       });
       editingProjId = id;
-      saveState();
+      renderAll();
+    };
+
+    document.getElementById("del-proj").onclick = () => {
+      if (state.projects.length <= 1) return toast("Mantenha ao menos 1 projeto.");
+      state.projects = state.projects.filter(x => x.id !== editingProjId);
+      editingProjId = state.projects[0]?.id || null;
+      renderAll();
     };
 
     document.getElementById("project-filters").onclick = (e) => {
@@ -677,20 +1006,31 @@
       a.href = URL.createObjectURL(blob);
       a.download = "portfolio-data.json";
       a.click();
+      toast("JSON exportado!");
     };
 
-    document.getElementById("reset-data").onclick = () => {
-      localStorage.removeItem(STORAGE_KEY);
-      state = structuredClone(DEFAULT_DATA);
-      renderAll();
+    document.getElementById("import-json").onclick = () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("json-box").value);
+        state = {
+          photos: { ...DEFAULT_DATA.photos, ...(parsed.photos || {}) },
+          profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
+          projects: Array.isArray(parsed.projects) && parsed.projects.length ? parsed.projects : DEFAULT_DATA.projects
+        };
+        renderAll();
+        toast("JSON carregado na tela!");
+      } catch (e) {
+        alert("JSON inválido: " + e.message);
+      }
     };
 
     document.getElementById("copy-email").onclick = () => {
       navigator.clipboard?.writeText(state.profile.email);
-      alert("E-mail copiado!");
+      toast("E-mail copiado!");
     };
 
-    renderAll();
+    initEditorVisibility();
+    loadFromGitHubJson();
   </script>
 </body>
 </html>
