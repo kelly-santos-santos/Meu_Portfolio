@@ -118,25 +118,25 @@
     "programs": [
       {
         "name": "Veeva Vault CRM",
-        "pct": 90,
+        "pct": 80,
         "domain": "veeva.com",
         "customLogo": ""
       },
       {
         "name": "Salesforce & FSM",
-        "pct": 85,
+        "pct": 70,
         "domain": "salesforce.com",
         "customLogo": ""
       },
       {
         "name": "Excel & Dados",
-        "pct": 90,
+        "pct": 75,
         "domain": "excel",
         "customLogo": ""
       },
       {
         "name": "Canva Pro",
-        "pct": 95,
+        "pct": 90,
         "domain": "canva.com",
         "customLogo": ""
       },
@@ -205,15 +205,29 @@
         "name": "Power BI",
         "domain": "powerbi",
         "customLogo": ""
+      },
+      {
+        "name": "Meta Bussiness",
+        "domain": "https://www.meta.com/pt-br/account/?srsltid=AY6E963PQti0RhqGWriClIkBYXBz7GV_q2XjjjE85G0YPc-BmfM5laSd",
+        "customLogo": ""
+      },
+      {
+        "name": "Microsoft Planner",
+        "domain": "https://planner.cloud.microsoft/",
+        "customLogo": ""
       }
     ],
     "softSkills": [
-      "Comunicação estratégica",
-      "Trabalho em equipe",
-      "Gestão de tempo e prazos",
-      "Pensamento criativo e analítico",
+      "Planejamento e organização",
+      "Pensamento criativo",
+      "Capacidade analítica",
       "Resolução de problemas",
-      "Aprendizado contínuo"
+      "Visão de negócio e foco no cliente",
+      "Senso de dono e comprometimento",
+      "Proatividade e aprendizado contínuo",
+      "Colaboração entre equipes",
+      "Adaptabilidade e autonomia",
+      "Atenção aos detalhes"
     ]
   },
   "whatIDo": {
@@ -228,7 +242,7 @@
       },
       {
         "title": "Inteligência de Mercado",
-        "desc": "Análise de cenários, estruturação de funis e leitura de aderência e Customer Experience (CX)."
+        "desc": "Análise de cenários, estruturação de funis, benchmarks e leitura de aderência e Customer Experience (CX)."
       },
       {
         "title": "Criação e IA",
@@ -272,7 +286,7 @@
     "sub": "Peças promocionais, folders e editorial",
     "pieces": [
       {
-        "mediaUrl": "",
+        "mediaUrl": "./assets/4930-1.jpg",
         "caption": "Peça 01"
       },
       {
@@ -280,12 +294,44 @@
         "caption": "Peça 02"
       },
       {
-        "mediaUrl": "",
+        "mediaUrl": "./assets/0030-3.jpg",
         "caption": "Peça 03"
       },
       {
-        "mediaUrl": "",
+        "mediaUrl": "./assets/4898-4.jpg",
         "caption": "Peça 04"
+      },
+      {
+        "mediaUrl": "./assets/0266-6.jpg",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "./assets/9684-cena-na-bancada.jpg",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "./assets/3350-projeto-acad-mico--pbl-cria--o-e-edi--o-de-imagens-vetoriais-.jpg",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "./assets/3592-projeto-acad-mico--pbl-cria--o-e-edi--o-de-imagens-vetoriais-.jpg",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "./assets/1943-6.jpg",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "./assets/5396-8.jpg",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "./assets/6903-folder-interno-com-sangria.jpg",
+        "caption": ""
+      },
+      {
+        "mediaUrl": "./assets/3850-folder-interno-com-sangria--1-.jpg",
+        "caption": ""
       }
     ],
     "deliverablesTitle": "O QUE FOI ENTREGUE",
