@@ -928,8 +928,8 @@
   "typography": {
     "headingFont": "Cormorant Garamond",
     "bodyFont": "Inter",
-    "heroSize": "",
-    "secTitleSize": "",
-    "bodySize": ""
+    "heroSize": "64px",
+    "secTitleSize": "38px",
+    "bodySize": "14.5px"
   }
 }
