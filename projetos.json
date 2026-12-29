@@ -667,12 +667,17 @@
       "reels": [
         {
           "title": "3 dicas de\nCRM prático",
-          "mediaUrl": "./assets/4441-promo--o-loja-mania-de-criar.mp4",
+          "mediaUrl": "",
           "poster": ""
         },
         {
           "title": "IA na rotina\nde Marketing",
           "mediaUrl": "./assets/5976-whatsapp-video-2026-12-28-at-20.37.45.mp4",
+          "poster": ""
+        },
+        {
+          "title": "",
+          "mediaUrl": "./assets/2733-promo--o-loja-mania-de-criar.mp4",
           "poster": ""
         }
       ],
