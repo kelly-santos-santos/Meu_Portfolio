@@ -778,7 +778,8 @@
           "poster": "",
           "mediaMaxWidth": "340px",
           "mediaMaxHeight": "425px",
-          "mediaFit": "contain"
+          "mediaFit": "contain",
+          "ctaLabel": "Acessar conteúdo"
         },
         {
           "theme": "light",
@@ -787,7 +788,8 @@
           "poster": "",
           "mediaMaxWidth": "340px",
           "mediaMaxHeight": "425px",
-          "mediaFit": "contain"
+          "mediaFit": "contain",
+          "ctaLabel": "Ver automação na prática"
         }
       ],
       "thumbs": [
