@@ -37,7 +37,7 @@
     "email": "kellychris@hotmail.com",
     "image": "./assets/6501-4.jpeg",
     "imageMaxWidth": "1080px",
-    "imageMaxHeight": "1620px",
+    "imageMaxHeight": "1920px",
     "imageFit": "cover",
     "bodySize": "14px"
   },
@@ -449,7 +449,12 @@
       "mainPoster": "",
       "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\n\nProjeto acadêmico (Trabalho de Conclusão de Curso)",
       "subline": "Redoxon - Tripla Ação",
-      "scenes": [],
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
       "activitiesTitle": "",
       "activities": [],
       "tools": [
@@ -469,10 +474,7 @@
       "ctaUrl": "",
       "ctaStyle": "primary",
       "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
-      "mediaLayout": "grid-4",
-      "bodySize": "12px",
-      "mediaFit": "contain"
+      "mediaMaxHeight": "360px"
     },
     {
       "id": "work-1798501877034",
@@ -497,11 +499,7 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary",
-      "bodySize": "12",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
-      "mediaFit": "contain"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798501879302",
@@ -774,37 +772,58 @@
           "theme": "light",
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
-          "poster": ""
+          "poster": "",
+          "mediaMaxWidth": "340px",
+          "mediaMaxHeight": "425px",
+          "mediaFit": "contain"
         },
         {
           "theme": "light",
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
           "mediaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
-          "poster": ""
+          "poster": "",
+          "mediaMaxWidth": "340px",
+          "mediaMaxHeight": "425px",
+          "mediaFit": "contain"
         }
       ],
       "thumbs": [
         {
           "mediaUrl": "",
-          "caption": ""
+          "caption": "",
+          "mediaMaxWidth": "340px",
+          "mediaMaxHeight": "425px",
+          "mediaFit": "contain"
         },
         {
           "mediaUrl": "",
-          "caption": ""
+          "caption": "",
+          "mediaMaxWidth": "340px",
+          "mediaMaxHeight": "425px",
+          "mediaFit": "contain"
         },
         {
           "mediaUrl": "",
-          "caption": ""
+          "caption": "",
+          "mediaMaxWidth": "340px",
+          "mediaMaxHeight": "425px",
+          "mediaFit": "contain"
         },
         {
           "mediaUrl": "",
-          "caption": ""
+          "caption": "",
+          "mediaMaxWidth": "340px",
+          "mediaMaxHeight": "425px",
+          "mediaFit": "contain"
         }
       ],
-      "ctaEnabled": true,
+      "ctaEnabled": false,
       "ctaLabel": "Veja a Jornada na íntegra",
       "ctaUrl": "https://sites.google.com/view/modelo-de-jornada-de-delivery/in%C3%ADcio",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "mediaMaxWidth": "340px",
+      "mediaMaxHeight": "425px",
+      "mediaFit": "contain"
     },
     {
       "id": "work-ve-1",
