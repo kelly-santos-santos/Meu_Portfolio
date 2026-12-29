@@ -935,5 +935,12 @@
     "heroSize": "64px",
     "secTitleSize": "38px",
     "bodySize": "14.5px"
+  },
+  "blockTypeLabels": {
+    "graphicDesign": "Design Gráfico",
+    "videoEditing": "Edição de Vídeo",
+    "motionGraphic": "Motion Graphic",
+    "contentCreator": "Criação de Conteúdo",
+    "campaignIdea": "Ideia de Campanha"
   }
 }
