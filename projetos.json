@@ -741,6 +741,18 @@
           "mediaMaxWidth": "270px",
           "mediaMaxHeight": "480px",
           "mediaFit": "cover"
+        },
+        {
+          "title": "",
+          "mediaUrl": "./assets/4758-promo--o-loja-mania-de-criar.mp4",
+          "poster": "",
+          "mediaMaxWidth": "270px",
+          "mediaMaxHeight": "480px",
+          "mediaFit": "contain",
+          "ctaEnabled": false,
+          "ctaLabel": "Ver conteúdo ↗",
+          "ctaUrl": "",
+          "ctaStyle": "primary"
         }
       ],
       "socials": [
