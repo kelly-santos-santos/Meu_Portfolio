@@ -570,6 +570,36 @@
       "type": "motionGraphic",
       "num": "08",
       "title": "PROJETOS COM I.A",
+      "sub": "HUB de Candidaturas | Produto digital, demonstração de sistema e comunicação orientada a dados",
+      "mainMediaUrl": "./assets/2302-vinheta_-painel-estrat-gico-de-candidaturas-.mp4",
+      "mainPoster": "",
+      "headline": "Vinheta de 10s para apresentação de sistema inteligente de monitoramento de vagas em CRM e Marketing.\nDestaque para automação 24/7, compatibilidade ATS (Gupy), mapeamento de habilidades e cartas dinâmicas.\nComunicação objetiva, estratégica e direção visual assistida por IA.\n\nProjeto autoral / Estudo de criação de Hub de carreiras com IA para candidaturas,\n\n",
+      "subline": " Estudo de criação de Hub de carreiras com IA para candidaturas,",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": ""
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": true,
+      "ctaLabel": "Ver demo",
+      "ctaUrl": "https://sites.google.com/d/1vW5zYsKBjpaGIjgi0O5kvJDaYqhNX1ni/p/1tX6GtA4KleB8Xt0JcG2pf4fQRmNwAwN2/edit",
+      "ctaStyle": "primary"
+    },
+    {
+      "id": "work-1798505491535",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "PROJETOS COM I.A (Cópia)",
       "sub": "Produto digital, demonstração de sistema e comunicação orientada a dados",
       "mainMediaUrl": "./assets/2302-vinheta_-painel-estrat-gico-de-candidaturas-.mp4",
       "mainPoster": "",
