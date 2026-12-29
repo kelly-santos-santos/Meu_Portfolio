@@ -472,7 +472,7 @@
       "mediaMaxHeight": "280px",
       "bodySize": "12px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-5"
+      "mediaLayout": "grid-6"
     },
     {
       "id": "work-1798501877034",
@@ -500,7 +500,7 @@
       "ctaStyle": "primary",
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
-      "mediaLayout": "grid-5",
+      "mediaLayout": "grid-6",
       "bodySize": "12px",
       "mediaFit": "cover"
     },
@@ -513,7 +513,7 @@
       "mainMediaUrl": "./assets/0802-propaganda-skincarer.mp4",
       "mainPoster": "",
       "headline": "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
-      "subline": "Dermachem Laboratory - Vitamina C & FPS 60",
+      "subline": "Vitamina C & FPS 60",
       "scenes": [],
       "activitiesTitle": "",
       "activities": [],
@@ -532,13 +532,13 @@
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-5"
+      "mediaLayout": "grid-6"
     },
     {
       "id": "work-1798501882655",
       "type": "motionGraphic",
       "num": "08",
-      "title": "Motion Graphic",
+      "title": "MOTION GRAPHIC",
       "sub": "Pingente & Experiência de Unboxing",
       "mainMediaUrl": "./assets/6628-propaganda-pingente.mp4",
       "mainPoster": "",
@@ -568,7 +568,7 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaLayout": "grid-5",
+      "mediaLayout": "grid-6",
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
       "bodySize": "12px",
@@ -578,7 +578,7 @@
       "id": "work-1798503683113",
       "type": "motionGraphic",
       "num": "08",
-      "title": "Motion Graphic",
+      "title": "PROJETOS COM I.A",
       "sub": "Pingente de Turmalina Negra",
       "mainMediaUrl": "./assets/7525-prpaganda-pedra-turmalina.mp4",
       "mainPoster": "",
@@ -608,7 +608,7 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaLayout": "grid-5",
+      "mediaLayout": "grid-6",
       "bodySize": "12px",
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
@@ -645,8 +645,8 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
       "mediaFit": "contain",
       "customBadge": "PROJETOS COM I.A"
     },
@@ -683,10 +683,10 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
       "mediaFit": "contain",
-      "customBadge": "PROJETOS COM I.A"
+      "customBadge": "pROJETOS COM I.A"
     },
     {
       "id": "work-cc-1",
@@ -731,8 +731,8 @@
           "mediaUrl": "./assets/5976-whatsapp-video-2026-12-28-at-20.37.45.mp4",
           "poster": "",
           "ctaEnabled": false,
-          "mediaMaxWidth": "320px",
-          "mediaMaxHeight": "400px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "cover"
         },
         {
@@ -740,8 +740,8 @@
           "mediaUrl": "./assets/4445-promo--o-loja-mania-de-criar.mp4",
           "poster": "",
           "ctaEnabled": false,
-          "mediaMaxWidth": "320px",
-          "mediaMaxHeight": "400px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "cover"
         }
       ],
@@ -792,7 +792,10 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "mediaMaxWidth": "240px",
+      "mediaMaxHeight": "180px",
+      "mediaFit": "cover"
     },
     {
       "id": "work-ci-1",
@@ -811,8 +814,8 @@
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
           "poster": "",
-          "mediaMaxWidth": "320px",
-          "mediaMaxHeight": "400px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "contain",
           "ctaLabel": "Acessar conteúdo",
           "ctaEnabled": true,
@@ -823,8 +826,8 @@
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
           "mediaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
           "poster": "",
-          "mediaMaxWidth": "320px",
-          "mediaMaxHeight": "400px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "contain",
           "ctaLabel": "Ver automação na prática",
           "ctaEnabled": true,
@@ -835,29 +838,29 @@
         {
           "mediaUrl": "",
           "caption": "",
-          "mediaMaxWidth": "340px",
-          "mediaMaxHeight": "425px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "contain"
         },
         {
           "mediaUrl": "",
           "caption": "",
-          "mediaMaxWidth": "340px",
-          "mediaMaxHeight": "425px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "contain"
         },
         {
           "mediaUrl": "",
           "caption": "",
-          "mediaMaxWidth": "340px",
-          "mediaMaxHeight": "425px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "contain"
         },
         {
           "mediaUrl": "",
           "caption": "",
-          "mediaMaxWidth": "340px",
-          "mediaMaxHeight": "425px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "contain"
         }
       ],
@@ -865,8 +868,8 @@
       "ctaLabel": "Veja a Jornada na íntegra",
       "ctaUrl": "https://sites.google.com/view/modelo-de-jornada-de-delivery/in%C3%ADcio",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "340px",
-      "mediaMaxHeight": "425px",
+      "mediaMaxWidth": "240px",
+      "mediaMaxHeight": "180px",
       "mediaFit": "contain"
     },
     {
@@ -904,8 +907,8 @@
       "ctaLabel": "Ver Demonstração do Produto ↗",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
+      "mediaMaxWidth": "240px",
+      "mediaMaxHeight": "180px",
       "mediaFit": "cover"
     },
     {
