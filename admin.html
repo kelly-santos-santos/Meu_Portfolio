@@ -102,22 +102,17 @@
     }
     .check-card input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--ink); cursor: pointer; flex: 0 0 auto; }
 
-    /* Lista de trabalhos dinâmicos */
     .add-bar {
       display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
       padding: 12px; background: var(--warm); border: 1px solid var(--line); border-radius: 14px;
     }
-    .work-nav-list {
-      display: grid; gap: 8px; margin-bottom: 18px;
-    }
+    .work-nav-list { display: grid; gap: 8px; margin-bottom: 18px; }
     .work-nav-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
       background: var(--bg); cursor: pointer; transition: border-color .15s;
     }
-    .work-nav-item.active {
-      background: var(--ink); color: #fff; border-color: var(--ink);
-    }
+    .work-nav-item.active { background: var(--ink); color: #fff; border-color: var(--ink); }
     .work-nav-item.active .work-type-tag { background: rgba(255,255,255,0.18); color: #fff; border-color: transparent; }
     .work-type-tag {
       font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
@@ -161,18 +156,19 @@
   <main class="layout">
     <aside class="card">
       <div class="gh-box">
-        <strong>100% salvo no GitHub (sem depender do computador):</strong><br>
-        Informe seu Token com permissão <em>Contents: Read &amp; Write</em>. Os botões <strong>⬆ Subir</strong> enviam imagens/vídeos direto para <code>assets/</code> no GitHub. Links do <strong>YouTube</strong> (vídeo normal ou Shorts) podem ser colados direto no campo!
+        <strong>100% salvo no GitHub (com Token salvo no navegador):</strong><br>
+        Informe seu Token com permissão <em>Contents: Read &amp; Write</em> uma única vez — ele fica salvo neste navegador. Os botões <strong>⬆ Subir</strong> enviam imagens/vídeos direto para <code>assets/</code> no GitHub. Links do <strong>YouTube</strong> podem ser colados direto no campo!
       </div>
       <div class="field"><label>Usuário GitHub</label><input id="gh-owner" value="kelly-santos-santos" /></div>
       <div class="field"><label>Repositório</label><input id="gh-repo" value="Meu_Portfolio" /></div>
       <div class="field"><label>Branch</label><input id="gh-branch" value="main" /></div>
       <div class="field"><label>Token GitHub (Contents R/W)</label><input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" /></div>
+      <button type="button" class="btn sm danger" id="btn-clear-token" style="width:100%;justify-content:center;margin-bottom:8px;">Limpar Token salvo neste navegador</button>
       <div class="status-log" id="gh-status"></div>
 
       <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
       <div class="tip" style="margin-bottom:0;">
-        <strong>Múltiplos trabalhos:</strong> abra a aba <strong>06+ Trabalhos &amp; Projetos</strong> para adicionar quantos blocos quiser de <em>Design Gráfico</em>, <em>Edição de Vídeo</em>, <em>Motion Graphic</em>, <em>Criação de Conteúdo</em> e <em>Ideia de Campanha</em>, alterar qualquer título e colar links do YouTube.
+        <strong>Múltiplos trabalhos:</strong> abra a aba <strong>06+ Trabalhos &amp; Projetos</strong> para adicionar quantos blocos quiser, ajustar <strong>largura/altura/encaixe</strong> das imagens e vídeos, colar links do YouTube e controlar os ícones de redes sociais.
       </div>
     </aside>
 
@@ -211,6 +207,11 @@
             <button type="button" class="btn sm danger" onclick="clearInput('h-img')">Limpar</button>
           </div>
         </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx. (ex: 420px ou 100%)</label><input id="h-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx. (ex: 480px)</label><input id="h-img-h" placeholder="Padrão (540px)" /></div>
+          <div class="field"><label>Ajuste da imagem</label><select id="h-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
+        </div>
 
         <h3 class="sec-h">01. Sobre Mim</h3>
         <div class="grid-2">
@@ -231,6 +232,11 @@
             <button type="button" class="btn sm" onclick="uploadToInput('ab-img','image/*')">⬆ Subir</button>
             <button type="button" class="btn sm danger" onclick="clearInput('ab-img')">Limpar</button>
           </div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="ab-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="ab-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="ab-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
         </div>
         <button class="btn primary" id="save-inicio">Aplicar Capa &amp; Sobre</button>
       </div>
@@ -257,6 +263,11 @@
             <button type="button" class="btn sm" onclick="uploadToInput('tr-img','image/*')">⬆ Subir</button>
             <button type="button" class="btn sm danger" onclick="clearInput('tr-img')">Limpar</button>
           </div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="tr-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="tr-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="tr-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
         </div>
         <button class="btn primary" id="save-traj">Aplicar Trajetória</button>
       </div>
@@ -288,6 +299,11 @@
             <button type="button" class="btn sm danger" onclick="clearInput('sk-img')">Limpar</button>
           </div>
         </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="sk-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="sk-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="sk-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
+        </div>
 
         <h3 class="sec-h">04. O Que Eu Faço</h3>
         <div class="grid-2">
@@ -303,6 +319,11 @@
             <button type="button" class="btn sm" onclick="uploadToInput('wd-img','image/*')">⬆ Subir</button>
             <button type="button" class="btn sm danger" onclick="clearInput('wd-img')">Limpar</button>
           </div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="wd-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="wd-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="wd-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
         </div>
         <button class="btn primary" id="save-skills">Aplicar 03 &amp; 04</button>
       </div>
@@ -325,13 +346,18 @@
             <button type="button" class="btn sm danger" onclick="clearInput('wo-img')">Limpar</button>
           </div>
         </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="wo-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="wo-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="wo-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
+        </div>
         <button class="btn primary" id="save-visao">Aplicar 05 Visão Geral</button>
       </div>
 
       <!-- PANE 5: 06+ TRABALHOS & PROJETOS ILIMITADOS -->
       <div class="pane" id="pane-works">
         <div class="tip">
-          <strong>Adicione quantos trabalhos quiser!</strong> Você pode criar vários blocos de <strong>Design Gráfico</strong>, <strong>Edição de Vídeo</strong>, <strong>Motion Graphic</strong>, <strong>Criação de Conteúdo</strong> e <strong>Ideia de Campanha</strong>, trocar qualquer título, reordenar (↑/↓), colar <strong>links do YouTube</strong> (vídeo normal ou Shorts), vídeos <code>.mp4</code> ou imagens e habilitar um <strong>botão CTA opcional</strong> em qualquer trabalho.
+          <strong>Adicione quantos trabalhos quiser!</strong> Você pode criar vários blocos, trocar qualquer título, reordenar (↑/↓), colar <strong>links do YouTube</strong>, definir <strong>tamanho (largura/altura/ajuste)</strong> de cada imagem ou vídeo e habilitar um <strong>botão CTA opcional</strong>.
         </div>
 
         <div class="add-bar">
@@ -365,6 +391,11 @@
             <button type="button" class="btn sm danger" onclick="clearInput('wp-img')">Limpar</button>
           </div>
         </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="wp-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="wp-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="wp-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
+        </div>
 
         <h3 class="sec-h">Informações Extras</h3>
         <div class="grid-2">
@@ -383,6 +414,11 @@
             <button type="button" class="btn sm danger" onclick="clearInput('ai-img')">Limpar</button>
           </div>
         </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="ai-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="ai-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="ai-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
+        </div>
 
         <h3 class="sec-h">Por Que Eu?</h3>
         <div class="grid-2">
@@ -398,6 +434,11 @@
             <button type="button" class="btn sm" onclick="uploadToInput('wm-img','image/*')">⬆ Subir</button>
             <button type="button" class="btn sm danger" onclick="clearInput('wm-img')">Limpar</button>
           </div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="wm-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="wm-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="wm-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
         </div>
 
         <h3 class="sec-h">Obrigada / Contato Final</h3>
@@ -419,6 +460,11 @@
             <button type="button" class="btn sm danger" onclick="clearInput('ty-img')">Limpar</button>
           </div>
         </div>
+        <div class="grid-3">
+          <div class="field"><label>Largura máx.</label><input id="ty-img-w" placeholder="Padrão" /></div>
+          <div class="field"><label>Altura máx.</label><input id="ty-img-h" placeholder="Padrão" /></div>
+          <div class="field"><label>Ajuste</label><select id="ty-img-fit"><option value="contain">Inteira (contain)</option><option value="cover">Preencher (cover)</option></select></div>
+        </div>
         <button class="btn primary" id="save-final">Aplicar Processo, Extras, Por Que Eu &amp; Obrigada</button>
       </div>
 
@@ -434,6 +480,39 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const GH_STORAGE_KEY = "portfolio_admin_gh_cfg_v1";
+
+    function loadGhConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(GH_STORAGE_KEY) || "{}");
+        if (saved.owner) document.getElementById("gh-owner").value = saved.owner;
+        if (saved.repo) document.getElementById("gh-repo").value = saved.repo;
+        if (saved.branch) document.getElementById("gh-branch").value = saved.branch;
+        if (saved.token) document.getElementById("gh-token").value = saved.token;
+      } catch (_) {}
+    }
+
+    function saveGhConfig() {
+      try {
+        localStorage.setItem(GH_STORAGE_KEY, JSON.stringify({
+          owner: document.getElementById("gh-owner").value.trim(),
+          repo: document.getElementById("gh-repo").value.trim(),
+          branch: document.getElementById("gh-branch").value.trim() || "main",
+          token: document.getElementById("gh-token").value.trim()
+        }));
+      } catch (_) {}
+    }
+
+    ["gh-owner", "gh-repo", "gh-branch", "gh-token"].forEach(id => {
+      document.getElementById(id).addEventListener("input", saveGhConfig);
+      document.getElementById(id).addEventListener("change", saveGhConfig);
+    });
+    document.getElementById("btn-clear-token").onclick = () => {
+      document.getElementById("gh-token").value = "";
+      saveGhConfig();
+      toast("Token removido deste navegador.");
+    };
+    loadGhConfig();
 
     const OFFICIAL_BRAND_SVGS = {
       canva: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#3B6EF6"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#cg)"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14">Canva</text></svg>`,
@@ -563,24 +642,13 @@
     function getEmbedVideoInfo(url = "") {
       const u = String(url || "").trim();
       if (!u) return null;
-      // YouTube (watch, youtu.be, shorts, embed, live, m.youtube, youtube-nocookie)
       const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
       if (yt) {
         const isShort = /\/shorts\//i.test(u);
-        return {
-          provider: "youtube",
-          isShort,
-          embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0`
-        };
+        return { provider: "youtube", isShort, embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0` };
       }
       const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
-      if (vimeo) {
-        return {
-          provider: "vimeo",
-          isShort: false,
-          embedUrl: `https://player.vimeo.com/video/${vimeo[1]}`
-        };
-      }
+      if (vimeo) return { provider: "vimeo", isShort: false, embedUrl: `https://player.vimeo.com/video/${vimeo[1]}` };
       return null;
     }
 
@@ -593,31 +661,6 @@
       return "image";
     }
 
-    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal") {
-      const m = normPath(mediaUrl);
-      const p = normPath(posterUrl);
-      if (!m) return { html: "", kind: "empty" };
-      const emb = getEmbedVideoInfo(m);
-      if (emb) {
-        const cls = (orientation === "vertical" || emb.isShort) ? "media-iframe-vertical" : "media-iframe";
-        return {
-          kind: "iframe",
-          html: `<iframe class="${cls}" src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
-        };
-      }
-      if (isVideoUrl(m)) {
-        return {
-          kind: "video",
-          html: `<video class="media-fit" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>`
-        };
-      }
-      return {
-        kind: "image",
-        html: `<img class="media-fit" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />`
-      };
-    }
-
-    // Migração automática para compatibilidade com projetos.json anteriores (v4/v5 -> CTA universal)
     function normalizePortfolioData(raw) {
       const d = JSON.parse(JSON.stringify(raw || {}));
       if (!Array.isArray(d.showcaseSections)) {
@@ -628,31 +671,18 @@
         if (d.contentCreator) list.push({ id: "work-cc-1", type: "contentCreator", ...d.contentCreator });
         if (d.campaignIdea) list.push({ id: "work-ci-1", type: "campaignIdea", ...d.campaignIdea });
         d.showcaseSections = list;
-        delete d.graphicDesign;
-        delete d.videoEditing;
-        delete d.motionGraphic;
-        delete d.contentCreator;
-        delete d.campaignIdea;
+        delete d.graphicDesign; delete d.videoEditing; delete d.motionGraphic; delete d.contentCreator; delete d.campaignIdea;
       }
       d.showcaseSections = (d.showcaseSections || []).map(item => {
         const w = { ...item };
-        if (w.ctaEnabled === undefined) {
-          w.ctaEnabled = Boolean(w.demoEnabled);
-        }
-        if (w.ctaLabel === undefined) {
-          w.ctaLabel = w.demoLabel || "";
-        }
-        if (w.ctaUrl === undefined) {
-          w.ctaUrl = w.demoUrl || "";
-        }
-        if (!w.ctaStyle) {
-          w.ctaStyle = "primary";
-        }
+        if (w.ctaEnabled === undefined) w.ctaEnabled = Boolean(w.demoEnabled);
+        if (w.ctaLabel === undefined) w.ctaLabel = w.demoLabel || "";
+        if (w.ctaUrl === undefined) w.ctaUrl = w.demoUrl || "";
+        if (!w.ctaStyle) w.ctaStyle = "primary";
         return w;
       });
       return d;
     }
-
 
     const TYPE_LABELS = {
       graphicDesign: "Design Gráfico",
@@ -702,7 +732,8 @@
       };
     });
 
-    async function githubPut(path, base64Content, commitMsg) {
+    async function githubPut(path, base64Content, commitMsg, attempt = 0) {
+      saveGhConfig();
       const owner = document.getElementById("gh-owner").value.trim();
       const repo = document.getElementById("gh-repo").value.trim();
       const branch = document.getElementById("gh-branch").value.trim() || "main";
@@ -711,13 +742,22 @@
 
       const api = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
       const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+
       let sha;
-      const g = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers });
+      const g = await fetch(`${api}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { headers, cache: "no-store" });
       if (g.ok) sha = (await g.json()).sha;
+
       const p = await fetch(api, {
-        method: "PUT", headers,
+        method: "PUT",
+        headers,
         body: JSON.stringify({ message: commitMsg, content: base64Content, branch, ...(sha ? { sha } : {}) })
       });
+
+      if (p.status === 409 && attempt < 2) {
+        await new Promise(r => setTimeout(r, 350));
+        return githubPut(path, base64Content, commitMsg, attempt + 1);
+      }
+
       if (!p.ok) {
         const err = await p.json().catch(() => ({}));
         throw new Error(`HTTP ${p.status}: ${err.message || "Falha na API do GitHub"}`);
@@ -728,9 +768,7 @@
     window.uploadToInput = (inputId, accept = "image/*", onDone = null) => {
       uploadTarget = { inputId, onDone };
       const up = document.getElementById("hidden-uploader");
-      up.accept = accept;
-      up.value = "";
-      up.click();
+      up.accept = accept; up.value = ""; up.click();
     };
     window.clearInput = (inputId) => {
       const el = document.getElementById(inputId);
@@ -765,7 +803,7 @@
       if (type === "graphicDesign") {
         return {
           id, type, title: "DESIGN GRÁFICO", sub: "Peças promocionais, folders e editorial",
-          pieces: [{ mediaUrl: "", caption: "Peça 01" }, { mediaUrl: "", caption: "Peça 02" }],
+          pieces: [{ mediaUrl: "", caption: "Peça 01", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }],
           deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""],
           ...baseCta, ctaLabel: "Ver Projeto Completo ↗"
         };
@@ -774,6 +812,7 @@
         return {
           id, type, title: "EDIÇÃO DE VÍDEO", sub: "Produção audiovisual e vinhetas",
           mainMediaUrl: "", mainPoster: "", mainTitle: "VÍDEO PRINCIPAL",
+          mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain",
           activitiesTitle: "ATUAÇÃO", activities: [""],
           tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "" }],
           ...baseCta, ctaLabel: "Ver Demonstração do Produto ↗"
@@ -783,7 +822,8 @@
         return {
           id, type, title: "MOTION GRAPHIC", sub: "Animações, vinhetas e comunicação",
           mainMediaUrl: "", mainPoster: "", headline: "TÍTULO DO MOTION", subline: "Subtítulo opcional",
-          scenes: [{ mediaUrl: "", label: "Cena 01" }],
+          mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain",
+          scenes: [{ mediaUrl: "", label: "Cena 01", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }],
           activitiesTitle: "ATUAÇÃO", activities: [""],
           tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "" }],
           ...baseCta, ctaLabel: "Assistir Projeto Completo ↗"
@@ -801,7 +841,10 @@
             { label: "Copywriting e legendas estratégicas", enabled: false },
             { label: "Produção de conteúdo com IA generativa", enabled: false }
           ],
-          reels: [{ title: "Vídeo 01", mediaUrl: "", poster: "" }],
+          reels: [
+            { title: "Vídeo 01", mediaUrl: "", poster: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" },
+            { title: "Vídeo 02", mediaUrl: "", poster: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }
+          ],
           socials: [
             { id: "linkedin", name: "LinkedIn", enabled: true, url: "" },
             { id: "instagram", name: "Instagram", enabled: true, url: "" },
@@ -818,8 +861,8 @@
         id, type: "campaignIdea", title: "IDEIA DE CAMPANHA", sub: "Conceito estratégico de comunicação digital",
         conceptLabel: "CONCEITO", headline: "Headline da campanha", description: "",
         audienceLabel: "PÚBLICO-ALVO", audience: "",
-        phones: [{ theme: "dark", title: "Peça 01", mediaUrl: "", poster: "" }],
-        thumbs: [{ mediaUrl: "", caption: "" }],
+        phones: [{ theme: "dark", title: "Peça 01", mediaUrl: "", poster: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }],
+        thumbs: [{ mediaUrl: "", caption: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }],
         ...baseCta, ctaLabel: "Ver Campanha Completa ↗"
       };
     }
@@ -830,12 +873,7 @@
       renderWorksTab();
       toast(`Novo bloco de ${TYPE_LABELS[type]} adicionado!`);
     };
-
-    window.selectWork = (idx) => {
-      selectedWorkIdx = idx;
-      renderWorksTab();
-    };
-
+    window.selectWork = (idx) => { selectedWorkIdx = idx; renderWorksTab(); };
     window.moveWork = (idx, dir, ev) => {
       ev.stopPropagation();
       const target = idx + dir;
@@ -846,7 +884,6 @@
       else if (selectedWorkIdx === target) selectedWorkIdx = idx;
       renderWorksTab();
     };
-
     window.duplicateWork = (idx, ev) => {
       ev.stopPropagation();
       const copy = JSON.parse(JSON.stringify(state.showcaseSections[idx]));
@@ -857,7 +894,6 @@
       renderWorksTab();
       toast("Bloco duplicado!");
     };
-
     window.deleteWork = (idx, ev) => {
       ev.stopPropagation();
       if (!confirm("Remover este bloco de trabalho?")) return;
@@ -866,6 +902,20 @@
       renderWorksTab();
       toast("Bloco removido.");
     };
+
+    function renderSizeControlsHtml(basePath, idx, obj) {
+      return `
+        <div class="grid-3">
+          <div class="field"><label>Largura máx. (ex: 320px)</label><input value="${esc(obj.mediaMaxWidth || '')}" placeholder="Padrão" onchange="setField('${basePath}',${idx},'mediaMaxWidth',this.value)" /></div>
+          <div class="field"><label>Altura máx. (ex: 400px)</label><input value="${esc(obj.mediaMaxHeight || '')}" placeholder="Padrão" onchange="setField('${basePath}',${idx},'mediaMaxHeight',this.value)" /></div>
+          <div class="field"><label>Ajuste</label>
+            <select onchange="setField('${basePath}',${idx},'mediaFit',this.value)">
+              <option value="contain" ${(obj.mediaFit || 'contain')==='contain'?'selected':''}>Inteira (contain)</option>
+              <option value="cover" ${obj.mediaFit==='cover'?'selected':''}>Preencher (cover)</option>
+            </select>
+          </div>
+        </div>`;
+    }
 
     function renderLogoSkillList(arrPath, list, withPct) {
       return (list || []).map((it, i) => `
@@ -948,8 +998,9 @@
                 </div>
                 <div class="field"><label>Legenda (opcional)</label><input value="${esc(p.caption || '')}" onchange="setField('${basePath}.pieces',${i},'caption',this.value)" /></div>
               </div>
+              ${renderSizeControlsHtml(`${basePath}.pieces`, i, p)}
             </div>`).join("")}
-          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'pieces',{mediaUrl:'',caption:''})" style="margin-bottom:14px;">+ Adicionar Peça</button>
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'pieces',{mediaUrl:'',caption:'',mediaMaxWidth:'',mediaMaxHeight:'',mediaFit:'contain'})" style="margin-bottom:14px;">+ Adicionar Peça</button>
           <div class="field"><label>Título da Lista de Entregas</label><input value="${esc(w.deliverablesTitle || 'O QUE FOI ENTREGUE')}" onchange="setWorkProp(${selectedWorkIdx},'deliverablesTitle',this.value,false)" /></div>
           <div class="field"><label>Entregas (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'deliverables',this.value)">${esc((w.deliverables || []).join("\n"))}</textarea></div>`;
       }
@@ -965,6 +1016,11 @@
               <button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainMediaUrl','',true)">Limpar</button>
             </div>
           </div>
+          <div class="grid-3">
+            <div class="field"><label>Largura máx. (ex: 640px)</label><input value="${esc(w.mediaMaxWidth || '')}" placeholder="Padrão" onchange="setWorkProp(${selectedWorkIdx},'mediaMaxWidth',this.value,false)" /></div>
+            <div class="field"><label>Altura máx. (ex: 460px)</label><input value="${esc(w.mediaMaxHeight || '')}" placeholder="Padrão" onchange="setWorkProp(${selectedWorkIdx},'mediaMaxHeight',this.value,false)" /></div>
+            <div class="field"><label>Ajuste</label><select onchange="setWorkProp(${selectedWorkIdx},'mediaFit',this.value,false)"><option value="contain" ${(w.mediaFit||'contain')==='contain'?'selected':''}>Inteira (contain)</option><option value="cover" ${w.mediaFit==='cover'?'selected':''}>Preencher (cover)</option></select></div>
+          </div>
           <div class="field">
             <label>Capa/Poster (opcional para .mp4)</label>
             <div class="media-field-row">
@@ -973,7 +1029,6 @@
               <button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainPoster','',true)">Limpar</button>
             </div>
           </div>
-
           <div class="field"><label>Título da Atuação</label><input value="${esc(w.activitiesTitle || 'ATUAÇÃO')}" onchange="setWorkProp(${selectedWorkIdx},'activitiesTitle',this.value,false)" /></div>
           <div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div>
           <h4 class="sec-h">Ferramentas (logos oficiais)</h4>
@@ -984,16 +1039,21 @@
       if (w.type === "motionGraphic") {
         bodyHtml += `
           <div class="field">
-            <label>Vídeo, Link do YouTube ou Imagem Principal (se vazio, exibe o card tipográfico abaixo) ${mediaKindBadge(w.mainMediaUrl)}</label>
+            <label>Vídeo, Link do YouTube ou Imagem Principal (exibido junto com a Headline e Subtítulo) ${mediaKindBadge(w.mainMediaUrl)}</label>
             <div class="media-field-row">
               <input value="${esc(w.mainMediaUrl || '')}" placeholder="https://youtube.com/... ou ./assets/motion.mp4 ou imagem" onchange="setWorkProp(${selectedWorkIdx},'mainMediaUrl',this.value,true)" />
               <button type="button" class="btn sm" onclick="uploadWorkProp(${selectedWorkIdx},'mainMediaUrl','image/*,video/mp4,video/webm')">⬆ Subir</button>
               <button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainMediaUrl','',true)">Limpar</button>
             </div>
           </div>
+          <div class="grid-3">
+            <div class="field"><label>Largura máx. (ex: 640px)</label><input value="${esc(w.mediaMaxWidth || '')}" placeholder="Padrão" onchange="setWorkProp(${selectedWorkIdx},'mediaMaxWidth',this.value,false)" /></div>
+            <div class="field"><label>Altura máx. (ex: 460px)</label><input value="${esc(w.mediaMaxHeight || '')}" placeholder="Padrão" onchange="setWorkProp(${selectedWorkIdx},'mediaMaxHeight',this.value,false)" /></div>
+            <div class="field"><label>Ajuste</label><select onchange="setWorkProp(${selectedWorkIdx},'mediaFit',this.value,false)"><option value="contain" ${(w.mediaFit||'contain')==='contain'?'selected':''}>Inteira (contain)</option><option value="cover" ${w.mediaFit==='cover'?'selected':''}>Preencher (cover)</option></select></div>
+          </div>
           <div class="grid-2">
-            <div class="field"><label>Headline do Card Tipográfico</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div>
-            <div class="field"><label>Subtítulo do Card Tipográfico</label><input value="${esc(w.subline || '')}" onchange="setWorkProp(${selectedWorkIdx},'subline',this.value,false)" /></div>
+            <div class="field"><label>Headline do Card (aparece junto com o vídeo)</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div>
+            <div class="field"><label>Subtítulo do Card (aparece junto com o vídeo)</label><input value="${esc(w.subline || '')}" onchange="setWorkProp(${selectedWorkIdx},'subline',this.value,false)" /></div>
           </div>
           <h4 class="sec-h">Miniaturas / Cenas Extras (Imagem, Vídeo ou YouTube — vazias somem)</h4>
           ${(w.scenes || []).map((s, i) => `
@@ -1009,8 +1069,9 @@
                 </div>
                 <div class="field"><label>Rótulo</label><input value="${esc(s.label || '')}" onchange="setField('${basePath}.scenes',${i},'label',this.value)" /></div>
               </div>
+              ${renderSizeControlsHtml(`${basePath}.scenes`, i, s)}
             </div>`).join("")}
-          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'scenes',{mediaUrl:'',label:''})" style="margin-bottom:14px;">+ Adicionar Cena</button>
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'scenes',{mediaUrl:'',label:'',mediaMaxWidth:'',mediaMaxHeight:'',mediaFit:'contain'})" style="margin-bottom:14px;">+ Adicionar Cena</button>
           <div class="field"><label>Título da Atuação</label><input value="${esc(w.activitiesTitle || 'ATUAÇÃO')}" onchange="setWorkProp(${selectedWorkIdx},'activitiesTitle',this.value,false)" /></div>
           <div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div>
           <h4 class="sec-h">Ferramentas (logos oficiais)</h4>
@@ -1032,13 +1093,13 @@
             <button type="button" class="btn sm" onclick="addDynamicCCAct(${selectedWorkIdx})">+ Adicionar</button>
           </div>
 
-          <h4 class="sec-h">Redes Sociais Habilitadas</h4>
+          <h4 class="sec-h">Redes Sociais Habilitadas (todo ícone marcado é exibido, com ou sem URL)</h4>
           ${(w.socials || []).map((s, i) => `
             <div class="check-card">
               <input type="checkbox" ${s.enabled ? "checked" : ""} onchange="setField('${basePath}.socials',${i},'enabled',this.checked)" />
               ${renderOfficialLogo(s.name, s.id, "", "logo-sm")}
               <strong style="min-width:85px;font-size:12.5px;">${esc(s.name)}</strong>
-              <input value="${esc(s.url || '')}" placeholder="https://..." onchange="setField('${basePath}.socials',${i},'url',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" />
+              <input value="${esc(s.url || '')}" placeholder="https://... (opcional)" onchange="setField('${basePath}.socials',${i},'url',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" />
             </div>`).join("")}
 
           <h4 class="sec-h">Celulares Verticais (aceita YouTube/Shorts, Vídeo .mp4 ou Imagem)</h4>
@@ -1055,8 +1116,9 @@
                   </div>
                 </div>
               </div>
+              ${renderSizeControlsHtml(`${basePath}.reels`, i, r)}
             </div>`).join("")}
-          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'reels',{title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'reels',{title:'',mediaUrl:'',poster:'',mediaMaxWidth:'',mediaMaxHeight:'',mediaFit:'contain'})">+ Adicionar Celular</button>`;
       }
 
       if (w.type === "campaignIdea") {
@@ -1089,20 +1151,22 @@
                   </div>
                 </div>
               </div>
+              ${renderSizeControlsHtml(`${basePath}.phones`, i, ph)}
             </div>`).join("")}
-          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'phones',{theme:'dark',title:'',mediaUrl:'',poster:''})" style="margin-bottom:14px;">+ Adicionar Celular</button>
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'phones',{theme:'dark',title:'',mediaUrl:'',poster:'',mediaMaxWidth:'',mediaMaxHeight:'',mediaFit:'contain'})" style="margin-bottom:14px;">+ Adicionar Celular</button>
 
           <h4 class="sec-h">Miniaturas Inferiores (Imagem, Vídeo ou YouTube — vazias somem)</h4>
           ${(w.thumbs || []).map((t, i) => `
             <div class="item-box">
               <div class="item-top"><strong>Miniatura ${i + 1} ${mediaKindBadge(t.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.thumbs',${i})">Remover</button></div>
-              <div class="media-field-row">
+              <div class="media-field-row" style="margin-bottom:8px;">
                 <input value="${esc(t.mediaUrl || '')}" placeholder="https://youtube.com/... ou ./assets/img.jpg" onchange="setField('${basePath}.thumbs',${i},'mediaUrl',this.value,true)" />
                 <button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.thumbs',${i},'mediaUrl')">⬆ Subir</button>
                 <button type="button" class="btn sm danger" onclick="setField('${basePath}.thumbs',${i},'mediaUrl','',true)">Limpar</button>
               </div>
+              ${renderSizeControlsHtml(`${basePath}.thumbs`, i, t)}
             </div>`).join("")}
-          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'thumbs',{mediaUrl:'',caption:''})">+ Adicionar Miniatura</button>`;
+          <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'thumbs',{mediaUrl:'',caption:'',mediaMaxWidth:'',mediaMaxHeight:'',mediaFit:'contain'})">+ Adicionar Miniatura</button>`;
       }
 
       const ctaOn = w.ctaEnabled !== undefined ? Boolean(w.ctaEnabled) : Boolean(w.demoEnabled);
@@ -1167,9 +1231,7 @@
       renderWorksTab();
     };
 
-    function getByPath(path) {
-      return path.split(".").reduce((acc, k) => acc[k], state);
-    }
+    function getByPath(path) { return path.split(".").reduce((acc, k) => acc[k], state); }
     window.setField = (arrPath, idx, key, val, rerender = false) => {
       const arr = getByPath(arrPath);
       if (arr && arr[idx]) arr[idx][key] = val;
@@ -1209,6 +1271,9 @@
       document.getElementById("h-wa").value = h.whatsapp || "";
       document.getElementById("h-tag").value = h.tagline || "";
       document.getElementById("h-img").value = h.image || "";
+      document.getElementById("h-img-w").value = h.imageMaxWidth || "";
+      document.getElementById("h-img-h").value = h.imageMaxHeight || "";
+      document.getElementById("h-img-fit").value = h.imageFit || "contain";
 
       document.getElementById("ab-title").value = ab.title || "";
       document.getElementById("ab-sub").value = ab.sub || "";
@@ -1218,10 +1283,17 @@
       document.getElementById("ab-loc").value = ab.location || "";
       document.getElementById("ab-email").value = ab.email || "";
       document.getElementById("ab-img").value = ab.image || "";
+      document.getElementById("ab-img-w").value = ab.imageMaxWidth || "";
+      document.getElementById("ab-img-h").value = ab.imageMaxHeight || "";
+      document.getElementById("ab-img-fit").value = ab.imageFit || "contain";
 
       document.getElementById("tr-title").value = tr.title || "";
       document.getElementById("tr-sub").value = tr.sub || "";
       document.getElementById("tr-img").value = tr.image || "";
+      document.getElementById("tr-img-w").value = tr.imageMaxWidth || "";
+      document.getElementById("tr-img-h").value = tr.imageMaxHeight || "";
+      document.getElementById("tr-img-fit").value = tr.imageFit || "contain";
+
       document.getElementById("edu-editor").innerHTML = (tr.education || []).map((e, i) => `
         <div class="item-box">
           <div class="item-top">
@@ -1274,6 +1346,9 @@
       document.getElementById("eco-editor").innerHTML = renderLogoSkillList("skills.ecosystem", sk.ecosystem, false);
       document.getElementById("sk-soft").value = (sk.softSkills || []).join("\n");
       document.getElementById("sk-img").value = sk.image || "";
+      document.getElementById("sk-img-w").value = sk.imageMaxWidth || "";
+      document.getElementById("sk-img-h").value = sk.imageMaxHeight || "";
+      document.getElementById("sk-img-fit").value = sk.imageFit || "contain";
 
       document.getElementById("wd-title").value = wd.title || "";
       document.getElementById("wd-sub").value = wd.sub || "";
@@ -1286,6 +1361,9 @@
           </div>
         </div>`).join("");
       document.getElementById("wd-img").value = wd.image || "";
+      document.getElementById("wd-img-w").value = wd.imageMaxWidth || "";
+      document.getElementById("wd-img-h").value = wd.imageMaxHeight || "";
+      document.getElementById("wd-img-fit").value = wd.imageFit || "contain";
 
       document.getElementById("wo-title").value = wo.title || "";
       document.getElementById("wo-sub").value = wo.sub || "";
@@ -1293,6 +1371,9 @@
       document.getElementById("wo-deliv-title").value = wo.deliverablesTitle || "";
       document.getElementById("wo-deliv").value = (wo.deliverables || []).join("\n");
       document.getElementById("wo-img").value = wo.image || "";
+      document.getElementById("wo-img-w").value = wo.imageMaxWidth || "";
+      document.getElementById("wo-img-h").value = wo.imageMaxHeight || "";
+      document.getElementById("wo-img-fit").value = wo.imageFit || "contain";
 
       document.getElementById("wp-title").value = wp.title || "";
       document.getElementById("wp-sub").value = wp.sub || "";
@@ -1300,6 +1381,9 @@
       document.getElementById("wp-method-title").value = wp.methodTitle || "";
       document.getElementById("wp-text").value = wp.methodText || "";
       document.getElementById("wp-img").value = wp.image || "";
+      document.getElementById("wp-img-w").value = wp.imageMaxWidth || "";
+      document.getElementById("wp-img-h").value = wp.imageMaxHeight || "";
+      document.getElementById("wp-img-fit").value = wp.imageFit || "contain";
 
       document.getElementById("ai-title").value = ai.title || "";
       document.getElementById("ai-sub").value = ai.sub || "";
@@ -1308,12 +1392,18 @@
       document.getElementById("ai-pers").value = (ai.personality || []).join("\n");
       document.getElementById("ai-quote").value = ai.quote || "";
       document.getElementById("ai-img").value = ai.image || "";
+      document.getElementById("ai-img-w").value = ai.imageMaxWidth || "";
+      document.getElementById("ai-img-h").value = ai.imageMaxHeight || "";
+      document.getElementById("ai-img-fit").value = ai.imageFit || "contain";
 
       document.getElementById("wm-title").value = wm.title || "";
       document.getElementById("wm-sub").value = wm.sub || "";
       document.getElementById("wm-cards").value = (wm.cards || []).map(c => `${c.icon} | ${c.text}`).join("\n");
       document.getElementById("wm-foot").value = wm.footerText || "";
       document.getElementById("wm-img").value = wm.image || "";
+      document.getElementById("wm-img-w").value = wm.imageMaxWidth || "";
+      document.getElementById("wm-img-h").value = wm.imageMaxHeight || "";
+      document.getElementById("wm-img-fit").value = wm.imageFit || "contain";
 
       document.getElementById("ty-title").value = ty.title || "";
       document.getElementById("ty-phone").value = ty.phone || "";
@@ -1324,6 +1414,9 @@
       document.getElementById("ty-m1").value = ty.message1 || "";
       document.getElementById("ty-m2").value = ty.message2 || "";
       document.getElementById("ty-img").value = ty.image || "";
+      document.getElementById("ty-img-w").value = ty.imageMaxWidth || "";
+      document.getElementById("ty-img-h").value = ty.imageMaxHeight || "";
+      document.getElementById("ty-img-fit").value = ty.imageFit || "contain";
 
       renderWorksTab();
       document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
@@ -1343,7 +1436,10 @@
         linkedin: document.getElementById("h-li").value.trim(),
         whatsapp: document.getElementById("h-wa").value.trim(),
         tagline: document.getElementById("h-tag").value.trim(),
-        image: document.getElementById("h-img").value.trim()
+        image: document.getElementById("h-img").value.trim(),
+        imageMaxWidth: document.getElementById("h-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("h-img-h").value.trim(),
+        imageFit: document.getElementById("h-img-fit").value
       });
       Object.assign(state.about, {
         title: document.getElementById("ab-title").value.trim(),
@@ -1353,64 +1449,95 @@
         foco: document.getElementById("ab-foco").value.trim(),
         location: document.getElementById("ab-loc").value.trim(),
         email: document.getElementById("ab-email").value.trim(),
-        image: document.getElementById("ab-img").value.trim()
+        image: document.getElementById("ab-img").value.trim(),
+        imageMaxWidth: document.getElementById("ab-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("ab-img-h").value.trim(),
+        imageFit: document.getElementById("ab-img-fit").value
       });
-      state.trajetoria.title = document.getElementById("tr-title").value.trim();
-      state.trajetoria.sub = document.getElementById("tr-sub").value.trim();
-      state.trajetoria.image = document.getElementById("tr-img").value.trim();
-
-      state.skills.title = document.getElementById("sk-title").value.trim();
-      state.skills.sub = document.getElementById("sk-sub").value.trim();
-      state.skills.softSkills = getLines("sk-soft");
-      state.skills.image = document.getElementById("sk-img").value.trim();
-
-      state.whatIDo.title = document.getElementById("wd-title").value.trim();
-      state.whatIDo.sub = document.getElementById("wd-sub").value.trim();
-      state.whatIDo.image = document.getElementById("wd-img").value.trim();
-
-      state.worksOverview.title = document.getElementById("wo-title").value.trim();
-      state.worksOverview.sub = document.getElementById("wo-sub").value.trim();
-      state.worksOverview.pillars = getLines("wo-pillars").map(l => {
-        const [icon, title] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "design", title: title || "" };
+      Object.assign(state.trajetoria, {
+        title: document.getElementById("tr-title").value.trim(),
+        sub: document.getElementById("tr-sub").value.trim(),
+        image: document.getElementById("tr-img").value.trim(),
+        imageMaxWidth: document.getElementById("tr-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("tr-img-h").value.trim(),
+        imageFit: document.getElementById("tr-img-fit").value
       });
-      state.worksOverview.deliverablesTitle = document.getElementById("wo-deliv-title").value.trim();
-      state.worksOverview.deliverables = getLines("wo-deliv");
-      state.worksOverview.image = document.getElementById("wo-img").value.trim();
-
-      state.workProcess.title = document.getElementById("wp-title").value.trim();
-      state.workProcess.sub = document.getElementById("wp-sub").value.trim();
-      state.workProcess.steps = getLines("wp-steps").map(l => {
-        const [icon, title, sub] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "check", title: title || "", sub: sub || "" };
+      Object.assign(state.skills, {
+        title: document.getElementById("sk-title").value.trim(),
+        sub: document.getElementById("sk-sub").value.trim(),
+        softSkills: getLines("sk-soft"),
+        image: document.getElementById("sk-img").value.trim(),
+        imageMaxWidth: document.getElementById("sk-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("sk-img-h").value.trim(),
+        imageFit: document.getElementById("sk-img-fit").value
       });
-      state.workProcess.methodTitle = document.getElementById("wp-method-title").value.trim();
-      state.workProcess.methodText = document.getElementById("wp-text").value.trim();
-      state.workProcess.image = document.getElementById("wp-img").value.trim();
-
-      state.additionalInfo.title = document.getElementById("ai-title").value.trim();
-      state.additionalInfo.sub = document.getElementById("ai-sub").value.trim();
-      state.additionalInfo.languages = getLines("ai-langs").map(l => {
-        const [name, level] = l.split("|").map(x => (x || "").trim());
-        return { name, level: Math.max(1, Math.min(5, Number(level) || 3)) };
+      Object.assign(state.whatIDo, {
+        title: document.getElementById("wd-title").value.trim(),
+        sub: document.getElementById("wd-sub").value.trim(),
+        image: document.getElementById("wd-img").value.trim(),
+        imageMaxWidth: document.getElementById("wd-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("wd-img-h").value.trim(),
+        imageFit: document.getElementById("wd-img-fit").value
       });
-      state.additionalInfo.interests = getLines("ai-ints").map(l => {
-        const [icon, label] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "book", label: label || "" };
+      Object.assign(state.worksOverview, {
+        title: document.getElementById("wo-title").value.trim(),
+        sub: document.getElementById("wo-sub").value.trim(),
+        pillars: getLines("wo-pillars").map(l => {
+          const [icon, title] = l.split("|").map(x => (x || "").trim());
+          return { icon: icon || "design", title: title || "" };
+        }),
+        deliverablesTitle: document.getElementById("wo-deliv-title").value.trim(),
+        deliverables: getLines("wo-deliv"),
+        image: document.getElementById("wo-img").value.trim(),
+        imageMaxWidth: document.getElementById("wo-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("wo-img-h").value.trim(),
+        imageFit: document.getElementById("wo-img-fit").value
       });
-      state.additionalInfo.personality = getLines("ai-pers");
-      state.additionalInfo.quote = document.getElementById("ai-quote").value.trim();
-      state.additionalInfo.image = document.getElementById("ai-img").value.trim();
-
-      state.whyMe.title = document.getElementById("wm-title").value.trim();
-      state.whyMe.sub = document.getElementById("wm-sub").value.trim();
-      state.whyMe.cards = getLines("wm-cards").map(l => {
-        const [icon, text] = l.split("|").map(x => (x || "").trim());
-        return { icon: icon || "spark", text: text || "" };
+      Object.assign(state.workProcess, {
+        title: document.getElementById("wp-title").value.trim(),
+        sub: document.getElementById("wp-sub").value.trim(),
+        steps: getLines("wp-steps").map(l => {
+          const [icon, title, sub] = l.split("|").map(x => (x || "").trim());
+          return { icon: icon || "check", title: title || "", sub: sub || "" };
+        }),
+        methodTitle: document.getElementById("wp-method-title").value.trim(),
+        methodText: document.getElementById("wp-text").value.trim(),
+        image: document.getElementById("wp-img").value.trim(),
+        imageMaxWidth: document.getElementById("wp-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("wp-img-h").value.trim(),
+        imageFit: document.getElementById("wp-img-fit").value
       });
-      state.whyMe.footerText = document.getElementById("wm-foot").value.trim();
-      state.whyMe.image = document.getElementById("wm-img").value.trim();
-
+      Object.assign(state.additionalInfo, {
+        title: document.getElementById("ai-title").value.trim(),
+        sub: document.getElementById("ai-sub").value.trim(),
+        languages: getLines("ai-langs").map(l => {
+          const [name, level] = l.split("|").map(x => (x || "").trim());
+          return { name, level: Math.max(1, Math.min(5, Number(level) || 3)) };
+        }),
+        interests: getLines("ai-ints").map(l => {
+          const [icon, label] = l.split("|").map(x => (x || "").trim());
+          return { icon: icon || "book", label: label || "" };
+        }),
+        personality: getLines("ai-pers"),
+        quote: document.getElementById("ai-quote").value.trim(),
+        image: document.getElementById("ai-img").value.trim(),
+        imageMaxWidth: document.getElementById("ai-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("ai-img-h").value.trim(),
+        imageFit: document.getElementById("ai-img-fit").value
+      });
+      Object.assign(state.whyMe, {
+        title: document.getElementById("wm-title").value.trim(),
+        sub: document.getElementById("wm-sub").value.trim(),
+        cards: getLines("wm-cards").map(l => {
+          const [icon, text] = l.split("|").map(x => (x || "").trim());
+          return { icon: icon || "spark", text: text || "" };
+        }),
+        footerText: document.getElementById("wm-foot").value.trim(),
+        image: document.getElementById("wm-img").value.trim(),
+        imageMaxWidth: document.getElementById("wm-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("wm-img-h").value.trim(),
+        imageFit: document.getElementById("wm-img-fit").value
+      });
       Object.assign(state.thankYou, {
         title: document.getElementById("ty-title").value.trim(),
         phone: document.getElementById("ty-phone").value.trim(),
@@ -1420,7 +1547,10 @@
         whatsapp: document.getElementById("ty-wa").value.trim(),
         message1: document.getElementById("ty-m1").value.trim(),
         message2: document.getElementById("ty-m2").value.trim(),
-        image: document.getElementById("ty-img").value.trim()
+        image: document.getElementById("ty-img").value.trim(),
+        imageMaxWidth: document.getElementById("ty-img-w").value.trim(),
+        imageMaxHeight: document.getElementById("ty-img-h").value.trim(),
+        imageFit: document.getElementById("ty-img-fit").value
       });
       document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     }
@@ -1454,6 +1584,7 @@
       try {
         syncFixedTabsToState();
         setStatus("Gravando projetos.json no GitHub...");
+        if (!state.meta) state.meta = {};
         state.meta.updated_at = new Date().toISOString().slice(0, 10);
         await githubPut("projetos.json", b64Utf8(JSON.stringify(state, null, 2)), "Atualiza projetos.json via Admin");
         setStatus("Gravado com sucesso no GitHub! A Vercel publicará automaticamente em cerca de 1 minuto.");

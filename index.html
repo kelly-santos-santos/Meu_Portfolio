@@ -89,6 +89,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 0 auto;
     }
     .media-fit {
       width: 100%;
@@ -260,6 +261,7 @@
     .vm-frame {
       background: var(--warm); border: 1px solid #d5cdc0; border-radius: 16px;
       overflow: hidden; box-shadow: 0 8px 24px rgba(31, 30, 26, 0.06);
+      margin: 0 auto;
     }
     .vm-topbar {
       display: flex; align-items: center; justify-content: space-between;
@@ -284,12 +286,25 @@
     .motion-card-stage {
       width: 100%; min-height: 250px; border-radius: 16px; border: 1px solid var(--line);
       background: linear-gradient(135deg, #fbe8d3 0%, #f3d8ba 100%);
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
+      overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; margin: 0 auto;
     }
     .motion-card-stage.has-media { padding: 0; background: #ede7dc; }
-    .motion-headline { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 3.6vw, 42px); font-weight: 500; color: #4a3726; line-height: 1.08; white-space: pre-line; }
-    .motion-subline { font-size: 13px; color: #7a6149; margin-top: 8px; }
+    .motion-caption-box {
+      width: 100%;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, #fbe8d3 0%, #f3d8ba 100%);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .motion-caption-box.standalone {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      padding: 28px 24px;
+      margin-bottom: 12px;
+    }
+    .motion-headline { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(26px, 3.2vw, 38px); font-weight: 500; color: #4a3726; line-height: 1.08; white-space: pre-line; }
+    .motion-subline { font-size: 13.5px; color: #7a6149; margin-top: 8px; }
 
     .scenes-row {
       display: grid;
@@ -322,21 +337,24 @@
     .phone-notch { width: 64px; height: 10px; background: #1d1c18; border-radius: 0 0 8px 8px; margin: 0 auto 4px; }
     .phone-screen {
       border-radius: 20px; overflow: hidden; background: #ece6da; min-height: 300px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: relative;
+    }
+    .phone-screen.only-text {
+      justify-content: center;
     }
     .phone-screen .media-fit { max-height: 440px; }
     .phone-overlay-title {
       position: absolute; top: 14px; left: 10px; right: 10px;
       background: rgba(255,255,255,0.92); color: var(--ink);
       border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
-      text-align: center; line-height: 1.25; white-space: pre-line; pointer-events: none;
+      text-align: center; line-height: 1.25; white-space: pre-line; pointer-events: none; z-index: 4;
     }
     .phone-overlay-title.dark { background: rgba(31,30,26,0.84); color: #fff; }
-    .phone-overlay-title.static { position: static; margin: 14px; width: calc(100% - 28px); }
+    .phone-overlay-title.static { position: static; margin: 14px; width: calc(100% - 28px); pointer-events: auto; }
     .phone-title-bar {
-      width: 100%; padding: 8px 10px; font-size: 11.5px; font-weight: 700;
-      text-align: center; line-height: 1.25; white-space: pre-line;
-      background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line);
+      width: 100%; padding: 9px 10px; font-size: 11.5px; font-weight: 700;
+      text-align: center; line-height: 1.3; white-space: pre-line;
+      background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); z-index: 4;
     }
     .phone-title-bar.dark { background: #262420; color: #fff; border-bottom-color: #3a3731; }
 
@@ -345,7 +363,8 @@
       width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
       background: var(--surface); border: 1px solid var(--line); padding: 7px; transition: transform .15s;
     }
-    .social-link-btn:hover { transform: translateY(-2px); }
+    a.social-link-btn:hover { transform: translateY(-2px); }
+    span.social-link-btn { opacity: 0.92; cursor: default; }
 
     .camp-headline { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.25; margin-bottom: 12px; white-space: pre-line; }
 
@@ -603,7 +622,6 @@
       color: rgba(235, 230, 220, 0.7);
       padding: 8px 16px 12px;
     }
-
   </style>
 </head>
 <body>
@@ -632,7 +650,6 @@
   </div>
 
   <script>
-
     const OFFICIAL_BRAND_SVGS = {
       canva: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#3B6EF6"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#cg)"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14">Canva</text></svg>`,
       figma: `<svg viewBox="0 0 38 57" class="brand-svg"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`,
@@ -719,6 +736,25 @@
       return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function sanitizeSize(v = "") {
+      const s = String(v ?? "").trim();
+      if (!s) return "";
+      if (/^\d+$/.test(s)) return s + "px";
+      if (/^\d+(\.\d+)?(px|%|vw|vh|rem|em)$/i.test(s)) return s;
+      return "";
+    }
+
+    function buildMediaStyle(opts = {}) {
+      const parts = [];
+      const maxH = sanitizeSize(opts.maxHeight || opts.height);
+      const maxW = sanitizeSize(opts.maxWidth || opts.width);
+      const fit = (opts.fit === "cover" || opts.fit === "contain") ? opts.fit : "";
+      if (maxH) parts.push(`max-height:${maxH}`);
+      if (maxW) parts.push(`max-width:${maxW};margin-left:auto;margin-right:auto`);
+      if (fit) parts.push(`object-fit:${fit}`);
+      return parts.join(";");
+    }
+
     function guessDomainFromName(name = "") {
       const clean = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       for (const row of BRAND_DOMAIN_MAP) {
@@ -761,7 +797,6 @@
     function getEmbedVideoInfo(url = "") {
       const u = String(url || "").trim();
       if (!u) return null;
-      // YouTube (watch, youtu.be, shorts, embed, live, m.youtube, youtube-nocookie)
       const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
       if (yt) {
         const isShort = /\/shorts\//i.test(u);
@@ -793,10 +828,12 @@
 
     const ZOOM_BTN_HTML = `<button type="button" class="zoom-trigger-btn" aria-label="Ampliar mídia" title="Ampliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Ampliar</span></button>`;
 
-    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal") {
+    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal", sizeOpts = {}) {
       const m = normPath(mediaUrl);
       const p = normPath(posterUrl);
       if (!m) return { html: "", kind: "empty" };
+      const customStyle = buildMediaStyle(sizeOpts);
+      const styleAttr = customStyle ? ` style="${esc(customStyle)}"` : "";
       const emb = getEmbedVideoInfo(m);
       if (emb) {
         const isVert = (orientation === "vertical" || emb.isShort);
@@ -804,22 +841,21 @@
         const orient = isVert ? "vertical" : "horizontal";
         return {
           kind: "iframe",
-          html: `<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(emb.embedUrl)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${orient}"><iframe class="${cls}" src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${ZOOM_BTN_HTML}</div>`
+          html: `<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(emb.embedUrl)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${orient}"><iframe class="${cls}"${styleAttr} src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${ZOOM_BTN_HTML}</div>`
         };
       }
       if (isVideoUrl(m)) {
         return {
           kind: "video",
-          html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><video class="media-fit" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${ZOOM_BTN_HTML}</div>`
+          html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><video class="media-fit"${styleAttr} controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${ZOOM_BTN_HTML}</div>`
         };
       }
       return {
         kind: "image",
-        html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><img class="media-fit" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />${ZOOM_BTN_HTML}</div>`
+        html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><img class="media-fit"${styleAttr} src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.opacity='0.35'" />${ZOOM_BTN_HTML}</div>`
       };
     }
 
-    // Migração automática para compatibilidade com projetos.json anteriores (v4/v5 -> CTA universal)
     function normalizePortfolioData(raw) {
       const d = JSON.parse(JSON.stringify(raw || {}));
       if (!Array.isArray(d.showcaseSections)) {
@@ -838,23 +874,14 @@
       }
       d.showcaseSections = (d.showcaseSections || []).map(item => {
         const w = { ...item };
-        if (w.ctaEnabled === undefined) {
-          w.ctaEnabled = Boolean(w.demoEnabled);
-        }
-        if (w.ctaLabel === undefined) {
-          w.ctaLabel = w.demoLabel || "";
-        }
-        if (w.ctaUrl === undefined) {
-          w.ctaUrl = w.demoUrl || "";
-        }
-        if (!w.ctaStyle) {
-          w.ctaStyle = "primary";
-        }
+        if (w.ctaEnabled === undefined) w.ctaEnabled = Boolean(w.demoEnabled);
+        if (w.ctaLabel === undefined) w.ctaLabel = w.demoLabel || "";
+        if (w.ctaUrl === undefined) w.ctaUrl = w.demoUrl || "";
+        if (!w.ctaStyle) w.ctaStyle = "primary";
         return w;
       });
       return d;
     }
-
 
     const UI_ICO = {
       mail: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
@@ -891,20 +918,35 @@
     const fmtNum = n => String(n).padStart(2, "0");
 
     function renderPhoneCard(item, idx, theme = "light") {
-      const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical");
+      const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical", {
+        maxWidth: item.mediaMaxWidth,
+        maxHeight: item.mediaMaxHeight,
+        fit: item.mediaFit
+      });
       const isDark = theme === "dark";
+      const hasMedia = Boolean(m.html);
+      const phoneMaxW = sanitizeSize(item.mediaMaxWidth);
+      const phoneStyle = phoneMaxW ? ` style="max-width:${esc(phoneMaxW)};"` : "";
       const titleHtml = has(item.title)
-        ? (m.kind === "iframe" || m.kind === "video"
+        ? (hasMedia
             ? `<div class="phone-title-bar ${isDark ? "dark" : ""}">${esc(item.title)}</div>`
-            : `<div class="phone-overlay-title ${isDark ? "dark" : ""} ${m.html ? "" : "static"}">${esc(item.title)}</div>`)
+            : `<div class="phone-overlay-title ${isDark ? "dark" : ""} static">${esc(item.title)}</div>`)
         : "";
       return `
-        <div class="phone-mockup">
+        <div class="phone-mockup"${phoneStyle}>
           <div class="phone-notch"></div>
-          <div class="phone-screen">
-            ${(m.kind === "iframe" || m.kind === "video") ? `${titleHtml}${m.html}` : `${m.html}${titleHtml}`}
+          <div class="phone-screen ${hasMedia ? "" : "only-text"}">
+            ${titleHtml}${m.html}
           </div>
         </div>`;
+    }
+
+    function renderSocialIcon(s) {
+      const logo = renderOfficialLogo(s.name, s.id, "", "logo-md");
+      if (has(s.url)) {
+        return `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${logo}</a>`;
+      }
+      return `<span class="social-link-btn" title="${esc(s.name)}" aria-label="${esc(s.name)}">${logo}</span>`;
     }
 
     function renderWorkCta(item, marginTop = "20px") {
@@ -939,9 +981,13 @@
               ${pieces.length ? `
                 <div class="pieces-grid">
                   ${pieces.map((p, i) => {
-                    const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal");
+                    const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", {
+                      maxWidth: p.mediaMaxWidth || item.mediaMaxWidth,
+                      maxHeight: p.mediaMaxHeight || item.mediaMaxHeight,
+                      fit: p.mediaFit || item.mediaFit
+                    });
                     return `
-                      <div class="piece-card media-removable">
+                      <div class="piece-card">
                         <div class="piece-stage">${m.html}</div>
                         ${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}
                       </div>`;
@@ -958,7 +1004,13 @@
       }
 
       if (item.type === "videoEditing") {
-        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal");
+        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal", {
+          maxWidth: item.mediaMaxWidth,
+          maxHeight: item.mediaMaxHeight,
+          fit: item.mediaFit
+        });
+        const frameMaxW = sanitizeSize(item.mediaMaxWidth);
+        const frameStyle = frameMaxW ? ` style="max-width:${esc(frameMaxW)};"` : "";
         const acts = (item.activities || []).filter(has);
         const tools = (item.tools || []).filter(t => has(t.name));
         if (!media.html && !acts.length && !tools.length && !ctaHtml) return "";
@@ -970,7 +1022,7 @@
               ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
               <div class="media-split ${media.html ? "" : "single-col"}">
                 ${media.html ? `
-                  <div class="vm-frame media-removable">
+                  <div class="vm-frame"${frameStyle}>
                     <div class="vm-topbar">
                       <span class="vm-dots"><i></i><i></i><i></i></span>
                       <span>${esc(item.mainTitle || "VÍDEO PRINCIPAL")}</span>
@@ -995,11 +1047,18 @@
       }
 
       if (item.type === "motionGraphic") {
-        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal");
+        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal", {
+          maxWidth: item.mediaMaxWidth,
+          maxHeight: item.mediaMaxHeight,
+          fit: item.mediaFit
+        });
+        const stageMaxW = sanitizeSize(item.mediaMaxWidth);
+        const stageStyle = stageMaxW ? ` style="max-width:${esc(stageMaxW)};"` : "";
         const scenes = (item.scenes || []).filter(s => has(s.mediaUrl));
         const acts = (item.activities || []).filter(has);
         const tools = (item.tools || []).filter(t => has(t.name));
-        const hasLeft = Boolean(media.html) || has(item.headline) || scenes.length > 0;
+        const hasHeadlineOrSub = has(item.headline) || has(item.subline);
+        const hasLeft = Boolean(media.html) || hasHeadlineOrSub || scenes.length > 0;
         const hasRight = acts.length > 0 || tools.length > 0 || Boolean(ctaHtml);
         if (!hasLeft && !hasRight) return "";
         return `
@@ -1011,18 +1070,24 @@
               <div class="media-split ${hasLeft && hasRight ? "" : "single-col"}">
                 ${hasLeft ? `
                   <div>
-                    ${media.html
-                      ? `<div class="motion-card-stage has-media media-removable">${media.html}</div>`
-                      : (has(item.headline) ? `
-                        <div class="motion-card-stage">
+                    ${media.html ? `
+                      <div class="motion-card-stage has-media"${stageStyle}>
+                        ${media.html}
+                        ${hasHeadlineOrSub ? `
+                          <div class="motion-caption-box">
+                            ${has(item.headline) ? `<div class="motion-headline">${esc(item.headline)}</div>` : ""}
+                            ${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}
+                          </div>` : ""}
+                      </div>` : (hasHeadlineOrSub ? `
+                        <div class="motion-card-stage"${stageStyle}>
                           <div>
-                            <div class="motion-headline">${esc(item.headline)}</div>
+                            ${has(item.headline) ? `<div class="motion-headline">${esc(item.headline)}</div>` : ""}
                             ${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}
                           </div>
                         </div>` : "")}
                     ${scenes.length ? `
                       <div class="scenes-row">
-                        ${scenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal").html}</div>`).join("")}
+                        ${scenes.map((s, i) => `<div class="scene-thumb">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal", { maxWidth: s.mediaMaxWidth, maxHeight: s.mediaMaxHeight, fit: s.mediaFit }).html}</div>`).join("")}
                       </div>` : ""}
                   </div>` : ""}
                 ${hasRight ? `
@@ -1045,7 +1110,7 @@
       if (item.type === "contentCreator") {
         const acts = (item.activities || []).filter(a => a && a.enabled && has(a.label));
         const reels = (item.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
-        const socials = (item.socials || []).filter(s => s && s.enabled && has(s.url));
+        const socials = (item.socials || []).filter(s => s && s.enabled);
         const hasLeft = acts.length > 0 || (Boolean(ctaHtml) && !reels.length && !socials.length);
         const hasRight = reels.length > 0 || socials.length > 0;
         if (!acts.length && !hasRight && !ctaHtml) return "";
@@ -1067,7 +1132,7 @@
                     ${reels.length ? `<div class="phones-grid">${reels.map((r, i) => renderPhoneCard(r, i, "light")).join("")}</div>` : ""}
                     ${socials.length ? `
                       <div class="social-icons-bar">
-                        ${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}
+                        ${socials.map(renderSocialIcon).join("")}
                       </div>` : ""}
                     ${!acts.length ? ctaHtml : ""}
                   </div>` : (!acts.length ? ctaHtml : "")}
@@ -1104,7 +1169,7 @@
                     ${phones.length ? `<div class="phones-grid">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark")).join("")}</div>` : ""}
                     ${thumbs.length ? `
                       <div class="scenes-row">
-                        ${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal").html}</div>`).join("")}
+                        ${thumbs.map((t, i) => `<div class="scene-thumb">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", { maxWidth: t.mediaMaxWidth, maxHeight: t.mediaMaxHeight, fit: t.mediaFit }).html}</div>`).join("")}
                       </div>` : ""}
                     ${!hasLeft ? ctaHtml : ""}
                   </div>` : (!hasLeft ? ctaHtml : "")}
@@ -1147,7 +1212,9 @@
       const sections = [];
 
       // 0. HERO
-      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal").html;
+      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal", {
+        maxWidth: h.imageMaxWidth, maxHeight: h.imageMaxHeight, fit: h.imageFit
+      }).html;
       sections.push(`
         <section class="band" id="topo">
           <div class="container">
@@ -1169,13 +1236,15 @@
                   ${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}
                 </div>
               </div>
-              ${heroMedia ? `<div class="media-box media-removable">${heroMedia}</div>` : ""}
+              ${heroMedia ? `<div class="media-box">${heroMedia}</div>` : ""}
             </div>
           </div>
         </section>`);
 
       // 01. SOBRE MIM
-      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal").html;
+      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal", {
+        maxWidth: ab.imageMaxWidth, maxHeight: ab.imageMaxHeight, fit: ab.imageFit
+      }).html;
       if (has(ab.p1) || has(ab.p2) || aboutMedia) {
         sections.push(`
           <section class="band" id="sobre">
@@ -1194,7 +1263,7 @@
                       ${has(ab.email) ? `<li><strong>E-MAIL:</strong> ${esc(ab.email)}</li>` : ""}
                     </ul>` : ""}
                 </div>
-                ${aboutMedia ? `<div class="media-box media-removable">${aboutMedia}</div>` : ""}
+                ${aboutMedia ? `<div class="media-box">${aboutMedia}</div>` : ""}
               </div>
             </div>
           </section>`);
@@ -1203,7 +1272,9 @@
       // 02. TRAJETÓRIA
       const eduList = (tr.education || []).filter(e => has(e.title));
       const expList = (tr.experience || []).filter(e => has(e.role));
-      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal").html;
+      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal", {
+        maxWidth: tr.imageMaxWidth, maxHeight: tr.imageMaxHeight, fit: tr.imageFit
+      }).html;
       if (eduList.length || expList.length) {
         sections.push(`
           <section class="band" id="trajetoria">
@@ -1238,7 +1309,7 @@
                       </div>`).join("")}
                   </div>` : ""}
               </div>
-              ${trajMedia ? `<div class="media-box sec-optional-media media-removable">${trajMedia}</div>` : ""}
+              ${trajMedia ? `<div class="media-box sec-optional-media">${trajMedia}</div>` : ""}
             </div>
           </section>`);
       }
@@ -1248,7 +1319,9 @@
       const aiTools = (sk.aiTools || []).filter(a => has(a.name));
       const eco = (sk.ecosystem || []).filter(e => has(e.name));
       const softs = (sk.softSkills || []).filter(has);
-      const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal").html;
+      const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal", {
+        maxWidth: sk.imageMaxWidth, maxHeight: sk.imageMaxHeight, fit: sk.imageFit
+      }).html;
       if (progs.length || aiTools.length || eco.length || softs.length) {
         sections.push(`
           <section class="band" id="skills">
@@ -1293,14 +1366,16 @@
                     ${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}
                   </div>
                 </div>` : ""}
-              ${skillsMedia ? `<div class="media-box sec-optional-media media-removable">${skillsMedia}</div>` : ""}
+              ${skillsMedia ? `<div class="media-box sec-optional-media">${skillsMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
       // 04. O QUE EU FAÇO
       const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
-      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal").html;
+      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal", {
+        maxWidth: wd.imageMaxWidth, maxHeight: wd.imageMaxHeight, fit: wd.imageFit
+      }).html;
       if (wdCards.length || wdMedia) {
         sections.push(`
           <section class="band" id="atuacao">
@@ -1316,7 +1391,7 @@
                       ${has(c.desc) ? `<p>${esc(c.desc)}</p>` : ""}
                     </div>`).join("")}
                 </div>` : ""}
-              ${wdMedia ? `<div class="media-box sec-optional-media media-removable">${wdMedia}</div>` : ""}
+              ${wdMedia ? `<div class="media-box sec-optional-media">${wdMedia}</div>` : ""}
             </div>
           </section>`);
       }
@@ -1324,7 +1399,9 @@
       // 05. VISÃO GERAL
       const woPillars = (wo.pillars || []).filter(p => has(p.title));
       const woDeliv = (wo.deliverables || []).filter(has);
-      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal").html;
+      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal", {
+        maxWidth: wo.imageMaxWidth, maxHeight: wo.imageMaxHeight, fit: wo.imageFit
+      }).html;
       if (woPillars.length || woDeliv.length || woMedia) {
         sections.push(`
           <section class="band" id="projetos">
@@ -1345,12 +1422,12 @@
                   ${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}
                   <ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
                 </div>` : ""}
-              ${woMedia ? `<div class="media-box sec-optional-media media-removable">${woMedia}</div>` : ""}
+              ${woMedia ? `<div class="media-box sec-optional-media">${woMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
-      // 06+ TRABALHOS DINÂMICOS (ilimitados: Design Gráfico, Edição de Vídeo, Motion Graphic, Criação de Conteúdo, Ideia de Campanha)
+      // 06+ TRABALHOS DINÂMICOS
       let currentNum = 6;
       for (const item of (d.showcaseSections || [])) {
         const html = renderShowcaseItem(item, currentNum);
@@ -1360,9 +1437,11 @@
         }
       }
 
-      // PROCESSO DE TRABALHO (numeração sequencial automática)
+      // PROCESSO DE TRABALHO
       const wpSteps = (wp.steps || []).filter(s => has(s.title));
-      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal").html;
+      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal", {
+        maxWidth: wp.imageMaxWidth, maxHeight: wp.imageMaxHeight, fit: wp.imageFit
+      }).html;
       if (wpSteps.length || has(wp.methodText) || wpMedia) {
         const wpNum = has(wp.num) ? wp.num : fmtNum(currentNum);
         currentNum++;
@@ -1388,7 +1467,7 @@
                       ${has(wp.methodTitle) ? `<div class="mini-label">${esc(wp.methodTitle)}</div>` : ""}
                       <p style="color:var(--muted);font-size:14.5px;">${esc(wp.methodText)}</p>
                     </div>` : ""}
-                  ${wpMedia ? `<div class="media-box media-removable">${wpMedia}</div>` : ""}
+                  ${wpMedia ? `<div class="media-box">${wpMedia}</div>` : ""}
                 </div>` : ""}
             </div>
           </section>`);
@@ -1398,7 +1477,9 @@
       const langs = (ai.languages || []).filter(l => has(l.name));
       const ints = (ai.interests || []).filter(i => has(i.label));
       const pers = (ai.personality || []).filter(has);
-      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal").html;
+      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal", {
+        maxWidth: ai.imageMaxWidth, maxHeight: ai.imageMaxHeight, fit: ai.imageFit
+      }).html;
       if (langs.length || ints.length || pers.length || has(ai.quote) || aiMedia) {
         const aiNum = has(ai.num) ? ai.num : fmtNum(currentNum);
         currentNum++;
@@ -1435,14 +1516,16 @@
                     ${BOTANICAL}
                   </div>` : ""}
               </div>
-              ${aiMedia ? `<div class="media-box sec-optional-media media-removable">${aiMedia}</div>` : ""}
+              ${aiMedia ? `<div class="media-box sec-optional-media">${aiMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
       // POR QUE EU?
       const wmCards = (wm.cards || []).filter(c => has(c.text));
-      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal").html;
+      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal", {
+        maxWidth: wm.imageMaxWidth, maxHeight: wm.imageMaxHeight, fit: wm.imageFit
+      }).html;
       if (wmCards.length || has(wm.footerText) || wmMedia) {
         const wmNum = has(wm.num) ? wm.num : fmtNum(currentNum);
         currentNum++;
@@ -1457,18 +1540,20 @@
                   ${wmCards.map(c => `<div class="why-card">${UI_ICO[c.icon] || UI_ICO.spark}<span>${esc(c.text)}</span></div>`).join("")}
                 </div>` : ""}
               ${has(wm.footerText) ? `<p class="why-foot">${esc(wm.footerText)}</p>` : ""}
-              ${wmMedia ? `<div class="media-box sec-optional-media media-removable">${wmMedia}</div>` : ""}
+              ${wmMedia ? `<div class="media-box sec-optional-media">${wmMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
       // OBRIGADA / CONTATO
-      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal").html;
+      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal", {
+        maxWidth: ty.imageMaxWidth, maxHeight: ty.imageMaxHeight, fit: ty.imageFit
+      }).html;
       sections.push(`
         <section class="band thank-band" id="contato">
           <div class="container">
             <div class="split-auto ${tyMedia ? "" : "single-col"}">
-              ${tyMedia ? `<div class="media-box media-removable">${tyMedia}</div>` : ""}
+              ${tyMedia ? `<div class="media-box">${tyMedia}</div>` : ""}
               <div>
                 ${has(ty.title) ? `<h2 class="thank-title">${esc(ty.title)}</h2>` : ""}
                 ${has(ty.message1) ? `<p style="color:var(--muted);font-size:15px;margin-bottom:10px;">${esc(ty.message1)}</p>` : ""}
@@ -1509,8 +1594,7 @@
       }
     }
 
-
-    // Controlador de Lightbox e Zoom (imagens, vídeos e YouTube)
+    // Controlador de Lightbox e Zoom
     const LB = (() => {
       const overlay = document.getElementById("media-lightbox");
       const stage = document.getElementById("lb-stage");
@@ -1524,26 +1608,15 @@
 
       let items = [];
       let currentIdx = 0;
-      let scale = 1;
-      let tx = 0;
-      let ty = 0;
-      let dragging = false;
-      let dragMoved = false;
-      let startX = 0;
-      let startY = 0;
+      let scale = 1, tx = 0, ty = 0;
+      let dragging = false, dragMoved = false, startX = 0, startY = 0;
 
-      function getImg() {
-        return content.querySelector("img");
-      }
+      const getImg = () => content.querySelector("img");
 
       function applyTransform() {
         const img = getImg();
         if (!img) return;
-        if (scale <= 1) {
-          scale = 1;
-          tx = 0;
-          ty = 0;
-        }
+        if (scale <= 1) { scale = 1; tx = 0; ty = 0; }
         img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
         img.classList.toggle("zoomed", scale > 1);
         zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
@@ -1555,18 +1628,14 @@
       }
 
       function pauseInlineVideos() {
-        document.querySelectorAll("#app video").forEach(v => {
-          try { v.pause(); } catch (_) {}
-        });
+        document.querySelectorAll("#app video").forEach(v => { try { v.pause(); } catch (_) {} });
       }
 
       function renderItem(idx, startTime = 0) {
         if (!items.length) return;
         currentIdx = (idx + items.length) % items.length;
         const item = items[currentIdx];
-        scale = 1;
-        tx = 0;
-        ty = 0;
+        scale = 1; tx = 0; ty = 0;
         content.innerHTML = "";
 
         const counter = items.length > 1 ? ` (${currentIdx + 1}/${items.length})` : "";
@@ -1585,10 +1654,8 @@
 
           img.addEventListener("pointerdown", (e) => {
             if (scale <= 1) return;
-            dragging = true;
-            dragMoved = false;
-            startX = e.clientX - tx;
-            startY = e.clientY - ty;
+            dragging = true; dragMoved = false;
+            startX = e.clientX - tx; startY = e.clientY - ty;
             img.classList.add("dragging");
             img.setPointerCapture?.(e.pointerId);
           });
@@ -1597,36 +1664,27 @@
             const nx = e.clientX - startX;
             const ny = e.clientY - startY;
             if (Math.abs(nx - tx) > 3 || Math.abs(ny - ty) > 3) dragMoved = true;
-            tx = nx;
-            ty = ny;
+            tx = nx; ty = ny;
             applyTransform();
           });
           const endDrag = () => {
             if (!dragging) return;
-            dragging = false;
-            img.classList.remove("dragging");
+            dragging = false; img.classList.remove("dragging");
           };
           img.addEventListener("pointerup", endDrag);
           img.addEventListener("pointercancel", endDrag);
 
           img.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (dragMoved) {
-              dragMoved = false;
-              return;
-            }
-            if (scale <= 1) setZoom(2);
-            else setZoom(1);
+            if (dragMoved) { dragMoved = false; return; }
+            if (scale <= 1) setZoom(2); else setZoom(1);
           });
-
           content.appendChild(img);
         } else if (item.kind === "video") {
           zoomGroup.classList.add("hidden");
           hintEl.textContent = "Use os controles do player ou o botão de tela cheia do vídeo.";
           const vid = document.createElement("video");
-          vid.controls = true;
-          vid.playsInline = true;
-          vid.autoplay = true;
+          vid.controls = true; vid.playsInline = true; vid.autoplay = true;
           if (item.poster) vid.poster = item.poster;
           const srcEl = document.createElement("source");
           srcEl.src = item.src;
@@ -1707,12 +1765,10 @@
         else if (e.key === "0" && getImg()) setZoom(1);
       });
 
-      // Delegação de clique no portfólio para abrir o zoom em imagens e vídeos
       document.getElementById("app").addEventListener("click", (e) => {
         const triggerBtn = e.target.closest(".zoom-trigger-btn");
         if (triggerBtn) {
-          e.preventDefault();
-          e.stopPropagation();
+          e.preventDefault(); e.stopPropagation();
           openFromWrap(triggerBtn.closest(".media-zoom-wrap"));
           return;
         }
