@@ -683,8 +683,8 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px",
       "mediaFit": "contain",
       "customBadge": "PROJETOS COM I.A"
     },
