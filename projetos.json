@@ -497,7 +497,11 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px",
+      "mediaFit": "contain"
     },
     {
       "id": "work-1798501879302",
