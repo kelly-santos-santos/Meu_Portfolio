@@ -415,10 +415,10 @@
       "type": "motionGraphic",
       "num": "08",
       "title": "MOTION GRAPHIC",
-      "sub": "Animações, vinhetas e comunicação interna",
+      "sub": "Vinheta Redoxon - Tripla Ação | Projeto acadêmico (Trabalho de Conclusão de Curso)",
       "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
       "mainPoster": "",
-      "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\nProjeto acadêmico (PBL: Planejamento Da Comunicação Publicitária)",
+      "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\n\nProjeto acadêmico (Trabalho de Conclusão de Curso)",
       "subline": "Redoxon - Tripla Ação",
       "scenes": [
         {
@@ -426,7 +426,7 @@
           "label": "Cena 01"
         }
       ],
-      "activitiesTitle": "ATUAÇÃO",
+      "activitiesTitle": "",
       "activities": [],
       "tools": [
         {
@@ -487,12 +487,12 @@
       "id": "work-1798501882655",
       "type": "motionGraphic",
       "num": "08",
-      "title": "MOTION GRAPHIC (Cópia) (Cópia) (Cópia)",
-      "sub": "Animações, vinhetas e comunicação interna",
+      "title": "",
+      "sub": "Pingente & Experiência de Unboxing",
       "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
       "mainPoster": "",
-      "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\nProjeto acadêmico (PBL: Planejamento Da Comunicação Publicitária)",
-      "subline": "Redoxon - Tripla Ação",
+      "headline": "Vinheta de 10s unindo desejo de produto e valorização da experiência do cliente.\nDestaque para o pingente dourado com pedrarias e o carinho na caixa, papel seda e cartão personalizado.\nDireção estética e apresentação humanizada assistidas por IA.\n\n",
+      "subline": "Semijoias, experiência de unboxing e storytelling de marca",
       "scenes": [
         {
           "mediaUrl": "",
