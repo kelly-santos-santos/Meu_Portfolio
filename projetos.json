@@ -3,7 +3,7 @@
     "owner": "Kelly Santos e Santos",
     "repo": "kelly-santos-santos/Meu_Portfolio",
     "branch": "main",
-    "updated_at": "2026-12-28"
+    "updated_at": "2026-12-29"
   },
   "nav": {
     "brand": "KELLY SANTOS E SANTOS",
@@ -466,29 +466,19 @@
       "id": "work-1798501879302",
       "type": "motionGraphic",
       "num": "08",
-      "title": "MOTION GRAPHIC (Cópia) (Cópia)",
-      "sub": "Animações, vinhetas e comunicação interna",
+      "title": "",
+      "sub": "Skincare, demonstração de rotina e direção criativa com IA",
       "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
       "mainPoster": "",
-      "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\nProjeto acadêmico (PBL: Planejamento Da Comunicação Publicitária)",
-      "subline": "Redoxon - Tripla Ação",
-      "scenes": [
-        {
-          "mediaUrl": "",
-          "label": "Cena 01"
-        }
-      ],
-      "activitiesTitle": "ATUAÇÃO",
+      "headline": "Vinheta publicitária de 10s para comunicação externa e redes sociais.\nApresentação da linha completa de skincare com foco em rotina, cuidado e luminosidade.\nDireção de arte e apresentadora virtual assistidas por IA.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
+      "subline": "",
+      "scenes": [],
+      "activitiesTitle": "",
       "activities": [],
       "tools": [
         {
           "name": "Google Gemini",
           "domain": "https://gemini.google.com/?hl=pt-BR",
-          "customLogo": ""
-        },
-        {
-          "name": "Google Flow",
-          "domain": "https://flow.google.com/",
           "customLogo": ""
         }
       ]
