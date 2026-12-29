@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jornada da Mariah · Delivery multicanal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f1f4;--card:#fff;--ol:#7d8f2a;--or:#e8a545;--br:#4a2518;--ink:#4a2518;--mut:#7b6258;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b120d;--card:#2a1b14;--ink:#f7ece3;--mut:#c7ad9f;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+.stage{position:relative;background:var(--card);border-radius:28px;padding:24px 24px 120px;min-height:700px;overflow:hidden;box-shadow:0 10px 40px rgba(74,37,24,.14)}
+.main{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center}
+.phone{flex:none;width:270px;height:540px;border-radius:38px;background:#111;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.screen{position:relative;width:100%;height:100%;border-radius:30px;background:#fff;color:#4a2518;overflow:hidden}
+.scr{display:none;position:absolute;inset:0;flex-direction:column;padding:34px 14px 14px;gap:10px}
+.scr.on{display:flex}
+.a{animation:pop .6s var(--d,0s) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+.panel{flex:1;min-width:280px;max-width:520px}
+.tag{display:inline-block;padding:6px 14px;border-radius:99px;font-weight:800;font-size:12px;letter-spacing:.08em;color:#fff;background:var(--ol)}
+.tag.o{background:var(--or);color:#4a2518}
+h2{font-size:clamp(24px,4.4vw,38px);line-height:1.1;margin:12px 0 14px}
+.pt{background:var(--bg);border-radius:14px;padding:11px 14px;margin:8px 0;font-size:14px;line-height:1.4}
+.pt b{color:var(--ol);display:block;font-size:12px;letter-spacing:.06em;margin-bottom:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kpi{background:var(--or);color:#4a2518;font-weight:700;font-size:12px;padding:6px 12px;border-radius:99px}
+.lock{background:linear-gradient(160deg,#2b1a12,#4a2518 60%,#7d8f2a);color:#fff}
+.clk{text-align:center;font-size:52px;font-weight:800;margin-top:20px}.clk small{display:block;font-size:14px;font-weight:500;opacity:.8}
+.push{background:rgba(255,255,255,.94);color:#4a2518;border-radius:16px;padding:12px;font-size:13px;line-height:1.35}.push b{display:block;font-size:12px;color:#7d8f2a;margin-bottom:3px}
+.cta{border:0;background:#e8a545;color:#4a2518;font:800 15px Inter;border-radius:99px;padding:14px;text-align:center}
+.pulse{animation:pop .6s var(--d,0s) both,pl 1.6s 1.2s infinite}
+@keyframes pl{50%{transform:scale(1.06);box-shadow:0 0 0 10px rgba(232,165,69,.25)}}
+.big{font-size:84px;text-align:center;margin-top:14px}
+.card{border-radius:18px;padding:12px 14px;color:#fff;background:#7d8f2a;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.card small{display:block;font-weight:500;font-size:11px;opacity:.9}.card.o{background:#e8a545;color:#4a2518}.card i{font-style:normal;font-size:36px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#f1f1f4;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600}
+.row em{font-style:normal;background:#7d8f2a;color:#fff;border-radius:99px;padding:3px 10px;font-weight:800}
+s{opacity:.55}.star{color:#e8a545;font-size:20px}
+.stars span{display:inline-block;font-size:34px;color:#ddd;animation:st .4s var(--d) both}
+@keyframes st{to{color:#e8a545;transform:scale(1.2)}}
+.shake{display:inline-block;animation:sh .5s infinite}@keyframes sh{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.tl{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700}.tl u{text-decoration:none;background:#7d8f2a;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.bub{background:#4a2518;color:#fff;border-radius:16px;padding:11px;font-size:13px;line-height:1.35}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}#stp{font-size:13px;font-weight:700;color:var(--mut)}button.n{font:700 15px Inter;cursor:pointer;border:2px solid var(--or);background:none;color:var(--ink);border-radius:99px;padding:12px 22px}button.n:disabled{opacity:.35;cursor:default}.cap{font-size:15px;color:var(--ink);position:absolute;left:24px;right:24px;bottom:30px;text-align:center;font-size:14px;color:var(--mut);min-height:36px}
+.bar{position:absolute;left:0;bottom:0;height:5px;background:var(--or);width:0;transition:width .8s}
+.sig{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:9px;color:var(--mut);opacity:0;transition:opacity 1s}.sig.on{opacity:1}
+.ov{position:absolute;inset:0;z-index:5;background:color-mix(in srgb,var(--card) 94%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}.ov.off{display:none}
+button.b{font:800 16px Inter;cursor:pointer;border:0;border-radius:99px;padding:14px 28px;background:var(--or);color:#4a2518}
+button.g{font:600 14px Inter;cursor:pointer;border:0;background:none;color:var(--ol);text-decoration:underline}
+.note{font-size:13px;color:var(--mut);max-width:420px}
+details{margin-top:14px;background:var(--card);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--mut)}details p{margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stage">
+  <div class="main">
+    <div class="phone"><div class="screen" id="ph"></div></div>
+    <div class="panel" id="pn"></div>
+  </div>
+  <div class="ctrl"><button class="n" id="prev">← Anterior</button><span id="stp"></span><button class="b" id="next">Próximo passo →</button></div>
+  <div class="cap" id="cap"></div>
+  <div class="bar" id="bar"></div>
+  <div class="sig" id="sig">Kelly Santos</div>
+  <div class="ov" id="ov">
+    <div style="font-size:52px">🍣</div>
+    <b style="font-size:24px">A sexta da Mariah</b>
+    <span class="note">Uma jornada de delivery em 5 fases, com simulação do app e estratégia em cada passo. Avance no seu ritmo pelo botão "Próximo passo".</span>
+    <button class="b" id="go">▶ Começar</button>
+  </div>
+</div>
+</div>
+<script>
+const P=(t,b,d)=>`<div class="push a" style="--d:${d}s"><b>${t}</b>${b}</div>`;
+const S=[
+{tag:"ABERTURA",t:"A sexta-feira da Mariah",min:9,
+ pts:[["PERSONA","Mariah, 29 anos, pede delivery às sextas e adora comida japonesa."],["OBJETIVO","Transformar um pedido isolado em um hábito semanal, passo a passo."]],kpi:["5 fases","5 canais e telas","1 loop de retenção"],
+ say:"Oi! Vem comigo conhecer a Mariah. É sexta-feira, quase sete da noite, e a fome já está batendo. Em cinco fases, vamos ver como dados e criatividade transformam um pedido em um hábito.",
+ scr:[[`<div class="big a">👩‍🍳</div><h3 class="a" style="text-align:center;--d:.5s">Sexta, 19h</h3><div class="row a" style="--d:1s">Perfil <em>Fã de comida japonesa</em></div><div class="row a" style="--d:1.4s">Pedido favorito <em>Combo Sushi</em></div>`,0]]},
+{tag:"FASE 1 · CONSCIÊNCIA",t:"O gatilho certo, na hora certa",min:14,
+ pts:[["DADOS","Horário de pico (sexta, 19h), pedido favorito e distância do restaurante."],["TÁTICA","Push sensorial e hiperpersonalizado, com limite de 1 envio por dia."],["TESTE","A/B de copy e emoji para maximizar a abertura."]],kpi:["Taxa de abertura","CTR do push","Push → pedido"],
+ say:"Fase um, consciência. Às sete da noite de uma sexta, o celular da Mariah acende com um push sensorial: o Combo Sushi favorito dela está a um clique. Usamos horário de pico, histórico e distância. Ao abrir o app, um fundo branco limpo e um botão laranja vibrante guiam o olhar.",
+ scr:[[`<div class="lock" style="position:absolute;inset:0;padding:34px 14px"><div class="clk a">19:00<small>sexta-feira</small></div>${P("🍣 DELIVERY · agora","Sextou com vontade de uma explosão de sabores? 🍣 O seu Combo Sushi favorito está a um clique de distância!",1)}</div>`,0],
+ [`<h3 class="a">Boa noite, Mariah 👋</h3><div class="card a" style="--d:.3s;background:#f1f1f4;color:#4a2518;height:170px"><div>Combo Sushi<small style="color:#7b6258">Seu favorito · 4.5 ★ · 25 min</small></div><i>🍣</i></div><div class="cta pulse" style="--d:.8s">PEDIR AGORA</div>`,8]]},
+{tag:"FASE 2 · CONSIDERAÇÃO",t:"Uma vitrine que dá água na boca",min:13,
+ pts:[["CURADORIA","Blocos de cor guiam o olhar e reduzem a fadiga de escolha."],["COR COM PROPÓSITO","Verde oliva para leves e vegetarianos. Laranja quente para a promoção do dia."],["CONTRASTE","Bag e embalagens escuras destacam o prato e reforça a sofisticação."]],kpi:["Tempo até 1º item","Menu → carrinho","Cliques por categoria"],
+ say:"Fase dois, consideração. Dentro do app, a curadoria visual faz a mágica. Pratos leves, como Hossomaki de Pepino e Yakissoba de Legumes, repousam no verde oliva, que transmite frescor. A comida japonesa, com preço promocional, brilha no laranja quente e cria um senso de urgência apetitoso.",
+ scr:[[`<h3 class="a">Cardápio</h3><div class="card a" style="--d:.4s"><div>Hossomaki de Pepino<small>Leve · 4.5 ★</small></div><i>🥒</i></div><div class="card a" style="--d:1.2s"><div>Yakissoba de Legumes<small>Vegetariano · 4.5 ★</small></div><i>🍜</i></div><div class="card o a" style="--d:2.2s"><div>Combo Sushi 🔥<small>Promo de sexta · 4.5 ★</small></div><i>🍣</i></div>`,0]]},
+{tag:"FASE 3 · CONVERSÃO",t:"Carrinho inteligente e upsell",min:15,
+ pts:[["PROVA SOCIAL","Preço promocional ancorado no original e nota 4.5 geram confiança."],["UPSELL","Acompanhamentos harmonizados sugeridos no momento certo."],["BENEFÍCIO","Frete grátis aplicado como recompensa, o que reduz o abandono."]],kpi:["Ticket médio","Taxa de attach","Abandono de checkout"],
+ say:"Fase três, conversão. A Mariah escolhe o sushi e vê o preço com desconto ao lado do original, junto com a nota quatro ponto cinco. Isso é prova social instantânea. Em seguida, o app sugere acompanhamentos que combinam. Ela aceita, aplica o frete grátis e finaliza no botão laranja.",
+ scr:[[`<div class="card o a" style="height:150px;justify-content:center"><i style="font-size:80px">🍣</i></div><h3 class="a" style="--d:.3s;margin:0">Combo Sushi</h3><div class="a" style="--d:.5s"><b style="font-size:26px">R$ 42</b> <s>R$ 56</s></div><div class="a" style="--d:.8s"><span class="star">★★★★</span><span class="star">½</span> <b>4.5</b> · 521 avaliações</div><div class="cta a" style="--d:1.2s">ADICIONAR</div>`,0],
+ [`<h3 class="a" style="margin:0">Combina com…</h3><div class="row a" style="--d:.3s">🥟 Gyoza <em>+ R$ 12</em></div><div class="row a" style="--d:.6s">🍵 Chá gelado <em>+ R$ 7</em></div><div class="row a" style="--d:1.2s;background:#e9efd0">🚚 Frete grátis aplicado <em>✔</em></div><div class="row a" style="--d:1.6s">Total <b>R$ 54</b></div><div class="cta pulse" style="--d:2s">NOVO PEDIDO</div>`,8]]},
+{tag:"FASE 4 · ACOMPANHAMENTO",t:"A espera vira entretenimento",min:15,
+ pts:[["TRANSPARÊNCIA","Linha do tempo e mapa em tempo real reduzem a ansiedade."],["ENGAJAMENTO","Animação de temperos na panela mantém a marca presente."],["PROATIVIDADE","Mensagem com ETA exato antecipa dúvidas e evita contatos ao suporte."]],kpi:["Contatos no suporte","Precisão do ETA","NPS de entrega"],
+ say:"Fase quatro, acompanhamento. Esperar é o momento mais vulnerável do cliente, então transformamos em encantamento. Quando o restaurante aceita, temperos saltam na panela. Quando o entregador coleta, o mapa mostra a moto em tempo real, com a mensagem: prepare a mesa, maravilhosa!",
+ scr:[[`<div class="tl a"><u>✔</u> Pedido aceito</div><div class="tl a" style="--d:.5s"><u>🍳</u> Preparando com carinho</div><div class="big"><span class="shake">🍳</span></div><div class="big a" style="--d:1s;font-size:34px">🌶️ ✨ 🧄 ✨ 🌿</div><div class="bub a" style="--d:1.5s">Tempero na medida, calor na hora. Seu pedido está sendo preparado!</div>`,0],
+ [`<div class="tl a"><u>🛵</u> Entregador a caminho</div><svg viewBox="0 0 240 230" style="width:100%;height:230px;background:#e9efd0;border-radius:16px"><path id="rt" d="M20 200 C60 200 60 130 110 130 S170 60 215 40" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M20 200 C60 200 60 130 110 130 S170 60 215 40" stroke="#e8a545" stroke-width="3" fill="none" stroke-dasharray="6 6"/><text x="204" y="34" font-size="24">🏠</text><text font-size="26" text-anchor="middle"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion>🛵</text></svg><div class="bub a" style="--d:.6s">Prepare a mesa, maravilhosa! O seu prato quentinho chega em exatos 20 minutos.</div>`,7.5]]},
+{tag:"FASE 5 · FIDELIZAÇÃO",t:"O clímax e o loop de retenção",min:16,
+ pts:[["MOMENTO CERTO","Pedido de avaliação 10 min após a entrega, com o prato ainda quente."],["RECOMPENSA","Recompensas secretas desbloqueadas ao avaliar incentivam a próxima compra."],["LOOP","Quem avalia entra na régua da próxima sexta, com lembrete e benefício."]],kpi:["Taxa de avaliação","Recompra em 7 dias","LTV"],
+ say:"Fase cinco, o clímax. O pedido chega na bag de entrega, com todo o cuidado e na temperatura perfeita. Dez minutos depois, enquanto a Mariah saboreia, chega um push gentil pedindo a avaliação e prometendo recompensas secretas. Ela deixa cinco estrelas e entra no loop de retenção para a próxima sexta.",
+ scr:[[`<div class="big a">🛍️</div><h3 class="a" style="text-align:center;--d:.5s">Bag de entrega, quentinha! 🔥</h3><div class="row a" style="--d:1s">Temperatura <em>perfeita</em></div><div class="row a" style="--d:1.4s">Bag de entrega <em>impecável</em></div>`,0],
+ [`${P("🍣 DELIVERY · 10 min depois","O sabor superou as suas expectativas de hoje? Avalie o seu pedido e desbloqueie recompensas secretas para a sua próxima experiência!",.2)}<div class="stars" style="text-align:center;margin-top:8px"><span style="--d:1.2s">★</span><span style="--d:1.5s">★</span><span style="--d:1.8s">★</span><span style="--d:2.1s">★</span><span style="--d:2.4s">★</span></div><div class="card o a" style="--d:3s">🎁 Recompensa secreta desbloqueada<i>✨</i></div>`,7.5]]},
+{tag:"RESULTADO",t:"Um ciclo que se alimenta sozinho",min:13,
+ pts:[["FUNIL","Atrair, encantar, converter, acompanhar e fidelizar, cada fase com seu dado e sua métrica."],["LOOP","A avaliação alimenta o perfil, que melhora o próximo gatilho, que traz a próxima sexta."],["REGRA","Máx. 1 mensagem por dia, no horário e no canal que a cliente escolheu."]],kpi:["Mais recompra","Ticket maior","Menos suporte"],
+ say:"E assim o ciclo se fecha. Cada avaliação alimenta o perfil da Mariah, que deixa o próximo gatilho ainda mais certeiro, e a próxima sexta já está a caminho. Dados, criatividade e respeito ao horário e ao canal da cliente: é assim que um pedido vira hábito. Obrigada por assistir!",
+ scr:[[`<div class="big a">🔁</div><h3 class="a" style="text-align:center;--d:.5s">Próxima sexta, 19h</h3><div class="row a" style="--d:1s">Gatilho <em>mais certeiro</em></div><div class="row a" style="--d:1.4s">Recompensa <em>ativa</em></div><div class="cta a" style="--d:1.9s">PEDIR AGORA</div>`,0]]}
+];
+const ph=document.getElementById('ph'),pn=document.getElementById('pn'),cap=document.getElementById('cap'),bar=document.getElementById('bar'),sig=document.getElementById('sig');
+S.forEach((s,i)=>{s.els=s.scr.map(x=>{const d=document.createElement('div');d.className='scr';d.innerHTML=x[0];ph.appendChild(d);return d})});
+const sig2=sig;let cur=0,timers=[];
+function show(i){
+ cur=i;const s=S[i];timers.forEach(clearTimeout);timers=[];
+ pn.innerHTML=`<span class="tag ${i%2?'':'o'} a">${s.tag}</span><h2 class="a" style="--d:.2s">${s.t}</h2>`+s.pts.map((p,k)=>`<div class="pt a" style="--d:${.6+k*.5}s"><b>${p[0]}</b>${p[1]}</div>`).join('')+`<div class="kpis a" style="--d:2.2s">${s.kpi.map(k=>`<span class="kpi">${k}</span>`).join('')}</div>`;
+ cap.textContent=s.say;bar.style.width=((i+1)/S.length*100)+'%';
+ document.getElementById('stp').textContent='Passo '+(i+1)+' de '+S.length;
+ document.getElementById('prev').disabled=i===0;
+ document.getElementById('next').textContent=i===S.length-1?'↻ Reiniciar':'Próximo passo →';
+ sig.classList.toggle('on',i===S.length-1);
+ S.forEach(x=>x.els.forEach(e=>e.classList.remove('on')));
+ s.scr.forEach((x,k)=>timers.push(setTimeout(()=>{S.forEach(y=>y.els.forEach(e=>e.classList.remove('on')));s.els[k].classList.add('on')},x[1]*1000)));
+}
+document.getElementById('go').onclick=()=>{document.getElementById('ov').classList.add('off');show(0)};
+document.getElementById('next').onclick=()=>show(cur===S.length-1?0:cur+1);
+document.getElementById('prev').onclick=()=>{if(cur>0)show(cur-1)};
+document.addEventListener('keydown',e=>{if(document.getElementById('ov').classList.contains('off')){if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('prev').click()}});
+</script>
+</body>
+</html>
