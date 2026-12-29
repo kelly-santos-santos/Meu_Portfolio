@@ -729,7 +729,7 @@
       "id": "work-ci-1",
       "type": "campaignIdea",
       "num": "10",
-      "title": "IDEIA DE CAMPANHA",
+      "title": "IDEIA DE CAMPANHA E JORNADA DE MARKETING",
       "sub": "Conceito estratégico de comunicação digital",
       "conceptLabel": "CONCEITO",
       "headline": "Menos ruído na jornada.\nMais valor em cada contato.",
@@ -740,13 +740,13 @@
         {
           "theme": "dark",
           "title": "Foco no que\nrealmente gera\nresultado",
-          "mediaUrl": "",
+          "mediaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
           "poster": ""
         },
         {
           "theme": "light",
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
-          "mediaUrl": "",
+          "mediaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
           "poster": ""
         }
       ],
