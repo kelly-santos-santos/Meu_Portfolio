@@ -471,7 +471,7 @@
       "mediaMaxWidth": "360px",
       "mediaMaxHeight": "360px",
       "bodySize": "12px",
-      "mediaFit": "contain"
+      "mediaFit": "cover"
     },
     {
       "id": "work-1798501877034",
@@ -496,7 +496,10 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px"
     },
     {
       "id": "work-1798501879302",
@@ -523,8 +526,8 @@
       "ctaUrl": "",
       "ctaStyle": "primary",
       "bodySize": "12px",
-      "mediaMaxWidth": "",
-      "mediaMaxHeight": "",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px",
       "mediaFit": "contain"
     },
     {
@@ -560,7 +563,10 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px"
     },
     {
       "id": "work-1798503683113",
@@ -595,7 +601,10 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px"
     },
     {
       "id": "work-1798504103672",
