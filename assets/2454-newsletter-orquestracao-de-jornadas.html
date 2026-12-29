@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jornadas automatizadas: guia para quem está começando</title>
+<style>
+:root{--c1:#5b2fc0;--c2:#4a46d4;--c3:#2f80ed;--c4:#12a0e8;--c5:#00b8d4;--ink:#17163a;--mu:#555872;--bg:#f0f2f9;--card:#e9edf7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#eceefb,#d5dcf3);font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6;padding:26px 12px}
+.em{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 18px 50px rgba(40,50,130,.25);overflow:hidden}
+.top{background:linear-gradient(90deg,var(--c1),var(--c5));color:#fff;text-align:center;font-size:12px;font-weight:700;padding:8px 12px;letter-spacing:.04em}
+.sec{padding:34px 34px 8px}h1{font-size:34px;line-height:1.12;margin:0 0 10px}h2{font-size:25px;line-height:1.2;margin:0 0 8px}h3{font-size:15px;margin:0 0 4px}
+p{margin:0 0 12px;color:var(--mu);font-size:14.5px}.sm{font-size:12.8px}
+.btn{display:inline-block;background:var(--c1);color:#fff;text-decoration:none;font-weight:700;padding:12px 30px;border-radius:99px;font-size:14.5px}
+.box{background:#f4f1ff;border-left:5px solid var(--c1);border-radius:4px;padding:16px 18px;margin:14px 0}.box p{margin:0 0 8px;font-size:13.8px}.box p:last-child{margin:0}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.gl div{background:var(--card);border-radius:6px;padding:10px 14px;font-size:12.8px;color:var(--mu)}.gl b{display:block;color:var(--ink);font-size:13.5px}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 8px}
+.col{background:var(--card);border-radius:4px;overflow:hidden}.col .tab{color:#fff;font-weight:700;font-size:12.5px;text-align:center;padding:9px 4px}.col .ic{height:92px;display:grid;place-items:center}.i3d{width:72px;height:72px;overflow:visible}.col p{font-size:12.3px;padding:0 12px 6px;margin:0}.col p.q{color:var(--ink);font-weight:700;padding-bottom:2px}.col p.ex{padding-bottom:14px;font-style:italic}
+.col:nth-child(1) .tab{background:var(--c1)}.col:nth-child(2) .tab{background:var(--c2)}.col:nth-child(3) .tab{background:var(--c3)}.col:nth-child(4) .tab{background:var(--c4)}.col:nth-child(5) .tab{background:var(--c5)}
+.tw{overflow-x:auto;margin:14px 0 6px}table{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:680px;font-size:12.5px}th{color:#fff;background:var(--ink);padding:9px 10px;text-align:left;font-size:12px}td{background:var(--card);padding:10px;vertical-align:top;color:var(--mu)}td small{display:block;color:#8a8da8;font-size:10.8px;margin-top:2px}td b{color:var(--ink)}td:first-child{color:#fff;font-weight:700;width:14%}td:first-child small{color:#e5e0ff}
+tr:nth-child(2) td:first-child{background:var(--c1)}tr:nth-child(3) td:first-child{background:var(--c2)}tr:nth-child(4) td:first-child{background:var(--c3)}tr:nth-child(5) td:first-child{background:var(--c4)}tr:nth-child(6) td:first-child{background:var(--c5)}
+.map{background:var(--bg);border-radius:10px;padding:16px;overflow-x:auto}.map svg{display:block;min-width:720px;width:100%;height:auto}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mu);margin-top:10px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+ol.st{counter-reset:s;list-style:none;padding:0;margin:16px 0}ol.st li{counter-increment:s;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #e3e6f2;font-size:13.5px;color:var(--mu)}ol.st li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--c3);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}ol.st b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}.cd{background:var(--card);border-left:5px solid var(--c3);padding:14px 16px;border-radius:4px}.cd:nth-child(2){border-color:var(--c4)}.cd:nth-child(3){border-color:var(--c2)}.cd:nth-child(4){border-color:var(--c5)}.cd em{display:block;font-style:normal;font-size:12.3px;color:var(--ink);margin-top:6px}
+.src2{display:block;font-size:10.5px;color:var(--c1);font-weight:700;margin-top:6px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.k{background:var(--card);border-radius:8px;padding:14px 16px}.k b{display:block;font-size:32px;line-height:1;color:var(--c1)}.k span{font-size:12.3px;color:var(--mu);display:block;margin-top:6px}.k em{display:block;font-style:normal;font-size:12px;color:var(--ink);margin-top:6px;font-weight:600}
+.ft{background:linear-gradient(135deg,var(--c1),var(--c3) 60%,var(--c5));color:#fff;padding:32px 30px 22px;text-align:center;margin-top:26px}.ft h2{color:#fff}.ft p{color:#fff;opacity:.93}.ft .btn{background:#fff;color:var(--c1)}.cr{font-size:11px;opacity:.75;margin-top:18px}
+.src{background:#f6f7fc;padding:16px 30px 22px;font-size:10.5px;line-height:1.5;color:#7a7d99}.src ol{margin:6px 0 0;padding-left:16px}.src a{color:#7a7d99}.src p{font-size:10.5px;color:#7a7d99;margin:6px 0 0}
+@media(max-width:700px){.five{grid-template-columns:1fr 1fr}.cards,.kp,.gl{grid-template-columns:1fr}.sec{padding:26px 18px 8px}h1{font-size:27px}.ft{padding:28px 18px 20px}.src{padding:16px 18px 22px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="gs" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="1" flood-color="#000" flood-opacity=".35"/></filter>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b78f0"/><stop offset="1" stop-color="#4a1fa8"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8286f5"/><stop offset="1" stop-color="#3532b8"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fb0ff"/><stop offset="1" stop-color="#1c5fc4"/></linearGradient>
+<linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd0ff"/><stop offset="1" stop-color="#0b7fc2"/></linearGradient>
+<linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aeaf5"/><stop offset="1" stop-color="#00899e"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<symbol id="i1" viewBox="0 0 64 64"><ellipse cx="32" cy="59" rx="20" ry="4" fill="#000" opacity=".28" filter="url(#sh)"/><rect x="6" y="13" width="52" height="44" rx="13" fill="#2a0f6e"/><rect x="6" y="8" width="52" height="44" rx="13" fill="url(#g1)"/><path d="M12 22c0-7 5-12 12-12h16c4 0 7 1 9 3C42 12 22 14 12 30z" fill="url(#gl)"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)"><path d="M15 30h20M28 21l9 9-9 9"/><path d="M42 18h5v24h-5"/></g></symbol>
+<symbol id="i2" viewBox="0 0 64 64"><ellipse cx="32" cy="59" rx="20" ry="4" fill="#000" opacity=".28" filter="url(#sh)"/><rect x="6" y="13" width="52" height="44" rx="13" fill="#1a1880"/><rect x="6" y="8" width="52" height="44" rx="13" fill="url(#g2)"/><path d="M12 22c0-7 5-12 12-12h16c4 0 7 1 9 3C42 12 22 14 12 30z" fill="url(#gl)"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)"><circle cx="32" cy="30" r="14"/><path d="M32 21v10l7 5"/></g></symbol>
+<symbol id="i3" viewBox="0 0 64 64"><ellipse cx="32" cy="59" rx="20" ry="4" fill="#000" opacity=".28" filter="url(#sh)"/><rect x="6" y="13" width="52" height="44" rx="13" fill="#0f3d86"/><rect x="6" y="8" width="52" height="44" rx="13" fill="url(#g3)"/><path d="M12 22c0-7 5-12 12-12h16c4 0 7 1 9 3C42 12 22 14 12 30z" fill="url(#gl)"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)"><path d="M32 44V30M32 30 19 18M32 30l13-12"/><circle cx="18" cy="16" r="3" fill="#fff"/><circle cx="46" cy="16" r="3" fill="#fff"/><circle cx="32" cy="44" r="3" fill="#fff"/></g></symbol>
+<symbol id="i4" viewBox="0 0 64 64"><ellipse cx="32" cy="59" rx="20" ry="4" fill="#000" opacity=".28" filter="url(#sh)"/><rect x="6" y="13" width="52" height="44" rx="13" fill="#065a8c"/><rect x="6" y="8" width="52" height="44" rx="13" fill="url(#g4)"/><path d="M12 22c0-7 5-12 12-12h16c4 0 7 1 9 3C42 12 22 14 12 30z" fill="url(#gl)"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)"><path d="M15 18h34v20H32l-9 8v-8h-8z"/><path d="M23 27h18"/></g></symbol>
+<symbol id="i5" viewBox="0 0 64 64"><ellipse cx="32" cy="59" rx="20" ry="4" fill="#000" opacity=".28" filter="url(#sh)"/><rect x="6" y="13" width="52" height="44" rx="13" fill="#00606e"/><rect x="6" y="8" width="52" height="44" rx="13" fill="url(#g5)"/><path d="M12 22c0-7 5-12 12-12h16c4 0 7 1 9 3C42 12 22 14 12 30z" fill="url(#gl)"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)"><path d="M21 46V14M21 16h24l-6 9 6 9H21"/></g></symbol>
+</defs></svg>
+<div class="em">
+<div class="top">NEWSLETTER · GUIA PARA INICIANTES · JORNADAS AUTOMATIZADAS EM VÁRIOS CANAIS</div>
+
+<div class="sec"><h1>Jornadas automatizadas: como uma empresa conversa com você sem parecer um robô</h1>
+<p>Já recebeu um e-mail lembrando do carrinho de compras e, dias depois, uma mensagem no celular? Isso não é coincidência: é uma <b>jornada automatizada</b>. Neste guia você aprende, sem precisar saber nada de tecnologia, como ela funciona, quais são suas peças e como cada sistema do mercado chama essas peças.</p>
+<div class="box"><p><b>Uma comparação simples:</b> imagine um garçom atento. Ele <b>recebe</b> você na mesa, <b>espera</b> um pouco antes de voltar, <b>decide</b> o que oferecer conforme o que você pediu, <b>fala</b> com você (no balcão, na mesa ou por chamada) e, quando você paga a conta, <b>encerra</b> o atendimento. Uma jornada automatizada faz o mesmo, só que por e-mail, SMS e notificações no celular, para milhares de pessoas ao mesmo tempo.</p></div>
+<h3 style="margin-top:16px">Glossário rápido</h3>
+<div class="gl"><div><b>Jornada automatizada</b>Uma sequência de mensagens e decisões que acontece sozinha, depois que alguém faz algo.</div>
+<div><b>Gatilho</b>O acontecimento que dá a partida, como abandonar um carrinho ou se cadastrar.</div>
+<div><b>Canal</b>O meio usado para falar com a pessoa: e-mail, SMS (mensagem de texto) ou push (aviso no celular).</div>
+<div><b>Multicanal</b>Usar mais de um canal na mesma conversa, em vez de repetir tudo no mesmo lugar.</div>
+<div><b>Plataforma de automação</b>O sistema que guarda os dados dos clientes e executa a jornada.</div>
+<div><b>Meta</b>O resultado que você quer, como uma compra ou uma inscrição concluída.</div></div></div>
+
+<div class="sec"><h2>Os cinco blocos de toda jornada</h2>
+<p>Qualquer jornada, em qualquer sistema, é montada com cinco peças. Aprenda estas e você entende todas as ferramentas.</p>
+<div class="five">
+<div class="col"><div class="tab">1 · Entrada</div><div class="ic"><svg class="i3d"><use href="#i1"/></svg></div><p class="q">Quem começa a jornada?</p><p>É o momento em que a pessoa entra no fluxo, por causa de um gatilho ou por fazer parte de uma lista.</p><p class="ex">Ex.: abandonou o carrinho.</p></div>
+<div class="col"><div class="tab">2 · Espera</div><div class="ic"><svg class="i3d"><use href="#i2"/></svg></div><p class="q">Quanto tempo aguardar?</p><p>Uma pausa antes do próximo passo. Evita insistir cedo demais e dá tempo para a pessoa agir.</p><p class="ex">Ex.: esperar algumas horas.</p></div>
+<div class="col"><div class="tab">3 · Decisão</div><div class="ic"><svg class="i3d"><use href="#i3"/></svg></div><p class="q">Qual caminho seguir?</p><p>Uma pergunta que separa as pessoas em caminhos diferentes, conforme os dados ou o comportamento.</p><p class="ex">Ex.: já comprou? Sim ou não.</p></div>
+<div class="col"><div class="tab">4 · Canal</div><div class="ic"><svg class="i3d"><use href="#i4"/></svg></div><p class="q">Por onde falar?</p><p>A mensagem em si, enviada pelo meio mais adequado para aquela pessoa e aquele momento.</p><p class="ex">Ex.: e-mail de lembrete.</p></div>
+<div class="col"><div class="tab">5 · Meta e saída</div><div class="ic"><svg class="i3d"><use href="#i5"/></svg></div><p class="q">Quando parar?</p><p>Define o que conta como sucesso e quando a pessoa deve sair do fluxo, para não receber mensagens à toa.</p><p class="ex">Ex.: comprou ou passou o prazo.</p></div>
+</div></div>
+
+<div class="sec"><h2>Mesma ideia, nomes diferentes em cada sistema</h2>
+<p>Cada fabricante dá seus próprios nomes às cinco peças, o que confunde quem está começando. A tabela traduz: em cada célula, o nome em português e, abaixo, o termo original que aparece na tela do sistema. É uma correspondência aproximada, porque recursos e nomes mudam conforme a versão.</p>
+<div class="tw"><table><tr><th>Peça</th><th>Salesforce Marketing Cloud</th><th>Braze</th><th>Adobe Journey Optimizer</th><th>HubSpot</th></tr>
+<tr><td>Entrada<small>quem começa</small></td><td><b>Fonte de entrada</b>: de onde vêm as pessoas (tabela de dados, evento ou lista)<small>Entry source</small></td><td><b>Agenda de entrada + público-alvo</b>: quando e quem pode entrar<small>Entry schedule, target audience</small></td><td><b>Evento ou leitura de uma lista</b><small>Event, Read Audience</small></td><td><b>Gatilho de inscrição</b>: a regra que coloca a pessoa no fluxo<small>Enrollment trigger</small></td></tr>
+<tr><td>Espera<small>pausa</small></td><td><b>Atividade de espera</b><small>Wait activity</small></td><td><b>Etapa de atraso</b><small>Delay step</small></td><td><b>Atividade de espera</b><small>Wait activity</small></td><td><b>Ação de atraso</b><small>Delay action</small></td></tr>
+<tr><td>Decisão<small>qual caminho</small></td><td><b>Divisão por decisão</b> (por dados) e <b>por engajamento</b> (se abriu ou clicou)<small>Decision split, Engagement split</small></td><td><b>Divisão por decisão</b>, <b>caminhos por público</b> e <b>por ação</b><small>Decision Split, Audience Paths, Action Paths</small></td><td><b>Atividade de condição</b><small>Condition activity</small></td><td><b>Ramificação “se/então”</b><small>If/then branch</small></td></tr>
+<tr><td>Canal<small>a mensagem</small></td><td><b>Atividade de mensagem</b>: e-mail, SMS, push<small>Message activity</small></td><td><b>Etapa de mensagem</b><small>Message step</small></td><td><b>Atividade de ação</b>, com o canal escolhido (e-mail, push, in-app e outros)<small>Action activity</small></td><td><b>Ação de enviar e-mail</b><small>Send email action</small></td></tr>
+<tr><td>Meta e saída<small>quando parar</small></td><td><b>Meta + critérios de saída</b><small>Goal, exit criteria</small></td><td><b>Eventos de conversão + critérios de saída</b><small>Conversion events, exit criteria</small></td><td><b>Critérios de saída</b>: evento, lista ou fim da jornada<small>Exit criteria</small></td><td><b>Meta</b>, <b>gatilhos de saída</b> e <b>lista de exclusão</b><small>Goal, unenrollment triggers, suppression list</small></td></tr></table></div>
+<span class="src2">Fontes: [1] [2] Salesforce · [3] Braze · [4] Adobe · [5] HubSpot</span></div>
+
+<div class="sec"><h2>Veja na prática: o mapa de uma jornada de carrinho abandonado</h2>
+<p>Uma loja online quer lembrar quem colocou produtos no carrinho e saiu sem comprar. É um padrão descrito na documentação das plataformas [2] [4], aqui sem marca nem produto. Cada ícone mostra a peça usada; os tempos (T1, T2, T3) são definidos por cada negócio, e o limite de 7 dias é o exemplo citado pela Adobe [4].</p>
+<div class="map"><svg viewBox="0 0 860 400" role="img" aria-label="Mapa da jornada de carrinho abandonado: entrada, espera, decisão se comprou, e-mail, espera, decisão se comprou, SMS ou push, espera e saída por tempo limite">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#555872"/></marker></defs>
+<g stroke="#555872" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M140 150h30"/><path d="M270 150h20"/><path d="M350 105V45h90"/><path d="M410 150h40"/><path d="M580 150h30"/><path d="M700 150h20"/><path d="M770 110V45h-180"/><path d="M770 190v70"/><path d="M640 295h-40"/><path d="M500 295h-30"/></g>
+<g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="10" y="118" width="130" height="64" rx="12" fill="#5b2fc0"/><text x="75" y="145">Entrada</text><text x="75" y="163" font-size="10.5" font-weight="400">abandonou o carrinho</text>
+<rect x="170" y="130" width="100" height="40" rx="12" fill="#4a46d4"/><text x="220" y="154">Espera T1</text>
+<path d="M350 105 410 150 350 195 290 150z" fill="#2f80ed"/><text x="350" y="154">Comprou?</text>
+<rect x="450" y="122" width="130" height="56" rx="12" fill="#12a0e8"/><text x="515" y="146">E-mail 1</text><text x="515" y="163" font-size="10.5" font-weight="400">lembrete do carrinho</text>
+<rect x="610" y="135" width="90" height="30" rx="12" fill="#4a46d4"/><text x="655" y="155">Espera T2</text>
+<path d="M770 110 820 150 770 190 720 150z" fill="#2f80ed"/><text x="770" y="154">Comprou?</text>
+<rect x="440" y="18" width="150" height="54" rx="12" fill="#00b8d4"/><text x="515" y="41">Meta atingida</text><text x="515" y="58" font-size="10.5" font-weight="400">compra concluída: saída</text>
+<rect x="640" y="268" width="170" height="54" rx="12" fill="#12a0e8"/><text x="725" y="292">SMS ou push</text><text x="725" y="309" font-size="10.5" font-weight="400">último aviso, outro canal</text>
+<rect x="500" y="280" width="100" height="30" rx="12" fill="#4a46d4"/><text x="550" y="300">Espera T3</text>
+<rect x="210" y="262" width="260" height="66" rx="12" fill="#00b8d4"/><text x="340" y="289">Saída por tempo limite</text><text x="340" y="307" font-size="10.5" font-weight="400">ex.: 7 dias sem compra</text></g>
+<g font-size="11" fill="#2f80ed" font-weight="700"><text x="356" y="80">Sim</text><text x="424" y="143">Não</text><text x="777" y="85">Sim</text><text x="777" y="230">Não</text></g>
+<use href="#i1" x="-6" y="96" width="38" height="38"/><use href="#i2" x="156" y="112" width="34" height="34"/><use href="#i3" x="333" y="190" width="34" height="34"/><use href="#i4" x="436" y="102" width="34" height="34"/><use href="#i2" x="596" y="119" width="32" height="32"/><use href="#i3" x="792" y="170" width="34" height="34"/><use href="#i5" x="426" y="-2" width="34" height="34"/><use href="#i4" x="626" y="248" width="34" height="34"/><use href="#i2" x="486" y="264" width="32" height="32"/><use href="#i5" x="196" y="242" width="36" height="36"/>
+<rect x="10" y="352" width="840" height="36" rx="8" fill="#fff" stroke="#c9d1ea"/><text x="430" y="375" font-size="12" fill="#17163a" text-anchor="middle">Regra geral: em qualquer etapa, quem comprar ou pedir descadastro sai da jornada [2] [4]</text></svg></div>
+<div class="lg"><span><i style="background:#5b2fc0"></i>Entrada</span><span><i style="background:#4a46d4"></i>Espera</span><span><i style="background:#2f80ed"></i>Decisão</span><span><i style="background:#12a0e8"></i>Canal</span><span><i style="background:#00b8d4"></i>Meta e saída</span></div>
+<h3 style="margin-top:20px">Lendo o mapa, passo a passo</h3>
+<ol class="st"><li><span><b>Entrada.</b> A pessoa coloca produtos no carrinho e sai do site sem comprar. Isso a coloca na jornada.</span></li>
+<li><span><b>Espera T1.</b> O sistema aguarda um tempo, para dar chance de a pessoa voltar sozinha e comprar.</span></li>
+<li><span><b>Decisão: comprou?</b> Se sim, a meta foi atingida e ela sai. Se não, segue para o próximo passo.</span></li>
+<li><span><b>E-mail 1.</b> Chega um lembrete mostrando o que ficou no carrinho.</span></li>
+<li><span><b>Espera T2 e nova decisão.</b> O sistema espera de novo e confere outra vez se a compra aconteceu.</span></li>
+<li><span><b>SMS ou push.</b> Quem ainda não comprou recebe um último aviso em outro canal, para não repetir o mesmo caminho.</span></li>
+<li><span><b>Espera T3 e saída.</b> Passado o prazo (por exemplo, 7 dias), a pessoa sai da jornada e para de receber mensagens.</span></li></ol></div>
+
+<div class="sec"><h2>Quatro cuidados que as próprias plataformas recomendam</h2>
+<p>Servem para qualquer sistema. Cada um vem com uma explicação “em outras palavras”.</p>
+<div class="cards">
+<div class="cd"><h3>1. A ordem dos caminhos importa</h3><p class="sm">Na Salesforce, quando a pessoa se encaixa em mais de um caminho de uma decisão, ela segue o primeiro da lista, que é verificado de cima para baixo. [2]</p><em>Em outras palavras: coloque no topo a regra que mais gente cumpre.</em></div>
+<div class="cd"><h3>2. A jornada só anda para a frente</h3><p class="sm">No Braze, os passos levam as pessoas sempre adiante, sem voltar a etapas anteriores. A documentação sugere definir objetivo, público e motivo antes de construir. [3]</p><em>Em outras palavras: pense no desenho completo antes de montar.</em></div>
+<div class="cd"><h3>3. Prepare um plano B para falhas</h3><p class="sm">Na Adobe, se uma ação ou condição der erro, a jornada daquela pessoa para, a menos que exista um caminho alternativo configurado. [4]</p><em>Em outras palavras: defina o que acontece se algo der errado.</em></div>
+<div class="cd"><h3>4. Use a meta quando houver e-mail</h3><p class="sm">No HubSpot, quem cumpre a meta sai do fluxo, e a documentação recomenda usá-la quando o fluxo envia e-mail de marketing; sem e-mail, prefira a lista de exclusão. [5]</p><em>Em outras palavras: diga ao sistema qual é o objetivo para ele parar na hora certa.</em></div></div></div>
+
+<div class="sec"><h2>Por que isso depende de bons dados</h2>
+<p>Uma jornada só funciona quando o sistema sabe quem é a pessoa e o que ela fez. Uma pesquisa global da Salesforce com 4.450 profissionais de marketing mostra onde o mercado ainda trava.</p>
+<div class="kp"><div class="k"><b>26%</b><span>estão totalmente satisfeitos com a conexão entre seus dados [6]</span><em>Só 1 em cada 4 considera seus dados bem conectados.</em></div>
+<div class="k"><b>7</b><span>fontes de dados, em média, por organização [6]</span><em>As informações do cliente costumam ficar espalhadas em vários lugares.</em></div>
+<div class="k"><b>83% x 55%</b><span>83% veem clientes querendo conversa de ida e volta, mas só 55% respondem com frequência por e-mail e SMS [6]</span><em>O cliente espera diálogo; muitas empresas ainda só enviam.</em></div></div>
+<span class="src2">Salesforce, State of Marketing, 10ª edição, 2026 [6]</span></div>
+
+<div class="ft"><h2>Antes de abrir qualquer sistema, desenhe no papel</h2><p>Responda três perguntas: <b>quem entra</b> na jornada, <b>o que acontece quando ela espera ou responde</b> e <b>quando ela sai</b>. Se o desenho fecha no papel, o sistema é só execução.</p><a class="btn" href="#fontes">Conferir as fontes</a>
+<div class="cr">Kelly Santos e Santos | Projeto autoral / Estudo de criação de conteúdos</div></div>
+
+<div class="src" id="fontes"><b>Fontes (documentação consultada em dez. de 2026; títulos em inglês, como publicados)</b><ol>
+<li>Salesforce Trailhead. <a href="https://trailhead.salesforce.com/en/content/learn/modules/journey-builder-basics/get-started-with-journey-builder">Get Started with Journey Builder</a>.</li>
+<li>Salesforce Trailhead. <a href="https://trailhead.salesforce.com/en/content/learn/modules/journey-builder-campaigns/build-a-journey-campaign">Build a Journey Campaign</a>.</li>
+<li>Braze Docs. <a href="https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas/">Create a Canvas</a>; <a href="https://www.braze.com/docs/user_guide/engagement_tools/canvas/ideas_and_strategies/best_practices/">Canvas best practices</a>; <a href="https://www.braze.com/docs/user_guide/engagement_tools/canvas/ideas_and_strategies/launching_canvas_flow/">Launch with Canvas Flow</a>.</li>
+<li>Adobe Experience League. <a href="https://experienceleague.adobe.com/docs/journey-optimizer/using/orchestrate-journeys/create-journey/journey-gs.html">Create your first journey</a>; <a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/orchestrate-journeys/about-journey-building/about-journey-activities">About journey activities</a>; <a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/orchestrate-journeys/journey-use-cases/entry-exit-criteria-guide">Entry and exit criteria guide</a>; <a href="https://experienceleaguecommunities.adobe.com/t5/journey-optimizer-blogs/mastering-journey-entry-and-exit-criteria-in-adobe-journey/bc-p/769352">blog Mastering Journey Entry and Exit Criteria</a> (jun. 2025).</li>
+<li>HubSpot Knowledge Base. <a href="https://knowledge.hubspot.com/workflows/choose-your-workflow-actions">Choose your workflow actions</a>; <a href="https://knowledge.hubspot.com/workflows/use-goals-in-contact-based-workflows">Use goals in contact-based workflows</a>.</li>
+<li>Salesforce. <a href="https://www.salesforce.com/au/blog/marketing-trends-ai-era/">The New Rules of Marketing: 7 Trends Shaping the AI Era</a> e <a href="https://www.salesforce.com/marketing/resources/state-of-marketing-report/">State of Marketing Report</a> (2026).</li></ol>
+<p>Conteúdo em síntese e paráfrase das fontes citadas, com tradução livre dos termos; nomes de plataformas pertencem aos seus titulares. Mapa, comparação do garçom e ícones autorais.</p></div>
+</div></body></html>
