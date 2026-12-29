@@ -727,12 +727,14 @@
         {
           "title": "IA na rotina\nde Marketing",
           "mediaUrl": "./assets/5976-whatsapp-video-2026-12-28-at-20.37.45.mp4",
-          "poster": ""
+          "poster": "",
+          "ctaEnabled": false
         },
         {
           "title": "",
           "mediaUrl": "./assets/4445-promo--o-loja-mania-de-criar.mp4",
-          "poster": ""
+          "poster": "",
+          "ctaEnabled": false
         }
       ],
       "socials": [
