@@ -25,7 +25,7 @@
       --size-body: 14.5px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-body);
@@ -82,6 +82,12 @@
     .media-iframe { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; background: #fff; }
     .media-iframe-vertical { width: 100%; aspect-ratio: 9 / 16; min-height: 360px; border: none; display: block; background: #fff; }
     .media-iframe-html { width: 100%; height: 420px; border: none; display: block; background: #fff; }
+    .html-fallback-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; background: var(--warm); border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted);
+    }
+    .html-fallback-bar a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    .html-fallback-bar a:hover { text-decoration: underline; }
 
     .logo-wrap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
     .logo-wrap img, .logo-wrap .brand-svg { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -148,8 +154,14 @@
     .media-split-cc { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
     .media-split-ci { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
 
-    .layout-reverse { direction: rtl; }
-    .layout-reverse > * { direction: ltr; }
+    @media (min-width: 821px) {
+      .media-split.layout-reverse > :first-child,
+      .media-split-cc.layout-reverse > :first-child,
+      .media-split-ci.layout-reverse > :first-child { order: 2; }
+      .media-split.layout-reverse > :last-child,
+      .media-split-cc.layout-reverse > :last-child,
+      .media-split-ci.layout-reverse > :last-child { order: 1; }
+    }
     .layout-stack-top { grid-template-columns: 1fr !important; }
     .layout-stack-bottom { grid-template-columns: 1fr !important; display: flex !important; flex-direction: column-reverse; }
     .layout-center-block { grid-template-columns: 1fr !important; text-align: center; justify-items: center; }
@@ -158,7 +170,6 @@
 
     @media (max-width: 820px) {
       .media-split, .media-split-cc, .media-split-ci { grid-template-columns: 1fr; }
-      .layout-reverse { direction: ltr; }
     }
     .media-split.single-col, .media-split-cc.single-col, .media-split-ci.single-col { grid-template-columns: 1fr; }
 
@@ -183,7 +194,6 @@
     .tools-logos-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .tool-badge-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; }
 
-    /* Grade & Mockup de Celular Realista */
     .phones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px; align-items: start; }
     .phones-grid.layout-stack { grid-template-columns: 1fr; }
     .phones-grid.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -290,7 +300,7 @@
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12px; z-index: 90; display: none; }
     .toast.show { display: block; }
 
-    .media-zoom-wrap { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .media-zoom-wrap { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
     .media-zoom-wrap img.media-fit { cursor: zoom-in; transition: transform 0.25s ease; }
     .media-zoom-wrap:hover img.media-fit { transform: scale(1.015); }
     .zoom-trigger-btn { position: absolute; top: 10px; right: 10px; z-index: 8; display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.35); background: rgba(31,30,26,0.72); color: #fff; backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; }
@@ -431,6 +441,7 @@
     }
 
     function buildSectionTypoStyle(obj = {}) {
+      if (!obj || typeof obj !== "object") return "";
       const parts = [];
       if (obj.headingFont) parts.push(`--font-heading:"${obj.headingFont}",Georgia,serif`);
       if (obj.bodyFont) parts.push(`--font-body:"${obj.bodyFont}",-apple-system,sans-serif;font-family:"${obj.bodyFont}",-apple-system,sans-serif`);
@@ -442,6 +453,7 @@
 
     function applyGlobalTypography(typo = {}) {
       const root = document.documentElement;
+      if (!typo || typeof typo !== "object") return;
       if (typo.headingFont) root.style.setProperty("--font-heading", `"${typo.headingFont}", Georgia, serif`);
       if (typo.bodyFont) root.style.setProperty("--font-body", `"${typo.bodyFont}", -apple-system, BlinkMacSystemFont, sans-serif`);
       if (sanitizeSize(typo.heroSize)) root.style.setProperty("--size-hero", sanitizeSize(typo.heroSize));
@@ -511,13 +523,31 @@
         const cls = isVert ? "media-iframe-vertical" : "media-iframe";
         return { kind: "iframe", html: `<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(emb.embedUrl)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${isVert ? "vertical" : "horizontal"}"><iframe class="${cls}"${styleAttr} src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${ZOOM_BTN_HTML}</div>` };
       }
-      if (isHtmlUrl(m)) return { kind: "html", html: `<div class="media-zoom-wrap" data-zoom-kind="html" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="media-iframe-html"${styleAttr} src="${esc(m)}" title="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>${ZOOM_BTN_HTML}</div>` };
+      if (isHtmlUrl(m)) {
+        const isExt = /^https?:/i.test(m);
+        return {
+          kind: "html",
+          html: `<div class="media-zoom-wrap" data-zoom-kind="html" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="media-iframe-html"${styleAttr} src="${esc(m)}" title="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="html-fallback-bar"><span>Preview HTML</span><a href="${esc(m)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : 'target="_blank"'}>Abrir em nova aba ↗</a></div>${ZOOM_BTN_HTML}</div>`
+        };
+      }
       if (isVideoUrl(m)) return { kind: "video", html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><video class="media-fit"${styleAttr} controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${ZOOM_BTN_HTML}</div>` };
       return { kind: "image", html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><img class="media-fit"${styleAttr} src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.opacity='0.35'" />${ZOOM_BTN_HTML}</div>` };
     }
 
     function normalizePortfolioData(raw) {
-      const d = JSON.parse(JSON.stringify(raw || {}));
+      const d = raw && typeof raw === "object" ? JSON.parse(JSON.stringify(raw)) : {};
+      d.nav = d.nav || {};
+      d.hero = d.hero || {};
+      d.about = d.about || {};
+      d.trajetoria = d.trajetoria || {};
+      d.skills = d.skills || {};
+      d.whatIDo = d.whatIDo || {};
+      d.worksOverview = d.worksOverview || {};
+      d.workProcess = d.workProcess || {};
+      d.additionalInfo = d.additionalInfo || {};
+      d.whyMe = d.whyMe || {};
+      d.thankYou = d.thankYou || {};
+      d.typography = d.typography || {};
       if (!Array.isArray(d.showcaseSections)) {
         const list = [];
         if (d.graphicDesign) list.push({ id: "work-gd-1", type: "graphicDesign", ...d.graphicDesign });
@@ -529,7 +559,7 @@
         delete d.graphicDesign; delete d.videoEditing; delete d.motionGraphic; delete d.contentCreator; delete d.campaignIdea;
       }
       d.showcaseSections = (d.showcaseSections || []).map(item => {
-        const w = { ...item };
+        const w = item && typeof item === "object" ? { ...item } : {};
         if (w.ctaEnabled === undefined) w.ctaEnabled = Boolean(w.demoEnabled);
         if (w.ctaLabel === undefined) w.ctaLabel = w.demoLabel || "";
         if (w.ctaUrl === undefined) w.ctaUrl = w.demoUrl || "";
@@ -574,7 +604,7 @@
       const isExternal = /^https?:/i.test(url);
       const label = String(item.ctaLabel || "Ver conteúdo ↗").trim();
       const btnCls = item.ctaStyle === "secondary" ? "btn sm" : "btn sm primary";
-      return `<div class="phone-cta-wrap"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>${esc(label)}</a></div>`;
+      return `<div class="phone-cta-wrap"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'target="_blank"'}>${esc(label)}</a></div>`;
     }
 
     function renderPhoneCard(item, idx, theme = "light") {
@@ -605,7 +635,7 @@
 
     function renderSocialIcon(s) {
       const logo = renderOfficialLogo(s.name, s.id, "", "logo-md");
-      if (has(s.url)) return `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${logo}</a>`;
+      if (has(s.url)) return `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.name)}" aria-label="${esc(s.name)}">${logo}</a>`;
       return `<span class="social-link-btn" title="${esc(s.name)}" aria-label="${esc(s.name)}">${logo}</span>`;
     }
 
@@ -617,7 +647,7 @@
       const isExternal = /^https?:/i.test(url);
       const label = String(item.ctaLabel || item.demoLabel || "Ver Projeto Completo ↗").trim();
       const btnCls = item.ctaStyle === "secondary" ? "btn" : "btn primary";
-      return `<div class="cta-row" style="margin-top:${marginTop};"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>${esc(label)}</a></div>`;
+      return `<div class="cta-row" style="margin-top:${marginTop};"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>${esc(label)}</a></div>`;
     }
 
     function renderShowcaseItem(item, seqNum) {
@@ -695,7 +725,7 @@
 
       const sections = [];
       const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal", { maxWidth: h.imageMaxWidth, maxHeight: h.imageMaxHeight, fit: h.imageFit }).html;
-      sections.push(`<section class="band" id="topo"${buildSectionTypoStyle(h)}><div class="container"><div class="split-auto ${heroMedia ? "" : "single-col"}"><div>${has(h.eyebrowTop) ? `<div class="eyebrow">${esc(h.eyebrowTop)}</div>` : ""}${has(h.title) ? `<h1 class="hero-title">${esc(h.title)}</h1>` : ""}${has(h.eyebrowSub) ? `<div class="eyebrow">${esc(h.eyebrowSub)}</div>` : ""}${has(h.name) ? `<div style="font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;">${esc(h.name)}</div>` : ""}${has(h.tagline) ? `<p class="tagline">${esc(h.tagline)}</p>` : ""}${(has(h.email) || has(h.location)) ? `<ul class="meta-list">${has(h.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(h.email)}</span></li>` : ""}${has(h.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(h.location)}</span></li>` : ""}</ul>` : ""}<div class="cta-row">${has(h.exploreLabel) ? `<a class="btn primary" href="#projetos">${esc(h.exploreLabel)}</a>` : ""}${has(h.linkedin) ? `<a class="btn" href="${esc(h.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div>${heroMedia ? `<div class="media-box">${heroMedia}</div>` : ""}</div></div></section>`);
+      sections.push(`<section class="band" id="topo"${buildSectionTypoStyle(h)}><div class="container"><div class="split-auto ${heroMedia ? "" : "single-col"}"><div>${has(h.eyebrowTop) ? `<div class="eyebrow">${esc(h.eyebrowTop)}</div>` : ""}${has(h.title) ? `<h1 class="hero-title">${esc(h.title)}</h1>` : ""}${has(h.eyebrowSub) ? `<div class="eyebrow">${esc(h.eyebrowSub)}</div>` : ""}${has(h.name) ? `<div style="font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;">${esc(h.name)}</div>` : ""}${has(h.tagline) ? `<p class="tagline">${esc(h.tagline)}</p>` : ""}${(has(h.email) || has(h.location)) ? `<ul class="meta-list">${has(h.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(h.email)}</span></li>` : ""}${has(h.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(h.location)}</span></li>` : ""}</ul>` : ""}<div class="cta-row">${has(h.exploreLabel) ? `<a class="btn primary" href="#projetos">${esc(h.exploreLabel)}</a>` : ""}${has(h.linkedin) ? `<a class="btn" href="${esc(h.linkedin)}" target="_blank" rel="noopener noreferrer">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener noreferrer">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div>${heroMedia ? `<div class="media-box">${heroMedia}</div>` : ""}</div></div></section>`);
 
       const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal", { maxWidth: ab.imageMaxWidth, maxHeight: ab.imageMaxHeight, fit: ab.imageFit }).html;
       if (has(ab.p1) || has(ab.p2) || aboutMedia) {
@@ -754,7 +784,7 @@
       }
 
       const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal", { maxWidth: ty.imageMaxWidth, maxHeight: ty.imageMaxHeight, fit: ty.imageFit }).html;
-      sections.push(`<section class="band thank-band" id="contato"${buildSectionTypoStyle(ty)}><div class="container"><div class="split-auto ${tyMedia ? "" : "single-col"}">${tyMedia ? `<div class="media-box">${tyMedia}</div>` : ""}<div>${has(ty.title) ? `<h2 class="thank-title">${esc(ty.title)}</h2>` : ""}${has(ty.message1) ? `<p style="color:var(--muted);margin-bottom:10px;">${esc(ty.message1)}</p>` : ""}${has(ty.message2) ? `<p style="color:var(--muted);margin-bottom:24px;">${esc(ty.message2)}</p>` : ""}<ul class="meta-list" style="margin-bottom:20px;">${has(ty.phone) ? `<li class="meta-item">${UI_ICO.phone}<span>${esc(ty.phone)}</span></li>` : ""}${has(ty.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(ty.email)}</span></li>` : ""}${has(ty.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(ty.location)}</span></li>` : ""}</ul><div class="cta-row">${has(ty.email) ? `<button class="btn primary" id="copy-email-btn">${UI_ICO.mail}<span>Copiar E-mail</span></button>` : ""}${has(ty.linkedin) ? `<a class="btn" href="${esc(ty.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(ty.whatsapp) ? `<a class="btn" href="${esc(ty.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div></div></div><svg class="thank-botanical" viewBox="0 0 100 140" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true"><path d="M55 135 C52 95, 50 55, 52 10" /><path d="M52 105 C32 95, 22 80, 20 62 C36 65, 48 80, 52 95" /><path d="M52 84 C72 74, 82 58, 84 40 C68 44, 58 58, 52 74" /><path d="M51 60 C36 50, 28 36, 30 20 C42 26, 48 40, 51 54" /></svg></section>`);
+      sections.push(`<section class="band thank-band" id="contato"${buildSectionTypoStyle(ty)}><div class="container"><div class="split-auto ${tyMedia ? "" : "single-col"}">${tyMedia ? `<div class="media-box">${tyMedia}</div>` : ""}<div>${has(ty.title) ? `<h2 class="thank-title">${esc(ty.title)}</h2>` : ""}${has(ty.message1) ? `<p style="color:var(--muted);margin-bottom:10px;">${esc(ty.message1)}</p>` : ""}${has(ty.message2) ? `<p style="color:var(--muted);margin-bottom:24px;">${esc(ty.message2)}</p>` : ""}<ul class="meta-list" style="margin-bottom:20px;">${has(ty.phone) ? `<li class="meta-item">${UI_ICO.phone}<span>${esc(ty.phone)}</span></li>` : ""}${has(ty.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(ty.email)}</span></li>` : ""}${has(ty.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(ty.location)}</span></li>` : ""}</ul><div class="cta-row">${has(ty.email) ? `<button class="btn primary" id="copy-email-btn">${UI_ICO.mail}<span>Copiar E-mail</span></button>` : ""}${has(ty.linkedin) ? `<a class="btn" href="${esc(ty.linkedin)}" target="_blank" rel="noopener noreferrer">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(ty.whatsapp) ? `<a class="btn" href="${esc(ty.whatsapp)}" target="_blank" rel="noopener noreferrer">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div></div></div><svg class="thank-botanical" viewBox="0 0 100 140" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true"><path d="M55 135 C52 95, 50 55, 52 10" /><path d="M52 105 C32 95, 22 80, 20 62 C36 65, 48 80, 52 95" /><path d="M52 84 C72 74, 82 58, 84 40 C68 44, 58 58, 52 74" /><path d="M51 60 C36 50, 28 36, 30 20 C42 26, 48 40, 51 54" /></svg></section>`);
 
       document.getElementById("app").innerHTML = sections.join("");
       bindAdaptiveMediaRatios();
