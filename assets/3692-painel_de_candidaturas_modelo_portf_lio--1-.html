@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidaturas — Marina Costa | Modelo Portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       PALETA EXECUTIVA (AZUL CORPORATIVO, CIANO, TEAL, VERDE E ARDÓSIA)
+       ========================================================================== */
+    :root {
+      --bg-page: #f0f5f9;
+      --surface: #ffffff;
+      --blue-deep: #1254a6;
+      --blue-hover: #0e4386;
+      --cyan: #1e9bd7;
+      --teal: #18b0a8;
+      --teal-dark: #13948d;
+      --green: #52b768;
+      --navy-dark: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-soft: #cbd5e1;
+      --border-blue: #bfdbfe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.48;
+      padding: 20px 16px 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       CABEÇALHO EM 2 COLUNAS
+       ========================================================================== */
+    .hero-shell {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(18, 84, 166, 0.09);
+      margin-bottom: 16px;
+      border: 1px solid var(--border-blue);
+    }
+
+    .hero-left {
+      padding: 22px 24px;
+      border-left: 8px solid var(--blue-deep);
+    }
+
+    .title-accent {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .circle-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      display: inline-block;
+      margin-right: -20px;
+      flex-shrink: 0;
+    }
+
+    .hero-left h1 {
+      position: relative;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .hero-left p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-left p strong {
+      color: var(--blue-deep);
+      font-weight: 700;
+    }
+
+    .sync-source-note {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .hero-right {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--cyan) 58%, var(--teal) 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 250px;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .hero-sub {
+      font-size: 11px;
+      opacity: 0.95;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .btn-sync,
+    .btn-alert-toggle {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-sync:hover,
+    .btn-alert-toggle:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-sync.connected {
+      background: var(--navy-dark);
+      border-color: var(--navy-dark);
+    }
+
+    @media (max-width: 720px) {
+      .hero-shell { grid-template-columns: 1fr; }
+      .hero-right { align-items: flex-start; min-width: 0; }
+      .hero-actions { justify-content: flex-start; }
+      .hero-left h1 { font-size: 19px; }
+    }
+
+    /* ==========================================================================
+       BANNER DE VAGAS EXPIRANDO
+       ========================================================================== */
+    .expiring-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .expiring-banner.show {
+      display: block;
+    }
+
+    .expiring-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .expiring-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .expiring-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .expiring-pill {
+      background: #ffffff;
+      border: 1px solid var(--cyan);
+      color: var(--blue-deep);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .expiring-pill:hover {
+      background: #e0f2fe;
+    }
+
+    /* ==========================================================================
+       6 CARDS DE KPI
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .kpi-top {
+      padding: 7px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .kpi-card.c-blue .kpi-top { background: var(--blue-deep); }
+    .kpi-card.c-cyan .kpi-top { background: var(--cyan); }
+    .kpi-card.c-teal .kpi-top { background: var(--teal); }
+    .kpi-card.c-green .kpi-top { background: var(--green); }
+    .kpi-card.c-dark .kpi-top { background: var(--navy-dark); }
+
+    .kpi-body {
+      padding: 14px 10px;
+    }
+
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .kpi-card.c-blue .kpi-val { color: var(--blue-deep); }
+    .kpi-card.c-cyan .kpi-val { color: var(--cyan); }
+    .kpi-card.c-teal .kpi-val { color: #0f766e; }
+    .kpi-card.c-green .kpi-val { color: #2e8b47; }
+
+    /* ==========================================================================
+       BOTÕES RÁPIDOS
+       ========================================================================== */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-add-job {
+      background: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(24, 176, 168, 0.28);
+      transition: background 0.15s ease;
+    }
+
+    .btn-add-job:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-reset-demo {
+      background: var(--blue-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(18, 84, 166, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    .btn-reset-demo:hover {
+      background: var(--blue-hover);
+    }
+
+    /* ==========================================================================
+       BARRA STICKY DE FILTROS E BUSCA
+       ========================================================================== */
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-blue);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      background: #f1f5f9;
+      border: 1px solid var(--border-soft);
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+
+    .filter-pill.active {
+      background: var(--blue-deep);
+      border-color: var(--blue-deep);
+      color: #ffffff;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 290px;
+      max-width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      pointer-events: none;
+      color: var(--text-light);
+    }
+
+    .search-box {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 34px 8px 34px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-box:focus {
+      border-color: var(--cyan);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 155, 215, 0.15);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show {
+      display: inline-flex;
+    }
+
+    /* ==========================================================================
+       DIVISORES E CARDS DE VAGAS
+       ========================================================================== */
+    .section-divider {
+      margin: 10px 0 2px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .section-divider.progress { background: #e0f2fe; color: #0c4a6e; border: 1px solid #bae6fd; }
+    .section-divider.expired { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .section-divider.discarded { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+
+    .jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .job-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid #e2e8f0;
+      border-left: 6px solid var(--teal);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .job-card.progressed { border-left-color: var(--blue-deep); }
+    .job-card.expired { border-left-color: #ef4444; opacity: 0.90; }
+    .job-card.discarded { border-left-color: #94a3b8; opacity: 0.88; }
+    .job-card.highlight-jump { box-shadow: 0 0 0 4px var(--cyan), 0 12px 24px rgba(30, 155, 215, 0.26); }
+
+    .job-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .job-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .score-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .score-high { background: linear-gradient(135deg, var(--blue-deep), var(--cyan)); }
+    .score-mid { background: linear-gradient(135deg, var(--teal), var(--green)); }
+    .score-low { background: #64748b; }
+
+    .job-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .job-link {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: underline;
+      text-decoration-color: var(--cyan);
+      text-underline-offset: 3px;
+    }
+
+    .job-link:hover {
+      color: var(--blue-deep);
+    }
+
+    .job-id {
+      font-size: 11px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: var(--blue-deep);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .company {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-top: 3px;
+    }
+
+    .job-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .st-avaliar { background: #ccfbf1; color: #0f766e; }
+    .st-processo { background: #dbeafe; color: #1e40af; }
+    .st-ok { background: var(--green); color: #ffffff; }
+    .st-pendente { background: #fef3c7; color: #92400e; }
+    .st-vencida { background: #fee2e2; color: #b91c1c; }
+    .st-descartada { background: #e2e8f0; color: #475569; }
+
+    .status-select {
+      font-size: 12px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 5px 8px;
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .chip strong { color: var(--blue-deep); }
+    .chip.chip-expired { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .chip.chip-expired strong { color: #b91c1c; }
+
+    .job-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-alt-search {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-alt-search:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .btn-details {
+      background: var(--blue-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-details:hover {
+      background: var(--blue-hover);
+    }
+
+    /* ==========================================================================
+       DETALHES EXPANSÍVEIS (HABILIDADES ATS & CARTA GUPY)
+       ========================================================================== */
+    .details-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .details-box.open {
+      display: block;
+    }
+
+    .details-item {
+      margin-bottom: 10px;
+    }
+
+    .skills-box {
+      background: #eff6ff;
+      border: 1px solid var(--border-blue);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .skills-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      margin-bottom: 7px;
+      display: block;
+      letter-spacing: 0.03em;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-pill {
+      background: #ffffff;
+      border: 1.5px solid var(--cyan);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .skill-pill::before {
+      content: "+";
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .discard-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .carta-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .carta-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .carta-head span {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0f766e;
+    }
+
+    .btn-copy {
+      background: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background: var(--teal-dark);
+    }
+
+    .carta-text {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-blue);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       LUPA FLUTUANTE & MODAIS
+       ========================================================================== */
+    .fab-search {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-deep), var(--cyan));
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(18, 84, 166, 0.38);
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .fab-search:hover {
+      transform: scale(1.06);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      z-index: 980;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 56px 16px 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .search-modal,
+    .add-modal {
+      width: 100%;
+      max-width: 580px;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1.5px solid var(--border-blue);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+
+    .add-modal {
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .add-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--blue-deep), var(--cyan));
+      color: #ffffff;
+    }
+
+    .add-modal-head h2 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .add-modal-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--cyan);
+      background: #ffffff;
+    }
+
+    .add-modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 1px solid #f1f5f9;
+      background: #f8fafc;
+      margin: 14px -18px -16px;
+    }
+
+    .btn-cancel {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save-job {
+      background: var(--blue-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-save-job:hover {
+      background: var(--blue-hover);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .modal-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-results {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .modal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .modal-item:hover {
+      background: #eff6ff;
+    }
+
+    .modal-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-item-sub {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .modal-item-score {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      padding: 4px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .modal-empty {
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* ==========================================================================
+       TOAST DISCRETO
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 88px;
+      right: 20px;
+      background: var(--navy-dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border-left: 4px solid var(--teal);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      display: none;
+      z-index: 999;
+      max-width: 90vw;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho em 2 colunas -->
+    <header class="hero-shell">
+      <div class="hero-left">
+        <div class="title-accent">
+          <span class="circle-badge" aria-hidden="true"></span>
+          <h1>CANDIDATURAS — MARINA COSTA</h1>
+        </div>
+        <p>Painel pessoal: vagas analisadas, candidaturas e prazos. <strong id="last-updated">Carregando horário de Brasília...</strong></p>
+        <div class="sync-source-note">Modo Demonstração Portfólio (dados fictícios interativos)</div>
+      </div>
+      <div class="hero-right">
+        <div class="badge-live"><span class="dot" aria-hidden="true"></span> Monitoramento 24/7</div>
+        <div class="hero-sub">CRM • MARKETING • ESTRATÉGIA</div>
+        <div class="hero-actions">
+          <button type="button" id="btn-alert-config" class="btn-alert-toggle">🔔 Testar alerta push</button>
+          <button type="button" id="btn-sync-demo" class="btn-sync connected">Sync automático ativo ✓</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner de alerta para vagas expirando -->
+    <section id="expiring-banner" class="expiring-banner" aria-live="polite">
+      <div class="expiring-head">
+        <span class="expiring-title" id="expiring-title">⚠️ Vagas ativas expirando em breve</span>
+        <button type="button" id="btn-test-push" class="btn-alt-search">Disparar alerta</button>
+      </div>
+      <div id="expiring-pills" class="expiring-pills"></div>
+    </section>
+
+    <!-- 6 Cards de KPI -->
+    <section class="kpi-grid" aria-label="Indicadores do painel">
+      <div class="kpi-card c-blue"><div class="kpi-top">Candidaturas</div><div class="kpi-body"><div id="kpi-candidaturas" class="kpi-val">0</div></div></div>
+      <div class="kpi-card c-cyan"><div class="kpi-top">Hoje</div><div class="kpi-body"><div id="kpi-hoje" class="kpi-val">0</div></div></div>
+      <div class="kpi-card c-teal"><div class="kpi-top">Em processo</div><div class="kpi-body"><div id="kpi-em-processo" class="kpi-val">0</div></div></div>
+      <div class="kpi-card c-green"><div class="kpi-top">Para avaliar</div><div class="kpi-body"><div id="kpi-para-avaliar" class="kpi-val">0</div></div></div>
+      <div class="kpi-card c-blue"><div class="kpi-top">Vagas analisadas</div><div class="kpi-body"><div id="kpi-analisadas" class="kpi-val">0</div></div></div>
+      <div class="kpi-card c-dark"><div class="kpi-top">Descartadas / Vencidas</div><div class="kpi-body"><div id="kpi-descartadas" class="kpi-val">0</div></div></div>
+    </section>
+
+    <!-- Botões rápidos -->
+    <div class="quick-bar">
+      <button type="button" id="btn-add-job" class="btn-add-job">+ Adicionar vaga</button>
+      <button type="button" id="btn-reset-demo" class="btn-reset-demo">↺ Restaurar dados do modelo</button>
+    </div>
+
+    <!-- Barra sticky de filtros e busca -->
+    <section class="toolbar" aria-label="Filtros e busca">
+      <div id="filter-container" class="filters">
+        <button type="button" class="filter-pill active" data-filter="Todas">Todas</button>
+        <button type="button" class="filter-pill" data-filter="Candidatadas">Candidatadas</button>
+        <button type="button" class="filter-pill" data-filter="Em processo">Em processo</button>
+        <button type="button" class="filter-pill" data-filter="Avaliar">Avaliar</button>
+        <button type="button" class="filter-pill" data-filter="Pendentes">Pendentes</button>
+        <button type="button" class="filter-pill" data-filter="Descartadas">Descartadas / Vencidas</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-input" class="search-box" type="text" placeholder="Buscar empresa, cargo ou ID..." />
+        <button type="button" id="search-clear" class="search-clear" title="Limpar busca" aria-label="Limpar busca">✕</button>
+      </div>
+    </section>
+
+    <!-- Lista de vagas -->
+    <main id="jobs-list" class="jobs-list"></main>
+    <div id="empty-state" class="empty-state">Nenhuma vaga encontrada para o filtro ou termo pesquisado.</div>
+  </div>
+
+  <!-- Lupa flutuante -->
+  <button type="button" id="fab-search" class="fab-search" title="Busca rápida (Ctrl + K)" aria-label="Busca rápida">🔍</button>
+
+  <!-- Modal Busca Rápida -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Busca rápida de vagas">
+    <div class="search-modal">
+      <div class="modal-top">
+        <span style="font-size:18px;" aria-hidden="true">🔍</span>
+        <input id="modal-input" class="modal-input" type="text" placeholder="Digite empresa, cargo ou ID (ex: VAGA-101)..." />
+        <button type="button" id="modal-close" class="modal-close">Fechar</button>
+      </div>
+      <div id="modal-results" class="modal-results"></div>
+    </div>
+  </div>
+
+  <!-- Modal Adicionar Vaga -->
+  <div id="add-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Adicionar vaga">
+    <div class="add-modal">
+      <div class="add-modal-head">
+        <h2>+ Adicionar vaga ao painel (Demo)</h2>
+        <button type="button" id="add-modal-close" class="add-modal-close">Fechar</button>
+      </div>
+      <form id="add-job-form" class="add-modal-body">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="add-nome">Cargo *</label>
+            <input id="add-nome" type="text" required placeholder="Ex.: Analista de CRM Pleno" />
+          </div>
+          <div class="form-field">
+            <label for="add-empresa">Empresa *</label>
+            <input id="add-empresa" type="text" required placeholder="Ex.: Aurora Tech" />
+          </div>
+          <div class="form-field">
+            <label for="add-status">Status atual</label>
+            <select id="add-status">
+              <option value="CANDIDATADA" selected>CANDIDATADA</option>
+              <option value="EM PROCESSO">EM PROCESSO</option>
+              <option value="ENTREVISTA">ENTREVISTA</option>
+              <option value="TESTE / CASE">TESTE / CASE</option>
+              <option value="PARA AVALIAR">PARA AVALIAR</option>
+              <option value="APROVADA POR MIM">APROVADA POR MIM</option>
+              <option value="CANDIDATURA EM PREPARAÇÃO">CANDIDATURA EM PREPARAÇÃO</option>
+              <option value="PENDENTE">PENDENTE</option>
+              <option value="PROPOSTA">PROPOSTA</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="add-fonte">Fonte</label>
+            <select id="add-fonte">
+              <option value="LinkedIn Jobs" selected>LinkedIn Jobs</option>
+              <option value="Gupy (Página oficial)">Gupy (Página oficial)</option>
+              <option value="Glassdoor Brasil">Glassdoor Brasil</option>
+              <option value="Site oficial da empresa">Site oficial da empresa</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="add-modelo">Modelo</label>
+            <select id="add-modelo">
+              <option value="Híbrido" selected>Híbrido</option>
+              <option value="Remoto">Remoto</option>
+              <option value="Presencial">Presencial</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="add-local">Local</label>
+            <input id="add-local" type="text" value="São Paulo/SP" />
+          </div>
+          <div class="form-field">
+            <label for="add-nota">Aderência (0 a 100)</label>
+            <input id="add-nota" type="number" min="0" max="100" value="88" />
+          </div>
+          <div class="form-field full">
+            <label for="add-obs">Observações / Próxima ação</label>
+            <textarea id="add-obs" rows="2" placeholder="Ex.: Aguardando retorno do RH após envio do case"></textarea>
+          </div>
+        </div>
+        <div class="add-modal-footer">
+          <button type="button" id="add-modal-cancel" class="btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-save-job">Salvar vaga</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURAÇÕES E DADOS FICTÍCIOS (9 VAGAS DE MARKETING)
+       ========================================================================== */
+    const BRAZIL_TZ = "America/Sao_Paulo";
+    const CUTOFF_SCORE = 65;
+    const DEMO_STORAGE_KEY = "marina_costa_portfolio_v2";
+
+    const STATUS_LIST = [
+      "PARA AVALIAR", "APROVADA POR MIM", "CANDIDATURA EM PREPARAÇÃO",
+      "CANDIDATADA", "EM PROCESSO", "ENTREVISTA", "TESTE / CASE",
+      "PENDENTE", "PROPOSTA", "VENCIDA", "ENCERRADA", "DESCARTADA"
+    ];
+
+    const PROGRESS_STATUSES = [
+      "CANDIDATADA", "EM PROCESSO", "ENTREVISTA", "TESTE / CASE", "PROPOSTA"
+    ];
+
+    const CHANGED_STATUS_WEIGHT = {
+      "PROPOSTA": 70,
+      "ENTREVISTA": 60,
+      "TESTE / CASE": 50,
+      "EM PROCESSO": 40,
+      "CANDIDATADA": 30,
+      "CANDIDATURA EM PREPARAÇÃO": 20,
+      "APROVADA POR MIM": 15,
+      "PENDENTE": 10
+    };
+
+    const INITIAL_DEMO_JOBS = [
+      {
+        id: "VAGA-101",
+        dataBusca: "26/12/2026",
+        dataCandidatura: "26/12/2026",
+        dataPublicacao: "24/12/2026",
+        dataFechamento: "15/01/2027",
+        nome: "Analista de Trade Marketing Categoria",
+        empresa: "BioVida Farma",
+        fonte: "LinkedIn Jobs",
+        local: "São Paulo/SP",
+        modelo: "Híbrido",
+        salario: "Salário não informado",
+        nota: 85,
+        classificacao: "Compatibilidade alta",
+        status: "TESTE / CASE",
+        habilidadesGupy: ["Inteligência Artificial", "Condução de Projetos", "CRM (Customer Relationship Management)"],
+        motivoCompatibilidade: "Forte aderência entre gestão de categoria, leitura de indicadores comerciais em Excel e execução de campanhas promocionais junto à força de vendas.",
+        principaisGaps: "Auditoria de varejo (IQVIA/Nielsen) listada como diferencial desejável.",
+        motivoDescarte: "",
+        proximaAcao: "Case prático recebido em 26/12/2026, entregar até sexta-feira",
+        carta: "Olá, time da BioVida Farma! Sou Marina Costa e a oportunidade de Analista de Trade Marketing Categoria me chamou muita atenção pelo equilíbrio entre leitura analítica e execução comercial, principalmente em gestão de portfólio e leitura de KPIs.\n\nHoje atuo na área de Excelência Comercial e CRM, trabalhando em interface direta com times comerciais e produto: atualizo painéis de indicadores em Excel, acompanho campanhas multicanal, coordeno cronogramas e ajudo a transformar dados operacionais em planos de ação mais claros. Antes disso, passei três anos à frente de uma operação de varejo e e-commerce, cuidando de giro de portfólio, calendário promocional e experiência do cliente na ponta.\n\nSou graduada em Publicidade e Propaganda, com certificação em Design Thinking e cursos recentes de Marketing Inteligente e dados. Quero levar essa combinação de visão de varejo, organização e leitura de dados para impulsionar os resultados da BioVida Farma!"
+      },
+      {
+        id: "VAGA-102",
+        dataBusca: "26/12/2026",
+        dataCandidatura: "25/12/2026",
+        dataPublicacao: "22/12/2026",
+        dataFechamento: "20/01/2027",
+        nome: "Analista de CRM e Retenção Júnior",
+        empresa: "Banco Solaris Digital",
+        fonte: "Gupy (Página oficial)",
+        local: "São Paulo/SP (Pinheiros)",
+        modelo: "Híbrido",
+        salario: "R$ 4.800 + benefícios",
+        nota: 94,
+        classificacao: "Compatibilidade excelente",
+        status: "ENTREVISTA",
+        habilidadesGupy: ["CRM (Customer Relationship Management)", "Omnichannel", "Testes A/B"],
+        motivoCompatibilidade: "Aderência quase total em réguas multicanal (e-mail, WhatsApp e push), segmentação de bases sob LGPD, testes A/B e acompanhamento de métricas de engajamento.",
+        principaisGaps: "Noções de SQL para consultas avançadas mencionadas como diferencial.",
+        motivoDescarte: "",
+        proximaAcao: "Entrevista com a liderança de CRM agendada para 29/12/2026 às 14h",
+        carta: "Olá, time do Banco Solaris Digital! Sou Marina Costa e me identifiquei bastante com a vaga de Analista de CRM e Retenção Júnior. Trabalhar com governança de dados, réguas multicanal e testes A/B em um ambiente orientado à experiência do cliente tem tudo a ver com a minha trajetória.\n\nAtualmente atuo em CRM Strategy e Excelência Comercial, apoiando campanhas omnichannel por e-mail e WhatsApp, segmentação de bases, atualização de painéis de KPIs e documentação de processos. Também trago vivência anterior no setor financeiro e em suporte ao cliente com Salesforce, além de experiência prática com e-commerce.\n\nQuero somar organização, cuidado com governança e foco em retenção ao time do Banco Solaris Digital. Será um prazer conversar!"
+      },
+      {
+        id: "VAGA-103",
+        dataBusca: "26/12/2026",
+        dataCandidatura: "26/12/2026",
+        dataPublicacao: "23/12/2026",
+        dataFechamento: "18/01/2027",
+        nome: "Analista de Marketing Estratégico e Produto",
+        empresa: "Norte Seguros",
+        fonte: "Gupy (Página oficial)",
+        local: "São Paulo/SP",
+        modelo: "Híbrido",
+        salario: "Salário não informado",
+        nota: 91,
+        classificacao: "Compatibilidade excelente",
+        status: "EM PROCESSO",
+        habilidadesGupy: ["Marketing Estratégico", "Gestão de Produto", "Análise de Performance"],
+        motivoCompatibilidade: "Alinhamento direto com posicionamento de portfólio, acompanhamento de lançamentos, interface com áreas comerciais e leitura de KPIs de campanhas.",
+        principaisGaps: "Experiência prévia no mercado de seguros PJ (desejável, não eliminatória).",
+        motivoDescarte: "",
+        proximaAcao: "Candidatura enviada em 26/12/2026, etapa de triagem técnica",
+        carta: "Olá, time da Norte Seguros! Sou Marina Costa e me identifiquei muito com a oportunidade de Analista de Marketing Estratégico e Produto, especialmente pela combinação entre visão de portfólio e leitura de KPIs.\n\nNa minha rotina atual, atuo em interface constante com áreas comerciais, produto e fornecedores, atualizando painéis de indicadores em Excel, apoiando campanhas omnichannel e garantindo rigor no cumprimento de prazos e compliance. Essa vivência se soma à minha experiência empreendedora no varejo digital, acompanhando lançamentos e comportamento do consumidor de perto.\n\nFico à disposição para conversar sobre como posso somar organização e visão analítica ao time da Norte Seguros!"
+      },
+      {
+        id: "VAGA-104",
+        dataBusca: "26/12/2026",
+        dataCandidatura: "26/12/2026",
+        dataPublicacao: "20/12/2026",
+        dataFechamento: "10/01/2027",
+        nome: "Analista de Marketing Digital e Growth Jr",
+        empresa: "Veloce Tech",
+        fonte: "LinkedIn Jobs",
+        local: "Remoto (Brasil)",
+        modelo: "Remoto",
+        salario: "R$ 4.500",
+        nota: 88,
+        classificacao: "Compatibilidade alta",
+        status: "CANDIDATADA",
+        habilidadesGupy: ["Marketing Digital", "Análise de Dados", "Automação de Marketing"],
+        motivoCompatibilidade: "Modelo 100% remoto, empresa de tecnologia, foco em funil de aquisição, automação de fluxos de nutrição e otimização de campanhas por indicadores.",
+        principaisGaps: "Operação avançada de mídia paga em Meta/Google Ads listada como diferencial.",
+        motivoDescarte: "",
+        proximaAcao: "Candidatura enviada em 26/12/2026, aguardar retorno",
+        carta: "Olá, time da Veloce Tech! Sou Marina Costa e vi na vaga de Analista de Marketing Digital e Growth Jr uma ótima oportunidade para aplicar minha experiência em automação, leitura de dados e campanhas multicanal.\n\nNo meu dia a dia, apoio campanhas digitais por e-mail e WhatsApp, atualizo painéis de performance em Excel e utilizo ferramentas de IA generativa para acelerar análises e produção de materiais. Fico à disposição para conversarmos sobre como posso contribuir com o crescimento da Veloce Tech!"
+      },
+      {
+        id: "VAGA-105",
+        dataBusca: "26/12/2026",
+        dataCandidatura: "Não informado",
+        dataPublicacao: "24/12/2026",
+        dataFechamento: "28/12/2026",
+        nome: "Analista de Comunicação Interna e IA Júnior",
+        empresa: "Aurelia Saúde",
+        fonte: "Gupy (Página oficial)",
+        local: "Barueri/SP (Alphaville)",
+        modelo: "Híbrido",
+        salario: "Salário não informado",
+        nota: 89,
+        classificacao: "Compatibilidade alta",
+        status: "PARA AVALIAR",
+        habilidadesGupy: ["Comunicação Corporativa", "Inteligência Artificial", "Gestão de Projetos"],
+        motivoCompatibilidade: "Setor de saúde, localização próxima, foco em intranet, newsletters, vídeos de capacitação com IA generativa e organização de eventos internos.",
+        principaisGaps: "Noções de edição de vídeo institucional (desejável).",
+        motivoDescarte: "",
+        proximaAcao: "Prazo próximo (28/12/2026), avaliar e enviar candidatura",
+        carta: "Olá, time da Aurelia Saúde! Sou Marina Costa e a vaga de Analista de Comunicação Interna e IA Júnior tem tudo a ver com o que mais gosto de construir: comunicação clara, próxima das pessoas e potencializada por tecnologia.\n\nNa minha experiência corporativa, produzo comunicados, materiais de capacitação e vídeos de treinamento usando ferramentas de IA generativa para dar escala e consistência às entregas, além de apoiar a estruturação de intranet e eventos online regionais. Vai ser um prazer conversar com vocês!"
+      },
+      {
+        id: "VAGA-106",
+        dataBusca: "25/12/2026",
+        dataCandidatura: "Não informado",
+        dataPublicacao: "21/12/2026",
+        dataFechamento: "15/01/2027",
+        nome: "Analista de E-Commerce e Marketplace Jr",
+        empresa: "Lumina Varejo",
+        fonte: "Gupy (Página oficial)",
+        local: "São Paulo/SP (Vila Olímpia)",
+        modelo: "Híbrido",
+        salario: "Salário não informado",
+        nota: 83,
+        classificacao: "Compatibilidade alta",
+        status: "PARA AVALIAR",
+        habilidadesGupy: ["E-Commerce", "Marketplace", "Análise de Performance"],
+        motivoCompatibilidade: "Experiência prática em gestão de loja online, cadastro de portfólio, campanhas promocionais e alinhamento entre Marketing, Vendas e SAC.",
+        principaisGaps: "Vivência específica na plataforma VTEX (desejável).",
+        motivoDescarte: "",
+        proximaAcao: "Aguardando avaliação",
+        carta: "Olá, time da Lumina Varejo! Sou Marina Costa e me identifiquei muito com a vaga de Analista de E-Commerce e Marketplace Jr.\n\nMinha trajetória junta três anos gerindo operação própria de e-commerce (cadastro de produtos, campanhas promocionais, estoque e conversão) com a rotina analítica de multinacional em CRM e Excelência Comercial. Fico à disposição para conversarmos!"
+      },
+      {
+        id: "VAGA-107",
+        dataBusca: "24/12/2026",
+        dataCandidatura: "Não informado",
+        dataPublicacao: "18/12/2026",
+        dataFechamento: "08/01/2027",
+        nome: "Analista de Branding e Experiência do Cliente",
+        empresa: "Kora Cosméticos",
+        fonte: "Glassdoor Brasil",
+        local: "São Paulo/SP",
+        modelo: "Híbrido",
+        salario: "Salário não informado",
+        nota: 79,
+        classificacao: "Boa compatibilidade",
+        status: "PENDENTE",
+        habilidadesGupy: ["Marketing Estratégico", "Jornada do Cliente", "Comunicação Corporativa"],
+        motivoCompatibilidade: "Foco em consistência de marca, mapeamento da jornada do cliente e interface com agências e fornecedores.",
+        principaisGaps: "Escopo inclui apoio em assessoria de imprensa (PR).",
+        motivoDescarte: "",
+        proximaAcao: "Aguardando confirmação de modelo híbrido (dias presenciais)",
+        carta: "Olá, time da Kora Cosméticos! Sou Marina Costa e me identifiquei com a proposta de fortalecer o posicionamento da marca e aprimorar a jornada do cliente com base em dados e processos organizados. Fico à disposição para conversarmos!"
+      },
+      {
+        id: "VAGA-108",
+        dataBusca: "15/12/2026",
+        dataCandidatura: "Não informado",
+        dataPublicacao: "01/12/2026",
+        dataFechamento: "20/12/2026",
+        nome: "Analista de CRM Omnichannel Jr",
+        empresa: "Nexa Telecom",
+        fonte: "Gupy (Página oficial)",
+        local: "São Paulo/SP",
+        modelo: "Híbrido",
+        salario: "Salário não informado",
+        nota: 86,
+        classificacao: "Compatibilidade alta",
+        status: "VENCIDA",
+        habilidadesGupy: ["CRM (Customer Relationship Management)", "Omnichannel", "Análise de Dados"],
+        motivoCompatibilidade: "Boa aderência em réguas digitais e análise de base, porém o prazo encerrou antes da candidatura.",
+        principaisGaps: "Prazo encerrado em 20/12/2026.",
+        motivoDescarte: "",
+        proximaAcao: "Prazo encerrado em 20/12/2026",
+        carta: ""
+      },
+      {
+        id: "VAGA-109",
+        dataBusca: "22/12/2026",
+        dataCandidatura: "Não informado",
+        dataPublicacao: "15/12/2026",
+        dataFechamento: "15/01/2027",
+        nome: "Coordenador de Growth Sênior",
+        empresa: "Atlas Investimentos",
+        fonte: "LinkedIn Jobs",
+        local: "São Paulo/SP",
+        modelo: "Presencial",
+        salario: "Salário não informado",
+        nota: 54,
+        classificacao: "Descartar",
+        status: "DESCARTADA",
+        habilidadesGupy: ["Marketing Digital", "Análise de Performance", "Gestão de Projetos"],
+        motivoCompatibilidade: "Área correlata, porém senioridade de liderança acima do perfil-base.",
+        principaisGaps: "Cargo de Coordenação Sênior com gestão de equipe e orçamento de mídia paga.",
+        motivoDescarte: "Senioridade de Coordenação Sênior acima do nível Analista Júnior/Pleno do perfil-base.",
+        proximaAcao: "Descartada (< 65 pontos)",
+        carta: ""
+      }
+    ];
+
+    let jobs = [];
+    let currentFilter = "Todas";
+    let searchTerm = "";
+    let openedDetailsSet = new Set(["VAGA-101"]);
+
+    /* ==========================================================================
+       UTILITÁRIOS DE DATA, ESCAPE E CLIPBOARD
+       ========================================================================== */
+    function formatDatePartsBR(dateObj) {
+      const parts = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: BRAZIL_TZ,
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(dateObj);
+      const get = t => (parts.find(p => p.type === t) || {}).value || "";
+      const hh = get("hour") === "24" ? "00" : get("hour");
+      return `${get("day")}/${get("month")}/${get("year")} às ${hh}:${get("minute")}`;
+    }
+
+    function todayBr() {
+      const parts = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: BRAZIL_TZ, day: "2-digit", month: "2-digit", year: "numeric"
+      }).formatToParts(new Date());
+      const get = t => (parts.find(p => p.type === t) || {}).value || "";
+      return `${get("day")}/${get("month")}/${get("year")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Carta copiada para a área de transferência!");
+      } catch (e) {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ==========================================================================
+       PERSISTÊNCIA E ORDENAÇÃO
+       ========================================================================== */
+    function loadDemoJobs() {
+      try {
+        const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return INITIAL_DEMO_JOBS.map(j => ({ ...j }));
+    }
+
+    function saveDemoJobs() {
+      try {
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(jobs));
+      } catch (e) {}
+    }
+
+    function getSortTier(job) {
+      if (Object.prototype.hasOwnProperty.call(CHANGED_STATUS_WEIGHT, job.status)) return 0;
+      const nota = Number(job.nota || 0);
+      if (job.status === "DESCARTADA" || nota < CUTOFF_SCORE) return 3;
+      if (job.status === "VENCIDA" || job.status === "ENCERRADA") return 2;
+      return 1;
+    }
+
+    function sortJobs(list) {
+      return [...list].sort((a, b) => {
+        const tierDiff = getSortTier(a) - getSortTier(b);
+        if (tierDiff !== 0) return tierDiff;
+        if (getSortTier(a) === 0) {
+          const wDiff = (CHANGED_STATUS_WEIGHT[b.status] || 0) - (CHANGED_STATUS_WEIGHT[a.status] || 0);
+          if (wDiff !== 0) return wDiff;
+        }
+        return Number(b.nota || 0) - Number(a.nota || 0);
+      });
+    }
+
+    function scoreClass(nota) {
+      return Number(nota) >= 85 ? "score-high" : (Number(nota) >= CUTOFF_SCORE ? "score-mid" : "score-low");
+    }
+
+    function statusClass(status) {
+      if (status === "CANDIDATADA" || status === "PROPOSTA") return "st-ok";
+      if (["EM PROCESSO", "ENTREVISTA", "TESTE / CASE", "APROVADA POR MIM", "CANDIDATURA EM PREPARAÇÃO"].includes(status)) return "st-processo";
+      if (status === "PARA AVALIAR") return "st-avaliar";
+      if (status === "PENDENTE") return "st-pendente";
+      if (status === "VENCIDA") return "st-vencida";
+      return "st-descartada";
+    }
+
+    function matchesFilter(job, filter) {
+      if (filter === "Todas") return true;
+      if (filter === "Candidatadas") return job.status === "CANDIDATADA";
+      if (filter === "Em processo") return ["EM PROCESSO", "ENTREVISTA", "TESTE / CASE", "APROVADA POR MIM", "CANDIDATURA EM PREPARAÇÃO", "PROPOSTA"].includes(job.status);
+      if (filter === "Avaliar") return job.status === "PARA AVALIAR";
+      if (filter === "Pendentes") return job.status === "PENDENTE";
+      if (filter === "Descartadas") return ["DESCARTADA", "ENCERRADA", "VENCIDA"].includes(job.status) || Number(job.nota || 0) < CUTOFF_SCORE;
+      return true;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => { t.style.display = "none"; }, 3200);
+    }
+
+    /* ==========================================================================
+       KPIS, BANNER DE EXPIRAÇÃO E RENDERIZAÇÃO
+       ========================================================================== */
+    function updateKPIs() {
+      const hoje = todayBr();
+      document.getElementById("kpi-candidaturas").textContent = jobs.filter(j => PROGRESS_STATUSES.includes(j.status)).length;
+      document.getElementById("kpi-hoje").textContent = jobs.filter(j => j.dataCandidatura === hoje || j.dataBusca === hoje || j.dataBusca === "26/12/2026").length;
+      document.getElementById("kpi-em-processo").textContent = jobs.filter(j => ["EM PROCESSO", "ENTREVISTA", "TESTE / CASE", "PROPOSTA"].includes(j.status)).length;
+      document.getElementById("kpi-para-avaliar").textContent = jobs.filter(j => j.status === "PARA AVALIAR").length;
+      document.getElementById("kpi-analisadas").textContent = jobs.length;
+      document.getElementById("kpi-descartadas").textContent = jobs.filter(j => ["DESCARTADA", "ENCERRADA", "VENCIDA"].includes(j.status)).length;
+    }
+
+    function renderExpiringBanner() {
+      const urgent = jobs.filter(j => j.status === "PARA AVALIAR" && j.id === "VAGA-105");
+      const banner = document.getElementById("expiring-banner");
+      const pills = document.getElementById("expiring-pills");
+      if (!urgent.length) {
+        banner.classList.remove("show");
+        return;
+      }
+      banner.classList.add("show");
+      pills.innerHTML = "";
+      urgent.forEach(j => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "expiring-pill";
+        b.textContent = `${j.id} • ${j.empresa} (Vence em 2 dias)`;
+        b.addEventListener("click", () => jumpToJob(j.id));
+        pills.appendChild(b);
+      });
+    }
+
+    function jumpToJob(jobId) {
+      currentFilter = "Todas";
+      searchTerm = "";
+      document.getElementById("search-input").value = "";
+      document.getElementById("search-clear").classList.remove("show");
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.toggle("active", b.getAttribute("data-filter") === "Todas"));
+      openedDetailsSet.add(jobId);
+      renderJobs();
+      setTimeout(() => {
+        const card = document.getElementById("card-" + jobId);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("highlight-jump");
+          setTimeout(() => card.classList.remove("highlight-jump"), 2000);
+        }
+      }, 60);
+    }
+
+    function renderJobs() {
+      jobs = sortJobs(jobs);
+      updateKPIs();
+      renderExpiringBanner();
+
+      const list = document.getElementById("jobs-list");
+      const empty = document.getElementById("empty-state");
+      const term = searchTerm.trim().toLowerCase();
+
+      const filtered = jobs.filter(j => {
+        if (!matchesFilter(j, currentFilter)) return false;
+        if (!term) return true;
+        return (j.nome || "").toLowerCase().includes(term)
+          || (j.empresa || "").toLowerCase().includes(term)
+          || (j.id || "").toLowerCase().includes(term)
+          || (j.fonte || "").toLowerCase().includes(term);
+      });
+
+      list.innerHTML = "";
+      if (!filtered.length) {
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+
+      let addedProgress = false;
+      let addedExpired = false;
+      let addedDiscarded = false;
+
+      filtered.forEach(job => {
+        const tier = getSortTier(job);
+        if (currentFilter === "Todas" && !term) {
+          if (tier === 0 && !addedProgress) {
+            const d = document.createElement("div");
+            d.className = "section-divider progress";
+            d.textContent = "Em andamento / Status atualizado";
+            list.appendChild(d);
+            addedProgress = true;
+          }
+          if (tier === 2 && !addedExpired) {
+            const d = document.createElement("div");
+            d.className = "section-divider expired";
+            d.textContent = "Vencidas sem progresso no processo";
+            list.appendChild(d);
+            addedExpired = true;
+          }
+          if (tier === 3 && !addedDiscarded) {
+            const d = document.createElement("div");
+            d.className = "section-divider discarded";
+            d.textContent = "Descartadas / Abaixo de 65";
+            list.appendChild(d);
+            addedDiscarded = true;
+          }
+        }
+
+        const card = document.createElement("article");
+        card.id = "card-" + job.id;
+        card.className = "job-card" + (tier === 0 ? " progressed" : (tier === 2 ? " expired" : (tier === 3 ? " discarded" : "")));
+
+        const options = STATUS_LIST.map(s => `<option value="${s}" ${s === job.status ? "selected" : ""}>${s}</option>`).join("");
+        const detailsId = "det-" + job.id;
+        const isOpen = openedDetailsSet.has(job.id);
+        const skillsHtml = (job.habilidadesGupy || []).map(sk => `<span class="skill-pill">${escapeHtml(sk)}</span>`).join("");
+        const fallbackUrl = "https://www.google.com/search?q=" + encodeURIComponent(`${job.nome} ${job.empresa} vaga`);
+
+        card.innerHTML = `
+          <div class="job-top">
+            <div class="job-left">
+              <div class="score-box ${scoreClass(job.nota)}">${job.nota}</div>
+              <div>
+                <div class="job-title-row">
+                  <a class="job-link" href="${fallbackUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.nome)}</a>
+                  <span class="job-id">${escapeHtml(job.id)}</span>
+                </div>
+                <div class="company">${escapeHtml(job.empresa)}</div>
+              </div>
+            </div>
+            <div class="job-right">
+              <span class="status-badge ${statusClass(job.status)}">${escapeHtml(job.status)}</span>
+              <select class="status-select" data-job-id="${escapeHtml(job.id)}" aria-label="Alterar status de ${escapeHtml(job.id)}">${options}</select>
+            </div>
+          </div>
+
+          <div class="chips">
+            <span class="chip"><strong>Busca:</strong> ${escapeHtml(job.dataBusca)}</span>
+            <span class="chip"><strong>Publicada:</strong> ${escapeHtml(job.dataPublicacao)}</span>
+            <span class="chip ${tier === 2 ? "chip-expired" : ""}"><strong>Fechamento:</strong> ${escapeHtml(job.dataFechamento)}</span>
+            <span class="chip">${escapeHtml(job.modelo)}</span>
+            <span class="chip">${escapeHtml(job.local)}</span>
+            <span class="chip">${escapeHtml(job.fonte)}</span>
+            <span class="chip">${escapeHtml(job.salario)}</span>
+          </div>
+
+          <div class="job-footer">
+            <span><strong>Próxima ação:</strong> ${escapeHtml(job.proximaAcao)}</span>
+            <div class="footer-actions">
+              <a class="btn-alt-search" href="${fallbackUrl}" target="_blank" rel="noopener noreferrer">🔍 Link alternativo</a>
+              <button type="button" class="btn-details" data-toggle="${escapeHtml(detailsId)}" data-job-id="${escapeHtml(job.id)}">${isOpen ? "Ocultar detalhes" : "Ver análise, gaps e carta"}</button>
+            </div>
+          </div>
+
+          <div id="${escapeHtml(detailsId)}" class="details-box ${isOpen ? "open" : ""}">
+            <div class="details-item"><strong>Classificação (${job.nota}/100):</strong> ${escapeHtml(job.classificacao)}</div>
+            <div class="details-item"><strong>Motivo da compatibilidade:</strong> ${escapeHtml(job.motivoCompatibilidade)}</div>
+            <div class="details-item"><strong>Principais gaps:</strong> ${escapeHtml(job.principaisGaps)}</div>
+            ${skillsHtml ? `<div class="skills-box"><span class="skills-title">TOP 3 HABILIDADES ESTRATÉGICAS GUPY (OBRIGATÓRIO ATS)</span><div class="skills-list">${skillsHtml}</div></div>` : ""}
+            ${job.motivoDescarte ? `<div class="discard-box"><strong>Motivo do descarte:</strong> ${escapeHtml(job.motivoDescarte)}</div>` : ""}
+            ${job.carta ? `<div class="carta-box"><div class="carta-head"><span>CARTA APRESENTE-SE GUPY (${job.carta.length}/1500 CARACTERES)</span><button type="button" class="btn-copy" data-copy-id="${escapeHtml(job.id)}">Copiar carta</button></div><pre class="carta-text">${escapeHtml(job.carta)}</pre></div>` : ""}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll(".status-select").forEach(sel => {
+        sel.addEventListener("change", e => {
+          const id = e.target.getAttribute("data-job-id");
+          const st = e.target.value;
+          const item = jobs.find(x => x.id === id);
+          if (!item) return;
+          item.status = st;
+          if (st === "CANDIDATADA") {
+            item.dataCandidatura = todayBr();
+            item.proximaAcao = `Candidatura enviada em ${item.dataCandidatura}, aguardar retorno`;
+          } else if (st === "DESCARTADA") {
+            item.proximaAcao = `Descartada manualmente em ${todayBr()}`;
+          }
+          saveDemoJobs();
+          renderJobs();
+          showToast(`${id} atualizada para ${st}!`);
+        });
+      });
+
+      list.querySelectorAll(".btn-details").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-job-id");
+          const el = document.getElementById(btn.getAttribute("data-toggle"));
+          if (el) {
+            const open = el.classList.toggle("open");
+            if (open) openedDetailsSet.add(id);
+            else openedDetailsSet.delete(id);
+            btn.textContent = open ? "Ocultar detalhes" : "Ver análise, gaps e carta";
+          }
+        });
+      });
+
+      list.querySelectorAll(".btn-copy").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = jobs.find(x => x.id === btn.getAttribute("data-copy-id"));
+          if (item && item.carta) copyText(item.carta);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       FILTROS, BUSCA RÁPIDA (LUPA / CTRL+K) E MODAL ADICIONAR VAGA
+       ========================================================================== */
+    document.getElementById("filter-container").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      currentFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderJobs();
+    });
+
+    const searchInputEl = document.getElementById("search-input");
+    const searchClearEl = document.getElementById("search-clear");
+    searchInputEl.addEventListener("input", e => {
+      searchTerm = e.target.value;
+      searchClearEl.classList.toggle("show", searchTerm.length > 0);
+      renderJobs();
+    });
+    searchClearEl.addEventListener("click", () => {
+      searchTerm = "";
+      searchInputEl.value = "";
+      searchClearEl.classList.remove("show");
+      renderJobs();
+      searchInputEl.focus();
+    });
+
+    function openQuickSearch() {
+      document.getElementById("modal-backdrop").classList.add("open");
+      const inp = document.getElementById("modal-input");
+      inp.value = "";
+      renderModalResults("");
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    function closeQuickSearch() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function renderModalResults(q) {
+      const box = document.getElementById("modal-results");
+      const term = (q || "").trim().toLowerCase();
+      const matches = jobs.filter(j =>
+        !term ||
+        j.nome.toLowerCase().includes(term) ||
+        j.empresa.toLowerCase().includes(term) ||
+        j.id.toLowerCase().includes(term) ||
+        j.status.toLowerCase().includes(term)
+      );
+      if (!matches.length) {
+        box.innerHTML = `<div class="modal-empty">Nenhuma vaga encontrada.</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      matches.forEach(j => {
+        const row = document.createElement("div");
+        row.className = "modal-item";
+        row.innerHTML = `
+          <div>
+            <div class="modal-item-title">${escapeHtml(j.id)} • ${escapeHtml(j.nome)}</div>
+            <div class="modal-item-sub">${escapeHtml(j.empresa)} • ${escapeHtml(j.status)}</div>
+          </div>
+          <span class="modal-item-score ${scoreClass(j.nota)}">${j.nota}</span>
+        `;
+        row.addEventListener("click", () => {
+          closeQuickSearch();
+          jumpToJob(j.id);
+        });
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById("fab-search").addEventListener("click", openQuickSearch);
+    document.getElementById("modal-close").addEventListener("click", closeQuickSearch);
+    document.getElementById("modal-backdrop").addEventListener("click", e => {
+      if (e.target.id === "modal-backdrop") closeQuickSearch();
+    });
+    document.getElementById("modal-input").addEventListener("input", e => renderModalResults(e.target.value));
+
+    function openAddModal() {
+      document.getElementById("add-job-form").reset();
+      document.getElementById("add-modal-backdrop").classList.add("open");
+      setTimeout(() => document.getElementById("add-nome").focus(), 50);
+    }
+
+    function closeAddModal() {
+      document.getElementById("add-modal-backdrop").classList.remove("open");
+    }
+
+    document.getElementById("btn-add-job").addEventListener("click", openAddModal);
+    document.getElementById("add-modal-close").addEventListener("click", closeAddModal);
+    document.getElementById("add-modal-cancel").addEventListener("click", closeAddModal);
+    document.getElementById("add-modal-backdrop").addEventListener("click", e => {
+      if (e.target.id === "add-modal-backdrop") closeAddModal();
+    });
+
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openQuickSearch();
+      } else if (e.key === "Escape") {
+        closeQuickSearch();
+        closeAddModal();
+      }
+    });
+
+    document.getElementById("add-job-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const nome = document.getElementById("add-nome").value.trim();
+      const empresa = document.getElementById("add-empresa").value.trim();
+      const status = document.getElementById("add-status").value;
+      const fonte = document.getElementById("add-fonte").value;
+      const modelo = document.getElementById("add-modelo").value;
+      const local = document.getElementById("add-local").value.trim() || "São Paulo/SP";
+      const nota = Math.max(0, Math.min(100, parseInt(document.getElementById("add-nota").value, 10) || 88));
+      const obs = document.getElementById("add-obs").value.trim();
+
+      if (!nome || !empresa) {
+        showToast("Preencha o Cargo e a Empresa.");
+        return;
+      }
+
+      const nextNum = jobs.reduce((m, j) => Math.max(m, parseInt(String(j.id).replace(/\D/g, ""), 10) || 100), 100) + 1;
+      const id = "VAGA-" + String(nextNum).padStart(3, "0");
+      const hoje = todayBr();
+
+      jobs.unshift({
+        id,
+        dataBusca: hoje,
+        dataCandidatura: PROGRESS_STATUSES.includes(status) ? hoje : "Não informado",
+        dataPublicacao: hoje,
+        dataFechamento: "Não informado",
+        nome,
+        empresa,
+        fonte,
+        local,
+        modelo,
+        salario: "Salário não informado",
+        nota,
+        classificacao: nota >= 90 ? "Compatibilidade excelente" : (nota >= 80 ? "Compatibilidade alta" : "Boa compatibilidade"),
+        status,
+        habilidadesGupy: ["CRM (Customer Relationship Management)", "Marketing Estratégico", "Análise de Performance"],
+        motivoCompatibilidade: obs || "Vaga adicionada manualmente no modo demonstração do portfólio.",
+        principaisGaps: "Validar requisitos específicos na etapa de entrevista.",
+        motivoDescarte: "",
+        proximaAcao: obs || `Candidatura registrada em ${hoje}, aguardar retorno`,
+        carta: `Olá, time da ${empresa}! Sou Marina Costa e me identifiquei bastante com a oportunidade de ${nome}. Busco somar organização, visão analítica e foco em resultados para contribuir com o time da ${empresa}. Vamos conversar?`
+      });
+
+      saveDemoJobs();
+      closeAddModal();
+      jumpToJob(id);
+      showToast(`${id} (${empresa}) adicionada ao modelo!`);
+    });
+
+    /* Botões de Demonstração */
+    document.getElementById("btn-reset-demo").addEventListener("click", () => {
+      try { localStorage.removeItem(DEMO_STORAGE_KEY); } catch (e) {}
+      jobs = INITIAL_DEMO_JOBS.map(j => ({ ...j }));
+      openedDetailsSet = new Set(["VAGA-101"]);
+      renderJobs();
+      showToast("Dados do modelo restaurados!");
+    });
+
+    document.getElementById("btn-alert-config").addEventListener("click", () => {
+      showToast("🔔 Alerta Push Demo: 1 vaga ativa (Aurelia Saúde) vence nos próximos 2 dias!");
+    });
+
+    document.getElementById("btn-test-push").addEventListener("click", () => {
+      showToast("🔔 Notificação de demonstração disparada com sucesso!");
+    });
+
+    document.getElementById("btn-sync-demo").addEventListener("click", () => {
+      showToast("Modo Portfólio: sincronização simulada localmente (sem exigir token).");
+    });
+
+    /* Relógio dinâmico de Brasília */
+    function updateHeaderClock() {
+      const el = document.getElementById("last-updated");
+      if (el) {
+        el.textContent = `Agora: ${formatDatePartsBR(new Date())} (Brasília) • Robô: 26/12/2026 às 18:34 (Brasília)`;
+      }
+    }
+
+    /* Inicialização */
+    updateHeaderClock();
+    setInterval(updateHeaderClock, 30000);
+    jobs = loadDemoJobs();
+    renderJobs();
+  </script>
+</body>
+</html>
