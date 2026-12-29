@@ -460,7 +460,7 @@
         {
           "name": "Google Gemini",
           "domain": "https://gemini.google.com/?hl=pt-BR",
-          "customLogo": "./assets/1683-gemini-logo.jpg"
+          "customLogo": ""
         },
         {
           "name": "Google Flow",
