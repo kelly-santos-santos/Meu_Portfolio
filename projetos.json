@@ -806,7 +806,8 @@
           "mediaMaxWidth": "340px",
           "mediaMaxHeight": "425px",
           "mediaFit": "contain",
-          "ctaLabel": "Acessar conteúdo"
+          "ctaLabel": "Acessar conteúdo",
+          "ctaEnabled": true
         },
         {
           "theme": "light",
@@ -816,7 +817,8 @@
           "mediaMaxWidth": "340px",
           "mediaMaxHeight": "425px",
           "mediaFit": "contain",
-          "ctaLabel": "Ver automação na prática"
+          "ctaLabel": "Ver automação na prática",
+          "ctaEnabled": true
         }
       ],
       "thumbs": [
