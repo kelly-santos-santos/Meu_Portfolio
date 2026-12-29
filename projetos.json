@@ -468,8 +468,8 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
+      "mediaMaxWidth": "520px",
+      "mediaMaxHeight": "390px",
       "bodySize": "12px",
       "mediaFit": "cover",
       "mediaLayout": "grid-4"
@@ -498,11 +498,9 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
-      "mediaLayout": "grid-4",
-      "mediaFit": "contain",
-      "bodySize": "12px"
+      "mediaMaxWidth": "520px",
+      "mediaMaxHeight": "390px",
+      "mediaLayout": "grid-4"
     },
     {
       "id": "work-1798501879302",
@@ -529,8 +527,8 @@
       "ctaUrl": "",
       "ctaStyle": "primary",
       "bodySize": "12px",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
+      "mediaMaxWidth": "",
+      "mediaMaxHeight": "",
       "mediaFit": "contain",
       "mediaLayout": "grid-4"
     },
@@ -567,10 +565,7 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
-      "bodySize": "12px"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798503683113",
@@ -605,10 +600,7 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary",
-      "bodySize": "12px",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798504103672",
@@ -638,10 +630,7 @@
       "ctaEnabled": true,
       "ctaLabel": "Explorar Demonstração Interativa",
       "ctaUrl": "https://sites.google.com/view/painel-de-candidaturas-modelo-/full-page-embed",
-      "ctaStyle": "primary",
-      "bodySize": "12px",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798505491535",
@@ -673,10 +662,7 @@
       "ctaEnabled": true,
       "ctaLabel": "Testar o App na Prática ",
       "ctaUrl": "https://sites.google.com/view/prototipomeuprojeto-fitness-ks/full-page-embed",
-      "ctaStyle": "primary",
-      "bodySize": "12px",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-cc-1",
@@ -719,8 +705,7 @@
         {
           "title": "IA na rotina\nde Marketing",
           "mediaUrl": "./assets/5976-whatsapp-video-2026-12-28-at-20.37.45.mp4",
-          "poster": "",
-          "ctaEnabled": true
+          "poster": ""
         },
         {
           "title": "",
@@ -797,8 +782,7 @@
           "mediaMaxWidth": "340px",
           "mediaMaxHeight": "425px",
           "mediaFit": "contain",
-          "ctaLabel": "Acessar conteúdo",
-          "ctaEnabled": true
+          "ctaLabel": "Acessar conteúdo"
         },
         {
           "theme": "light",
@@ -808,8 +792,7 @@
           "mediaMaxWidth": "340px",
           "mediaMaxHeight": "425px",
           "mediaFit": "contain",
-          "ctaLabel": "Ver automação na prática",
-          "ctaEnabled": true
+          "ctaLabel": "Ver automação na prática"
         }
       ],
       "thumbs": [
@@ -884,9 +867,7 @@
       "ctaEnabled": false,
       "ctaLabel": "Ver Demonstração do Produto ↗",
       "ctaUrl": "",
-      "ctaStyle": "primary",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "360px"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-gd-1",
@@ -960,6 +941,6 @@
     "videoEditing": "Edição de Vídeo",
     "motionGraphic": "Motion Graphic",
     "contentCreator": "Criação de Conteúdo",
-    "campaignIdea": "Ideia de Campanha"
+    "campaignIdea": "TESTE"
   }
 }
