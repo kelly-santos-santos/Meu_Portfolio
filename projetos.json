@@ -21,7 +21,7 @@
     "exploreLabel": "Explorar Projetos ↓",
     "linkedin": "https://www.linkedin.com",
     "whatsapp": "https://wa.me/5511981833974",
-    "image": "./assets/6126-4.jpeg",
+    "image": "",
     "imageMaxWidth": "",
     "imageMaxHeight": "",
     "imageFit": "cover"
@@ -36,8 +36,8 @@
     "location": "São Paulo | Híbrido",
     "email": "kellychris@hotmail.com",
     "image": "./assets/6501-4.jpeg",
-    "imageMaxWidth": "",
-    "imageMaxHeight": "",
+    "imageMaxWidth": "Padrão",
+    "imageMaxHeight": "Padrão",
     "imageFit": "contain"
   },
   "trajetoria": {
