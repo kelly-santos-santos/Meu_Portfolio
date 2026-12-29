@@ -500,7 +500,9 @@
       "ctaStyle": "primary",
       "mediaMaxWidth": "520px",
       "mediaMaxHeight": "390px",
-      "mediaLayout": "grid-4"
+      "mediaLayout": "grid-4",
+      "mediaFit": "contain",
+      "bodySize": "12px"
     },
     {
       "id": "work-1798501879302",
