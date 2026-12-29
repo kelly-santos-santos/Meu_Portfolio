@@ -632,7 +632,7 @@
       "type": "contentCreator",
       "num": "09",
       "title": "CRIAÇÃO DE CONTEÚDO",
-      "sub": "Conteúdo vertical para redes sociais",
+      "sub": "Conteúdo para redes sociais",
       "activitiesTitle": "ATUAÇÃO",
       "activities": [
         {
@@ -641,11 +641,11 @@
         },
         {
           "label": "Roteiros curtos e objetivos para vídeos 9:16",
-          "enabled": false
+          "enabled": true
         },
         {
           "label": "Gravação, edição e adaptação por canal",
-          "enabled": false
+          "enabled": true
         },
         {
           "label": "Acompanhamento de alcance e engajamento",
@@ -653,7 +653,7 @@
         },
         {
           "label": "Copywriting e legendas estratégicas",
-          "enabled": false
+          "enabled": true
         },
         {
           "label": "Produção de conteúdo com IA generativa",
@@ -661,23 +661,18 @@
         },
         {
           "label": "Gestão de comunidade e relacionamento",
-          "enabled": false
+          "enabled": true
         }
       ],
       "reels": [
         {
           "title": "3 dicas de\nCRM prático",
-          "mediaUrl": "",
+          "mediaUrl": "./assets/4441-promo--o-loja-mania-de-criar.mp4",
           "poster": ""
         },
         {
           "title": "IA na rotina\nde Marketing",
-          "mediaUrl": "",
-          "poster": ""
-        },
-        {
-          "title": "Painel ATS\n24/7 no ar",
-          "mediaUrl": "",
+          "mediaUrl": "./assets/5976-whatsapp-video-2026-12-28-at-20.37.45.mp4",
           "poster": ""
         }
       ],
@@ -685,26 +680,26 @@
         {
           "id": "linkedin",
           "name": "LinkedIn",
-          "enabled": true,
-          "url": "https://www.linkedin.com"
+          "enabled": false,
+          "url": ""
         },
         {
           "id": "instagram",
           "name": "Instagram",
           "enabled": true,
-          "url": "https://www.instagram.com"
+          "url": ""
         },
         {
           "id": "tiktok",
           "name": "TikTok",
           "enabled": true,
-          "url": "https://www.tiktok.com"
+          "url": ""
         },
         {
           "id": "youtube",
           "name": "YouTube",
-          "enabled": true,
-          "url": "https://www.youtube.com"
+          "enabled": false,
+          "url": ""
         },
         {
           "id": "facebook",
