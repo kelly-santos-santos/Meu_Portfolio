@@ -809,22 +809,24 @@
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
           "poster": "",
-          "mediaMaxWidth": "340px",
-          "mediaMaxHeight": "425px",
+          "mediaMaxWidth": "270px",
+          "mediaMaxHeight": "480px",
           "mediaFit": "contain",
           "ctaLabel": "Acessar conteúdo",
-          "ctaEnabled": true
+          "ctaEnabled": true,
+          "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html"
         },
         {
           "theme": "light",
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
           "mediaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
           "poster": "",
-          "mediaMaxWidth": "340px",
-          "mediaMaxHeight": "425px",
+          "mediaMaxWidth": "270px",
+          "mediaMaxHeight": "480px",
           "mediaFit": "contain",
           "ctaLabel": "Ver automação na prática",
-          "ctaEnabled": true
+          "ctaEnabled": true,
+          "ctaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html"
         }
       ],
       "thumbs": [
