@@ -36,8 +36,8 @@
     "location": "São Paulo | Híbrido",
     "email": "kellychris@hotmail.com",
     "image": "./assets/6501-4.jpeg",
-    "imageMaxWidth": "",
-    "imageMaxHeight": "",
+    "imageMaxWidth": "500px",
+    "imageMaxHeight": "700px",
     "imageFit": "cover",
     "bodySize": "14px"
   },
@@ -449,7 +449,12 @@
       "mainPoster": "",
       "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\n\nProjeto acadêmico (Trabalho de Conclusão de Curso)",
       "subline": "Redoxon - Tripla Ação",
-      "scenes": [],
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
       "activitiesTitle": "",
       "activities": [],
       "tools": [
@@ -469,9 +474,7 @@
       "ctaUrl": "",
       "ctaStyle": "primary",
       "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
-      "bodySize": "12px",
-      "mediaFit": "cover"
+      "mediaMaxHeight": "360px"
     },
     {
       "id": "work-1798501877034",
@@ -496,11 +499,7 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary",
-      "bodySize": "12px",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
-      "mediaFit": "cover"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798501879302",
@@ -527,9 +526,9 @@
       "ctaUrl": "",
       "ctaStyle": "primary",
       "bodySize": "12px",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
-      "mediaFit": "cover"
+      "mediaMaxWidth": "",
+      "mediaMaxHeight": "",
+      "mediaFit": "contain"
     },
     {
       "id": "work-1798501882655",
@@ -564,11 +563,7 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary",
-      "bodySize": "13px",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
-      "mediaFit": "cover"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798503683113",
@@ -580,7 +575,12 @@
       "mainPoster": "",
       "headline": "Vinheta conceitual de 10s que traduz o valor simbólico da peça em narrativa visual. Ênfase na força e proteção atribuídas à pedra bruta de Turmalina Negra e no cuidado no envio.\nIluminação acolhedora, enquadramento editorial e apresentação assistida por IA.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto\n\n",
       "subline": "Acessórios místicos, narrativa simbólica e direção com IA",
-      "scenes": [],
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
       "activitiesTitle": "",
       "activities": [],
       "tools": [
@@ -598,11 +598,7 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary",
-      "bodySize": "12px",
-      "mediaFit": "cover",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px"
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798504103672",
