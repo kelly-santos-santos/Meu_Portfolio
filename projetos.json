@@ -21,7 +21,10 @@
     "exploreLabel": "Explorar Projetos ↓",
     "linkedin": "https://www.linkedin.com",
     "whatsapp": "https://wa.me/5511981833974",
-    "image": ""
+    "image": "",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "about": {
     "num": "OI",
@@ -32,7 +35,10 @@
     "foco": "ANALISTA DE MARKETING E CRM | ESTRATÉGIA OMNICHANNEL",
     "location": "São Paulo | Híbrido",
     "email": "kellychris@hotmail.com",
-    "image": "./assets/6501-4.jpeg"
+    "image": "./assets/6501-4.jpeg",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "trajetoria": {
     "num": "02",
@@ -108,7 +114,10 @@
         "domain": "",
         "customLogo": "./assets/3882-logo-mcp.png"
       }
-    ]
+    ],
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "skills": {
     "num": "03",
@@ -228,7 +237,10 @@
       "Colaboração entre equipes",
       "Adaptabilidade e autonomia",
       "Atenção aos detalhes"
-    ]
+    ],
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "whatIDo": {
     "num": "04",
@@ -248,7 +260,10 @@
         "title": "Criação e IA",
         "desc": "Campanhas, desenvolvimento de materiais e fluxos ágeis."
       }
-    ]
+    ],
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "worksOverview": {
     "num": "05",
@@ -280,7 +295,10 @@
       "Folders, revistas publicitárias e materiais de treinamento",
       "Estratégias e benchmarks de mercado para jornadas",
       "Experiência do Cliente"
-    ]
+    ],
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "workProcess": {
     "num": "11",
@@ -320,7 +338,10 @@
     ],
     "methodTitle": "COMO CONDUZO OS PROJETOS",
     "methodText": "Começo pelo entendimento claro do objetivo e do público, organizo o plano em entregas rastreáveis e valido cada etapa com foco em qualidade, consistência de marca e impacto real.",
-    "image": ""
+    "image": "",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "additionalInfo": {
     "num": "12",
@@ -361,7 +382,10 @@
       "Foco em soluções práticas",
       "Amo trabalho em equipe"
     ],
-    "quote": "\"Acredito que uma boa comunicação conecta pessoas e gera mudanças reais.\""
+    "quote": "\"Acredito que uma boa comunicação conecta pessoas e gera mudanças reais.\"",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "whyMe": {
     "num": "13",
@@ -394,7 +418,10 @@
         "text": "Compromisso com resultado e propósito"
       }
     ],
-    "footerText": "Pronta para unir estratégia, criatividade e execução em novos desafios."
+    "footerText": "Pronta para unir estratégia, criatividade e execução em novos desafios.",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "thankYou": {
     "title": "OBRIGADA",
@@ -405,7 +432,10 @@
     "whatsapp": "https://wa.me/5511999999999",
     "email": "kellychris@hotmail.com",
     "location": "Osasco, São Paulo (SP)",
-    "linkedin": "https://www.linkedin.com"
+    "linkedin": "https://www.linkedin.com",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "showcaseSections": [
     {
