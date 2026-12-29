@@ -599,9 +599,9 @@
       "id": "work-1798505491535",
       "type": "motionGraphic",
       "num": "08",
-      "title": "PROJETOS COM I.A (Cópia)",
-      "sub": "Produto digital, demonstração de sistema e comunicação orientada a dados",
-      "mainMediaUrl": "./assets/2302-vinheta_-painel-estrat-gico-de-candidaturas-.mp4",
+      "title": "",
+      "sub": "App de Atividades | Produto digital, demonstração de sistema e comunicação orientada a dados",
+      "mainMediaUrl": "",
       "mainPoster": "",
       "headline": "Vinheta de 10s para apresentação de sistema inteligente de monitoramento de vagas em CRM e Marketing.\nDestaque para automação 24/7, compatibilidade ATS (Gupy), mapeamento de habilidades e cartas dinâmicas.\nComunicação objetiva, estratégica e direção visual assistida por IA.\n\nProjeto autoral / Estudo de criação de Hub de carreiras com IA para candidaturas,\n\n",
       "subline": " Estudo de criação de Hub de carreiras com IA para candidaturas,",
@@ -612,7 +612,9 @@
         }
       ],
       "activitiesTitle": "",
-      "activities": [],
+      "activities": [
+        "Agora atue como copy sênior e crie textos estratégicos para esses campos em anexo, Traga também um texto para o CTA de demonstração"
+      ],
       "tools": [
         {
           "name": "Google Gemini",
