@@ -546,6 +546,32 @@
       ]
     },
     {
+      "id": "work-1798504103672",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "Projetos com I.A",
+      "sub": "Produto digital, demonstração de sistema e comunicação orientada a dados",
+      "mainMediaUrl": "./assets/2302-vinheta_-painel-estrat-gico-de-candidaturas-.mp4",
+      "mainPoster": "",
+      "headline": "Vinheta de 10s para apresentação de sistema inteligente de monitoramento de vagas em CRM e Marketing.\nDestaque para automação 24/7, compatibilidade ATS (Gupy), mapeamento de habilidades e cartas dinâmicas.\nComunicação objetiva, estratégica e direção visual assistida por IA.\n\nProjeto autoral / Estudo de criação de Hub de carreiras com IA para candidaturas,\n\n",
+      "subline": " Estudo de criação de Hub de carreiras com IA para candidaturas,",
+      "scenes": [
+        {
+          "mediaUrl": "./assets/3692-painel_de_candidaturas_modelo_portf_lio--1-.html",
+          "label": "Acesse a demo"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        }
+      ]
+    },
+    {
       "id": "work-cc-1",
       "type": "contentCreator",
       "num": "09",
@@ -559,7 +585,7 @@
         },
         {
           "label": "Roteiros curtos e objetivos para vídeos 9:16",
-          "enabled": true
+          "enabled": false
         },
         {
           "label": "Gravação, edição e adaptação por canal",
