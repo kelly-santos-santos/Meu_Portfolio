@@ -470,7 +470,8 @@
       "ctaStyle": "primary",
       "mediaMaxWidth": "360px",
       "mediaMaxHeight": "360px",
-      "bodySize": "12px"
+      "bodySize": "12px",
+      "mediaFit": "cover"
     },
     {
       "id": "work-1798501877034",
