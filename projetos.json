@@ -38,7 +38,7 @@
     "image": "./assets/6501-4.jpeg",
     "imageMaxWidth": "350px",
     "imageMaxHeight": "495px",
-    "imageFit": "cover",
+    "imageFit": "contain",
     "bodySize": "14px"
   },
   "trajetoria": {
