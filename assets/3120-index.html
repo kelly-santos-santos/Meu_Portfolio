@@ -1,0 +1,2372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Projeto Fitness">
+<meta name="description" content="Aplicativo pessoal de acompanhamento fitness: treinos personalizados com assistente inteligente, peso, bioimpedância, medidas, alimentação, hidratação e controle de aplicações.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<title>Meu Projeto Fitness • Painel Pessoal</title>
+<style>
+:root{
+  --bg:#0d0f17;
+  --panel:#161926;
+  --panel-2:#1d2133;
+  --panel-3:#242940;
+  --line:#2c324a;
+  --text:#f5f6fc;
+  --muted:#9ea5be;
+  --lilac:#8b6cff;
+  --lilac-light:#b7a3ff;
+  --orange:#ff8a4c;
+  --orange-light:#ffb085;
+  --teal:#2dd4bf;
+  --teal-light:#7aece0;
+  --danger:#f87171;
+  --radius:20px;
+  --shadow:0 12px 32px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse 65% 45% at 80% -10%,rgba(139,108,255,.22),transparent 65%),
+    radial-gradient(ellipse 50% 40% at 10% 10%,rgba(45,212,191,.10),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .14s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--lilac-light);
+  outline-offset:2px;
+}
+
+.app{max-width:1140px;margin:0 auto;padding:22px 18px 112px}
+
+/* Header */
+header{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  margin-bottom:20px;
+}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{
+  width:44px;height:44px;border-radius:14px;
+  background:linear-gradient(135deg,var(--lilac),var(--orange));
+  display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff;
+  box-shadow:0 8px 22px rgba(139,108,255,.35);
+}
+.brand b{font-size:1.05rem;letter-spacing:.02em;display:block}
+.brand small{display:block;color:var(--muted);font-size:.78rem}
+.avatar{
+  border:1px solid var(--line);border-radius:14px;width:44px;height:44px;
+  background:var(--panel-2);color:var(--teal-light);font-size:1.1rem;
+  display:grid;place-items:center;
+}
+.avatar:hover{border-color:var(--lilac);background:var(--panel-3)}
+
+/* Typography */
+h1{font-size:clamp(1.6rem,3.8vw,2.3rem);line-height:1.14;margin:4px 0 8px;letter-spacing:-.02em}
+h2{font-size:1.1rem;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:.98rem;margin:0 0 8px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.tiny{font-size:.8rem;color:var(--muted)}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.row.nowrap{flex-wrap:nowrap}
+
+/* Navigation */
+nav.tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:6px;
+  scrollbar-width:none;
+}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);padding:10px 14px;border-radius:13px;font-weight:700;
+  font-size:.86rem;min-height:42px;white-space:nowrap;
+}
+nav.tabs button:hover{border-color:#444d6e;color:var(--text)}
+nav.tabs button.active{
+  background:linear-gradient(135deg,rgba(139,108,255,.28),rgba(45,212,191,.14));
+  color:#fff;border-color:var(--lilac);
+  box-shadow:0 4px 16px rgba(139,108,255,.22);
+}
+
+/* Hero */
+.hero{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:26px;border:1px solid rgba(139,108,255,.42);border-radius:24px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(255,138,76,.18),transparent 45%),
+    linear-gradient(120deg,#201b38 0%,#161c2e 68%,#13232c 100%);
+  margin-bottom:16px;box-shadow:var(--shadow);
+}
+.hero p{margin:0;color:#c9cde0;max-width:560px}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--teal-light);font-size:.74rem;text-transform:uppercase;
+  letter-spacing:.13em;font-weight:800;margin-bottom:4px;
+}
+.hero-art{
+  width:88px;height:88px;border-radius:24px;flex:none;
+  background:linear-gradient(145deg,rgba(139,108,255,.26),rgba(255,138,76,.22));
+  border:1px solid rgba(255,255,255,.1);
+  display:grid;place-items:center;font-size:44px;
+  box-shadow:0 12px 28px rgba(139,108,255,.25);
+}
+
+/* Grid & Cards */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:linear-gradient(160deg,var(--panel),#131622);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;min-width:0;box-shadow:var(--shadow);
+}
+.card.accent-lilac{border-top:2px solid var(--lilac)}
+.card.accent-orange{border-top:2px solid var(--orange)}
+.card.accent-teal{border-top:2px solid var(--teal)}
+.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}
+.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+
+/* Metrics & Pills */
+.metric{font-size:1.85rem;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.metric small{font-size:.86rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.metric-label{font-size:.82rem;color:var(--muted);margin-top:4px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(139,108,255,.18);color:var(--lilac-light);
+  border:1px solid rgba(139,108,255,.3);
+  padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:700;
+}
+.pill.orange{background:rgba(255,138,76,.16);color:var(--orange-light);border-color:rgba(255,138,76,.35)}
+.pill.teal{background:rgba(45,212,191,.14);color:var(--teal-light);border-color:rgba(45,212,191,.35)}
+
+/* Buttons */
+.btn{
+  border:0;border-radius:13px;
+  background:linear-gradient(105deg,var(--lilac),#7652f5 55%,var(--orange));
+  color:#fff;padding:11px 16px;font-weight:750;min-height:44px;
+  box-shadow:0 6px 20px rgba(139,108,255,.32);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.teal{background:linear-gradient(105deg,#0f9f8e,var(--teal));color:#071a18;box-shadow:0 6px 18px rgba(45,212,191,.28)}
+.btn.orange{background:linear-gradient(105deg,#e76a29,var(--orange));color:#1f0e05;box-shadow:0 6px 18px rgba(255,138,76,.28)}
+.btn.alt{background:var(--panel-2);border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.alt:hover{border-color:var(--lilac);background:var(--panel-3)}
+.btn.danger{background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.35);color:#fca5a5;box-shadow:none}
+.btn.small{padding:7px 12px;font-size:.82rem;min-height:36px;border-radius:10px}
+.btn.full{width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* Views & Section heads */
+.view{display:none;animation:fadeIn .2s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.section-head h1,.section-head h2{margin:0}
+
+/* Forms */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+.field label{font-size:.79rem;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:11px;
+  background:#10131e;color:var(--text);padding:10px 12px;min-height:42px;
+}
+.field textarea{min-height:74px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lilac-light)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.formgrid .wide{grid-column:1/-1}
+
+/* Editable metric cards */
+.editable-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.editable-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.edit-tile{
+  background:#111420;border:1px solid var(--line);border-radius:14px;
+  padding:11px 12px;display:flex;flex-direction:column;gap:6px;
+}
+.edit-tile label{
+  font-size:.75rem;color:var(--muted);font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+}
+.edit-tile .val-wrap{display:flex;align-items:center;gap:6px}
+.edit-tile input{
+  width:100%;border:1px solid var(--line);border-radius:9px;
+  background:#181c2b;color:var(--text);padding:7px 9px;font-weight:750;
+  font-size:.96rem;min-width:0;
+}
+.edit-tile input:focus{border-color:var(--teal)}
+.edit-tile .unit{font-size:.76rem;color:var(--muted);font-weight:700;flex:none}
+.edit-tile .delta{font-size:.73rem;font-weight:700}
+
+.inline-edit{
+  border:1px solid var(--line);border-radius:8px;background:#10131e;
+  color:var(--text);padding:5px 8px;font-size:.82rem;font-weight:650;
+}
+.inline-edit:focus{border-color:var(--lilac-light)}
+.ex-inputs{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0 5px}
+.ex-inputs label{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;color:var(--muted);font-weight:650}
+.ex-inputs input{width:110px}
+.ex-inputs input.load-in{width:84px}
+
+/* Progress bars & Rings */
+.bar{height:10px;border-radius:999px;background:#272c40;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lilac),var(--teal));border-radius:999px;transition:width .3s ease}
+.bar.orange i{background:linear-gradient(90deg,var(--orange),#facc15)}
+.bar.teal i{background:linear-gradient(90deg,var(--teal),var(--lilac-light))}
+
+.ring{
+  width:108px;height:108px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  background:conic-gradient(var(--ring-color,var(--lilac)) var(--pct,0%),#292e42 0);
+  position:relative;
+}
+.ring.orange{--ring-color:var(--orange)}
+.ring.teal{--ring-color:var(--teal)}
+.ring::before{content:"";position:absolute;inset:10px;background:var(--panel);border-radius:50%}
+.ring div{position:relative;text-align:center;font-weight:800;font-size:1.12rem;line-height:1.1}
+.ring small{display:block;color:var(--muted);font-size:.68rem;font-weight:600;margin-top:2px}
+
+/* Lists & Exercises */
+.item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.thumb{
+  width:48px;height:48px;border-radius:13px;background:var(--panel-2);
+  border:1px solid var(--line);display:grid;place-items:center;font-size:21px;flex:none;
+}
+.item .desc{flex:1;min-width:0}
+.item b{display:block;word-break:break-word}
+.item small{color:var(--muted);display:block}
+
+.exercise{
+  display:grid;grid-template-columns:1fr 136px;gap:14px;align-items:start;
+  padding:14px 0;border-bottom:1px solid var(--line);
+}
+.exercise:last-child{border-bottom:0}
+.exercise.done .ex-title{text-decoration:line-through;color:var(--muted)}
+.exercise input[type=checkbox]{accent-color:var(--teal);width:20px;height:20px;margin-top:2px;flex:none;cursor:pointer}
+.ex-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+
+/* Photos & Gallery */
+.photo{
+  border:1px dashed #475072;border-radius:14px;min-height:108px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;overflow:hidden;color:var(--muted);font-size:.76rem;
+  position:relative;padding:8px;background:#121521;gap:6px;
+}
+.photo img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:none;cursor:zoom-in}
+.photo.has img{display:block}
+.photo.has .ph{display:none}
+.photo-controls{display:flex;gap:5px;width:100%;justify-content:center;flex-wrap:wrap}
+.photo-label-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 9px;border-radius:8px;background:var(--panel-2);
+  border:1px solid var(--line);color:var(--text);font-size:.72rem;font-weight:700;cursor:pointer;
+}
+.photo-label-btn:hover{border-color:var(--lilac)}
+.photo-remove{
+  display:none;padding:5px 8px;border-radius:8px;background:rgba(248,113,113,.16);
+  border:1px solid rgba(248,113,113,.35);color:#fca5a5;font-size:.72rem;font-weight:700;
+}
+.photo.has .photo-remove{display:inline-flex}
+.photo input[type=file]{display:none}
+.photo-date{font-size:.72rem;color:var(--teal-light);font-weight:600}
+
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gallery .photo{min-height:175px}
+.gallery .photo img{height:145px}
+
+/* Comparison Box */
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.compare-card{background:#111420;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.compare-card img{width:100%;height:260px;object-fit:cover;border-radius:12px;background:#0b0d14}
+.compare-empty{
+  height:260px;display:grid;place-items:center;border:1px dashed var(--line);
+  border-radius:12px;color:var(--muted);padding:14px;font-size:.85rem;
+}
+
+/* Tables & Callouts */
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.callout{
+  padding:14px 16px;border-radius:14px;
+  background:rgba(139,108,255,.12);border:1px solid rgba(139,108,255,.35);
+  color:#e2dcff;font-size:.86rem;
+}
+.callout.warning{background:rgba(255,138,76,.12);border-color:rgba(255,138,76,.38);color:#ffe0cc}
+.callout.teal{background:rgba(45,212,191,.10);border-color:rgba(45,212,191,.35);color:#ccf7f0}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:.88rem}
+
+/* Chart container */
+.chart-box{position:relative;width:100%;height:240px;margin-top:6px}
+.chart-box canvas{width:100%;height:100%;display:block}
+
+/* Footer signature */
+.app-footer{
+  margin-top:34px;padding:18px 12px 10px;
+  border-top:1px solid var(--line);
+  text-align:center;color:var(--muted);font-size:.82rem;
+}
+.app-footer strong{
+  background:linear-gradient(90deg,var(--lilac-light),var(--orange-light),var(--teal-light));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-weight:800;
+}
+
+/* Toast & Modal */
+.toast{
+  position:fixed;right:18px;bottom:84px;z-index:50;
+  background:#1f2438;border:1px solid var(--teal);color:#fff;
+  padding:12px 16px;border-radius:13px;font-size:.88rem;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .2s ease,transform .2s ease;max-width:340px;
+}
+.toast.show{opacity:1;transform:none}
+.toast.error{border-color:var(--orange)}
+
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(7,9,15,.76);backdrop-filter:blur(6px);
+  display:none;place-items:center;z-index:60;padding:18px;
+}
+.modal-backdrop.open{display:grid}
+.modal{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  padding:20px;max-width:440px;width:100%;box-shadow:var(--shadow);
+}
+.modal.lightbox{max-width:720px;text-align:center}
+.modal.lightbox img{max-width:100%;max-height:72vh;border-radius:12px;object-fit:contain}
+
+/* Bottom Mobile Nav */
+.bottomnav{display:none}
+@media(max-width:900px){
+  .editable-grid,.editable-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+  .app{padding:16px 13px 104px}
+  .span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 6}
+  .span12{grid-column:span 12}
+  .hero{padding:20px}
+  .hero-art{width:66px;height:66px;font-size:32px;border-radius:18px}
+  .bottomnav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:rgba(16,19,30,.96);backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);justify-content:space-around;
+    padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:40;
+  }
+  .bottomnav button{
+    background:none;border:0;color:var(--muted);font-size:.64rem;font-weight:650;
+    display:grid;gap:2px;justify-items:center;padding:4px 3px;min-width:44px;
+  }
+  .bottomnav button.active{color:var(--teal-light)}
+  .bottomnav b{font-size:1.1rem;line-height:1.1}
+  .toast{bottom:86px;left:14px;right:14px;max-width:none;text-align:center}
+}
+@media(max-width:520px){
+  .span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}
+  .hero-art{display:none}
+  .formgrid,.compare-grid{grid-template-columns:1fr}
+  .formgrid .wide{grid-column:auto}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exercise{grid-template-columns:1fr}
+  .metric{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">✦</div>
+      <div>
+        <b>MEU PROJETO FITNESS</b>
+        <small>Painel pessoal • Dados 100% privados no seu aparelho</small>
+      </div>
+    </div>
+    <div class="row" style="gap:8px">
+      <button class="btn small teal" id="btnInstallApp" type="button" style="display:none">📲 Instalar app</button>
+      <button class="avatar" id="btnProfileTop" type="button" aria-label="Abrir Meu Perfil" title="Meu Perfil">⚙</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Navegação principal">
+    <button class="active" type="button" data-view="inicio">⌂ Início</button>
+    <button type="button" data-view="treinos">◉ Meus Treinos</button>
+    <button type="button" data-view="progresso">↗ Meu Progresso</button>
+    <button type="button" data-view="alimentacao">♧ Alimentação</button>
+    <button type="button" data-view="agua">◌ Hidratação</button>
+    <button type="button" data-view="medicacoes">💉 Medicações</button>
+    <button type="button" data-view="perfil">⚙ Meu Perfil</button>
+  </nav>
+
+  <!-- INÍCIO -->
+  <section class="view active" id="inicio">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">✦ Seu caminho, no seu ritmo</div>
+        <h1>Pequenos hábitos.<br>Grandes mudanças.</h1>
+        <p>Monte seu plano de treino gratuito com nosso assistente inteligente, registre pesagens, medidas, alimentação, hidratação e aplicações — tudo salvo exclusivamente no seu aparelho.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-go="treinos">Começar treino →</button>
+          <button class="btn alt" type="button" data-go="progresso">Registrar peso / medidas</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">🏃‍♀️</div>
+    </div>
+
+    <div class="grid">
+      <div class="card span3 accent-lilac">
+        <div class="metric" id="dashWeight">— <small>kg</small></div>
+        <div class="metric-label">Peso atual</div>
+      </div>
+      <div class="card span3 accent-teal">
+        <div class="metric" id="dashGoal">— <small>kg</small></div>
+        <div class="metric-label">Peso desejado</div>
+      </div>
+      <div class="card span3 accent-orange">
+        <div class="metric" id="dashRemaining">— <small>kg</small></div>
+        <div class="metric-label" id="dashRemainingLabel">Diferença até a meta</div>
+      </div>
+      <div class="card span3">
+        <div class="metric" id="dashLost">— <small>kg</small></div>
+        <div class="metric-label" id="dashLostLabel">Variação desde o início</div>
+      </div>
+
+      <div class="card span5">
+        <div class="row between">
+          <h2>Progresso geral</h2>
+          <span class="pill teal" id="weightPct">0%</span>
+        </div>
+        <div class="bar"><i id="weightBar"></i></div>
+        <p class="tiny" id="weightHint">Cadastre seu peso inicial e sua meta em Meu Perfil.</p>
+      </div>
+
+      <div class="card span7">
+        <h2>Atalhos rápidos</h2>
+        <div class="grid">
+          <div class="span6"><button class="btn alt full" type="button" data-go="alimentacao">＋ Registrar refeição</button></div>
+          <div class="span6"><button class="btn alt full" type="button" data-go="agua">＋ Registrar água</button></div>
+          <div class="span6"><button class="btn alt full" type="button" data-go="medicacoes">💉 Controle de aplicações</button></div>
+          <div class="span6"><button class="btn alt full" type="button" data-go="treinos">✨ Plano de treino IA</button></div>
+        </div>
+      </div>
+
+      <div class="card span6 accent-orange">
+        <h2>Calorias consumidas hoje</h2>
+        <div class="row nowrap">
+          <div class="ring orange" id="calRing">
+            <div><span id="calToday">0</span><small>kcal</small></div>
+          </div>
+          <div>
+            <div class="metric" id="calTarget">—</div>
+            <div class="metric-label">Referência diária</div>
+            <p class="tiny" style="margin-top:6px">Soma automática dos alimentos registrados hoje.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span6 accent-teal">
+        <h2>Hidratação diária</h2>
+        <div class="row nowrap">
+          <div class="ring teal" id="waterRing">
+            <div><span id="waterToday">0</span><small>ml</small></div>
+          </div>
+          <div>
+            <div class="metric" id="waterTarget">—</div>
+            <div class="metric-label">Objetivo diário</div>
+            <p class="tiny" style="margin-top:6px">Acompanhe copos e garrafas ao longo do dia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span12">
+        <h2>Resumo do dia</h2>
+        <div class="grid">
+          <div class="span3">
+            <div class="metric" id="mealCount">0</div>
+            <div class="metric-label">Alimentos hoje</div>
+          </div>
+          <div class="span3">
+            <div class="metric" id="waterCount">0</div>
+            <div class="metric-label">Registros de água</div>
+          </div>
+          <div class="span3">
+            <div class="metric" id="workCount">0</div>
+            <div class="metric-label">Exercícios concluídos</div>
+          </div>
+          <div class="span3">
+            <div class="metric" id="dashNextMed">—</div>
+            <div class="metric-label" id="dashNextMedLabel">Próxima aplicação</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEUS TREINOS + ASSISTENTE IA GRATUITO -->
+  <section class="view" id="treinos">
+    <div class="section-head">
+      <h1>Meus Treinos</h1>
+      <span class="pill">Assistente IA gratuito • Editável</span>
+    </div>
+
+    <!-- GERADOR INTELIGENTE DE PLANO DE TREINO (100% GRATUITO E OFFLINE) -->
+    <div class="card accent-orange" style="margin-bottom:14px">
+      <div class="row between" style="margin-bottom:8px">
+        <div>
+          <h2 style="margin-bottom:2px">✨ Assistente IA gratuito — Monte seu plano de treino</h2>
+          <p class="tiny">Escolha seu perfil abaixo para gerar automaticamente um plano semanal completo e personalizado, salvo só no seu aparelho.</p>
+        </div>
+      </div>
+      <div class="formgrid">
+        <div class="field">
+          <label for="aiGoal">Objetivo principal</label>
+          <select id="aiGoal">
+            <option value="emagrecimento">Emagrecimento e definição</option>
+            <option value="hipertrofia">Ganho de massa (Hipertrofia)</option>
+            <option value="condicionamento">Condicionamento e saúde</option>
+            <option value="baixo_impacto">Baixo impacto / articulações sensíveis</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="aiLevel">Nível atual</label>
+          <select id="aiLevel">
+            <option value="iniciante">Iniciante (2–3 séries, carga leve)</option>
+            <option value="intermediario">Intermediário (3–4 séries)</option>
+            <option value="avancado">Avançado (4 séries, maior volume)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="aiDays">Frequência semanal</label>
+          <select id="aiDays">
+            <option value="3">3 dias por semana</option>
+            <option value="4">4 dias por semana</option>
+            <option value="5" selected>5 dias por semana</option>
+            <option value="6">6 dias por semana</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="aiFocus">Ênfase preferida</label>
+          <select id="aiFocus">
+            <option value="equilibrado">Corpo inteiro equilibrado</option>
+            <option value="gluteos_pernas">Ênfase em pernas e glúteos</option>
+            <option value="superiores">Ênfase em superiores e postura</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnGenerateAIPlan" type="button">✨ Gerar meu plano agora</button>
+        <button class="btn alt small" id="btnCopyAIPrompt" type="button">📋 Copiar prompt para Gemini / ChatGPT</button>
+        <button class="btn alt small" id="btnRestoreDefaultPlan" type="button">Restaurar plano padrão</button>
+      </div>
+      <p class="tiny" id="aiPlanStatus" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card accent-lilac">
+      <div class="formgrid">
+        <div class="field">
+          <label for="workDay">Dia do treino</label>
+          <select id="workDay">
+            <option value="Segunda">Segunda-feira</option>
+            <option value="Terça">Terça-feira</option>
+            <option value="Quarta">Quarta-feira</option>
+            <option value="Quinta">Quinta-feira</option>
+            <option value="Sexta">Sexta-feira</option>
+            <option value="Sábado">Sábado</option>
+            <option value="Domingo">Domingo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="workMode">Local do treino</label>
+          <select id="workMode">
+            <option value="gym">Academia</option>
+            <option value="home">Em casa</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row between" style="margin-top:6px">
+        <div>
+          <h2 id="workTitle" style="margin-bottom:2px">Pernas e glúteos</h2>
+          <span class="tiny" id="workTime">45–60 min</span>
+        </div>
+        <span class="pill teal" id="workDone">0/0 concluídos</span>
+      </div>
+      <div class="bar teal"><i id="workBar"></i></div>
+      <div id="workItems"></div>
+      <div class="actions">
+        <button class="btn alt small" id="btnResetWorkout" type="button">Limpar marcações do dia</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>Fotos dos aparelhos e regulagens</h2>
+      <p class="tiny">Fotos privadas salvas exclusivamente no seu dispositivo (IndexedDB). Ninguém além de você tem acesso.</p>
+      <div class="gallery" id="gymGallery"></div>
+    </div>
+  </section>
+
+  <!-- MEU PROGRESSO -->
+  <section class="view" id="progresso">
+    <div class="section-head">
+      <h1>Meu Progresso</h1>
+      <span class="pill teal">Privado no seu aparelho</span>
+    </div>
+
+    <div class="grid">
+      <div class="card span5 accent-lilac">
+        <h2>Registrar pesagem</h2>
+        <div class="formgrid">
+          <div class="field">
+            <label for="newWeight">Peso (kg)</label>
+            <input type="number" id="newWeight" step="0.1" min="20" max="350" placeholder="Ex.: 72,5">
+          </div>
+          <div class="field">
+            <label for="weightDate">Data</label>
+            <input type="date" id="weightDate">
+          </div>
+        </div>
+        <button class="btn full" id="btnAddWeight" type="button">Salvar pesagem</button>
+        <p class="tiny" style="margin-top:10px">Você também pode editar qualquer peso diretamente na tabela abaixo.</p>
+      </div>
+
+      <div class="card span7 accent-teal">
+        <h2>Tendência semanal</h2>
+        <div class="metric" id="weeklyRate">— <small>kg/semana</small></div>
+        <p class="muted" id="rateText" style="margin-top:6px">Registre pesagens em datas diferentes para calcular a tendência.</p>
+        <div class="callout teal" style="margin-top:10px">
+          Oscilações diárias refletem hidratação, alimentação e ciclo hormonal. Observe sempre a tendência ao longo das semanas.
+        </div>
+      </div>
+
+      <div class="card span12">
+        <div class="row between">
+          <h2>Gráfico de evolução do peso</h2>
+          <span class="tiny">Linha lilás/verde água = pesagens • Tracejado laranja = meta</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="weightChart" aria-label="Gráfico de evolução do peso"></canvas>
+        </div>
+        <div class="table-wrap" id="weightHistory"></div>
+      </div>
+
+      <!-- BIOIMPEDÂNCIA EDITÁVEL -->
+      <div class="card span12 accent-lilac">
+        <div class="row between" style="margin-bottom:10px">
+          <div>
+            <h2 style="margin-bottom:2px">Bioimpedância (editável)</h2>
+            <p class="tiny">Preencha ou atualize qualquer indicador da sua balança de bioimpedância.</p>
+          </div>
+          <div class="row" style="gap:8px">
+            <label for="bioDate" class="tiny">Data:</label>
+            <input type="date" id="bioDate" class="inline-edit">
+            <button class="btn small" id="btnSaveBio" type="button">Salvar bioimpedância</button>
+          </div>
+        </div>
+        <div class="editable-grid" id="bioGrid"></div>
+      </div>
+
+      <!-- MEDIDAS CORPORAIS EDITÁVEIS -->
+      <div class="card span12 accent-teal">
+        <div class="row between" style="margin-bottom:10px">
+          <div>
+            <h2 style="margin-bottom:2px">Medidas corporais em cm (editável)</h2>
+            <p class="tiny">Registre suas medidas em centímetros com a data para acompanhar cada evolução.</p>
+          </div>
+          <div class="row" style="gap:8px">
+            <label for="measDate" class="tiny">Data:</label>
+            <input type="date" id="measDate" class="inline-edit">
+            <button class="btn teal small" id="btnSaveMeas" type="button">Salvar medidas</button>
+          </div>
+        </div>
+        <div class="editable-grid three" id="measGrid"></div>
+        <div class="table-wrap" id="measHistory"></div>
+      </div>
+
+      <!-- GALERIA DE FOTOS PRIVADAS -->
+      <div class="card span12">
+        <h2>Galeria de fotos de evolução (privada)</h2>
+        <p class="tiny">Suas fotos ficam gravadas <b>somente no seu dispositivo</b> e nunca são enviadas para servidores nem vistas por outros usuários.</p>
+        <div class="gallery" id="progressGallery"></div>
+      </div>
+
+      <div class="card span12 accent-orange">
+        <h2>Comparação visual (Antes × Depois)</h2>
+        <div class="formgrid" style="margin-top:8px">
+          <div class="field"><label for="compareA">Foto 1 (Antes)</label><select id="compareA"></select></div>
+          <div class="field"><label for="compareB">Foto 2 (Depois)</label><select id="compareB"></select></div>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card" id="compareBoxA"></div>
+          <div class="compare-card" id="compareBoxB"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALIMENTAÇÃO -->
+  <section class="view" id="alimentacao">
+    <div class="section-head">
+      <h1>Alimentação</h1>
+      <div class="row" style="gap:8px">
+        <label for="foodViewDate" class="tiny">Data:</label>
+        <input type="date" id="foodViewDate" class="inline-edit">
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card span5 accent-orange">
+        <h2>Registrar alimento</h2>
+        <div class="field"><label for="foodName">Alimento ou bebida</label><input id="foodName" placeholder="Ex.: arroz, feijão e frango grelhado"></div>
+        <div class="formgrid">
+          <div class="field"><label for="foodPortion">Quantidade / porção</label><input id="foodPortion" placeholder="Ex.: 1 prato / 150 g"></div>
+          <div class="field"><label for="foodKcal">Calorias (kcal)</label><input id="foodKcal" type="number" min="0" max="5000" placeholder="Ex.: 320"></div>
+          <div class="field wide">
+            <label for="foodMeal">Refeição</label>
+            <select id="foodMeal">
+              <option>Café da manhã</option><option>Lanche da manhã</option><option>Almoço</option>
+              <option>Lanche da tarde</option><option>Jantar</option><option>Ceia</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn orange full" id="btnAddFood" type="button">Adicionar ao diário</button>
+      </div>
+
+      <div class="card span7">
+        <h2>Resumo calórico do dia</h2>
+        <div class="row between">
+          <div><div class="metric"><span id="foodTotal">0</span> <small>kcal</small></div><div class="metric-label">Total consumido</div></div>
+          <div><div class="metric" id="foodRemain">—</div><div class="metric-label">Saldo para a referência</div></div>
+        </div>
+        <div class="bar orange"><i id="foodBar"></i></div>
+        <p class="tiny" id="foodTargetNote"></p>
+      </div>
+
+      <div class="card span12">
+        <div class="row between" style="margin-bottom:10px">
+          <h2 style="margin:0">Histórico alimentar (<span id="foodDateLabel">hoje</span>)</h2>
+          <button class="btn alt small" id="btnClearFood" type="button">Limpar dia</button>
+        </div>
+        <div id="foodList" class="empty">Nenhum alimento registrado nesta data.</div>
+      </div>
+
+      <div class="card span6 accent-teal">
+        <h2>Alimentação equilibrada</h2>
+        <div class="item"><div class="thumb">🥦</div><div class="desc"><b>Vegetais e frutas</b><small>Variedade de cores, fibras, vitaminas e saciedade.</small></div></div>
+        <div class="item"><div class="thumb">🍗</div><div class="desc"><b>Proteínas</b><small>Ovos, peixe, frango, carnes magras, leguminosas e laticínios.</small></div></div>
+        <div class="item"><div class="thumb">🍚</div><div class="desc"><b>Carboidratos e fibras</b><small>Arroz, feijão, aveia, batata, raízes e grãos integrais.</small></div></div>
+        <div class="item"><div class="thumb">🥑</div><div class="desc"><b>Gorduras de boa qualidade</b><small>Azeite, castanhas, sementes e abacate.</small></div></div>
+      </div>
+
+      <div class="card span6 accent-orange">
+        <h2>Alimentos para limitar</h2>
+        <div class="item"><div class="thumb">🥤</div><div class="desc"><b>Bebidas açucaradas</b><small>Refrigerantes, sucos industrializados e bebidas adoçadas.</small></div></div>
+        <div class="item"><div class="thumb">🍟</div><div class="desc"><b>Ultraprocessados frequentes</b><small>Salgadinhos, biscoitos recheados e fast-food.</small></div></div>
+        <div class="item"><div class="thumb">🧂</div><div class="desc"><b>Excesso de sódio</b><small>Embutidos, temperos prontos e congelados industriais.</small></div></div>
+        <div class="item"><div class="thumb">🍬</div><div class="desc"><b>Doces em excesso</b><small>Prefira porções conscientes e equilíbrio.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIDRATAÇÃO -->
+  <section class="view" id="agua">
+    <div class="section-head">
+      <h1>Hidratação</h1>
+      <div class="row" style="gap:8px">
+        <label for="waterViewDate" class="tiny">Data:</label>
+        <input type="date" id="waterViewDate" class="inline-edit">
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card span5 accent-teal">
+        <h2>Registrar consumo</h2>
+        <div class="field">
+          <label for="waterAmount">Recipiente padrão</label>
+          <select id="waterAmount">
+            <option value="150">150 ml • Copo pequeno</option>
+            <option value="200" selected>200 ml • Copo padrão</option>
+            <option value="300">300 ml • Copo grande</option>
+            <option value="500">500 ml • Garrafa</option>
+            <option value="750">750 ml • Squeeze</option>
+          </select>
+        </div>
+        <div class="field"><label for="waterCustom">Ou informe outro volume (ml)</label><input id="waterCustom" type="number" min="10" max="5000" step="10" placeholder="Opcional (ex.: 350)"></div>
+        <button class="btn teal full" id="btnAddWater" type="button">＋ Registrar água</button>
+        <div class="actions">
+          <button class="btn alt small" type="button" data-quick-water="100">+100 ml</button>
+          <button class="btn alt small" type="button" data-quick-water="250">+250 ml</button>
+          <button class="btn alt small" type="button" data-quick-water="500">+500 ml</button>
+        </div>
+      </div>
+
+      <div class="card span7">
+        <h2>Consumo de água (<span id="waterDateLabel">hoje</span>)</h2>
+        <div class="row nowrap">
+          <div class="ring teal" id="waterRingBig"><div><span id="waterBig">0</span><small>ml</small></div></div>
+          <div>
+            <div class="metric" id="waterGoalText">—</div>
+            <div class="metric-label">Objetivo diário configurado</div>
+            <p class="tiny" id="waterRemaining" style="margin-top:6px"></p>
+          </div>
+        </div>
+        <div class="bar teal" style="margin-top:14px"><i id="waterBar"></i></div>
+      </div>
+
+      <div class="card span12">
+        <div class="row between" style="margin-bottom:10px">
+          <h2 style="margin:0">Histórico de consumo</h2>
+          <button class="btn alt small" id="btnClearWater" type="button">Limpar dia</button>
+        </div>
+        <div id="waterLog" class="empty">Nenhum registro de água nesta data.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLE DE MEDICAÇÕES E APLICAÇÕES (EX.: TIRZEPATIDA) -->
+  <section class="view" id="medicacoes">
+    <div class="section-head">
+      <h1>Controle de Medicações</h1>
+      <span class="pill orange">Diário privado • Ex.: Tirzepatida</span>
+    </div>
+
+    <div class="grid">
+      <div class="card span4 accent-lilac">
+        <div class="metric" id="medNextDate">—</div>
+        <div class="metric-label" id="medNextSub">Próxima aplicação prevista</div>
+      </div>
+      <div class="card span4 accent-teal">
+        <div class="metric" id="medCurrentDose">—</div>
+        <div class="metric-label">Dose atual configurada</div>
+      </div>
+      <div class="card span4 accent-orange">
+        <div class="metric" id="medSuggestedSite" style="font-size:1.35rem">—</div>
+        <div class="metric-label">Sugestão de rodízio de local</div>
+      </div>
+
+      <div class="card span5 accent-lilac">
+        <h2>Configurar protocolo prescrito</h2>
+        <div class="field">
+          <label for="medName">Medicamento</label>
+          <input id="medName" placeholder="Ex.: Tirzepatida, Semaglutida ou outro">
+        </div>
+        <div class="formgrid">
+          <div class="field">
+            <label for="medDoseDefault">Dose prescrita</label>
+            <input id="medDoseDefault" placeholder="Ex.: 2,5 mg">
+          </div>
+          <div class="field">
+            <label for="medIntervalDays">Intervalo (dias)</label>
+            <input id="medIntervalDays" type="number" min="1" max="90" value="7" placeholder="7">
+          </div>
+        </div>
+        <button class="btn full" id="btnSaveMedConfig" type="button">Salvar protocolo</button>
+      </div>
+
+      <div class="card span7 accent-teal">
+        <h2>Registrar aplicação</h2>
+        <div class="formgrid">
+          <div class="field">
+            <label for="medLogDate">Data da aplicação</label>
+            <input id="medLogDate" type="date">
+          </div>
+          <div class="field">
+            <label for="medLogDose">Dose aplicada</label>
+            <input id="medLogDose" placeholder="Ex.: 2,5 mg">
+          </div>
+          <div class="field">
+            <label for="medLogSite">Local da aplicação</label>
+            <select id="medLogSite">
+              <option>Abdômen — lado direito</option>
+              <option>Abdômen — lado esquerdo</option>
+              <option>Coxa — direita</option>
+              <option>Coxa — esquerda</option>
+              <option>Braço — direito</option>
+              <option>Braço — esquerdo</option>
+              <option>Outro / uso oral</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="medLogTime">Horário (opcional)</label>
+            <input id="medLogTime" type="time">
+          </div>
+          <div class="field wide">
+            <label for="medLogNotes">Observações / sintomas (opcional)</label>
+            <textarea id="medLogNotes" placeholder="Ex.: aplicação tranquila, sem efeitos colaterais, leve náusea..."></textarea>
+          </div>
+        </div>
+        <button class="btn teal full" id="btnAddMedLog" type="button">＋ Registrar aplicação</button>
+      </div>
+
+      <div class="card span12">
+        <div class="row between" style="margin-bottom:10px">
+          <h2 style="margin:0">Histórico de aplicações e doses</h2>
+          <span class="pill" id="medTotalCount">0 registros</span>
+        </div>
+        <div class="table-wrap" id="medHistory"></div>
+      </div>
+
+      <div class="card span12">
+        <div class="callout warning">
+          <b>Aviso médico importante:</b> esta aba é apenas um diário pessoal de acompanhamento. Nunca inicie, altere a dose ou interrompa medicamentos como tirzepatida por conta própria. Em caso de dor abdominal intensa, vômitos persistentes ou sinais de desidratação, procure avaliação médica imediatamente.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEU PERFIL -->
+  <section class="view" id="perfil">
+    <div class="section-head">
+      <h1>Meu Perfil e Metas</h1>
+      <span class="pill">Dados privados no seu aparelho</span>
+    </div>
+
+    <div class="grid">
+      <div class="card span6 accent-lilac">
+        <h2>Dados pessoais e metas de peso</h2>
+        <div class="formgrid">
+          <div class="field"><label for="startWeight">Peso inicial (kg)</label><input id="startWeight" type="number" step="0.1" min="20" max="350" placeholder="Ex.: 80,0"></div>
+          <div class="field"><label for="startDate">Data de início</label><input id="startDate" type="date"></div>
+          <div class="field"><label for="currentWeight">Peso atual (kg)</label><input id="currentWeight" type="number" step="0.1" min="20" max="350" placeholder="Ex.: 76,5"></div>
+          <div class="field"><label for="goalWeight">Peso desejado (kg)</label><input id="goalWeight" type="number" step="0.1" min="20" max="350" placeholder="Ex.: 65,0"></div>
+          <div class="field"><label for="heightCm">Altura (cm)</label><input id="heightCm" type="number" step="1" min="100" max="250" placeholder="Ex.: 165"></div>
+          <div class="field"><label for="ageYears">Idade (anos)</label><input id="ageYears" type="number" step="1" min="10" max="120" placeholder="Ex.: 35"></div>
+          <div class="field wide"><label for="goalDate">Data da meta (opcional)</label><input id="goalDate" type="date"></div>
+        </div>
+        <button class="btn full" id="btnSaveProfile" type="button">Salvar perfil e metas</button>
+      </div>
+
+      <div class="card span6 accent-teal">
+        <h2>Referências diárias</h2>
+        <div class="field"><label for="calorieGoal">Referência calórica diária (kcal)</label><input id="calorieGoal" type="number" min="0" max="10000" placeholder="Ex.: 1800"></div>
+        <div class="field"><label for="waterGoal">Objetivo diário de hidratação (ml)</label><input id="waterGoal" type="number" min="0" max="10000" placeholder="Ex.: 2000"></div>
+        <button class="btn teal full" id="btnSaveTargets" type="button">Salvar referências</button>
+        <p class="tiny" style="margin-top:10px">Configure valores alinhados com seu profissional de saúde.</p>
+      </div>
+
+      <div class="card span12">
+        <h2>Privacidade, backup e seus dados</h2>
+        <p class="muted">
+          <b>100% privado por usuário:</b> todos os dados (peso, medidas, bioimpedância, treinos, alimentação, água, medicações e <b>todas as fotos</b>) ficam armazenados exclusivamente no navegador/celular de quem usa o app (<code>localStorage</code> e <code>IndexedDB</code>). Nada é enviado para a internet ou compartilhado com outras pessoas.
+        </p>
+        <div class="actions">
+          <button class="btn alt small" id="btnExportData" type="button">⬇ Exportar backup completo (JSON)</button>
+          <label class="btn alt small" for="importFile" style="margin:0;cursor:pointer">⬆ Importar backup (JSON)</label>
+          <input type="file" id="importFile" accept="application/json" style="display:none">
+          <button class="btn danger small" id="btnClearAllData" type="button">🗑 Apagar todos os meus dados</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé com assinatura -->
+  <footer class="app-footer">
+    Meu Projeto Fitness • Desenvolvido por <strong>Kelly Santos e Santos</strong><br>
+    <span class="tiny">Seus registros e fotos são privados e ficam salvos apenas no seu dispositivo.</span>
+  </footer>
+
+  <!-- Barra inferior para celular -->
+  <div class="bottomnav" id="bottomnav" aria-label="Navegação rápida celular">
+    <button class="active" type="button" data-view="inicio"><b>⌂</b>Início</button>
+    <button type="button" data-view="treinos"><b>◉</b>Treinos</button>
+    <button type="button" data-view="progresso"><b>↗</b>Progresso</button>
+    <button type="button" data-view="alimentacao"><b>♧</b>Comida</button>
+    <button type="button" data-view="agua"><b>◌</b>Água</button>
+    <button type="button" data-view="medicacoes"><b>💉</b>Doses</button>
+    <button type="button" data-view="perfil"><b>⚙</b>Perfil</button>
+  </div>
+</div>
+
+<!-- Toast de feedback -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Modal de confirmação -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h2 id="confirmTitle">Confirmar ação</h2>
+    <p class="muted" id="confirmText"></p>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn alt small" id="confirmCancel" type="button">Cancelar</button>
+      <button class="btn danger small" id="confirmOk" type="button">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox para visualizar fotos -->
+<div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visualizar foto">
+  <div class="modal lightbox">
+    <img id="lightboxImg" alt="Foto ampliada">
+    <p class="tiny" id="lightboxCaption" style="margin-top:10px"></p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn alt small" id="lightboxClose" type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+
+  function localToday() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatDateBR(iso) {
+    if (!iso) return '—';
+    const [y, m, d] = iso.split('-');
+    if (!y || !m || !d) return iso;
+    return `${d}/${m}/${y}`;
+  }
+
+  function addDaysISO(iso, days) {
+    const dt = new Date(iso + 'T12:00:00');
+    dt.setDate(dt.getDate() + Number(days || 0));
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const d = String(dt.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getWeekdayKey() {
+    const map = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+    return map[new Date().getDay()];
+  }
+
+  // Storage local privado por dispositivo
+  const memFallback = {};
+  function lsGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch {
+      return key in memFallback ? memFallback[key] : fallback;
+    }
+  }
+  function lsSet(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      memFallback[key] = value;
+      return false;
+    }
+  }
+  function lsKeys(prefix) {
+    const keys = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(prefix)) keys.push(k);
+      }
+    } catch {
+      Object.keys(memFallback).forEach((k) => { if (k.startsWith(prefix)) keys.push(k); });
+    }
+    return keys;
+  }
+
+  // IndexedDB privado para fotos (nunca sai do aparelho)
+  const DB_NAME = 'pf-fitness-media';
+  const STORE_NAME = 'photos';
+  let dbPromise = null;
+
+  function openMediaDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve) => {
+      if (!('indexedDB' in window)) { resolve(null); return; }
+      try {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+            req.result.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch { resolve(null); }
+    });
+    return dbPromise;
+  }
+
+  async function savePhotoData(id, payload) {
+    const db = await openMediaDB();
+    if (db) {
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(payload, id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch { resolve(false); }
+      });
+    }
+    return lsSet('photo-' + id, payload);
+  }
+
+  async function getPhotoData(id) {
+    const db = await openMediaDB();
+    if (db) {
+      const fromDb = await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
+      });
+      if (fromDb) return fromDb;
+    }
+    const legacy = lsGet('photo-' + id, null);
+    if (!legacy) return null;
+    return typeof legacy === 'string' ? { dataUrl: legacy, date: '' } : legacy;
+  }
+
+  async function deletePhotoData(id) {
+    const db = await openMediaDB();
+    if (db) {
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch { resolve(); }
+      });
+    }
+    try { localStorage.removeItem('photo-' + id); } catch {}
+  }
+
+  async function clearAllPhotos() {
+    const db = await openMediaDB();
+    if (db) {
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch { resolve(); }
+      });
+    }
+  }
+
+  // Toast & Modal
+  let toastTimer = null;
+  function showToast(msg, isError = false) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.toggle('error', isError);
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  let confirmCallback = null;
+  function askConfirm(message, onOk) {
+    $('confirmText').textContent = message;
+    confirmCallback = onOk;
+    $('confirmModal').classList.add('open');
+  }
+  $('confirmCancel').addEventListener('click', () => { $('confirmModal').classList.remove('open'); confirmCallback = null; });
+  $('confirmOk').addEventListener('click', () => {
+    $('confirmModal').classList.remove('open');
+    const cb = confirmCallback;
+    confirmCallback = null;
+    if (cb) cb();
+  });
+
+  function openLightbox(src, caption) {
+    $('lightboxImg').src = src;
+    $('lightboxCaption').textContent = caption || '';
+    $('lightboxModal').classList.add('open');
+  }
+  $('lightboxClose').addEventListener('click', () => $('lightboxModal').classList.remove('open'));
+  $('lightboxModal').addEventListener('click', (e) => { if (e.target === $('lightboxModal')) $('lightboxModal').classList.remove('open'); });
+
+  // Estado inicial LIMPO (100% privado para cada usuário)
+  const EMPTY_PROFILE = {
+    startWeight: '', startDate: '', current: '', goal: '',
+    date: '', heightCm: '', ageYears: '', calorieGoal: '', waterGoal: ''
+  };
+
+  const BIO_FIELDS = [
+    { key: 'weight', label: 'Peso', unit: 'kg', step: '0.1' },
+    { key: 'imc', label: 'IMC', unit: '', step: '0.1' },
+    { key: 'bodyFatPct', label: 'Gordura corporal', unit: '%', step: '0.1' },
+    { key: 'bodyFatKg', label: 'Peso da gordura', unit: 'kg', step: '0.1' },
+    { key: 'skeletalMusclePct', label: 'Massa musc. esquelética', unit: '%', step: '0.1' },
+    { key: 'skeletalMuscleKg', label: 'Peso musc. esquelética', unit: 'kg', step: '0.1' },
+    { key: 'muscleRegPct', label: 'Registro massa muscular', unit: '%', step: '0.1' },
+    { key: 'muscleRegKg', label: 'Peso massa muscular', unit: 'kg', step: '0.1' },
+    { key: 'waterPct', label: 'Água corporal', unit: '%', step: '0.1' },
+    { key: 'waterKg', label: 'Peso da água', unit: 'kg', step: '0.1' },
+    { key: 'visceralFat', label: 'Gordura visceral', unit: '', step: '0.1' },
+    { key: 'bonesKg', label: 'Ossos', unit: 'kg', step: '0.1' },
+    { key: 'metabolism', label: 'Metabolismo basal', unit: 'kcal', step: '1' },
+    { key: 'proteinPct', label: 'Proteína', unit: '%', step: '0.1' },
+    { key: 'obesityPct', label: 'Obesidade', unit: '%', step: '0.1' },
+    { key: 'metabolicAge', label: 'Idade metabólica', unit: 'anos', step: '0.1' },
+    { key: 'lbmKg', label: 'LBM (Massa magra)', unit: 'kg', step: '0.01' }
+  ];
+
+  const MEAS_FIELDS = [
+    { key: 'pescoco', label: 'Pescoço' }, { key: 'ombro', label: 'Ombro' },
+    { key: 'peito', label: 'Peito' }, { key: 'cintura', label: 'Cintura' },
+    { key: 'bracoEsq', label: 'Braço esquerdo' }, { key: 'bracoDir', label: 'Braço direito' },
+    { key: 'antebracoEsq', label: 'Antebraço esquerdo' }, { key: 'antebracoDir', label: 'Antebraço direito' },
+    { key: 'abdomenSup', label: 'Abdômen superior' }, { key: 'abdomenInf', label: 'Abdômen inferior' },
+    { key: 'coxaEsq', label: 'Coxa esquerda' }, { key: 'coxaDir', label: 'Coxa direita' },
+    { key: 'panturrilhaEsq', label: 'Panturrilha esquerda' }, { key: 'panturrilhaDir', label: 'Panturrilha direita' },
+    { key: 'quadril', label: 'Quadril' }
+  ];
+
+  const DEFAULT_WORKOUTS = {
+    'Segunda': {
+      title: 'Pernas e glúteos', time: '45–60 min',
+      gym: [
+        ['Agachamento com halteres', '2–3 × 8–10', 'Pés firmes, desça apenas até onde mantém controle.'],
+        ['Terra romeno com halteres', '2–3 × 10', 'Quadril para trás, coluna neutra e joelhos destravados.'],
+        ['Elevação pélvica', '2–3 × 12', 'Contraia glúteos no topo sem arquear a lombar.'],
+        ['Abdução de quadril', '2–3 × 10 por lado', 'Ajuste a polia ou máquina antes de iniciar.']
+      ],
+      home: [
+        ['Agachamento até a cadeira', '2–3 × 8–10', 'Use a cadeira como referência segura de altura.'],
+        ['Terra romeno com halteres', '2–3 × 10', 'Movimento lento e controlado.'],
+        ['Elevação pélvica no colchonete', '2–3 × 12', 'Pés firmes no chão, suba o quadril com controle.'],
+        ['Abdução com miniband', '2–3 × 10 por lado', 'Miniband posicionada acima dos joelhos.']
+      ]
+    },
+    'Terça': {
+      title: 'Cardio leve', time: '30–45 min',
+      gym: [['Esteira ou bicicleta', '20–30 min', 'Ritmo confortável em que ainda consiga conversar.'], ['Mobilidade articular', '5–10 min', 'Movimentos leves para quadril e ombros.']],
+      home: [['Caminhada, esteira ou bike', '20–30 min', 'Mantenha ritmo constante e confortável.'], ['Mobilidade no colchonete', '5–10 min', 'Evite saltos intensos no início.']]
+    },
+    'Quarta': {
+      title: 'Costas, peito e braços', time: '45–60 min',
+      gym: [
+        ['Puxada alta na polia', '2–3 × 10', 'Puxe à frente do peito, nunca atrás da nuca.'],
+        ['Remada sentada', '2–3 × 10', 'Tronco estável e cotovelos puxando para trás.'],
+        ['Supino com halteres', '2–3 × 8–10', 'Carga leve e amplitude confortável.'],
+        ['Rosca bíceps', '2–3 × 10', 'Cotovelos próximos ao corpo, sem balançar o tronco.'],
+        ['Tríceps na polia', '2–3 × 10', 'Mantenha os cotovelos firmes ao lado do corpo.']
+      ],
+      home: [
+        ['Remada com elástico', '2–3 × 10', 'Prenda o elástico com segurança antes de puxar.'],
+        ['Supino com halteres', '2–3 × 8–10', 'Pode ser feito no colchonete ou banco.'],
+        ['Rosca bíceps', '2–3 × 10', 'Controle subida e descida.'],
+        ['Tríceps com elástico', '2–3 × 10', 'Cotovelos estáveis durante toda a série.']
+      ]
+    },
+    'Quinta': {
+      title: 'Recuperação ativa', time: '20–30 min',
+      gym: [['Caminhada leve', '10–15 min', 'Ritmo tranquilo para ativar a circulação.'], ['Mobilidade e alongamento', '10 min', 'Respire fundo sem forçar a amplitude.']],
+      home: [['Caminhada ou bicicleta leve', '10–15 min', 'Ritmo relaxado.'], ['Mobilidade no colchonete', '10 min', 'Alongue sem sentir dor.']]
+    },
+    'Sexta': {
+      title: 'Corpo inteiro', time: '45–60 min',
+      gym: [
+        ['Agachamento até o banco', '2–3 × 10', 'Controle a descida e suba firme.'],
+        ['Remada na polia', '2–3 × 10', 'Ombros longe das orelhas.'],
+        ['Elevação pélvica', '2–3 × 12', 'Subida controlada, sem impulso.'],
+        ['Dead bug', '2–3 × 8 por lado', 'Lombar estável apoiada no colchonete.']
+      ],
+      home: [
+        ['Agachamento até a cadeira', '2–3 × 10', 'Use apoio lateral se precisar.'],
+        ['Remada com elástico', '2–3 × 10', 'Movimento controlado.'],
+        ['Elevação pélvica', '2–3 × 12', 'Sem impulso.'],
+        ['Dead bug', '2–3 × 8 por lado', 'Movimento lento e respiração contínua.']
+      ]
+    },
+    'Sábado': {
+      title: 'Cardio moderado', time: '30–45 min',
+      gym: [['Esteira ou bicicleta', '25–35 min', 'Ritmo confortável; aumente a intensidade gradualmente.']],
+      home: [['Caminhada, esteira ou bike', '25–35 min', 'Ritmo constante; não precisa correr.']]
+    },
+    'Domingo': {
+      title: 'Descanso', time: 'Recuperação',
+      gym: [['Descanso ativo', 'Opcional', 'Sono e recuperação fazem parte da evolução.']],
+      home: [['Descanso ativo', 'Opcional', 'Caminhada leve opcional e foco em descanso.']]
+    }
+  };
+
+  let profile = { ...EMPTY_PROFILE, ...lsGet('pf-profile', {}) };
+  let workouts = lsGet('pf-custom-workouts', null) || JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+  let selectedFoodDate = localToday();
+  let selectedWaterDate = localToday();
+
+  // Gerador Inteligente de Plano de Treino (IA gratuita local)
+  function buildSmartWorkoutPlan(goal, level, daysCount, focus) {
+    const setsMap = {
+      iniciante: { str: '2–3 × 10–12', rest: '60–90 s', cardio: '20–25 min' },
+      intermediario: { str: '3 × 10–12', rest: '60 s', cardio: '30–35 min' },
+      avancado: { str: '4 × 8–12', rest: '60–90 s', cardio: '35–45 min' }
+    };
+    const cfg = setsMap[level] || setsMap.iniciante;
+    const isLowImpact = goal === 'baixo_impacto';
+    const repLabel = goal === 'hipertrofia'
+      ? (level === 'iniciante' ? '3 × 8–10' : level === 'intermediario' ? '3–4 × 8–10' : '4 × 6–10')
+      : cfg.str;
+
+    const blocks = {
+      lower: {
+        title: focus === 'gluteos_pernas' ? 'Pernas e glúteos (ênfase)' : 'Membros inferiores',
+        time: level === 'iniciante' ? '40–50 min' : '50–60 min',
+        gym: [
+          [isLowImpact ? 'Leg press inclinado (amplitude confortável)' : 'Agachamento livre ou com halteres', repLabel, 'Desça controlado mantendo joelhos alinhados aos pés.'],
+          ['Elevação pélvica (banco ou máquina)', repLabel, 'Pause 1 segundo no topo contraindo glúteos.'],
+          ['Terra romeno com halteres', repLabel, 'Coluna neutra, empurre o quadril para trás.'],
+          ['Cadeira extensora ou avanço curto', repLabel, 'Controle total na descida, sem trancos.'],
+          ['Abdução de quadril (máquina ou polia)', '3 × 12–15', 'Movimento contínuo sem balançar o tronco.']
+        ],
+        home: [
+          [isLowImpact ? 'Agachamento sentado na cadeira' : 'Agachamento livre com halteres', repLabel, 'Mantenha o peito aberto e pés firmes.'],
+          ['Elevação pélvica no colchonete', '3 × 12–15', 'Suba o quadril contraindo glúteos sem arquear lombar.'],
+          ['Terra romeno com halteres ou mochila', repLabel, 'Desça até sentir posterior de coxa alongar.'],
+          ['Ponte unilateral ou afundo apoiado', '3 × 10/lado', 'Use uma parede ou cadeira para equilíbrio.'],
+          ['Abdução com miniband', '3 × 15', 'Miniband acima dos joelhos, ritmo controlado.']
+        ]
+      },
+      upper: {
+        title: focus === 'superiores' ? 'Superiores e postura (ênfase)' : 'Costas, peito e braços',
+        time: '45–55 min',
+        gym: [
+          ['Puxada alta na polia (pegada aberta)', repLabel, 'Puxe em direção ao peito, escápulas para baixo.'],
+          ['Remada baixa sentada', repLabel, 'Cotovelos rentes ao tronco, postura ereta.'],
+          ['Supino reto com halteres', repLabel, 'Desça até a linha do peito com controle.'],
+          ['Desenvolvimento de ombros com halteres', '3 × 10', 'Abdômen firme, não arqueie a lombar.'],
+          ['Rosca bíceps + Tríceps na polia', '3 × 10–12', 'Cotovelos estáveis durante todo o movimento.']
+        ],
+        home: [
+          ['Remada curvada com elástico ou halteres', repLabel, 'Coluna firme e puxada em direção ao quadril.'],
+          ['Flexão inclinada (parede ou banco) ou supino no chão', repLabel, 'Adapte a inclinação ao seu nível.'],
+          ['Elevação lateral com halteres leves', '3 × 12', 'Suba até a altura dos ombros, controle a descida.'],
+          ['Rosca bíceps com halteres ou elástico', '3 × 10–12', 'Sem balançar o tronco.'],
+          ['Tríceps francês ou coice com halter', '3 × 12', 'Cotovelo fixo, estenda completamente.']
+        ]
+      },
+      full: {
+        title: 'Corpo inteiro + Core',
+        time: '45–55 min',
+        gym: [
+          ['Agachamento goblet com halter', repLabel, 'Segure o halter próximo ao peito.'],
+          ['Remada unilateral com halter no banco', repLabel, 'Puxe o cotovelo em direção ao quadril.'],
+          ['Elevação pélvica ou mesa flexora', repLabel, 'Foco na ativação posterior.'],
+          ['Prancha isométrica ou Dead bug', '3 × 30–40 s', 'Respire continuamente mantendo o core firme.']
+        ],
+        home: [
+          ['Agachamento livre ou cadeira', repLabel, 'Movimento fluido e controlado.'],
+          ['Remada com elástico', repLabel, 'Mantenha ombros longe das orelhas.'],
+          ['Elevação pélvica no colchonete', '3 × 12–15', 'Controle subida e descida.'],
+          ['Prancha no apoio ou Dead bug', '3 × 30 s', 'Lombar estável e respiração constante.']
+        ]
+      },
+      cardio: {
+        title: isLowImpact ? 'Cardio sem impacto + Mobilidade' : 'Cardio + Mobilidade',
+        time: '30–45 min',
+        gym: [
+          [isLowImpact ? 'Bicicleta ergométrica ou elíptico' : 'Esteira inclinada ou bicicleta', cfg.cardio, 'Zona moderada: respiração acelerada, ainda conseguindo falar frases curtas.'],
+          ['Mobilidade de quadril, coluna e ombros', '10 min', 'Alongamentos suaves e respiração profunda.']
+        ],
+        home: [
+          [isLowImpact ? 'Caminhada leve ou bicicleta parada' : 'Caminhada acelerada ou treino cardio sem saltos', cfg.cardio, 'Ritmo constante e sustentável.'],
+          ['Mobilidade no colchonete', '10 min', 'Solte lombar, quadris e ombros.']
+        ]
+      },
+      rest: {
+        title: 'Descanso e recuperação',
+        time: 'Recuperação',
+        gym: [['Descanso ativo', 'Opcional', 'Sono de qualidade, hidratação e caminhada leve opcional.']],
+        home: [['Descanso ativo', 'Opcional', 'Recuperação muscular é parte essencial do resultado.']]
+      }
+    };
+
+    const d = Number(daysCount);
+    const plan = {
+      'Segunda': blocks.lower,
+      'Terça': d >= 5 ? (focus === 'superiores' ? blocks.upper : blocks.cardio) : blocks.rest,
+      'Quarta': blocks.upper,
+      'Quinta': d >= 4 ? (focus === 'gluteos_pernas' ? blocks.lower : blocks.cardio) : blocks.rest,
+      'Sexta': focus === 'superiores' ? blocks.upper : (d === 3 ? blocks.full : blocks.lower),
+      'Sábado': d >= 6 ? blocks.full : (d >= 4 ? blocks.cardio : blocks.rest),
+      'Domingo': blocks.rest
+    };
+
+    // Clonar com metadata de descanso
+    const out = {};
+    Object.entries(plan).forEach(([day, blk]) => {
+      out[day] = {
+        title: blk.title,
+        time: blk.time + (blk.time !== 'Recuperação' ? ` • Descanso ${cfg.rest}` : ''),
+        gym: blk.gym.map((x) => [...x]),
+        home: blk.home.map((x) => [...x])
+      };
+    });
+    return out;
+  }
+
+  $('btnGenerateAIPlan').addEventListener('click', () => {
+    const goal = $('aiGoal').value;
+    const level = $('aiLevel').value;
+    const days = $('aiDays').value;
+    const focus = $('aiFocus').value;
+    workouts = buildSmartWorkoutPlan(goal, level, days, focus);
+    lsSet('pf-custom-workouts', workouts);
+    lsSet('pf-ai-meta', { goal, level, days, focus, updatedAt: localToday() });
+    renderWorkout();
+    $('aiPlanStatus').textContent = `✨ Plano personalizado ativo (${days}x/semana • nível ${level}) — salvo no seu aparelho!`;
+    showToast('Plano de treino personalizado gerado!');
+  });
+
+  $('btnCopyAIPrompt').addEventListener('click', () => {
+    const goalTxt = $('aiGoal').options[$('aiGoal').selectedIndex].text;
+    const levelTxt = $('aiLevel').options[$('aiLevel').selectedIndex].text;
+    const daysTxt = $('aiDays').options[$('aiDays').selectedIndex].text;
+    const focusTxt = $('aiFocus').options[$('aiFocus').selectedIndex].text;
+    const prompt = `Atue como personal trainer. Crie um plano de treino semanal para:\n- Objetivo: ${goalTxt}\n- Nível: ${levelTxt}\n- Frequência: ${daysTxt}\n- Ênfase: ${focusTxt}\nInclua opções para academia e para casa, com exercícios, séries, repetições, tempo de descanso e cuidados de postura.`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(prompt).then(() => showToast('Prompt copiado! Cole no Gemini ou ChatGPT.')).catch(() => fallbackCopy(prompt));
+    } else {
+      fallbackCopy(prompt);
+    }
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Prompt copiado!'); } catch { showToast('Não foi possível copiar.', true); }
+    document.body.removeChild(ta);
+  }
+
+  $('btnRestoreDefaultPlan').addEventListener('click', () => {
+    askConfirm('Restaurar o plano de treino padrão?', () => {
+      workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+      try { localStorage.removeItem('pf-custom-workouts'); localStorage.removeItem('pf-ai-meta'); } catch {}
+      $('aiPlanStatus').textContent = '';
+      renderWorkout();
+      showToast('Plano padrão restaurado.');
+    });
+  });
+
+  // Navegação
+  function go(viewId) {
+    document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === viewId));
+    document.querySelectorAll('[data-view]').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewId));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (viewId === 'progresso') requestAnimationFrame(() => drawChart());
+  }
+  document.querySelectorAll('[data-view]').forEach((btn) => btn.addEventListener('click', () => go(btn.dataset.view)));
+  document.querySelectorAll('[data-go]').forEach((btn) => btn.addEventListener('click', () => go(btn.dataset.go)));
+  $('btnProfileTop').addEventListener('click', () => go('perfil'));
+
+  // Fotos privadas
+  function createPhotoSlotHtml(id, label) {
+    const safeLabel = escapeHtml(label);
+    return `
+      <div class="photo" data-photo="${escapeHtml(id)}" data-label="${safeLabel}">
+        <div class="ph">＋<br><b>${safeLabel}</b><br>Adicionar foto</div>
+        <img alt="${safeLabel}">
+        <span class="photo-date"></span>
+        <div class="photo-controls">
+          <label class="photo-label-btn">📷 Foto<input type="file" accept="image/*" aria-label="Adicionar foto para ${safeLabel}"></label>
+          <button type="button" class="photo-remove" aria-label="Remover foto de ${safeLabel}">Remover</button>
+        </div>
+      </div>`;
+  }
+
+  function applyPhotoToSlot(slot, payload) {
+    const img = slot.querySelector('img');
+    const dateEl = slot.querySelector('.photo-date');
+    if (payload && payload.dataUrl) {
+      img.src = payload.dataUrl;
+      slot.classList.add('has');
+      dateEl.textContent = payload.date ? formatDateBR(payload.date) : '';
+    } else {
+      img.removeAttribute('src');
+      slot.classList.remove('has');
+      dateEl.textContent = '';
+    }
+  }
+
+  async function wirePhotos(root = document) {
+    const slots = Array.from(root.querySelectorAll('.photo'));
+    for (const slot of slots) {
+      const id = slot.dataset.photo;
+      const label = slot.dataset.label || id;
+      applyPhotoToSlot(slot, await getPhotoData(id));
+
+      const input = slot.querySelector('input[type=file]');
+      const img = slot.querySelector('img');
+      const removeBtn = slot.querySelector('.photo-remove');
+
+      img.onclick = () => {
+        if (img.src) {
+          const dt = slot.querySelector('.photo-date').textContent;
+          openLightbox(img.src, dt ? `${label} • ${dt}` : label);
+        }
+      };
+
+      removeBtn.onclick = () => {
+        askConfirm(`Remover a foto "${label}"?`, async () => {
+          await deletePhotoData(id);
+          applyPhotoToSlot(slot, null);
+          if (id.startsWith('progress-')) renderComparisonSelectors();
+          showToast('Foto removida.');
+        });
+      };
+
+      input.onchange = () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const im = new Image();
+          im.onload = async () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, 960 / Math.max(im.width, im.height));
+            canvas.width = Math.round(im.width * scale);
+            canvas.height = Math.round(im.height * scale);
+            canvas.getContext('2d').drawImage(im, 0, 0, canvas.width, canvas.height);
+            const payload = { dataUrl: canvas.toDataURL('image/jpeg', 0.78), date: localToday(), label };
+            if (await savePhotoData(id, payload)) {
+              applyPhotoToSlot(slot, payload);
+              if (id.startsWith('progress-')) renderComparisonSelectors();
+              showToast('Foto salva apenas no seu aparelho!');
+            } else {
+              showToast('Espaço local insuficiente para esta foto.', true);
+            }
+          };
+          im.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+        input.value = '';
+      };
+    }
+  }
+
+  // Treinos
+  function getWorkoutEdits() { return lsGet('pf-workout-edits', {}); }
+  function renderWorkout() {
+    const day = $('workDay').value;
+    const mode = $('workMode').value;
+    const plan = workouts[day] || DEFAULT_WORKOUTS[day];
+    const items = plan[mode] || [];
+    const done = lsGet(`done-${day}-${mode}`, []);
+    const edits = getWorkoutEdits();
+
+    $('workTitle').textContent = plan.title;
+    $('workTime').textContent = plan.time;
+    $('workDone').textContent = `${done.length}/${items.length} concluídos`;
+    $('workBar').style.width = items.length ? `${(done.length / items.length) * 100}%` : '0%';
+
+    $('workItems').innerHTML = items.map((it, i) => {
+      const checked = done.includes(i);
+      const key = `${day}-${mode}-${i}`;
+      const saved = edits[key] || {};
+      const setsVal = saved.sets !== undefined ? saved.sets : it[1];
+      const loadVal = saved.load !== undefined ? saved.load : '';
+      return `
+        <div class="exercise ${checked ? 'done' : ''}">
+          <div>
+            <label class="ex-check">
+              <input type="checkbox" data-ex-index="${i}" ${checked ? 'checked' : ''}>
+              <span class="ex-title"><b>${escapeHtml(it[0])}</b></span>
+            </label>
+            <div class="ex-inputs">
+              <label>Séries/reps:<input type="text" class="inline-edit" data-ex-sets="${escapeHtml(key)}" value="${escapeHtml(setsVal)}"></label>
+              <label>Carga (kg):<input type="text" class="inline-edit load-in" data-ex-load="${escapeHtml(key)}" value="${escapeHtml(loadVal)}" placeholder="Ex.: 8 kg"></label>
+            </div>
+            <p class="tiny" style="margin:0">${escapeHtml(it[2])}</p>
+          </div>
+          ${createPhotoSlotHtml(`exercise-${day}-${mode}-${i}`, 'Execução')}
+        </div>`;
+    }).join('');
+
+    $('workItems').querySelectorAll('input[type=checkbox]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const idx = Number(cb.dataset.exIndex);
+        let arr = lsGet(`done-${day}-${mode}`, []);
+        arr = cb.checked ? [...new Set([...arr, idx])] : arr.filter((x) => x !== idx);
+        lsSet(`done-${day}-${mode}`, arr);
+        renderWorkout();
+        refreshDash();
+      });
+    });
+    $('workItems').querySelectorAll('[data-ex-sets]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        const all = getWorkoutEdits();
+        all[inp.dataset.exSets] = { ...(all[inp.dataset.exSets] || {}), sets: inp.value.trim() };
+        lsSet('pf-workout-edits', all);
+        showToast('Séries atualizadas!');
+      });
+    });
+    $('workItems').querySelectorAll('[data-ex-load]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        const all = getWorkoutEdits();
+        all[inp.dataset.exLoad] = { ...(all[inp.dataset.exLoad] || {}), load: inp.value.trim() };
+        lsSet('pf-workout-edits', all);
+        showToast('Carga atualizada!');
+      });
+    });
+
+    wirePhotos($('workItems'));
+  }
+  $('workDay').addEventListener('change', renderWorkout);
+  $('workMode').addEventListener('change', renderWorkout);
+  $('btnResetWorkout').addEventListener('click', () => {
+    askConfirm('Limpar as marcações de concluído deste treino?', () => {
+      lsSet(`done-${$('workDay').value}-${$('workMode').value}`, []);
+      renderWorkout();
+      refreshDash();
+      showToast('Marcações limpas.');
+    });
+  });
+
+  // Bioimpedância
+  function renderBio() {
+    const bio = lsGet('pf-bio', { date: localToday(), values: {} });
+    $('bioDate').value = bio.date || localToday();
+    const vals = bio.values || {};
+    $('bioGrid').innerHTML = BIO_FIELDS.map((f) => `
+      <div class="edit-tile">
+        <label for="bio-${f.key}">${escapeHtml(f.label)}</label>
+        <div class="val-wrap">
+          <input id="bio-${f.key}" type="number" step="${f.step}" value="${escapeHtml(vals[f.key] ?? '')}" placeholder="—">
+          ${f.unit ? `<span class="unit">${escapeHtml(f.unit)}</span>` : ''}
+        </div>
+      </div>`).join('');
+  }
+  $('btnSaveBio').addEventListener('click', () => {
+    const values = {};
+    BIO_FIELDS.forEach((f) => { values[f.key] = $(`bio-${f.key}`).value.trim(); });
+    lsSet('pf-bio', { date: $('bioDate').value || localToday(), values });
+    showToast('Bioimpedância salva!');
+  });
+
+  // Medidas corporais
+  function getMeasHistory() { return lsGet('pf-meas-history', []); }
+  function renderMeasurements() {
+    const history = getMeasHistory().slice().sort((a, b) => a.date.localeCompare(b.date));
+    const latest = history[history.length - 1] || { date: localToday(), values: {} };
+    const prev = history.length >= 2 ? history[history.length - 2] : null;
+    if (!$('measDate').value) $('measDate').value = latest.date || localToday();
+    const activeRecord = history.find((h) => h.date === $('measDate').value) || { date: $('measDate').value, values: {} };
+    const activeVals = activeRecord.values || {};
+
+    $('measGrid').innerHTML = MEAS_FIELDS.map((f) => {
+      const curVal = activeVals[f.key] ?? '';
+      let deltaHtml = '';
+      if (prev && prev.date !== activeRecord.date && prev.values && prev.values[f.key] && curVal) {
+        const diff = parseFloat(curVal) - parseFloat(prev.values[f.key]);
+        if (!Number.isNaN(diff)) {
+          const sign = diff > 0 ? '+' : '';
+          const color = diff < 0 ? 'var(--teal-light)' : diff > 0 ? 'var(--orange-light)' : 'var(--muted)';
+          deltaHtml = `<span class="delta" style="color:${color}">${sign}${diff.toFixed(1)} cm</span>`;
+        }
+      }
+      return `
+        <div class="edit-tile">
+          <label for="meas-${f.key}"><span>${escapeHtml(f.label)}</span>${deltaHtml}</label>
+          <div class="val-wrap">
+            <input id="meas-${f.key}" type="number" step="0.1" min="0" max="300" value="${escapeHtml(curVal)}" placeholder="—">
+            <span class="unit">cm</span>
+          </div>
+        </div>`;
+    }).join('');
+
+    if (!history.length) {
+      $('measHistory').innerHTML = '<div class="empty">Nenhuma medição corporal registrada ainda.</div>';
+      return;
+    }
+
+    const rev = history.slice().reverse();
+    $('measHistory').innerHTML = `
+      <table>
+        <thead><tr><th>Data</th><th>Cintura</th><th>Quadril</th><th>Abdômen inf.</th><th>Peito</th><th></th></tr></thead>
+        <tbody>
+          ${rev.map((h) => `
+            <tr>
+              <td><b>${formatDateBR(h.date)}</b></td>
+              <td>${h.values.cintura ? escapeHtml(h.values.cintura) + ' cm' : '—'}</td>
+              <td>${h.values.quadril ? escapeHtml(h.values.quadril) + ' cm' : '—'}</td>
+              <td>${h.values.abdomenInf ? escapeHtml(h.values.abdomenInf) + ' cm' : '—'}</td>
+              <td>${h.values.peito ? escapeHtml(h.values.peito) + ' cm' : '—'}</td>
+              <td style="text-align:right">
+                <button class="btn alt small" type="button" data-load-meas="${escapeHtml(h.date)}">Editar</button>
+                <button class="btn alt small" type="button" data-del-meas="${escapeHtml(h.date)}">Excluir</button>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+
+    $('measHistory').querySelectorAll('[data-load-meas]').forEach((btn) => {
+      btn.addEventListener('click', () => { $('measDate').value = btn.dataset.loadMeas; renderMeasurements(); });
+    });
+    $('measHistory').querySelectorAll('[data-del-meas]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dt = btn.dataset.delMeas;
+        askConfirm(`Excluir as medidas de ${formatDateBR(dt)}?`, () => {
+          lsSet('pf-meas-history', getMeasHistory().filter((x) => x.date !== dt));
+          $('measDate').value = localToday();
+          renderMeasurements();
+          showToast('Medição excluída.');
+        });
+      });
+    });
+  }
+  $('measDate').addEventListener('change', renderMeasurements);
+  $('btnSaveMeas').addEventListener('click', () => {
+    const date = $('measDate').value || localToday();
+    const values = {};
+    MEAS_FIELDS.forEach((f) => { const v = $(`meas-${f.key}`).value.trim(); if (v !== '') values[f.key] = v; });
+    const list = getMeasHistory().filter((x) => x.date !== date);
+    list.push({ date, values });
+    list.sort((a, b) => a.date.localeCompare(b.date));
+    lsSet('pf-meas-history', list);
+    renderMeasurements();
+    showToast(`Medidas de ${formatDateBR(date)} salvas!`);
+  });
+
+  // Galerias
+  const progressSlots = Array.from({ length: 6 }, (_, i) => ({ id: `progress-${i}`, label: `Evolução ${i + 1}` }));
+  async function renderGalleries() {
+    $('gymGallery').innerHTML = [
+      ['gym-machine', 'Aparelhos'], ['gym-pulley', 'Estação de polia'], ['gym-dumbbells', 'Halteres e banco'],
+      ['gym-step', 'Cardio e step'], ['gym-setup', 'Regulagens'], ['gym-other', 'Outra referência']
+    ].map(([id, label]) => createPhotoSlotHtml(id, label)).join('');
+    $('progressGallery').innerHTML = progressSlots.map((s) => createPhotoSlotHtml(s.id, s.label)).join('');
+    await wirePhotos($('gymGallery'));
+    await wirePhotos($('progressGallery'));
+    await renderComparisonSelectors();
+  }
+
+  async function renderComparisonSelectors() {
+    const available = [];
+    for (const s of progressSlots) {
+      const data = await getPhotoData(s.id);
+      if (data && data.dataUrl) available.push({ id: s.id, label: `${s.label}${data.date ? ' (' + formatDateBR(data.date) + ')' : ''}`, ...data });
+    }
+    const selA = $('compareA'), selB = $('compareB'), prevA = selA.value, prevB = selB.value;
+    const opts = available.length
+      ? available.map((a) => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.label)}</option>`).join('')
+      : '<option value="">Adicione fotos na galeria acima</option>';
+    selA.innerHTML = opts; selB.innerHTML = opts;
+    if (available.some((x) => x.id === prevA)) selA.value = prevA; else if (available[0]) selA.value = available[0].id;
+    if (available.some((x) => x.id === prevB)) selB.value = prevB; else if (available[1]) selB.value = available[1].id; else if (available[0]) selB.value = available[0].id;
+    renderComparisonBoxes(available);
+  }
+
+  async function renderComparisonBoxes(cached) {
+    const list = cached || await Promise.all(progressSlots.map(async (s) => {
+      const d = await getPhotoData(s.id);
+      return d && d.dataUrl ? { id: s.id, label: s.label, ...d } : null;
+    })).then((r) => r.filter(Boolean));
+    const renderBox = (el, item, title) => {
+      el.innerHTML = item
+        ? `<img src="${item.dataUrl}" alt="${escapeHtml(item.label)}"><p class="tiny" style="margin:8px 0 0"><b>${escapeHtml(item.label)}</b>${item.date ? ' • ' + formatDateBR(item.date) : ''}</p>`
+        : `<div class="compare-empty">${title}: adicione fotos na galeria acima para comparar.</div>`;
+    };
+    renderBox($('compareBoxA'), list.find((x) => x.id === $('compareA').value), 'Foto 1 (Antes)');
+    renderBox($('compareBoxB'), list.find((x) => x.id === $('compareB').value), 'Foto 2 (Depois)');
+  }
+  $('compareA').addEventListener('change', () => renderComparisonBoxes());
+  $('compareB').addEventListener('change', () => renderComparisonBoxes());
+
+  // Pesagens e Gráfico
+  function getWeights() { return lsGet('weights', []); }
+  $('btnAddWeight').addEventListener('click', () => {
+    const val = parseFloat($('newWeight').value.replace(',', '.'));
+    const date = $('weightDate').value || localToday();
+    if (!(val >= 20 && val <= 350)) { showToast('Informe um peso válido entre 20 e 350 kg.', true); return; }
+    const list = getWeights().filter((x) => x.date !== date);
+    list.push({ date, kg: Number(val.toFixed(1)) });
+    list.sort((a, b) => a.date.localeCompare(b.date));
+    lsSet('weights', list);
+    $('newWeight').value = '';
+    renderProgress();
+    refreshDash();
+    showToast('Pesagem salva!');
+  });
+
+  function renderProgress() {
+    const list = getWeights();
+    if (!list.length) {
+      $('weightHistory').innerHTML = '<div class="empty">Adicione sua primeira pesagem para iniciar o histórico.</div>';
+    } else {
+      const reversed = list.slice().reverse();
+      $('weightHistory').innerHTML = `
+        <table>
+          <thead><tr><th>Data</th><th>Peso (editável)</th><th>Variação</th><th></th></tr></thead>
+          <tbody>
+            ${reversed.map((item, idx) => {
+              const prev = reversed[idx + 1];
+              let diffHtml = '<span class="tiny">—</span>';
+              if (prev) {
+                const diff = item.kg - prev.kg;
+                const color = diff < 0 ? 'var(--teal-light)' : diff > 0 ? 'var(--orange-light)' : 'var(--muted)';
+                diffHtml = `<span style="color:${color};font-weight:700">${diff > 0 ? '+' : ''}${diff.toFixed(1)} kg</span>`;
+              }
+              return `<tr><td>${formatDateBR(item.date)}</td><td><input type="number" step="0.1" class="inline-edit" style="width:92px" data-edit-weight="${escapeHtml(item.date)}" value="${item.kg.toFixed(1)}"> <span class="tiny">kg</span></td><td>${diffHtml}</td><td style="text-align:right"><button class="btn alt small" type="button" data-del-weight="${escapeHtml(item.date)}">Excluir</button></td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+      $('weightHistory').querySelectorAll('[data-edit-weight]').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const val = parseFloat(inp.value.replace(',', '.'));
+          if (!(val >= 20 && val <= 350)) { renderProgress(); return; }
+          lsSet('weights', getWeights().map((x) => (x.date === inp.dataset.editWeight ? { ...x, kg: Number(val.toFixed(1)) } : x)));
+          renderProgress(); refreshDash(); showToast('Peso atualizado!');
+        });
+      });
+      $('weightHistory').querySelectorAll('[data-del-weight]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          askConfirm(`Excluir a pesagem de ${formatDateBR(btn.dataset.delWeight)}?`, () => {
+            lsSet('weights', getWeights().filter((x) => x.date !== btn.dataset.delWeight));
+            renderProgress(); refreshDash(); showToast('Pesagem excluída.');
+          });
+        });
+      });
+    }
+
+    let rateText = '—';
+    if (list.length >= 2) {
+      const weeks = (new Date(list[list.length - 1].date + 'T12:00:00') - new Date(list[0].date + 'T12:00:00')) / 604800000;
+      if (weeks > 0) {
+        const rate = (list[list.length - 1].kg - list[0].kg) / weeks;
+        rateText = (rate > 0 ? '+' : '') + rate.toFixed(2);
+      }
+    }
+    $('weeklyRate').innerHTML = `${rateText} <small>kg/semana</small>`;
+    $('rateText').textContent = list.length >= 2
+      ? 'Média semanal entre a primeira e a última pesagem registrada.'
+      : 'Registre pesagens em datas diferentes para calcular a tendência semanal.';
+    drawChart();
+  }
+
+  function drawChart() {
+    const canvas = $('weightChart');
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(280, Math.round(rect.width || 640));
+    const cssH = Math.max(190, Math.round(rect.height || 240));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = cssW * dpr; canvas.height = cssH * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    const list = getWeights();
+    if (!list.length) {
+      ctx.fillStyle = '#9ea5be'; ctx.font = '14px Inter, system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Seu gráfico de evolução aparecerá após registrar pesagens.', cssW / 2, cssH / 2);
+      return;
+    }
+
+    const goal = Number(profile.goal) || 0;
+    const vals = list.map((x) => x.kg);
+    if (goal > 0) vals.push(goal);
+    let min = Math.min(...vals) - 2, max = Math.max(...vals) + 2;
+    if (max - min < 2) { min -= 1; max += 1; }
+    const padL = 46, padR = 18, padT = 18, padB = 30, w = cssW - padL - padR, h = cssH - padT - padB;
+
+    ctx.strokeStyle = '#282e44'; ctx.fillStyle = '#9ea5be'; ctx.font = '11px Inter, system-ui, sans-serif'; ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (i * h) / 4;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();
+      ctx.fillText((max - (i * (max - min)) / 4).toFixed(1), padL - 7, y + 4);
+    }
+    if (goal > 0) {
+      const gy = padT + ((max - goal) / (max - min)) * h;
+      ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(255,138,76,0.85)'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + w, gy); ctx.stroke(); ctx.restore();
+    }
+    const getX = (i) => padL + (list.length === 1 ? w / 2 : (i * w) / (list.length - 1));
+    const getY = (kg) => padT + ((max - kg) / (max - min)) * h;
+    const areaGrad = ctx.createLinearGradient(0, padT, 0, padT + h);
+    areaGrad.addColorStop(0, 'rgba(139,108,255,0.28)'); areaGrad.addColorStop(1, 'rgba(45,212,191,0.02)');
+    ctx.fillStyle = areaGrad; ctx.beginPath();
+    list.forEach((p, i) => (i ? ctx.lineTo(getX(i), getY(p.kg)) : ctx.moveTo(getX(i), getY(p.kg))));
+    ctx.lineTo(getX(list.length - 1), padT + h); ctx.lineTo(getX(0), padT + h); ctx.closePath(); ctx.fill();
+
+    const lineGrad = ctx.createLinearGradient(padL, 0, padL + w, 0);
+    lineGrad.addColorStop(0, '#8b6cff'); lineGrad.addColorStop(1, '#2dd4bf');
+    ctx.strokeStyle = lineGrad; ctx.lineWidth = 3; ctx.beginPath();
+    list.forEach((p, i) => (i ? ctx.lineTo(getX(i), getY(p.kg)) : ctx.moveTo(getX(i), getY(p.kg))));
+    ctx.stroke();
+
+    const step = Math.max(1, Math.ceil(list.length / 5));
+    ctx.textAlign = 'center';
+    list.forEach((p, i) => {
+      const x = getX(i), y = getY(p.kg);
+      ctx.fillStyle = '#ff8a4c'; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+      if (i % step === 0 || i === list.length - 1) {
+        ctx.fillStyle = '#9ea5be'; ctx.fillText(p.date.slice(8, 10) + '/' + p.date.slice(5, 7), x, cssH - 8);
+      }
+    });
+  }
+  window.addEventListener('resize', () => { if ($('progresso').classList.contains('active')) drawChart(); });
+
+  // Alimentação
+  function getFoods(date = selectedFoodDate) { return lsGet(`food-${date}`, []); }
+  $('foodViewDate').addEventListener('change', () => { selectedFoodDate = $('foodViewDate').value || localToday(); renderFood(); });
+  $('btnAddFood').addEventListener('click', () => {
+    const name = $('foodName').value.trim(), rawKcal = $('foodKcal').value.trim(), kcal = Number(rawKcal);
+    if (!name || rawKcal === '' || Number.isNaN(kcal) || kcal < 0) { showToast('Informe alimento e calorias válidas.', true); return; }
+    const list = getFoods(selectedFoodDate);
+    list.push({ name, kcal: Math.round(kcal), portion: $('foodPortion').value.trim(), meal: $('foodMeal').value, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
+    lsSet(`food-${selectedFoodDate}`, list);
+    $('foodName').value = ''; $('foodKcal').value = ''; $('foodPortion').value = '';
+    renderFood(); refreshDash(); showToast('Alimento adicionado!');
+  });
+  function renderFood() {
+    const list = getFoods(selectedFoodDate), sum = list.reduce((a, x) => a + (Number(x.kcal) || 0), 0), goal = Number(profile.calorieGoal) || 0;
+    $('foodDateLabel').textContent = selectedFoodDate === localToday() ? 'hoje' : formatDateBR(selectedFoodDate);
+    $('foodTotal').textContent = Math.round(sum);
+    $('foodRemain').textContent = goal ? `${Math.round(goal - sum)} kcal` : '—';
+    $('foodBar').style.width = goal ? `${Math.min(100, (sum / goal) * 100)}%` : '0%';
+    $('foodTargetNote').textContent = goal ? `Referência configurada: ${goal} kcal.` : 'Configure sua referência calórica em Meu Perfil.';
+    if (!list.length) { $('foodList').className = 'empty'; $('foodList').innerHTML = 'Nenhum alimento registrado nesta data.'; return; }
+    $('foodList').className = '';
+    $('foodList').innerHTML = list.map((x, i) => `
+      <div class="item">
+        <div class="thumb">🍽️</div>
+        <div class="desc"><b>${escapeHtml(x.name)}</b><small>${escapeHtml(x.meal)} • ${escapeHtml(x.portion || 'porção não informada')} • ${escapeHtml(x.time)}</small></div>
+        <input type="number" min="0" max="5000" class="inline-edit" style="width:76px;color:var(--orange-light)" data-edit-food-kcal="${i}" value="${Math.round(x.kcal)}">
+        <span class="tiny">kcal</span>
+        <button class="btn alt small" type="button" data-del-food="${i}">×</button>
+      </div>`).join('');
+    $('foodList').querySelectorAll('[data-edit-food-kcal]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        const val = Number(inp.value); if (Number.isNaN(val) || val < 0) return;
+        const arr = getFoods(selectedFoodDate); arr[Number(inp.dataset.editFoodKcal)].kcal = Math.round(val);
+        lsSet(`food-${selectedFoodDate}`, arr); renderFood(); refreshDash();
+      });
+    });
+    $('foodList').querySelectorAll('[data-del-food]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const arr = getFoods(selectedFoodDate); arr.splice(Number(btn.dataset.delFood), 1);
+        lsSet(`food-${selectedFoodDate}`, arr); renderFood(); refreshDash();
+      });
+    });
+  }
+  $('btnClearFood').addEventListener('click', () => {
+    if (!getFoods(selectedFoodDate).length) return;
+    askConfirm(`Apagar os registros alimentares de ${formatDateBR(selectedFoodDate)}?`, () => {
+      lsSet(`food-${selectedFoodDate}`, []); renderFood(); refreshDash(); showToast('Registros limpos.');
+    });
+  });
+
+  // Hidratação
+  function getWater(date = selectedWaterDate) { return lsGet(`water-${date}`, []); }
+  $('waterViewDate').addEventListener('change', () => { selectedWaterDate = $('waterViewDate').value || localToday(); renderWater(); });
+  function addWaterAmount(ml) {
+    const custom = Number($('waterCustom').value);
+    const amount = Number(ml) || (custom > 0 ? custom : Number($('waterAmount').value));
+    if (!(amount > 0)) return;
+    const list = getWater(selectedWaterDate);
+    list.push({ ml: Math.round(amount), time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
+    lsSet(`water-${selectedWaterDate}`, list);
+    $('waterCustom').value = '';
+    renderWater(); refreshDash(); showToast(`+${Math.round(amount)} ml registrados!`);
+  }
+  $('btnAddWater').addEventListener('click', () => addWaterAmount());
+  document.querySelectorAll('[data-quick-water]').forEach((btn) => btn.addEventListener('click', () => addWaterAmount(Number(btn.dataset.quickWater))));
+  function renderWater() {
+    const list = getWater(selectedWaterDate), sum = list.reduce((a, x) => a + (Number(x.ml) || 0), 0), goal = Number(profile.waterGoal) || 0;
+    const pct = goal ? Math.min(100, (sum / goal) * 100) : 0;
+    $('waterDateLabel').textContent = selectedWaterDate === localToday() ? 'hoje' : formatDateBR(selectedWaterDate);
+    $('waterBig').textContent = sum;
+    $('waterGoalText').textContent = goal ? `${goal} ml` : '—';
+    $('waterRemaining').textContent = goal ? (sum >= goal ? 'Objetivo diário atingido! 🎉' : `Faltam ${goal - sum} ml.`) : 'Defina seu objetivo diário em Meu Perfil.';
+    $('waterRingBig').style.setProperty('--pct', `${pct}%`);
+    $('waterBar').style.width = `${pct}%`;
+    if (!list.length) { $('waterLog').className = 'empty'; $('waterLog').innerHTML = 'Nenhum registro de água nesta data.'; return; }
+    $('waterLog').className = '';
+    $('waterLog').innerHTML = list.map((x, i) => `
+      <div class="item">
+        <div class="thumb">💧</div>
+        <div class="desc">
+          <div class="row" style="gap:6px"><input type="number" step="10" class="inline-edit" style="width:80px;color:var(--teal-light)" data-edit-water="${i}" value="${x.ml}"><span class="tiny">ml • ${escapeHtml(x.time)}</span></div>
+        </div>
+        <button class="btn alt small" type="button" data-del-water="${i}">×</button>
+      </div>`).join('');
+    $('waterLog').querySelectorAll('[data-edit-water]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        const val = Number(inp.value); if (!(val > 0)) return;
+        const arr = getWater(selectedWaterDate); arr[Number(inp.dataset.editWater)].ml = Math.round(val);
+        lsSet(`water-${selectedWaterDate}`, arr); renderWater(); refreshDash();
+      });
+    });
+    $('waterLog').querySelectorAll('[data-del-water]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const arr = getWater(selectedWaterDate); arr.splice(Number(btn.dataset.delWater), 1);
+        lsSet(`water-${selectedWaterDate}`, arr); renderWater(); refreshDash();
+      });
+    });
+  }
+  $('btnClearWater').addEventListener('click', () => {
+    if (!getWater(selectedWaterDate).length) return;
+    askConfirm(`Apagar os registros de água de ${formatDateBR(selectedWaterDate)}?`, () => {
+      lsSet(`water-${selectedWaterDate}`, []); renderWater(); refreshDash(); showToast('Registros limpos.');
+    });
+  });
+
+  // Medicações / Aplicações (ex.: Tirzepatida)
+  const ROTATION_SITES = [
+    'Abdômen — lado direito',
+    'Abdômen — lado esquerdo',
+    'Coxa — direita',
+    'Coxa — esquerda',
+    'Braço — direito',
+    'Braço — esquerdo'
+  ];
+
+  function getMedConfig() { return lsGet('pf-med-config', { name: '', dose: '', intervalDays: 7 }); }
+  function getMedLogs() { return lsGet('pf-med-logs', []); }
+
+  function loadMedConfigInputs() {
+    const cfg = getMedConfig();
+    $('medName').value = cfg.name || '';
+    $('medDoseDefault').value = cfg.dose || '';
+    $('medIntervalDays').value = cfg.intervalDays || 7;
+    if (!$('medLogDose').value && cfg.dose) $('medLogDose').value = cfg.dose;
+  }
+
+  $('btnSaveMedConfig').addEventListener('click', () => {
+    const cfg = {
+      name: $('medName').value.trim(),
+      dose: $('medDoseDefault').value.trim(),
+      intervalDays: Math.max(1, Number($('medIntervalDays').value) || 7)
+    };
+    lsSet('pf-med-config', cfg);
+    if (cfg.dose) $('medLogDose').value = cfg.dose;
+    renderMedications();
+    refreshDash();
+    showToast('Protocolo salvo!');
+  });
+
+  $('btnAddMedLog').addEventListener('click', () => {
+    const date = $('medLogDate').value || localToday();
+    const dose = $('medLogDose').value.trim() || getMedConfig().dose;
+    if (!dose) { showToast('Informe a dose aplicada (ex.: 2,5 mg).', true); return; }
+    const logs = getMedLogs();
+    logs.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      date,
+      time: $('medLogTime').value || '',
+      medName: getMedConfig().name || 'Medicação',
+      dose,
+      site: $('medLogSite').value,
+      notes: $('medLogNotes').value.trim()
+    });
+    logs.sort((a, b) => b.date.localeCompare(a.date));
+    lsSet('pf-med-logs', logs);
+    $('medLogNotes').value = '';
+    renderMedications();
+    refreshDash();
+    showToast('Aplicação registrada!');
+  });
+
+  function renderMedications() {
+    const cfg = getMedConfig();
+    const logs = getMedLogs().slice().sort((a, b) => b.date.localeCompare(a.date));
+
+    $('medCurrentDose').textContent = cfg.dose || (logs[0] ? logs[0].dose : '—');
+    $('medTotalCount').textContent = `${logs.length} ${logs.length === 1 ? 'registro' : 'registros'}`;
+
+    if (logs.length) {
+      const last = logs[0];
+      const nextIso = addDaysISO(last.date, cfg.intervalDays || 7);
+      const diffDays = Math.round((new Date(nextIso + 'T12:00:00') - new Date(localToday() + 'T12:00:00')) / 86400000);
+      $('medNextDate').textContent = formatDateBR(nextIso);
+      $('medNextSub').textContent = diffDays === 0 ? 'Aplicação prevista para hoje' : (diffDays > 0 ? `Faltam ${diffDays} dia(s)` : `Passou há ${Math.abs(diffDays)} dia(s)`);
+
+      const lastIdx = ROTATION_SITES.indexOf(last.site);
+      const nextSite = lastIdx >= 0 ? ROTATION_SITES[(lastIdx + 1) % ROTATION_SITES.length] : ROTATION_SITES[0];
+      $('medSuggestedSite').textContent = nextSite;
+    } else {
+      $('medNextDate').textContent = '—';
+      $('medNextSub').textContent = 'Registre a primeira aplicação abaixo';
+      $('medSuggestedSite').textContent = ROTATION_SITES[0];
+    }
+
+    if (!logs.length) {
+      $('medHistory').innerHTML = '<div class="empty">Nenhuma aplicação registrada ainda. Seus registros são privados e ficam salvos apenas neste aparelho.</div>';
+      return;
+    }
+
+    $('medHistory').innerHTML = `
+      <table>
+        <thead><tr><th>Data</th><th>Medicamento</th><th>Dose</th><th>Local</th><th>Observações</th><th></th></tr></thead>
+        <tbody>
+          ${logs.map((item) => `
+            <tr>
+              <td><b>${formatDateBR(item.date)}</b>${item.time ? ' <span class="tiny">' + escapeHtml(item.time) + '</span>' : ''}</td>
+              <td>${escapeHtml(item.medName || 'Medicação')}</td>
+              <td><span class="pill teal">${escapeHtml(item.dose)}</span></td>
+              <td>${escapeHtml(item.site)}</td>
+              <td style="white-space:normal;min-width:160px">${escapeHtml(item.notes || '—')}</td>
+              <td style="text-align:right"><button class="btn alt small" type="button" data-del-med="${escapeHtml(item.id)}">Excluir</button></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+
+    $('medHistory').querySelectorAll('[data-del-med]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        askConfirm('Excluir este registro de aplicação?', () => {
+          lsSet('pf-med-logs', getMedLogs().filter((x) => x.id !== btn.dataset.delMed));
+          renderMedications();
+          refreshDash();
+          showToast('Registro excluído.');
+        });
+      });
+    });
+  }
+
+  // Perfil, Backup e Limpeza total
+  function loadProfileInputs() {
+    $('startWeight').value = profile.startWeight || '';
+    $('startDate').value = profile.startDate || '';
+    $('currentWeight').value = profile.current || '';
+    $('goalWeight').value = profile.goal || '';
+    $('heightCm').value = profile.heightCm || '';
+    $('ageYears').value = profile.ageYears || '';
+    $('goalDate').value = profile.date || '';
+    $('calorieGoal').value = profile.calorieGoal || '';
+    $('waterGoal').value = profile.waterGoal || '';
+  }
+
+  $('btnSaveProfile').addEventListener('click', () => {
+    profile.startWeight = $('startWeight').value.trim();
+    profile.startDate = $('startDate').value;
+    profile.current = $('currentWeight').value.trim();
+    profile.goal = $('goalWeight').value.trim();
+    profile.heightCm = $('heightCm').value.trim();
+    profile.ageYears = $('ageYears').value.trim();
+    profile.date = $('goalDate').value;
+    lsSet('pf-profile', profile);
+    refreshDash(); drawChart(); showToast('Perfil e metas salvos!');
+  });
+
+  $('btnSaveTargets').addEventListener('click', () => {
+    profile.calorieGoal = $('calorieGoal').value.trim();
+    profile.waterGoal = $('waterGoal').value.trim();
+    lsSet('pf-profile', profile);
+    renderFood(); renderWater(); refreshDash(); showToast('Referências salvas!');
+  });
+
+  $('btnExportData').addEventListener('click', () => {
+    const foodsByDate = {}, waterByDate = {}, workoutsDone = {};
+    lsKeys('food-').forEach((k) => { foodsByDate[k.replace('food-', '')] = lsGet(k, []); });
+    lsKeys('water-').forEach((k) => { waterByDate[k.replace('water-', '')] = lsGet(k, []); });
+    lsKeys('done-').forEach((k) => { workoutsDone[k.replace('done-', '')] = lsGet(k, []); });
+
+    const data = {
+      exportedAt: new Date().toISOString(),
+      version: 4,
+      profile,
+      weights: getWeights(),
+      bioimpedance: lsGet('pf-bio', null),
+      measurements: getMeasHistory(),
+      customWorkouts: lsGet('pf-custom-workouts', null),
+      workoutEdits: getWorkoutEdits(),
+      medConfig: getMedConfig(),
+      medLogs: getMedLogs(),
+      foodsByDate,
+      waterByDate,
+      workoutsDone
+    };
+
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `meu-projeto-fitness-backup-${localToday()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Backup JSON exportado!');
+  });
+
+  $('importFile').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const p = JSON.parse(reader.result);
+        if (p.profile) { profile = { ...EMPTY_PROFILE, ...p.profile }; lsSet('pf-profile', profile); }
+        if (Array.isArray(p.weights)) lsSet('weights', p.weights);
+        if (p.bioimpedance) lsSet('pf-bio', p.bioimpedance);
+        if (Array.isArray(p.measurements)) lsSet('pf-meas-history', p.measurements);
+        if (p.customWorkouts) { workouts = p.customWorkouts; lsSet('pf-custom-workouts', workouts); }
+        if (p.workoutEdits) lsSet('pf-workout-edits', p.workoutEdits);
+        if (p.medConfig) lsSet('pf-med-config', p.medConfig);
+        if (Array.isArray(p.medLogs)) lsSet('pf-med-logs', p.medLogs);
+        if (p.foodsByDate) Object.entries(p.foodsByDate).forEach(([dt, arr]) => lsSet(`food-${dt}`, arr));
+        if (p.waterByDate) Object.entries(p.waterByDate).forEach(([dt, arr]) => lsSet(`water-${dt}`, arr));
+        if (p.workoutsDone) Object.entries(p.workoutsDone).forEach(([k, arr]) => lsSet(`done-${k}`, arr));
+        loadProfileInputs(); loadMedConfigInputs(); renderWorkout(); renderBio(); renderMeasurements(); renderProgress(); renderFood(); renderWater(); renderMedications(); refreshDash();
+        showToast('Backup importado com sucesso!');
+      } catch {
+        showToast('Arquivo JSON inválido.', true);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  $('btnClearAllData').addEventListener('click', () => {
+    askConfirm('Tem certeza que deseja apagar TODOS os seus dados e fotos salvos neste aparelho? Essa ação não pode ser desfeita.', async () => {
+      try { localStorage.clear(); } catch {}
+      await clearAllPhotos();
+      profile = { ...EMPTY_PROFILE };
+      workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+      loadProfileInputs(); loadMedConfigInputs(); renderWorkout(); renderBio(); renderMeasurements(); await renderGalleries(); renderProgress(); renderFood(); renderWater(); renderMedications(); refreshDash();
+      showToast('Todos os dados locais foram apagados.');
+    });
+  });
+
+  // Dashboard (Início)
+  function refreshDash() {
+    const list = getWeights();
+    const latestWeight = list.length ? list[list.length - 1].kg : 0;
+    const cur = latestWeight || Number(profile.current) || 0;
+    const goal = Number(profile.goal) || 0;
+    const start = Number(profile.startWeight) || (list.length ? list[0].kg : cur);
+
+    $('dashWeight').innerHTML = `${cur ? cur.toFixed(1) : '—'} <small>kg</small>`;
+    $('dashGoal').innerHTML = `${goal ? goal.toFixed(1) : '—'} <small>kg</small>`;
+    $('dashRemaining').innerHTML = `${cur && goal ? Math.abs(cur - goal).toFixed(1) : '—'} <small>kg</small>`;
+    $('dashRemainingLabel').textContent = cur && goal ? (Math.abs(cur - goal) < 0.05 ? 'Meta atingida! 🎉' : (cur > goal ? 'Faltam para a meta' : 'Faltam para ganhar')) : 'Diferença até a meta';
+
+    if (start && cur) {
+      const delta = cur - start;
+      $('dashLost').innerHTML = `${delta > 0 ? '+' : ''}${delta.toFixed(1)} <small>kg</small>`;
+      $('dashLostLabel').textContent = profile.startDate ? `Desde ${formatDateBR(profile.startDate)}` : 'Variação desde o início';
+    } else {
+      $('dashLost').innerHTML = '— <small>kg</small>';
+      $('dashLostLabel').textContent = 'Variação desde o início';
+    }
+
+    let pct = 0;
+    if (start && goal && cur && start !== goal) pct = Math.max(0, Math.min(100, ((start - cur) / (start - goal)) * 100));
+    else if (cur && goal && Math.abs(cur - goal) < 0.05) pct = 100;
+    $('weightPct').textContent = `${Math.round(pct)}%`;
+    $('weightBar').style.width = `${pct}%`;
+    $('weightHint').textContent = cur && goal
+      ? `Início: ${start ? start.toFixed(1) + ' kg' : '—'} → Atual: ${cur.toFixed(1)} kg → Meta: ${goal.toFixed(1)} kg.`
+      : 'Cadastre seu peso inicial e sua meta em Meu Perfil.';
+
+    const td = localToday();
+    const todayFoods = getFoods(td), kcalSum = todayFoods.reduce((s, x) => s + (Number(x.kcal) || 0), 0), calGoal = Number(profile.calorieGoal) || 0;
+    $('calToday').textContent = Math.round(kcalSum);
+    $('calTarget').textContent = calGoal ? `${calGoal} kcal` : '—';
+    $('calRing').style.setProperty('--pct', `${calGoal ? Math.min(100, (kcalSum / calGoal) * 100) : 0}%`);
+
+    const todayWater = getWater(td), waterSum = todayWater.reduce((s, x) => s + (Number(x.ml) || 0), 0), waterGoal = Number(profile.waterGoal) || 0;
+    $('waterToday').textContent = waterSum;
+    $('waterTarget').textContent = waterGoal ? `${waterGoal} ml` : '—';
+    $('waterRing').style.setProperty('--pct', `${waterGoal ? Math.min(100, (waterSum / waterGoal) * 100) : 0}%`);
+
+    $('mealCount').textContent = todayFoods.length;
+    $('waterCount').textContent = todayWater.length;
+    const wk = getWeekdayKey();
+    $('workCount').textContent = lsGet(`done-${wk}-gym`, []).length + lsGet(`done-${wk}-home`, []).length;
+
+    const medLogs = getMedLogs().slice().sort((a, b) => b.date.localeCompare(a.date));
+    const medCfg = getMedConfig();
+    if (medLogs.length) {
+      const nextIso = addDaysISO(medLogs[0].date, medCfg.intervalDays || 7);
+      $('dashNextMed').textContent = nextIso.slice(8, 10) + '/' + nextIso.slice(5, 7);
+      $('dashNextMedLabel').textContent = medCfg.name ? `Próx. ${medCfg.name}` : 'Próxima aplicação';
+    } else {
+      $('dashNextMed').textContent = '—';
+      $('dashNextMedLabel').textContent = 'Próxima aplicação';
+    }
+  }
+
+  // Inicialização
+  const initDate = localToday();
+  $('weightDate').value = initDate;
+  $('foodViewDate').value = initDate;
+  $('waterViewDate').value = initDate;
+  $('medLogDate').value = initDate;
+  $('workDay').value = getWeekdayKey();
+
+  const savedAI = lsGet('pf-ai-meta', null);
+  if (savedAI) {
+    $('aiGoal').value = savedAI.goal;
+    $('aiLevel').value = savedAI.level;
+    $('aiDays').value = savedAI.days;
+    $('aiFocus').value = savedAI.focus;
+    $('aiPlanStatus').textContent = `✨ Plano personalizado ativo (${savedAI.days}x/semana • nível ${savedAI.level}).`;
+  }
+
+  loadProfileInputs();
+  loadMedConfigInputs();
+  renderWorkout();
+  renderBio();
+  renderMeasurements();
+  renderGalleries();
+  renderProgress();
+  renderFood();
+  renderWater();
+  renderMedications();
+  refreshDash();
+
+  // PWA: Service Worker e botão de instalação
+  let deferredPrompt = null;
+  const installBtn = $('btnInstallApp');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = 'inline-flex';
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') showToast('App instalado! 🎉');
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    });
+  }
+  window.addEventListener('appinstalled', () => { if (installBtn) installBtn.style.display = 'none'; });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+})();
+</script>
+</body>
+</html>
