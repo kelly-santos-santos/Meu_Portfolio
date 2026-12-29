@@ -508,7 +508,7 @@
       "mainMediaUrl": "./assets/0802-propaganda-skincarer.mp4",
       "mainPoster": "",
       "headline": "Vinheta publicitária de 10s para comunicação externa e redes sociais.\nApresentação da linha completa de skincare com foco em rotina, cuidado e luminosidade.\n\nDireção de arte e apresentadora virtual assistidas por IA.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
-      "subline": "",
+      "subline": "Dermachem Laboratory - Vitamina C & FPS 60",
       "scenes": [],
       "activitiesTitle": "",
       "activities": [],
@@ -526,7 +526,8 @@
       "bodySize": "12px",
       "mediaMaxWidth": "",
       "mediaMaxHeight": "",
-      "mediaFit": "contain"
+      "mediaFit": "contain",
+      "mediaLayout": "grid-4"
     },
     {
       "id": "work-1798501882655",
