@@ -36,8 +36,8 @@
     "location": "São Paulo | Híbrido",
     "email": "kellychris@hotmail.com",
     "image": "./assets/6501-4.jpeg",
-    "imageMaxWidth": "500px",
-    "imageMaxHeight": "700px",
+    "imageMaxWidth": "340px",
+    "imageMaxHeight": "600px",
     "imageFit": "contain",
     "bodySize": "14px"
   },
@@ -942,5 +942,6 @@
     "motionGraphic": "Motion Graphic",
     "contentCreator": "Criação de Conteúdo",
     "campaignIdea": "TESTE"
-  }
+  },
+  "customCategories": []
 }
