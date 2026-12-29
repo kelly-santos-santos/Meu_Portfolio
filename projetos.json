@@ -472,7 +472,7 @@
       "mediaMaxHeight": "280px",
       "bodySize": "12px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-6"
+      "mediaLayout": "grid-5"
     },
     {
       "id": "work-1798501877034",
@@ -500,7 +500,7 @@
       "ctaStyle": "primary",
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
-      "mediaLayout": "grid-6",
+      "mediaLayout": "grid-5",
       "bodySize": "12px",
       "mediaFit": "cover"
     },
@@ -532,7 +532,7 @@
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-6"
+      "mediaLayout": "grid-5"
     },
     {
       "id": "work-1798501882655",
@@ -568,7 +568,7 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaLayout": "grid-6",
+      "mediaLayout": "grid-5",
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
       "bodySize": "12px",
@@ -608,7 +608,7 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaLayout": "grid-6",
+      "mediaLayout": "grid-5",
       "bodySize": "12px",
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
