@@ -331,7 +331,7 @@
       <!-- PANE 5: 06+ TRABALHOS & PROJETOS ILIMITADOS -->
       <div class="pane" id="pane-works">
         <div class="tip">
-          <strong>Adicione quantos trabalhos quiser!</strong> Você pode criar vários blocos de <strong>Design Gráfico</strong>, <strong>Edição de Vídeo</strong>, <strong>Motion Graphic</strong>, <strong>Criação de Conteúdo</strong> e <strong>Ideia de Campanha</strong>, trocar qualquer título, reordenar (↑/↓) e colar <strong>links do YouTube</strong> (vídeo normal ou Shorts), vídeos <code>.mp4</code> ou imagens em qualquer campo de mídia.
+          <strong>Adicione quantos trabalhos quiser!</strong> Você pode criar vários blocos de <strong>Design Gráfico</strong>, <strong>Edição de Vídeo</strong>, <strong>Motion Graphic</strong>, <strong>Criação de Conteúdo</strong> e <strong>Ideia de Campanha</strong>, trocar qualquer título, reordenar (↑/↓), colar <strong>links do YouTube</strong> (vídeo normal ou Shorts), vídeos <code>.mp4</code> ou imagens e habilitar um <strong>botão CTA opcional</strong> em qualquer trabalho.
         </div>
 
         <div class="add-bar">
@@ -617,7 +617,7 @@
       };
     }
 
-    // Migração automática para compatibilidade com projetos.json anteriores (v4 -> v5)
+    // Migração automática para compatibilidade com projetos.json anteriores (v4/v5 -> CTA universal)
     function normalizePortfolioData(raw) {
       const d = JSON.parse(JSON.stringify(raw || {}));
       if (!Array.isArray(d.showcaseSections)) {
@@ -634,6 +634,22 @@
         delete d.contentCreator;
         delete d.campaignIdea;
       }
+      d.showcaseSections = (d.showcaseSections || []).map(item => {
+        const w = { ...item };
+        if (w.ctaEnabled === undefined) {
+          w.ctaEnabled = Boolean(w.demoEnabled);
+        }
+        if (w.ctaLabel === undefined) {
+          w.ctaLabel = w.demoLabel || "";
+        }
+        if (w.ctaUrl === undefined) {
+          w.ctaUrl = w.demoUrl || "";
+        }
+        if (!w.ctaStyle) {
+          w.ctaStyle = "primary";
+        }
+        return w;
+      });
       return d;
     }
 
@@ -745,20 +761,22 @@
 
     function createWorkTemplate(type) {
       const id = "work-" + Date.now();
+      const baseCta = { ctaEnabled: false, ctaLabel: "Ver Projeto Completo ↗", ctaUrl: "", ctaStyle: "primary" };
       if (type === "graphicDesign") {
         return {
           id, type, title: "DESIGN GRÁFICO", sub: "Peças promocionais, folders e editorial",
           pieces: [{ mediaUrl: "", caption: "Peça 01" }, { mediaUrl: "", caption: "Peça 02" }],
-          deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""]
+          deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""],
+          ...baseCta, ctaLabel: "Ver Projeto Completo ↗"
         };
       }
       if (type === "videoEditing") {
         return {
           id, type, title: "EDIÇÃO DE VÍDEO", sub: "Produção audiovisual e vinhetas",
           mainMediaUrl: "", mainPoster: "", mainTitle: "VÍDEO PRINCIPAL",
-          demoEnabled: false, demoLabel: "Ver Demonstração do Produto ↗", demoUrl: "",
           activitiesTitle: "ATUAÇÃO", activities: [""],
-          tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "" }]
+          tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "" }],
+          ...baseCta, ctaLabel: "Ver Demonstração do Produto ↗"
         };
       }
       if (type === "motionGraphic") {
@@ -767,7 +785,8 @@
           mainMediaUrl: "", mainPoster: "", headline: "TÍTULO DO MOTION", subline: "Subtítulo opcional",
           scenes: [{ mediaUrl: "", label: "Cena 01" }],
           activitiesTitle: "ATUAÇÃO", activities: [""],
-          tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "" }]
+          tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "" }],
+          ...baseCta, ctaLabel: "Assistir Projeto Completo ↗"
         };
       }
       if (type === "contentCreator") {
@@ -791,7 +810,8 @@
             { id: "facebook", name: "Facebook", enabled: false, url: "" },
             { id: "pinterest", name: "Pinterest", enabled: false, url: "" },
             { id: "whatsapp", name: "WhatsApp", enabled: false, url: "" }
-          ]
+          ],
+          ...baseCta, ctaLabel: "Ver Mais Conteúdos ↗"
         };
       }
       return {
@@ -799,7 +819,8 @@
         conceptLabel: "CONCEITO", headline: "Headline da campanha", description: "",
         audienceLabel: "PÚBLICO-ALVO", audience: "",
         phones: [{ theme: "dark", title: "Peça 01", mediaUrl: "", poster: "" }],
-        thumbs: [{ mediaUrl: "", caption: "" }]
+        thumbs: [{ mediaUrl: "", caption: "" }],
+        ...baseCta, ctaLabel: "Ver Campanha Completa ↗"
       };
     }
 
@@ -879,6 +900,7 @@
               <strong>${num}</strong>
               <span>${esc(w.title || "(Sem título)")}</span>
               <span class="work-type-tag">${esc(TYPE_LABELS[w.type] || w.type)}</span>
+              ${(w.ctaEnabled && (w.ctaUrl || w.demoUrl)) ? `<span class="work-type-tag">CTA ativo</span>` : ""}
             </div>
             <div style="display:flex;gap:5px;">
               <button type="button" class="btn sm" onclick="moveWork(${i},-1,event)" title="Subir">↑</button>
@@ -951,14 +973,7 @@
               <button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainPoster','',true)">Limpar</button>
             </div>
           </div>
-          <div class="check-card">
-            <input type="checkbox" id="w-demo-chk" ${w.demoEnabled ? "checked" : ""} onchange="setWorkProp(${selectedWorkIdx},'demoEnabled',this.checked,false)" />
-            <label for="w-demo-chk" style="cursor:pointer;font-weight:600;">Habilitar botão de Demonstração do Produto (desmarque para ocultar CTA)</label>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>Texto do Botão Demo</label><input value="${esc(w.demoLabel || '')}" onchange="setWorkProp(${selectedWorkIdx},'demoLabel',this.value,false)" /></div>
-            <div class="field"><label>Link da Demonstração</label><input value="${esc(w.demoUrl || '')}" placeholder="https://..." onchange="setWorkProp(${selectedWorkIdx},'demoUrl',this.value,false)" /></div>
-          </div>
+
           <div class="field"><label>Título da Atuação</label><input value="${esc(w.activitiesTitle || 'ATUAÇÃO')}" onchange="setWorkProp(${selectedWorkIdx},'activitiesTitle',this.value,false)" /></div>
           <div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div>
           <h4 class="sec-h">Ferramentas (logos oficiais)</h4>
@@ -1090,7 +1105,28 @@
           <button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'thumbs',{mediaUrl:'',caption:''})">+ Adicionar Miniatura</button>`;
       }
 
-      bodyHtml += `</div>`;
+      const ctaOn = w.ctaEnabled !== undefined ? Boolean(w.ctaEnabled) : Boolean(w.demoEnabled);
+      const ctaLbl = w.ctaLabel || w.demoLabel || "";
+      const ctaHref = w.ctaUrl || w.demoUrl || "";
+      const ctaSty = w.ctaStyle || "primary";
+
+      bodyHtml += `
+          <h4 class="sec-h">Botão CTA desta Seção (Opcional)</h4>
+          <div class="check-card">
+            <input type="checkbox" id="w-cta-chk" ${ctaOn ? "checked" : ""} onchange="setWorkCtaProp(${selectedWorkIdx},'ctaEnabled',this.checked)" />
+            <label for="w-cta-chk" style="cursor:pointer;font-weight:600;">Habilitar botão CTA nesta seção (desmarque ou deixe o link vazio para ocultar)</label>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Texto do Botão CTA</label><input value="${esc(ctaLbl)}" placeholder="Ex: Ver Projeto Completo ↗" onchange="setWorkCtaProp(${selectedWorkIdx},'ctaLabel',this.value)" /></div>
+            <div class="field"><label>Link do CTA (URL, WhatsApp ou #contato)</label><input value="${esc(ctaHref)}" placeholder="https://..." onchange="setWorkCtaProp(${selectedWorkIdx},'ctaUrl',this.value)" /></div>
+            <div class="field"><label>Estilo do Botão</label>
+              <select onchange="setWorkCtaProp(${selectedWorkIdx},'ctaStyle',this.value)">
+                <option value="primary" ${ctaSty === 'primary' ? 'selected' : ''}>Escuro (Destaque)</option>
+                <option value="secondary" ${ctaSty === 'secondary' ? 'selected' : ''}>Claro (Com borda)</option>
+              </select>
+            </div>
+          </div>
+        </div>`;
       box.innerHTML = bodyHtml;
       document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     }
@@ -1099,6 +1135,16 @@
       state.showcaseSections[idx][key] = val;
       document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
       if (rerender) renderWorksTab();
+    };
+    window.setWorkCtaProp = (idx, key, val) => {
+      const w = state.showcaseSections[idx];
+      w[key] = val;
+      if (w.type === "videoEditing") {
+        if (key === "ctaEnabled") w.demoEnabled = val;
+        if (key === "ctaLabel") w.demoLabel = val;
+        if (key === "ctaUrl") w.demoUrl = val;
+      }
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     };
     window.setWorkLines = (idx, key, val) => {
       state.showcaseSections[idx][key] = val.split("\n").map(s => s.trim()).filter(Boolean);
