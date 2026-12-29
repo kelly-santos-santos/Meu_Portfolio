@@ -600,11 +600,11 @@
       "type": "motionGraphic",
       "num": "08",
       "title": "",
-      "sub": "App de Atividades | Produto digital, demonstração interativa de interface e comunicação visual para engajamento em treinos e saúde.",
+      "sub": "Produto digital, demonstração interativa de interface e comunicação visual para engajamento em treinos e saúde.",
       "mainMediaUrl": "",
       "mainPoster": "",
       "headline": "Sua rotina de treinos com fluidez, dados e motivação na palma da mão.\nRealize o registro inteligente de atividades, evolução de métricas em tempo real e navegação intuitiva.",
-      "subline": "Case de Produto Digital & Motion Graphic | UI/UX Design, Saúde e Bem-Estar.",
+      "subline": "Estudo de Caso: Design de Interface, Motion Design e Comunicação de Produto.",
       "scenes": [
         {
           "mediaUrl": "",
@@ -623,7 +623,7 @@
         }
       ],
       "ctaEnabled": true,
-      "ctaLabel": "Ver demo",
+      "ctaLabel": "Testar o App na Prática ",
       "ctaUrl": "https://sites.google.com/d/1vW5zYsKBjpaGIjgi0O5kvJDaYqhNX1ni/p/1tX6GtA4KleB8Xt0JcG2pf4fQRmNwAwN2/edit",
       "ctaStyle": "primary"
     },
