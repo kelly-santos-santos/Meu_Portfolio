@@ -729,17 +729,17 @@
           "mediaUrl": "./assets/5976-whatsapp-video-2026-12-28-at-20.37.45.mp4",
           "poster": "",
           "ctaEnabled": false,
-          "mediaMaxWidth": "320px",
-          "mediaMaxHeight": "400px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "cover"
         },
         {
-          "title": "",
+          "title": "Reels para divulgação de produto",
           "mediaUrl": "./assets/4445-promo--o-loja-mania-de-criar.mp4",
           "poster": "",
           "ctaEnabled": false,
-          "mediaMaxWidth": "320px",
-          "mediaMaxHeight": "400px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "cover"
         }
       ],
