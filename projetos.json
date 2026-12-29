@@ -637,7 +637,7 @@
       "activities": [
         {
           "label": "Planejamento de pautas e calendário editorial",
-          "enabled": false
+          "enabled": true
         },
         {
           "label": "Roteiros curtos e objetivos para vídeos 9:16",
