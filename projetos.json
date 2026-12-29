@@ -645,9 +645,9 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
-      "mediaFit": "contain"
+      "mediaMaxWidth": "240px",
+      "mediaMaxHeight": "180px",
+      "mediaFit": "cover"
     },
     {
       "id": "work-1798505491535",
@@ -682,8 +682,8 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
+      "mediaMaxWidth": "240px",
+      "mediaMaxHeight": "180px",
       "mediaFit": "contain"
     },
     {
