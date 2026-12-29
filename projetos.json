@@ -468,10 +468,11 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "360px",
+      "mediaMaxWidth": "460px",
       "mediaMaxHeight": "360px",
       "bodySize": "12px",
-      "mediaFit": "cover"
+      "mediaFit": "cover",
+      "mediaLayout": "grid-4"
     },
     {
       "id": "work-1798501877034",
