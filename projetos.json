@@ -36,8 +36,8 @@
     "location": "São Paulo | Híbrido",
     "email": "kellychris@hotmail.com",
     "image": "./assets/6501-4.jpeg",
-    "imageMaxWidth": "340px",
-    "imageMaxHeight": "425px",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
     "imageFit": "cover",
     "bodySize": "14px"
   },
