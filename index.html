@@ -93,14 +93,6 @@
     .media-iframe { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; background: #fff; }
     .media-iframe-vertical { width: 100%; aspect-ratio: 9 / 16; min-height: 360px; border: none; display: block; background: #fff; }
     .media-iframe-html { width: 100%; height: 420px; border: none; display: block; background: #fff; }
-    .html-fallback-bar {
-      width: 100%;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 8px 12px; background: var(--warm); border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted);
-      flex: 0 0 auto;
-    }
-    .html-fallback-bar a { color: var(--ink); font-weight: 600; text-decoration: none; }
-    .html-fallback-bar a:hover { text-decoration: underline; }
 
     .logo-wrap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
     .logo-wrap img, .logo-wrap .brand-svg { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -154,54 +146,38 @@
     .pieces-grid.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pieces-grid.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .pieces-grid.layout-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pieces-grid.layout-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .pieces-grid.layout-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .pieces-grid.layout-center { display: flex; flex-wrap: wrap; justify-content: center; }
+    @media (max-width: 960px) {
+      .pieces-grid.layout-grid-5, .pieces-grid.layout-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 820px) {
-      .pieces-grid.layout-grid-2, .pieces-grid.layout-grid-3, .pieces-grid.layout-grid-4 { grid-template-columns: 1fr; }
+      .pieces-grid.layout-grid-2, .pieces-grid.layout-grid-3, .pieces-grid.layout-grid-4,
+      .pieces-grid.layout-grid-5, .pieces-grid.layout-grid-6 { grid-template-columns: 1fr; }
     }
 
     /* Grade agrupada de vídeos / motion graphic */
-    .media-group-grid {
-      display: grid;
-      gap: 20px;
-      align-items: start;
-      margin-top: 10px;
-    }
+    .media-group-grid { display: grid; gap: 20px; align-items: start; margin-top: 10px; }
     .media-group-grid.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .media-group-grid.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .media-group-grid.layout-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .media-group-grid.layout-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .media-group-grid.layout-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    @media (max-width: 1100px) {
+      .media-group-grid.layout-grid-5, .media-group-grid.layout-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 960px) {
-      .media-group-grid.layout-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .media-group-grid.layout-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-group-grid.layout-grid-4, .media-group-grid.layout-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .media-group-grid.layout-grid-2,
-      .media-group-grid.layout-grid-3,
-      .media-group-grid.layout-grid-4 { grid-template-columns: 1fr; }
+      .media-group-grid.layout-grid-2, .media-group-grid.layout-grid-3, .media-group-grid.layout-grid-4,
+      .media-group-grid.layout-grid-5, .media-group-grid.layout-grid-6 { grid-template-columns: 1fr; }
     }
-    .group-video-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-    .group-video-card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
+    .group-video-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+    .group-video-card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .group-video-card-body .sec-num { font-size: 20px; margin-bottom: 0; }
-    .group-video-card-body h3 {
-      font-family: var(--font-heading);
-      font-size: 20px;
-      font-weight: 600;
-      text-transform: uppercase;
-      line-height: 1.15;
-    }
+    .group-video-card-body h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 600; text-transform: uppercase; line-height: 1.15; }
     .group-video-card-body .sec-sub { margin-bottom: 0; font-size: 12.5px; }
 
     .piece-card { background: var(--warm); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; margin: 0 auto; width: 100%; }
@@ -215,10 +191,11 @@
     .media-split.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     .media-split.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
     .media-split.layout-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .media-split.layout-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+    .media-split.layout-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
     @media (max-width: 820px) {
-      .media-split.layout-grid-2,
-      .media-split.layout-grid-3,
-      .media-split.layout-grid-4 { grid-template-columns: 1fr !important; }
+      .media-split.layout-grid-2, .media-split.layout-grid-3, .media-split.layout-grid-4,
+      .media-split.layout-grid-5, .media-split.layout-grid-6 { grid-template-columns: 1fr !important; }
     }
 
     @media (min-width: 821px) {
@@ -263,9 +240,15 @@
     .phones-grid.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .phones-grid.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .phones-grid.layout-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .phones-grid.layout-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .phones-grid.layout-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .phones-grid.layout-center { display: flex; flex-wrap: wrap; justify-content: center; }
+    @media (max-width: 960px) {
+      .phones-grid.layout-grid-5, .phones-grid.layout-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 820px) {
-      .phones-grid.layout-grid-2, .phones-grid.layout-grid-3, .phones-grid.layout-grid-4 { grid-template-columns: 1fr; }
+      .phones-grid.layout-grid-2, .phones-grid.layout-grid-3, .phones-grid.layout-grid-4,
+      .phones-grid.layout-grid-5, .phones-grid.layout-grid-6 { grid-template-columns: 1fr; }
     }
 
     .phone-unit { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
@@ -513,6 +496,8 @@
       if (layout === "grid-2") return "layout-grid-2";
       if (layout === "grid-3") return "layout-grid-3";
       if (layout === "grid-4") return "layout-grid-4";
+      if (layout === "grid-5") return "layout-grid-5";
+      if (layout === "grid-6") return "layout-grid-6";
       if (layout === "center") return "layout-center";
       return "";
     }
@@ -564,8 +549,7 @@
         return { kind: "iframe", html: `<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(emb.embedUrl)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${isVert ? "vertical" : "horizontal"}"><iframe class="${cls}"${styleAttr} src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${ZOOM_BTN_HTML}</div>` };
       }
       if (isHtmlUrl(m)) {
-        const isExt = /^https?:/i.test(m);
-        return { kind: "html", html: `<div class="media-zoom-wrap" data-zoom-kind="html" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="media-iframe-html"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" title="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="html-fallback-bar"><a href="${esc(m)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : 'target="_blank"'}>Abrir em nova aba ↗</a></div>${ZOOM_BTN_HTML}</div>` };
+        return { kind: "html", html: `<div class="media-zoom-wrap" data-zoom-kind="html" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="media-iframe-html"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" title="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>${ZOOM_BTN_HTML}</div>` };
       }
       if (isVideoUrl(m)) return { kind: "video", html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><video class="media-fit"${orientation === "vertical" ? "" : styleAttr} controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${ZOOM_BTN_HTML}</div>` };
       return { kind: "image", html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><img class="media-fit"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.opacity='0.35'" />${ZOOM_BTN_HTML}</div>` };
@@ -659,7 +643,7 @@
 
     function isGridVideoBlock(item) {
       return (item.type === "motionGraphic" || item.type === "videoEditing") &&
-        (item.mediaLayout === "grid-2" || item.mediaLayout === "grid-3" || item.mediaLayout === "grid-4");
+        ["grid-2","grid-3","grid-4","grid-5","grid-6"].includes(item.mediaLayout);
     }
 
     function renderGroupedVideoCard(item, seqNum) {
@@ -785,7 +769,6 @@
         sections.push(`<section class="band" id="projetos"${buildSectionTypoStyle(wo)}><div class="container">${has(wo.num) ? `<div class="sec-num">${esc(wo.num)}</div>` : ""}${has(wo.title) ? `<h2 class="sec-title">${esc(wo.title)}</h2>` : ""}${has(wo.sub) ? `<div class="sec-sub">${esc(wo.sub)}</div>` : ""}${woPillars.length ? `<div class="pillars-4">${woPillars.map(p => `<div class="pillar-icon-item"><div class="icon-square">${UI_ICO[p.icon] || UI_ICO.design}</div><strong>${esc(p.title)}</strong></div>`).join("")}</div>` : ""}${woDeliv.length ? `<div>${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${woMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(wo.imageMaxWidth)}>${woMedia}</div>` : ""}</div></section>`);
       }
 
-      // Agrupa blocos consecutivos de vídeo/motion em grade quando o layout for grid-2 / grid-3 / grid-4
       const showcase = d.showcaseSections || [];
       let currentNum = 6;
       for (let i = 0; i < showcase.length; i++) {
