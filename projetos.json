@@ -642,7 +642,12 @@
       "ctaEnabled": true,
       "ctaLabel": "Explorar Demonstração Interativa",
       "ctaUrl": "https://sites.google.com/view/painel-de-candidaturas-modelo-/full-page-embed",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaLayout": "grid-2",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "contain"
     },
     {
       "id": "work-1798505491535",
@@ -674,7 +679,12 @@
       "ctaEnabled": true,
       "ctaLabel": "Testar o App na Prática ",
       "ctaUrl": "https://sites.google.com/view/prototipomeuprojeto-fitness-ks/full-page-embed",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaLayout": "grid-2",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "contain"
     },
     {
       "id": "work-cc-1",
