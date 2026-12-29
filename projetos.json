@@ -468,8 +468,8 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "460px",
-      "mediaMaxHeight": "360px",
+      "mediaMaxWidth": "",
+      "mediaMaxHeight": "",
       "bodySize": "12px",
       "mediaFit": "cover",
       "mediaLayout": "grid-4"
