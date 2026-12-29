@@ -22,8 +22,8 @@
     "linkedin": "https://www.linkedin.com",
     "whatsapp": "https://wa.me/5511981833974",
     "image": "",
-    "imageMaxWidth": "420px",
-    "imageMaxHeight": "480",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
     "imageFit": "cover"
   },
   "about": {
