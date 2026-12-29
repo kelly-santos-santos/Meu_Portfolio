@@ -428,15 +428,15 @@
     "title": "OBRIGADA",
     "message1": "Muito obrigada por dedicar seu tempo para conhecer o meu portfólio.",
     "message2": "Será um prazer contribuir com projetos de Marketing, CRM, Conteúdo e IA junto à sua equipe.",
-    "image": "./assets/kelly.jpeg",
+    "image": "./assets/7380-2.jpeg",
     "phone": "",
     "whatsapp": "https://wa.me/5511999999999",
     "email": "kellychris@hotmail.com",
     "location": "Osasco, São Paulo (SP)",
     "linkedin": "https://www.linkedin.com",
-    "imageMaxWidth": "",
-    "imageMaxHeight": "",
-    "imageFit": "contain"
+    "imageMaxWidth": "360px",
+    "imageMaxHeight": "360px",
+    "imageFit": "cover"
   },
   "showcaseSections": [
     {
@@ -608,7 +608,7 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaLayout": "grid-4",
+      "mediaLayout": "grid-3",
       "bodySize": "12px",
       "mediaMaxWidth": "360px",
       "mediaMaxHeight": "360px",
