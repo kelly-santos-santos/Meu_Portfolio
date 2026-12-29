@@ -439,7 +439,11 @@
           "domain": "https://flow.google.com/",
           "customLogo": ""
         }
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798501877034",
@@ -460,7 +464,11 @@
           "domain": "https://gemini.google.com/?hl=pt-BR",
           "customLogo": ""
         }
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798501879302",
@@ -481,7 +489,11 @@
           "domain": "https://gemini.google.com/?hl=pt-BR",
           "customLogo": ""
         }
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798501882655",
@@ -512,7 +524,11 @@
           "domain": "https://flow.google.com/",
           "customLogo": ""
         }
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798503683113",
@@ -543,7 +559,11 @@
           "domain": "https://flow.google.com/",
           "customLogo": ""
         }
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-1798504103672",
@@ -569,7 +589,11 @@
           "domain": "https://gemini.google.com/?hl=pt-BR",
           "customLogo": ""
         }
-      ]
+      ],
+      "ctaEnabled": true,
+      "ctaLabel": "Ver demo",
+      "ctaUrl": "https://sites.google.com/d/1vW5zYsKBjpaGIjgi0O5kvJDaYqhNX1ni/p/1tX6GtA4KleB8Xt0JcG2pf4fQRmNwAwN2/edit",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-cc-1",
@@ -668,7 +692,11 @@
           "enabled": false,
           "url": ""
         }
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-ci-1",
@@ -712,7 +740,11 @@
           "mediaUrl": "",
           "caption": ""
         }
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-ve-1",
@@ -744,7 +776,11 @@
           "domain": "",
           "customLogo": ""
         }
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "Ver Demonstração do Produto ↗",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     },
     {
       "id": "work-gd-1",
@@ -799,7 +835,11 @@
         "Peças promocionais e anúncios para campanhas digitais",
         "Layouts estratégicos para redes sociais",
         "Folders, revistas publicitárias"
-      ]
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
     }
   ]
 }
