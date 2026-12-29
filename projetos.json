@@ -37,7 +37,7 @@
     "email": "kellychris@hotmail.com",
     "image": "./assets/6501-4.jpeg",
     "imageMaxWidth": "1080px",
-    "imageMaxHeight": "1920px",
+    "imageMaxHeight": "1620px",
     "imageFit": "cover",
     "bodySize": "14px"
   },
