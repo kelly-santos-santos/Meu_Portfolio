@@ -21,7 +21,7 @@
     "exploreLabel": "Explorar Projetos ↓",
     "linkedin": "https://www.linkedin.com",
     "whatsapp": "https://wa.me/5511981833974",
-    "image": "./assets/kelly.jpeg"
+    "image": "./assets/4473-4.jpeg"
   },
   "about": {
     "num": "OI",
@@ -277,7 +277,9 @@
     "deliverables": [
       "Peças promocionais e anúncios para campanhas digitais",
       "Layouts e carrosséis estratégicos para redes sociais",
-      "Folders, revistas publicitárias e materiais de treinamento"
+      "Folders, revistas publicitárias e materiais de treinamento",
+      "Estratégias e benchmarks de mercado para jornadas",
+      "Experiência do Cliente"
     ]
   },
   "workProcess": {
@@ -332,7 +334,7 @@
       },
       {
         "name": "Inglês",
-        "level": 3
+        "level": 2
       },
       {
         "name": "Espanhol",
@@ -351,17 +353,13 @@
       {
         "icon": "plane",
         "label": "Viagens"
-      },
-      {
-        "icon": "spark",
-        "label": "Confeitaria"
       }
     ],
     "personality": [
       "Comprometida e transparente",
-      "Raciocínio estruturado",
       "Curiosidade para aprender",
-      "Foco em soluções práticas"
+      "Foco em soluções práticas",
+      "Amo trabalho em equipe"
     ],
     "quote": "\"Acredito que uma boa comunicação conecta pessoas e gera mudanças reais.\""
   },
