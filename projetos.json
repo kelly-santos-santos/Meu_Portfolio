@@ -515,6 +515,37 @@
       ]
     },
     {
+      "id": "work-1798503683113",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "",
+      "sub": "Pingente de Turmalina Negra | Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto",
+      "mainMediaUrl": "./assets/6717-prpaganda-pedra-turmalina.mp4",
+      "mainPoster": "",
+      "headline": "Vinheta conceitual de 10s que traduz o valor simbólico da peça em narrativa visual. Ênfase na força e proteção atribuídas à pedra bruta de Turmalina Negra e no cuidado no envio.\nIluminação acolhedora, enquadramento editorial e apresentação assistida por IA.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto\n\n",
+      "subline": "Acessórios místicos, narrativa simbólica e direção com IA",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ]
+    },
+    {
       "id": "work-cc-1",
       "type": "contentCreator",
       "num": "09",
