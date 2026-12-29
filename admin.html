@@ -54,7 +54,7 @@
     .resize-badge { font-size: 11px; font-weight: 600; color: var(--accent); background: #f3e8ff; padding: 2px 8px; border-radius: 999px; }
     .resize-actions { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .cta-inline-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+    .cta-inline-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
     .typo-box { background: #faf7f0; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 8px 0 14px; }
     .layout-box { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 14px; padding: 12px; margin: 8px 0 14px; }
 
@@ -206,7 +206,9 @@
         <div class="add-bar">
           <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
             <strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Adicionar novo bloco de trabalho:</strong>
-            <button type="button" class="btn sm" onclick="toggleEditBlockLabels()">✎ Editar nomes dos botões</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn sm" onclick="toggleEditBlockLabels()">✎ Editar nomes / sub-abas</button>
+            </div>
           </div>
           <div id="block-buttons-bar" style="display:flex;gap:8px;flex-wrap:wrap;width:100%;"></div>
           <div id="block-labels-editor" style="display:none;width:100%;margin-top:8px;padding-top:10px;border-top:1px dashed var(--line);"></div>
@@ -300,7 +302,7 @@
       { label: "Largura total × 520px", w: "100%", h: "520px" }
     ];
 
-    const DEFAULT_TYPE_LABELS = {
+    const BASE_TYPE_LABELS = {
       graphicDesign: "Design Gráfico",
       videoEditing: "Edição de Vídeo",
       motionGraphic: "Motion Graphic",
@@ -327,34 +329,67 @@
     document.getElementById("btn-clear-token").onclick = () => { document.getElementById("gh-token").value = ""; saveGhConfig(); toast("Token removido."); };
     loadGhConfig();
 
+    function getAllCategories() {
+      if (!state.blockTypeLabels) state.blockTypeLabels = { ...BASE_TYPE_LABELS };
+      if (!Array.isArray(state.customCategories)) state.customCategories = [];
+      return [
+        ...Object.keys(BASE_TYPE_LABELS).map(k => ({ key: k, label: state.blockTypeLabels[k] || BASE_TYPE_LABELS[k], baseType: k, isCustom: false })),
+        ...state.customCategories.map((c, idx) => ({ key: c.id, label: c.label, baseType: c.baseType || "motionGraphic", isCustom: true, idx }))
+      ];
+    }
+
     function getTypeLabel(type) {
-      return (state && state.blockTypeLabels && state.blockTypeLabels[type]) || DEFAULT_TYPE_LABELS[type] || type;
+      return (state && state.blockTypeLabels && state.blockTypeLabels[type]) || BASE_TYPE_LABELS[type] || type;
     }
 
     let editingBlockLabels = false;
-    window.toggleEditBlockLabels = () => {
-      editingBlockLabels = !editingBlockLabels;
-      renderBlockButtonsBar();
-    };
+    window.toggleEditBlockLabels = () => { editingBlockLabels = !editingBlockLabels; renderBlockButtonsBar(); };
     window.setBlockTypeLabel = (type, val) => {
-      if (!state.blockTypeLabels) state.blockTypeLabels = { ...DEFAULT_TYPE_LABELS };
+      if (!state.blockTypeLabels) state.blockTypeLabels = { ...BASE_TYPE_LABELS };
       state.blockTypeLabels[type] = val;
-      renderBlockButtonsBar(true);
-      renderWorksNavOnly();
+      renderBlockButtonsBar(true); renderWorksNavOnly();
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+    };
+    window.addCustomCategory = () => {
+      const inp = document.getElementById("new-cat-name");
+      const base = document.getElementById("new-cat-base").value;
+      const label = (inp?.value || "").trim();
+      if (!label) { toast("Digite o nome da nova categoria."); return; }
+      if (!Array.isArray(state.customCategories)) state.customCategories = [];
+      state.customCategories.push({ id: "cat-" + Date.now(), label, baseType: base });
+      renderBlockButtonsBar();
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      toast(`Categoria "${label}" adicionada!`);
+    };
+    window.removeCustomCategory = (idx) => {
+      state.customCategories.splice(idx, 1);
+      renderBlockButtonsBar();
       document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     };
 
     function renderBlockButtonsBar(skipEditorRebuild = false) {
-      const types = Object.keys(DEFAULT_TYPE_LABELS);
-      document.getElementById("block-buttons-bar").innerHTML = types.map(t =>
-        `<button type="button" class="btn sm primary" onclick="addWorkSection('${t}')">+ ${esc(getTypeLabel(t))}</button>`
+      const cats = getAllCategories();
+      document.getElementById("block-buttons-bar").innerHTML = cats.map(c =>
+        `<button type="button" class="btn sm primary" onclick="addWorkSection('${c.baseType}','${esc(c.label)}')">+ ${esc(c.label)}</button>`
       ).join("");
       const ed = document.getElementById("block-labels-editor");
       ed.style.display = editingBlockLabels ? "block" : "none";
       if (editingBlockLabels && !skipEditorRebuild) {
-        ed.innerHTML = `<div class="grid-3">${types.map(t =>
-          `<div class="field" style="margin-bottom:6px;"><label>Botão (${esc(DEFAULT_TYPE_LABELS[t])})</label><input value="${esc(getTypeLabel(t))}" oninput="setBlockTypeLabel('${t}',this.value)" /></div>`
-        ).join("")}</div>`;
+        ed.innerHTML = `
+          <div class="grid-3">
+            ${Object.keys(BASE_TYPE_LABELS).map(t =>
+              `<div class="field" style="margin-bottom:6px;"><label>Renomear (${esc(BASE_TYPE_LABELS[t])})</label><input value="${esc(getTypeLabel(t))}" oninput="setBlockTypeLabel('${t}',this.value)" /></div>`
+            ).join("")}
+          </div>
+          ${(state.customCategories || []).length ? `
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+              ${state.customCategories.map((c, idx) => `<span class="work-type-tag" style="display:inline-flex;align-items:center;gap:6px;">${esc(c.label)} <button type="button" style="border:none;background:none;color:#991b1b;cursor:pointer;font-weight:700;" onclick="removeCustomCategory(${idx})">×</button></span>`).join("")}
+            </div>` : ""}
+          <div class="grid-3" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);align-items:end;">
+            <div class="field" style="margin-bottom:0;"><label>Nova categoria / sub-aba</label><input id="new-cat-name" placeholder="Ex: Projetos com I.A." /></div>
+            <div class="field" style="margin-bottom:0;"><label>Modelo visual</label><select id="new-cat-base">${Object.keys(BASE_TYPE_LABELS).map(t => `<option value="${t}">${esc(BASE_TYPE_LABELS[t])}</option>`).join("")}</select></div>
+            <div><button type="button" class="btn sm accent" onclick="addCustomCategory()" style="width:100%;justify-content:center;">+ Nova Categoria</button></div>
+          </div>`;
       }
     }
 
@@ -371,6 +406,11 @@
       return `<div class="layout-box"><div class="resize-title" style="margin-bottom:8px;">Posição &amp; Layout das Mídias neste Bloco</div><select style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c4b5fd;background:#fff;font-size:12.5px;" onchange="setWorkProp(${workIdx},'mediaLayout',this.value,true)">${LAYOUT_OPTIONS.map(o => `<option value="${o.value}" ${cur===o.value?'selected':''}>${o.label}</option>`).join("")}</select></div>`;
     }
 
+    function renderWorkCtaWidget(workIdx, w) {
+      const ctaOn = Boolean(w.ctaEnabled), ctaLbl = w.ctaLabel || "", ctaHref = w.ctaUrl || "", ctaSty = w.ctaStyle || "primary";
+      return `<div class="cta-inline-box"><div class="check-card" style="margin-bottom:8px;background:#fff;"><input type="checkbox" ${ctaOn ? "checked" : ""} onchange="setWorkProp(${workIdx},'ctaEnabled',this.checked,false)" /><label style="font-weight:700;font-size:12px;">Habilitar botão CTA neste bloco</label></div><div class="grid-3"><div class="field" style="margin-bottom:0;"><label>Texto do CTA</label><input value="${esc(ctaLbl)}" placeholder="Ex: Ver Projeto Completo ↗" oninput="setWorkProp(${workIdx},'ctaLabel',this.value,false)" /></div><div class="field" style="margin-bottom:0;"><label>Link do CTA (URL ou HTML)</label><input value="${esc(ctaHref)}" placeholder="https://... ou ./assets/pagina.html" oninput="setWorkProp(${workIdx},'ctaUrl',this.value,false)" /></div><div class="field" style="margin-bottom:0;"><label>Estilo</label><select onchange="setWorkProp(${workIdx},'ctaStyle',this.value,false)"><option value="primary" ${ctaSty==='primary'?'selected':''}>Escuro</option><option value="secondary" ${ctaSty==='secondary'?'selected':''}>Claro</option></select></div></div></div>`;
+    }
+
     function renderPhoneCtaWidget(basePath, idx, obj) {
       const ctaOn = Boolean(obj.ctaEnabled), ctaLbl = obj.ctaLabel || "", ctaHref = obj.ctaUrl || "", ctaSty = obj.ctaStyle || "primary";
       return `<div class="cta-inline-box"><div class="check-card" style="margin-bottom:8px;background:#fff;"><input type="checkbox" ${ctaOn ? "checked" : ""} onchange="setField('${basePath}',${idx},'ctaEnabled',this.checked,false)" /><label style="font-weight:700;font-size:12px;">Habilitar botão CTA embaixo deste celular</label></div><div class="grid-3"><div class="field" style="margin-bottom:0;"><label>Texto do CTA</label><input value="${esc(ctaLbl)}" placeholder="Ex: Abrir HTML ↗" oninput="setField('${basePath}',${idx},'ctaLabel',this.value,false)" /></div><div class="field" style="margin-bottom:0;"><label>Link do CTA (URL ou HTML)</label><input value="${esc(ctaHref)}" placeholder="https://... ou ./assets/pagina.html" oninput="setField('${basePath}',${idx},'ctaUrl',this.value,false)" /></div><div class="field" style="margin-bottom:0;"><label>Estilo</label><select onchange="setField('${basePath}',${idx},'ctaStyle',this.value,false)"><option value="primary" ${ctaSty==='primary'?'selected':''}>Escuro</option><option value="secondary" ${ctaSty==='secondary'?'selected':''}>Claro</option></select></div></div></div>`;
@@ -381,46 +421,14 @@
       const badgeTxt = (curW || curH) ? `${curW || "auto"} × ${curH || "auto"}` : "Livre (Padrão)";
       const curVal = `${curW}|${curH}`;
       const bulkBtn = workIdxForBulk !== null
-        ? `<div class="resize-actions"><button type="button" class="btn sm accent" onclick="applyMediaStyleToAllInWork(${workIdxForBulk},'${esc(objPath)}','${wKey}','${hKey}','${fKey}')">⇄ Aplicar este tamanho/ajuste em todas as mídias deste bloco</button><span style="font-size:11px;color:var(--muted);">Afeta apenas este bloco.</span></div>`
+        ? `<div class="resize-actions"><button type="button" class="btn sm accent" onclick="applyMediaStyleToAllInWork(${workIdxForBulk},'${esc(objPath)}','${wKey}','${hKey}','${fKey}')">⇄ Aplicar este tamanho/ajuste em todas as mídias deste bloco</button></div>`
         : "";
-      return `
-        <div class="resize-box">
-          <div class="resize-head">
-            <span class="resize-title">Tamanho da mídia</span>
-            <span class="resize-badge">${esc(badgeTxt)}</span>
-          </div>
-          <div class="grid-2">
-            <div class="field" style="margin-bottom:0;">
-              <label>Medida pré-selecionada</label>
-              <select onchange="applyFlatPreset('${esc(objPath)}','${wKey}','${hKey}',this.value,'${rerenderMode}')">
-                ${SIZE_PRESETS_FLAT.map(pr => {
-                  const v = `${pr.w}|${pr.h}`;
-                  return `<option value="${v}" ${curVal===v?'selected':''}>${esc(pr.label)}</option>`;
-                }).join("")}
-              </select>
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Ajuste</label>
-              <select onchange="setObjPathProp('${esc(objPath)}','${fKey}',this.value)">
-                <option value="contain" ${(obj[fKey] || 'contain')==='contain'?'selected':''}>Inteira (contain)</option>
-                <option value="cover" ${obj[fKey]==='cover'?'selected':''}>Preencher (cover)</option>
-              </select>
-            </div>
-          </div>
-          ${bulkBtn}
-        </div>`;
+      return `<div class="resize-box"><div class="resize-head"><span class="resize-title">Tamanho da mídia</span><span class="resize-badge">${esc(badgeTxt)}</span></div><div class="grid-2"><div class="field" style="margin-bottom:0;"><label>Medida pré-selecionada</label><select onchange="applyFlatPreset('${esc(objPath)}','${wKey}','${hKey}',this.value,'${rerenderMode}')">${SIZE_PRESETS_FLAT.map(pr => { const v = `${pr.w}|${pr.h}`; return `<option value="${v}" ${curVal===v?'selected':''}>${esc(pr.label)}</option>`; }).join("")}</select></div><div class="field" style="margin-bottom:0;"><label>Ajuste</label><select onchange="setObjPathProp('${esc(objPath)}','${fKey}',this.value)"><option value="contain" ${(obj[fKey] || 'contain')==='contain'?'selected':''}>Inteira (contain)</option><option value="cover" ${obj[fKey]==='cover'?'selected':''}>Preencher (cover)</option></select></div></div>${bulkBtn}</div>`;
     }
 
     function getByPath(path) { return path.split(".").reduce((acc, k) => acc && acc[k], state); }
     window.setObjPathProp = (path, key, val) => { const target = getByPath(path); if (target) target[key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); };
-    window.applyFlatPreset = (path, wKey, hKey, val, mode) => {
-      const [w, h] = String(val || "|").split("|");
-      const target = getByPath(path);
-      if (target) { target[wKey] = w || ""; target[hKey] = h || ""; }
-      if (mode === "works") renderWorksTab(); else renderFixedMounts();
-      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
-      toast(`Tamanho aplicado: ${w || "auto"} × ${h || "auto"}`);
-    };
+    window.applyFlatPreset = (path, wKey, hKey, val, mode) => { const [w, h] = String(val || "|").split("|"); const target = getByPath(path); if (target) { target[wKey] = w || ""; target[hKey] = h || ""; } if (mode === "works") renderWorksTab(); else renderFixedMounts(); document.getElementById("json-raw").value = JSON.stringify(state, null, 2); toast(`Tamanho aplicado: ${w || "auto"} × ${h || "auto"}`); };
     window.applyMediaStyleToAllInWork = (workIdx, sourcePath, wKey, hKey, fKey) => {
       const work = state.showcaseSections[workIdx], src = getByPath(sourcePath); if (!work || !src) return;
       const w = src[wKey] || "", h = src[hKey] || "", fit = src[fKey] || "contain";
@@ -455,7 +463,8 @@
     function normalizePortfolioData(raw) {
       const d = raw && typeof raw === "object" ? JSON.parse(JSON.stringify(raw)) : {};
       if (!d.typography) d.typography = {};
-      if (!d.blockTypeLabels) d.blockTypeLabels = { ...DEFAULT_TYPE_LABELS };
+      if (!d.blockTypeLabels) d.blockTypeLabels = { ...BASE_TYPE_LABELS };
+      if (!Array.isArray(d.customCategories)) d.customCategories = [];
       if (!Array.isArray(d.showcaseSections)) {
         const list = [];
         if (d.graphicDesign) list.push({ id: "work-gd-1", type: "graphicDesign", ...d.graphicDesign });
@@ -522,17 +531,17 @@
       });
     }
 
-    function createWorkTemplate(type) {
+    function createWorkTemplate(type, titleOverride = "") {
       const id = "work-" + Date.now();
-      const baseCta = { customNum: "", customBadge: "", ctaEnabled: false, ctaLabel: "Ver Projeto Completo ↗", ctaUrl: "", ctaStyle: "primary", mediaLayout: "" };
-      if (type === "graphicDesign") return { id, type, title: "DESIGN GRÁFICO", sub: "", pieces: [{ mediaUrl: "", caption: "Peça 01", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }], deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""], ...baseCta };
-      if (type === "videoEditing") return { id, type, title: "EDIÇÃO DE VÍDEO", sub: "", mainMediaUrl: "", mainPoster: "", mainTitle: "VÍDEO PRINCIPAL", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain", activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "" }], ...baseCta };
-      if (type === "motionGraphic") return { id, type, title: "MOTION GRAPHIC", sub: "", mainMediaUrl: "", mainPoster: "", headline: "TÍTULO", subline: "Subtítulo", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain", activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "" }], ...baseCta };
-      if (type === "contentCreator") return { id, type, title: "CRIAÇÃO DE CONTEÚDO", sub: "", activitiesTitle: "ATUAÇÃO", activities: [{ label: "Planejamento de pautas", enabled: true }], reels: [{ title: "Vídeo 01", mediaUrl: "", poster: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain", ctaEnabled: false, ctaLabel: "Ver conteúdo ↗", ctaUrl: "", ctaStyle: "primary" }], socials: [{ id: "linkedin", name: "LinkedIn", enabled: true, url: "" }, { id: "instagram", name: "Instagram", enabled: true, url: "" }, { id: "tiktok", name: "TikTok", enabled: false, url: "" }, { id: "youtube", name: "YouTube", enabled: false, url: "" }, { id: "facebook", name: "Facebook", enabled: false, url: "" }, { id: "pinterest", name: "Pinterest", enabled: false, url: "" }, { id: "whatsapp", name: "WhatsApp", enabled: false, url: "" }], ...baseCta };
-      return { id, type: "campaignIdea", title: "IDEIA DE CAMPANHA", sub: "", conceptLabel: "CONCEITO", headline: "", description: "", audienceLabel: "PÚBLICO-ALVO", audience: "", phones: [{ theme: "light", title: "Peça 01", mediaUrl: "", poster: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain", ctaEnabled: false, ctaLabel: "Abrir Projeto ↗", ctaUrl: "", ctaStyle: "primary" }], thumbs: [{ mediaUrl: "", caption: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }], ...baseCta };
+      const baseCta = { customNum: "", ctaEnabled: false, ctaLabel: "Ver Projeto Completo ↗", ctaUrl: "", ctaStyle: "primary", mediaLayout: "" };
+      if (type === "graphicDesign") return { id, type, title: titleOverride || "DESIGN GRÁFICO", sub: "", pieces: [{ mediaUrl: "", caption: "Peça 01", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }], deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""], ...baseCta };
+      if (type === "videoEditing") return { id, type, title: titleOverride || "EDIÇÃO DE VÍDEO", sub: "", mainMediaUrl: "", mainPoster: "", mainTitle: "VÍDEO PRINCIPAL", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain", activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "" }], ...baseCta };
+      if (type === "motionGraphic") return { id, type, title: titleOverride || "MOTION GRAPHIC", sub: "", mainMediaUrl: "", mainPoster: "", headline: "TÍTULO", subline: "Subtítulo", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain", activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "" }], ...baseCta };
+      if (type === "contentCreator") return { id, type, title: titleOverride || "CRIAÇÃO DE CONTEÚDO", sub: "", activitiesTitle: "ATUAÇÃO", activities: [{ label: "Planejamento de pautas", enabled: true }], reels: [{ title: "Vídeo 01", mediaUrl: "", poster: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain", ctaEnabled: false, ctaLabel: "Ver conteúdo ↗", ctaUrl: "", ctaStyle: "primary" }], socials: [{ id: "linkedin", name: "LinkedIn", enabled: true, url: "" }, { id: "instagram", name: "Instagram", enabled: true, url: "" }, { id: "tiktok", name: "TikTok", enabled: false, url: "" }, { id: "youtube", name: "YouTube", enabled: false, url: "" }, { id: "facebook", name: "Facebook", enabled: false, url: "" }, { id: "pinterest", name: "Pinterest", enabled: false, url: "" }, { id: "whatsapp", name: "WhatsApp", enabled: false, url: "" }], ...baseCta };
+      return { id, type: "campaignIdea", title: titleOverride || "IDEIA DE CAMPANHA", sub: "", conceptLabel: "CONCEITO", headline: "", description: "", audienceLabel: "PÚBLICO-ALVO", audience: "", phones: [{ theme: "light", title: "Peça 01", mediaUrl: "", poster: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain", ctaEnabled: false, ctaLabel: "Abrir Projeto ↗", ctaUrl: "", ctaStyle: "primary" }], thumbs: [{ mediaUrl: "", caption: "", mediaMaxWidth: "", mediaMaxHeight: "", mediaFit: "contain" }], ...baseCta };
     }
 
-    window.addWorkSection = (type) => { state.showcaseSections.push(createWorkTemplate(type)); selectedWorkIdx = state.showcaseSections.length - 1; renderWorksTab(); toast("Bloco adicionado!"); };
+    window.addWorkSection = (type, titleOverride = "") => { state.showcaseSections.push(createWorkTemplate(type, titleOverride)); selectedWorkIdx = state.showcaseSections.length - 1; renderWorksTab(); toast("Bloco adicionado!"); };
     window.selectWork = (idx) => { selectedWorkIdx = idx; renderWorksTab(); };
     window.moveWork = (idx, dir, ev) => { ev.stopPropagation(); const t = idx + dir; if (t < 0 || t >= state.showcaseSections.length) return; [state.showcaseSections[idx], state.showcaseSections[t]] = [state.showcaseSections[t], state.showcaseSections[idx]]; selectedWorkIdx = t; renderWorksTab(); };
     window.duplicateWork = (idx, ev) => { ev.stopPropagation(); const c = JSON.parse(JSON.stringify(state.showcaseSections[idx])); c.id = "work-" + Date.now(); c.title = (c.title || "Projeto") + " (Cópia)"; state.showcaseSections.splice(idx + 1, 0, c); selectedWorkIdx = idx + 1; renderWorksTab(); };
@@ -546,8 +555,7 @@
       const list = state.showcaseSections || [];
       document.getElementById("work-nav-list").innerHTML = list.map((w, i) => {
         const num = (w.customNum && String(w.customNum).trim()) ? w.customNum : String(6 + i).padStart(2, "0");
-        const badge = (w.customBadge && String(w.customBadge).trim()) ? w.customBadge : getTypeLabel(w.type);
-        return `<div class="work-nav-item ${i === selectedWorkIdx ? "active" : ""}" onclick="selectWork(${i})"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><strong>${esc(num)}</strong><span>${esc(w.title || "(Sem título)")}</span><span class="work-type-tag">${esc(badge)}</span></div><div style="display:flex;gap:5px;"><button type="button" class="btn sm" onclick="moveWork(${i},-1,event)">↑</button><button type="button" class="btn sm" onclick="moveWork(${i},1,event)">↓</button><button type="button" class="btn sm" onclick="duplicateWork(${i},event)">⧉</button><button type="button" class="btn sm danger" onclick="deleteWork(${i},event)">×</button></div></div>`;
+        return `<div class="work-nav-item ${i === selectedWorkIdx ? "active" : ""}" onclick="selectWork(${i})"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><strong>${esc(num)}</strong><span>${esc(w.title || "(Sem título)")}</span><span class="work-type-tag">${esc(getTypeLabel(w.type))}</span></div><div style="display:flex;gap:5px;"><button type="button" class="btn sm" onclick="moveWork(${i},-1,event)">↑</button><button type="button" class="btn sm" onclick="moveWork(${i},1,event)">↓</button><button type="button" class="btn sm" onclick="duplicateWork(${i},event)">⧉</button><button type="button" class="btn sm danger" onclick="deleteWork(${i},event)">×</button></div></div>`;
       }).join("");
     }
 
@@ -564,10 +572,9 @@
       let bodyHtml = `<div class="work-editor-card"><h3 style="font-family:Georgia,serif;font-size:20px;margin-bottom:12px;">Editando Bloco ${(w.customNum || String(6 + selectedWorkIdx).padStart(2, "0"))}: ${esc(w.title || "")}</h3>${renderTypoWidget(basePath, w)}${renderLayoutWidget(selectedWorkIdx, w)}
         <div class="grid-3">
           <div class="field"><label>Número (opcional)</label><input value="${esc(w.customNum || '')}" placeholder="${String(6 + selectedWorkIdx).padStart(2, '0')}" oninput="setWorkProp(${selectedWorkIdx},'customNum',this.value,false);renderWorksNavOnly();" /></div>
-          <div class="field"><label>Selo / Categoria (editável)</label><input value="${esc(w.customBadge || '')}" placeholder="${esc(getTypeLabel(w.type))}" oninput="setWorkProp(${selectedWorkIdx},'customBadge',this.value,false);renderWorksNavOnly();" /></div>
-          <div class="field"><label>Tipo de estrutura</label><select onchange="setWorkProp(${selectedWorkIdx},'type',this.value,true)">${Object.keys(DEFAULT_TYPE_LABELS).map(t => `<option value="${t}" ${w.type===t?'selected':''}>${esc(getTypeLabel(t))}</option>`).join("")}</select></div>
-        </div>
-        <div class="grid-2"><div class="field"><label>Título da Seção</label><input value="${esc(w.title || '')}" oninput="setWorkProp(${selectedWorkIdx},'title',this.value,false);renderWorksNavOnly();" /></div><div class="field"><label>Subtítulo</label><input value="${esc(w.sub || '')}" oninput="setWorkProp(${selectedWorkIdx},'sub',this.value,false)" /></div></div>`;
+          <div class="field"><label>Título da Seção</label><input value="${esc(w.title || '')}" oninput="setWorkProp(${selectedWorkIdx},'title',this.value,false);renderWorksNavOnly();" /></div>
+          <div class="field"><label>Subtítulo</label><input value="${esc(w.sub || '')}" oninput="setWorkProp(${selectedWorkIdx},'sub',this.value,false)" /></div>
+        </div>`;
 
       if (w.type === "graphicDesign") {
         bodyHtml += `<h4 class="sec-h">Peças</h4>${(w.pieces || []).map((p, i) => `<div class="item-box"><div class="item-top"><strong>Peça ${i + 1} ${mediaKindBadge(p.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.pieces',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Imagem, Vídeo, HTML ou YouTube</label><div class="media-field-row"><input value="${esc(p.mediaUrl || '')}" oninput="setField('${basePath}.pieces',${i},'mediaUrl',this.value,false)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.pieces',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.pieces',${i},'mediaUrl','',true)">Limpar</button></div></div><div class="field"><label>Legenda</label><input value="${esc(p.caption || '')}" oninput="setField('${basePath}.pieces',${i},'caption',this.value)" /></div></div>${renderResizeWidgetGeneric(`w${selectedWorkIdx}-p${i}`, `${basePath}.pieces.${i}`, p, 'mediaMaxWidth', 'mediaMaxHeight', 'mediaFit', 'works', selectedWorkIdx)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'pieces',{mediaUrl:'',caption:'',mediaMaxWidth:'',mediaMaxHeight:'',mediaFit:'contain'})" style="margin-bottom:12px;">+ Adicionar Peça</button><div class="field"><label>Entregas (1 por linha)</label><textarea oninput="setWorkLines(${selectedWorkIdx},'deliverables',this.value)">${esc((w.deliverables || []).join("\n"))}</textarea></div>`;
@@ -585,6 +592,8 @@
         bodyHtml += `<div class="field"><label>Headline</label><textarea oninput="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div><div class="field"><label>Descrição</label><textarea oninput="setWorkProp(${selectedWorkIdx},'description',this.value,false)">${esc(w.description || '')}</textarea></div><div class="field"><label>Público-alvo</label><input value="${esc(w.audience || '')}" oninput="setWorkProp(${selectedWorkIdx},'audience',this.value,false)" /></div><h4 class="sec-h">Celulares da Campanha</h4>${(w.phones || []).map((ph, i) => `<div class="item-box"><div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(ph.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.phones',${i})">Remover</button></div><div class="grid-3"><div class="field"><label>Estilo</label><select onchange="setField('${basePath}.phones',${i},'theme',this.value)"><option value="light" ${(ph.theme||'light')==='light'?'selected':''}>Claro</option><option value="dark" ${ph.theme==='dark'?'selected':''}>Escuro</option></select></div><div class="field"><label>Texto</label><input value="${esc((ph.title||'').replace(/\n/g,' / '))}" oninput="setField('${basePath}.phones',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div><div class="field"><label>Mídia (Imagem, Vídeo, HTML)</label><div class="media-field-row"><input value="${esc(ph.mediaUrl || '')}" oninput="setField('${basePath}.phones',${i},'mediaUrl',this.value,false)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.phones',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.phones',${i},'mediaUrl','',true)">Limpar</button></div></div></div>${renderPhoneCtaWidget(`${basePath}.phones`, i, ph)}${renderResizeWidgetGeneric(`w${selectedWorkIdx}-ph${i}`, `${basePath}.phones.${i}`, ph, 'mediaMaxWidth', 'mediaMaxHeight', 'mediaFit', 'works', selectedWorkIdx)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'phones',{theme:'light',title:'',mediaUrl:'',poster:'',mediaMaxWidth:'',mediaMaxHeight:'',mediaFit:'contain',ctaEnabled:false,ctaLabel:'Abrir Projeto ↗',ctaUrl:'',ctaStyle:'primary'})">+ Adicionar Celular</button>`;
       }
 
+      // CTA obrigatório em TODOS os blocos de Trabalhos & Projetos
+      bodyHtml += renderWorkCtaWidget(selectedWorkIdx, w);
       bodyHtml += `</div>`;
       box.innerHTML = bodyHtml;
       document.getElementById("json-raw").value = JSON.stringify(state, null, 2);

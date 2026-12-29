@@ -159,6 +159,51 @@
       .pieces-grid.layout-grid-2, .pieces-grid.layout-grid-3, .pieces-grid.layout-grid-4 { grid-template-columns: 1fr; }
     }
 
+    /* Grade agrupada de vídeos / motion graphic */
+    .media-group-grid {
+      display: grid;
+      gap: 20px;
+      align-items: start;
+      margin-top: 10px;
+    }
+    .media-group-grid.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .media-group-grid.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .media-group-grid.layout-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 960px) {
+      .media-group-grid.layout-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-group-grid.layout-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .media-group-grid.layout-grid-2,
+      .media-group-grid.layout-grid-3,
+      .media-group-grid.layout-grid-4 { grid-template-columns: 1fr; }
+    }
+    .group-video-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .group-video-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .group-video-card-body .sec-num { font-size: 20px; margin-bottom: 0; }
+    .group-video-card-body h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .group-video-card-body .sec-sub { margin-bottom: 0; font-size: 12.5px; }
+
     .piece-card { background: var(--warm); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; margin: 0 auto; width: 100%; }
     .piece-stage { width: 100%; background: transparent; display: flex; align-items: center; justify-content: center; }
     .piece-caption { padding: 8px 12px; font-size: 12px; color: var(--muted); text-align: center; background: var(--surface); border-top: 1px solid var(--line); }
@@ -167,7 +212,6 @@
     .media-split-cc { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
     .media-split-ci { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
 
-    /* Grade 2/3/4 colunas também para motionGraphic e videoEditing */
     .media-split.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     .media-split.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
     .media-split.layout-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
@@ -211,9 +255,6 @@
     .motion-headline { font-family: var(--font-body) !important; font-size: 14px !important; font-weight: 600; color: #3d3124; line-height: 1.5; white-space: pre-line; }
     .motion-subline { font-size: 12.5px; color: #6b5a47; margin-top: 6px; }
 
-    .scenes-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); gap: 10px; margin-top: 12px; align-items: start; }
-    .scene-thumb { background: transparent; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin: 0 auto; width: 100%; }
-
     .tools-logos-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .tool-badge-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; }
 
@@ -236,15 +277,8 @@
       box-shadow: 0 22px 42px rgba(20, 19, 16, 0.28), inset 0 0 0 1px rgba(255,255,255,0.12);
       position: relative;
     }
-    .phone-mockup::before {
-      content: ""; position: absolute; right: -4px; top: 96px;
-      width: 3px; height: 48px; border-radius: 0 3px 3px 0; background: #3f3d38;
-    }
-    .phone-mockup::after {
-      content: ""; position: absolute; left: -4px; top: 82px;
-      width: 3px; height: 32px; border-radius: 3px 0 0 3px; background: #3f3d38;
-      box-shadow: 0 44px 0 #3f3d38;
-    }
+    .phone-mockup::before { content: ""; position: absolute; right: -4px; top: 96px; width: 3px; height: 48px; border-radius: 0 3px 3px 0; background: #3f3d38; }
+    .phone-mockup::after { content: ""; position: absolute; left: -4px; top: 82px; width: 3px; height: 32px; border-radius: 3px 0 0 3px; background: #3f3d38; box-shadow: 0 44px 0 #3f3d38; }
     .phone-screen {
       border-radius: 31px; overflow: hidden; background: #ffffff;
       display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
@@ -254,49 +288,21 @@
     .phone-statusbar {
       display: flex; align-items: center; justify-content: space-between;
       padding: 8px 16px 4px; background: #ffffff; color: #111111;
-      font-size: 11px; font-weight: 700; letter-spacing: -0.01em; position: relative; z-index: 6;
-      flex: 0 0 auto;
+      font-size: 11px; font-weight: 700; letter-spacing: -0.01em; position: relative; z-index: 6; flex: 0 0 auto;
     }
     .phone-statusbar.dark { background: #1c1b19; color: #ffffff; }
-    .phone-island {
-      width: 74px; height: 18px; border-radius: 999px; background: #111111;
-      position: absolute; left: 50%; transform: translateX(-50%); top: 6px;
-    }
+    .phone-island { width: 74px; height: 18px; border-radius: 999px; background: #111111; position: absolute; left: 50%; transform: translateX(-50%); top: 6px; }
     .phone-status-icons { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; }
-    .phone-screen-body {
-      flex: 1; min-height: 0;
-      display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
-      position: relative; width: 100%; overflow: hidden;
-    }
+    .phone-screen-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; position: relative; width: 100%; overflow: hidden; }
     .phone-screen.only-text .phone-screen-body { justify-content: center; align-items: center; }
-    .phone-screen-body .media-zoom-wrap {
-      flex: 1; min-height: 0; height: 100%;
-    }
-    .phone-screen-body video.media-fit,
-    .phone-screen-body img.media-fit {
-      width: 100% !important; height: 100% !important; max-height: none !important;
-      object-fit: cover; object-position: center;
-    }
-    .phone-screen-body iframe.media-iframe-html {
-      flex: 1; width: 100% !important; height: 100% !important; min-height: 0;
-      border: none; background: #fff;
-    }
-    .phone-title-bar {
-      width: 100%; padding: 9px 12px; font-size: 12px; font-weight: 700;
-      text-align: center; line-height: 1.3; white-space: pre-line;
-      background: #ffffff; color: var(--ink); border-bottom: 1px solid var(--line);
-      flex: 0 0 auto; display: block;
-    }
+    .phone-screen-body .media-zoom-wrap { flex: 1; min-height: 0; height: 100%; }
+    .phone-screen-body video.media-fit, .phone-screen-body img.media-fit { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover; object-position: center; }
+    .phone-screen-body iframe.media-iframe-html { flex: 1; width: 100% !important; height: 100% !important; min-height: 0; border: none; background: #fff; }
+    .phone-title-bar { width: 100%; padding: 9px 12px; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.3; white-space: pre-line; background: #ffffff; color: var(--ink); border-bottom: 1px solid var(--line); flex: 0 0 auto; display: block; }
     .phone-title-bar.dark { background: #1c1b19; color: #fff; border-bottom-color: #3a3731; }
-    .phone-overlay-title {
-      background: rgba(255,255,255,0.94); color: var(--ink);
-      border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700;
-      text-align: center; line-height: 1.3; white-space: pre-line; margin: 14px; width: calc(100% - 28px);
-    }
+    .phone-overlay-title { background: rgba(255,255,255,0.94); color: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.3; white-space: pre-line; margin: 14px; width: calc(100% - 28px); }
     .phone-overlay-title.dark { background: rgba(28,27,25,0.9); color: #fff; }
-    .phone-home-bar {
-      padding: 8px 0 6px; background: #ffffff; display: flex; justify-content: center; flex: 0 0 auto;
-    }
+    .phone-home-bar { padding: 8px 0 6px; background: #ffffff; display: flex; justify-content: center; flex: 0 0 auto; }
     .phone-home-bar.dark { background: #1c1b19; }
     .phone-home-bar span { width: 92px; height: 4px; border-radius: 999px; background: #1f1e1a; opacity: 0.78; }
     .phone-home-bar.dark span { background: #ffffff; opacity: 0.65; }
@@ -465,12 +471,7 @@
     function normPath(p = "") { const s = String(p || "").trim(); if (!s) return ""; if (/^(https?:|data:|blob:)/i.test(s)) return s; return s.replace(/^\.?\/?public\//i, "./"); }
     function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function sanitizeSize(v = "") { const s = String(v ?? "").trim(); if (!s) return ""; if (/^\d+$/.test(s)) return s + "px"; if (/^\d+(\.\d+)?(px|%|vw|vh|rem|em)$/i.test(s)) return s; return ""; }
-
-    function buildBoxStyle(maxWidth = "") {
-      const w = sanitizeSize(maxWidth);
-      return w ? ` style="max-width:${esc(w)};width:100%;"` : "";
-    }
-
+    function buildBoxStyle(maxWidth = "") { const w = sanitizeSize(maxWidth); return w ? ` style="max-width:${esc(w)};width:100%;"` : ""; }
     function buildMediaStyle(opts = {}) {
       const parts = [];
       const w = sanitizeSize(opts.maxWidth || opts.width);
@@ -481,7 +482,6 @@
       if (fit) parts.push(`object-fit:${fit}`);
       return parts.join(";");
     }
-
     function buildSectionTypoStyle(obj = {}) {
       if (!obj || typeof obj !== "object") return "";
       const parts = [];
@@ -492,7 +492,6 @@
       if (bSize) parts.push(`--size-body:${bSize};font-size:${bSize}`);
       return parts.length ? ` style="${esc(parts.join(";"))}"` : "";
     }
-
     function applyGlobalTypography(typo = {}) {
       const root = document.documentElement;
       if (!typo || typeof typo !== "object") return;
@@ -502,7 +501,6 @@
       if (sanitizeSize(typo.secTitleSize)) root.style.setProperty("--size-sec-title", sanitizeSize(typo.secTitleSize));
       if (sanitizeSize(typo.bodySize)) root.style.setProperty("--size-body", sanitizeSize(typo.bodySize));
     }
-
     function getLayoutClasses(layout = "") {
       if (layout === "reverse") return "layout-reverse";
       if (layout === "stack-top") return "layout-stack-top";
@@ -567,10 +565,7 @@
       }
       if (isHtmlUrl(m)) {
         const isExt = /^https?:/i.test(m);
-        return {
-          kind: "html",
-          html: `<div class="media-zoom-wrap" data-zoom-kind="html" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="media-iframe-html"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" title="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="html-fallback-bar"><a href="${esc(m)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : 'target="_blank"'}>Abrir em nova aba ↗</a></div>${ZOOM_BTN_HTML}</div>`
-        };
+        return { kind: "html", html: `<div class="media-zoom-wrap" data-zoom-kind="html" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="media-iframe-html"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" title="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="html-fallback-bar"><a href="${esc(m)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : 'target="_blank"'}>Abrir em nova aba ↗</a></div>${ZOOM_BTN_HTML}</div>` };
       }
       if (isVideoUrl(m)) return { kind: "video", html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><video class="media-fit"${orientation === "vertical" ? "" : styleAttr} controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${ZOOM_BTN_HTML}</div>` };
       return { kind: "image", html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><img class="media-fit"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.opacity='0.35'" />${ZOOM_BTN_HTML}</div>` };
@@ -578,18 +573,10 @@
 
     function normalizePortfolioData(raw) {
       const d = raw && typeof raw === "object" ? JSON.parse(JSON.stringify(raw)) : {};
-      d.nav = d.nav || {};
-      d.hero = d.hero || {};
-      d.about = d.about || {};
-      d.trajetoria = d.trajetoria || {};
-      d.skills = d.skills || {};
-      d.whatIDo = d.whatIDo || {};
-      d.worksOverview = d.worksOverview || {};
-      d.workProcess = d.workProcess || {};
-      d.additionalInfo = d.additionalInfo || {};
-      d.whyMe = d.whyMe || {};
-      d.thankYou = d.thankYou || {};
-      d.typography = d.typography || {};
+      d.nav = d.nav || {}; d.hero = d.hero || {}; d.about = d.about || {}; d.trajetoria = d.trajetoria || {};
+      d.skills = d.skills || {}; d.whatIDo = d.whatIDo || {}; d.worksOverview = d.worksOverview || {};
+      d.workProcess = d.workProcess || {}; d.additionalInfo = d.additionalInfo || {}; d.whyMe = d.whyMe || {};
+      d.thankYou = d.thankYou || {}; d.typography = d.typography || {};
       if (!Array.isArray(d.showcaseSections)) {
         const list = [];
         if (d.graphicDesign) list.push({ id: "work-gd-1", type: "graphicDesign", ...d.graphicDesign });
@@ -639,39 +626,19 @@
     const fmtNum = n => String(n).padStart(2, "0");
 
     function renderPhoneCta(item) {
-      const enabled = Boolean(item.ctaEnabled);
-      const rawUrl = String(item.ctaUrl || "").trim();
+      const enabled = Boolean(item.ctaEnabled), rawUrl = String(item.ctaUrl || "").trim();
       if (!enabled || !has(rawUrl)) return "";
       const url = rawUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(rawUrl) ? rawUrl : normPath(rawUrl);
-      const isExternal = /^https?:/i.test(url);
-      const label = String(item.ctaLabel || "Ver conteúdo ↗").trim();
+      const isExternal = /^https?:/i.test(url), label = String(item.ctaLabel || "Ver conteúdo ↗").trim();
       const btnCls = item.ctaStyle === "secondary" ? "btn sm" : "btn sm primary";
       return `<div class="phone-cta-wrap"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'target="_blank"'}>${esc(label)}</a></div>`;
     }
 
     function renderPhoneCard(item, idx, theme = "light") {
       const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit });
-      const isDark = theme === "dark", hasMedia = Boolean(m.html);
-      const titleText = String(item.title ?? "").trim();
+      const isDark = theme === "dark", hasMedia = Boolean(m.html), titleText = String(item.title ?? "").trim();
       const titleHtml = titleText ? (hasMedia ? `<div class="phone-title-bar ${isDark ? "dark" : ""}">${esc(titleText)}</div>` : `<div class="phone-overlay-title ${isDark ? "dark" : ""}">${esc(titleText)}</div>`) : "";
-      const ctaHtml = renderPhoneCta(item);
-      return `
-        <div class="phone-unit">
-          <div class="phone-mockup">
-            <div class="phone-screen ${hasMedia ? "" : "only-text"}">
-              <div class="phone-statusbar ${isDark ? "dark" : ""}">
-                <span>9:41</span>
-                <span class="phone-island" aria-hidden="true"></span>
-                <span class="phone-status-icons" aria-hidden="true">5G ▮▮▮</span>
-              </div>
-              <div class="phone-screen-body">
-                ${titleHtml}${m.html}
-              </div>
-              <div class="phone-home-bar ${isDark ? "dark" : ""}"><span></span></div>
-            </div>
-          </div>
-          ${ctaHtml}
-        </div>`;
+      return `<div class="phone-unit"><div class="phone-mockup"><div class="phone-screen ${hasMedia ? "" : "only-text"}"><div class="phone-statusbar ${isDark ? "dark" : ""}"><span>9:41</span><span class="phone-island" aria-hidden="true"></span><span class="phone-status-icons" aria-hidden="true">5G ▮▮▮</span></div><div class="phone-screen-body">${titleHtml}${m.html}</div><div class="phone-home-bar ${isDark ? "dark" : ""}"><span></span></div></div></div>${renderPhoneCta(item)}</div>`;
     }
 
     function renderSocialIcon(s) {
@@ -680,15 +647,40 @@
       return `<span class="social-link-btn" title="${esc(s.name)}" aria-label="${esc(s.name)}">${logo}</span>`;
     }
 
-    function renderWorkCta(item, marginTop = "20px") {
+    function renderWorkCta(item, marginTop = "16px") {
       const enabled = item.ctaEnabled !== undefined ? Boolean(item.ctaEnabled) : Boolean(item.demoEnabled);
       const rawUrl = String(item.ctaUrl || item.demoUrl || "").trim();
       if (!enabled || !has(rawUrl)) return "";
       const url = rawUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(rawUrl) ? rawUrl : normPath(rawUrl);
-      const isExternal = /^https?:/i.test(url);
-      const label = String(item.ctaLabel || item.demoLabel || "Ver Projeto Completo ↗").trim();
+      const isExternal = /^https?:/i.test(url), label = String(item.ctaLabel || item.demoLabel || "Ver Projeto Completo ↗").trim();
       const btnCls = item.ctaStyle === "secondary" ? "btn" : "btn primary";
       return `<div class="cta-row" style="margin-top:${marginTop};"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>${esc(label)}</a></div>`;
+    }
+
+    function isGridVideoBlock(item) {
+      return (item.type === "motionGraphic" || item.type === "videoEditing") &&
+        (item.mediaLayout === "grid-2" || item.mediaLayout === "grid-3" || item.mediaLayout === "grid-4");
+    }
+
+    function renderGroupedVideoCard(item, seqNum) {
+      const numLabel = has(item.customNum) ? item.customNum : fmtNum(seqNum);
+      const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Vídeo", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit });
+      const acts = (item.activities || []).filter(has), tools = (item.tools || []).filter(t => has(t.name));
+      const ctaHtml = renderWorkCta(item, "auto");
+      return `
+        <article class="group-video-card" id="${esc(item.id || ("work-" + seqNum))}"${buildSectionTypoStyle(item)}>
+          ${media.html ? `<div>${media.html}</div>` : ""}
+          <div class="group-video-card-body">
+            <div class="sec-num">${esc(numLabel)}</div>
+            ${has(item.title) ? `<h3>${esc(item.title)}</h3>` : ""}
+            ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
+            ${has(item.headline) ? `<div class="motion-headline" style="font-size:13px !important;">${esc(item.headline)}</div>` : ""}
+            ${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}
+            ${acts.length ? `<ul class="bullet-list" style="font-size:12.5px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+            ${tools.length ? `<div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-sm")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}
+            ${ctaHtml}
+          </div>
+        </article>`;
     }
 
     function renderShowcaseItem(item, seqNum) {
@@ -700,8 +692,7 @@
       const ctaHtml = renderWorkCta(item, "20px");
 
       if (item.type === "graphicDesign") {
-        const pieces = (item.pieces || []).filter(p => has(p.mediaUrl));
-        const deliv = (item.deliverables || []).filter(has);
+        const pieces = (item.pieces || []).filter(p => has(p.mediaUrl)), deliv = (item.deliverables || []).filter(has);
         if (!pieces.length && !deliv.length && !ctaHtml) return "";
         return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}${pieces.length ? `<div class="pieces-grid ${gridCls}">${pieces.map((p, i) => { const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }); return `<div class="piece-card"><div class="piece-stage">${m.html}</div>${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`; }).join("")}</div>` : ""}${deliv.length ? `<div>${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${ctaHtml}</div></section>`;
       }
@@ -719,8 +710,7 @@
         const stageStyle = buildBoxStyle(item.mediaMaxWidth);
         const acts = (item.activities || []).filter(has), tools = (item.tools || []).filter(t => has(t.name));
         const hasHeadlineOrSub = has(item.headline) || has(item.subline);
-        const hasLeft = Boolean(media.html) || hasHeadlineOrSub;
-        const hasRight = acts.length > 0 || tools.length > 0 || Boolean(ctaHtml);
+        const hasLeft = Boolean(media.html) || hasHeadlineOrSub, hasRight = acts.length > 0 || tools.length > 0 || Boolean(ctaHtml);
         if (!hasLeft && !hasRight) return "";
         return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}<div class="media-split ${hasLeft && hasRight ? "" : "single-col"} ${layoutCls} ${gridCls}">${hasLeft ? `<div>${media.html ? `<div class="motion-card-stage has-media"${stageStyle}>${media.html}${hasHeadlineOrSub ? `<div class="motion-caption-box">${has(item.headline) ? `<div class="motion-headline">${esc(item.headline)}</div>` : ""}${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}</div>` : ""}</div>` : (hasHeadlineOrSub ? `<div class="motion-card-stage"${stageStyle}><div>${has(item.headline) ? `<div class="motion-headline">${esc(item.headline)}</div>` : ""}${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}</div></div>` : "")}</div>` : ""}${hasRight ? `<div>${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}${ctaHtml}</div>` : ""}</div></div></section>`;
       }
@@ -740,15 +730,14 @@
         const hasLeft = has(item.headline) || has(item.description) || has(item.audience);
         const hasRight = phones.length > 0 || thumbs.length > 0;
         if (!hasLeft && !hasRight && !ctaHtml) return "";
-        return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}<div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"} ${layoutCls}">${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}${hasRight ? `<div>${phones.length ? `<div class="phones-grid ${gridCls}">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark")).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row ${gridCls}">${thumbs.map((t, i) => `<div class="scene-thumb">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", { maxWidth: t.mediaMaxWidth, maxHeight: t.mediaMaxHeight, fit: t.mediaFit }).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}</div></div></section>`;
+        return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}<div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"} ${layoutCls}">${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}${hasRight ? `<div>${phones.length ? `<div class="phones-grid ${gridCls}">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark")).join("")}</div>` : ""}${thumbs.length ? `<div class="pieces-grid ${gridCls}" style="margin-top:12px;">${thumbs.map((t, i) => `<div class="piece-card"><div class="piece-stage">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", { maxWidth: t.mediaMaxWidth, maxHeight: t.mediaMaxHeight, fit: t.mediaFit }).html}</div></div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}</div></div></section>`;
       }
       return "";
     }
 
     function bindAdaptiveMediaRatios() {
       document.querySelectorAll("#app video").forEach(v => {
-        if (v.closest(".phone-screen-body")) return;
-        if (v.style.height) return;
+        if (v.closest(".phone-screen-body") || v.style.height) return;
         const apply = () => { if (v.videoWidth && v.videoHeight) v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; };
         if (v.readyState >= 1) apply(); else v.addEventListener("loadedmetadata", apply, { once: true });
       });
@@ -796,11 +785,26 @@
         sections.push(`<section class="band" id="projetos"${buildSectionTypoStyle(wo)}><div class="container">${has(wo.num) ? `<div class="sec-num">${esc(wo.num)}</div>` : ""}${has(wo.title) ? `<h2 class="sec-title">${esc(wo.title)}</h2>` : ""}${has(wo.sub) ? `<div class="sec-sub">${esc(wo.sub)}</div>` : ""}${woPillars.length ? `<div class="pillars-4">${woPillars.map(p => `<div class="pillar-icon-item"><div class="icon-square">${UI_ICO[p.icon] || UI_ICO.design}</div><strong>${esc(p.title)}</strong></div>`).join("")}</div>` : ""}${woDeliv.length ? `<div>${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${woMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(wo.imageMaxWidth)}>${woMedia}</div>` : ""}</div></section>`);
       }
 
+      // Agrupa blocos consecutivos de vídeo/motion em grade quando o layout for grid-2 / grid-3 / grid-4
+      const showcase = d.showcaseSections || [];
       let currentNum = 6;
-      for (const item of (d.showcaseSections || [])) {
+      for (let i = 0; i < showcase.length; i++) {
+        const item = showcase[i];
         try {
-          const html = renderShowcaseItem(item, currentNum);
-          if (html) { sections.push(html); currentNum++; }
+          if (isGridVideoBlock(item)) {
+            const groupLayout = item.mediaLayout;
+            const groupItems = [];
+            while (i < showcase.length && isGridVideoBlock(showcase[i]) && showcase[i].mediaLayout === groupLayout) {
+              groupItems.push({ item: showcase[i], num: currentNum++ });
+              i++;
+            }
+            i--;
+            const gridCls = getGridLayoutClass(groupLayout);
+            sections.push(`<section class="band"><div class="container"><div class="media-group-grid ${gridCls}">${groupItems.map(g => renderGroupedVideoCard(g.item, g.num)).join("")}</div></div></section>`);
+          } else {
+            const html = renderShowcaseItem(item, currentNum);
+            if (html) { sections.push(html); currentNum++; }
+          }
         } catch (err) {
           console.warn("Erro ao renderizar bloco:", item?.id || item?.title, err);
         }
