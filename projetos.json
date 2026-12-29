@@ -884,7 +884,9 @@
       "ctaEnabled": false,
       "ctaLabel": "Ver Demonstração do Produto ↗",
       "ctaUrl": "",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px"
     },
     {
       "id": "work-gd-1",
