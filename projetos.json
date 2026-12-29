@@ -468,8 +468,8 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "520px",
-      "mediaMaxHeight": "390px",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px",
       "bodySize": "12px",
       "mediaFit": "cover",
       "mediaLayout": "grid-4"
@@ -498,8 +498,8 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "520px",
-      "mediaMaxHeight": "390px",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px",
       "mediaLayout": "grid-4",
       "mediaFit": "contain",
       "bodySize": "12px"
@@ -529,8 +529,8 @@
       "ctaUrl": "",
       "ctaStyle": "primary",
       "bodySize": "12px",
-      "mediaMaxWidth": "",
-      "mediaMaxHeight": "",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px",
       "mediaFit": "contain",
       "mediaLayout": "grid-4"
     },
@@ -567,7 +567,10 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px",
+      "bodySize": "12px"
     },
     {
       "id": "work-1798503683113",
@@ -602,7 +605,10 @@
       "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px"
     },
     {
       "id": "work-1798504103672",
@@ -632,7 +638,10 @@
       "ctaEnabled": true,
       "ctaLabel": "Explorar Demonstração Interativa",
       "ctaUrl": "https://sites.google.com/view/painel-de-candidaturas-modelo-/full-page-embed",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px"
     },
     {
       "id": "work-1798505491535",
@@ -664,7 +673,10 @@
       "ctaEnabled": true,
       "ctaLabel": "Testar o App na Prática ",
       "ctaUrl": "https://sites.google.com/view/prototipomeuprojeto-fitness-ks/full-page-embed",
-      "ctaStyle": "primary"
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px"
     },
     {
       "id": "work-cc-1",
@@ -707,7 +719,8 @@
         {
           "title": "IA na rotina\nde Marketing",
           "mediaUrl": "./assets/5976-whatsapp-video-2026-12-28-at-20.37.45.mp4",
-          "poster": ""
+          "poster": "",
+          "ctaEnabled": true
         },
         {
           "title": "",
