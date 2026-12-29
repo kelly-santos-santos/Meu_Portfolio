@@ -645,15 +645,16 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
-      "mediaFit": "contain"
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px",
+      "mediaFit": "contain",
+      "customBadge": "PROJETOS COM I.A"
     },
     {
       "id": "work-1798505491535",
       "type": "motionGraphic",
       "num": "08",
-      "title": "",
+      "title": "PROJETOS COM I.A",
       "sub": "Produto digital, demonstração interativa de interface e comunicação visual para engajamento em treinos e saúde.",
       "mainMediaUrl": "./assets/8545-projeto-fitness.mp4",
       "mainPoster": "",
@@ -684,7 +685,8 @@
       "mediaLayout": "grid-2",
       "mediaMaxWidth": "480px",
       "mediaMaxHeight": "270px",
-      "mediaFit": "contain"
+      "mediaFit": "contain",
+      "customBadge": "PROJETOS COM I.A"
     },
     {
       "id": "work-cc-1",
@@ -734,7 +736,7 @@
           "mediaFit": "cover"
         },
         {
-          "title": "",
+          "title": "Reels Divulgação de Produto",
           "mediaUrl": "./assets/4445-promo--o-loja-mania-de-criar.mp4",
           "poster": "",
           "ctaEnabled": false,
@@ -809,8 +811,8 @@
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
           "poster": "",
-          "mediaMaxWidth": "270px",
-          "mediaMaxHeight": "480px",
+          "mediaMaxWidth": "320px",
+          "mediaMaxHeight": "400px",
           "mediaFit": "contain",
           "ctaLabel": "Acessar conteúdo",
           "ctaEnabled": true,
@@ -821,8 +823,8 @@
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
           "mediaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
           "poster": "",
-          "mediaMaxWidth": "270px",
-          "mediaMaxHeight": "480px",
+          "mediaMaxWidth": "320px",
+          "mediaMaxHeight": "400px",
           "mediaFit": "contain",
           "ctaLabel": "Ver automação na prática",
           "ctaEnabled": true,
@@ -902,8 +904,8 @@
       "ctaLabel": "Ver Demonstração do Produto ↗",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "640px",
-      "mediaMaxHeight": "360px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
       "mediaFit": "cover"
     },
     {
