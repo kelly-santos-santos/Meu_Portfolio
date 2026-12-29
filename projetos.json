@@ -21,10 +21,10 @@
     "exploreLabel": "Explorar Projetos ↓",
     "linkedin": "https://www.linkedin.com",
     "whatsapp": "https://wa.me/5511981833974",
-    "image": "",
+    "image": "./assets/6126-4.jpeg",
     "imageMaxWidth": "",
     "imageMaxHeight": "",
-    "imageFit": "contain"
+    "imageFit": "cover"
   },
   "about": {
     "num": "OI",
