@@ -766,9 +766,9 @@
           "caption": ""
         }
       ],
-      "ctaEnabled": false,
-      "ctaLabel": "",
-      "ctaUrl": "",
+      "ctaEnabled": true,
+      "ctaLabel": "Veja a Jornada na íntegra",
+      "ctaUrl": "https://sites.google.com/view/modelo-de-jornada-de-delivery/in%C3%ADcio",
       "ctaStyle": "primary"
     },
     {
