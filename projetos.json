@@ -449,12 +449,7 @@
       "mainPoster": "",
       "headline": "Criação de vinhetas curtas e animações de apoio para comunicação extena.\nDireção de arte e elementos visuais assistidos por IA\n\nProjeto acadêmico (Trabalho de Conclusão de Curso)",
       "subline": "Redoxon - Tripla Ação",
-      "scenes": [
-        {
-          "mediaUrl": "",
-          "label": "Cena 01"
-        }
-      ],
+      "scenes": [],
       "activitiesTitle": "",
       "activities": [],
       "tools": [
@@ -473,8 +468,10 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px"
+      "mediaMaxWidth": "270px",
+      "mediaMaxHeight": "480px",
+      "bodySize": "12px",
+      "mediaFit": "contain"
     },
     {
       "id": "work-1798501877034",
