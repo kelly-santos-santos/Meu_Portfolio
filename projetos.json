@@ -913,7 +913,7 @@
       "ctaLabel": "Ver Demonstração do Produto ↗",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "360px",
+      "mediaMaxWidth": "480px",
       "mediaMaxHeight": "360px",
       "mediaFit": "cover"
     },
