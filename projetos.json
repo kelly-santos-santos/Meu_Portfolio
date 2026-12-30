@@ -813,12 +813,12 @@
       "id": "work-1798664615176",
       "type": "motionGraphic",
       "num": "08",
-      "title": "MOTION GRAPHIC (Cópia) (Cópia) (Cópia) (Cópia)",
-      "sub": "Pingente de Turmalina Negra",
+      "title": "MOTION GRAPHIC",
+      "sub": "Super Game Retrô com Jogos Clássicos",
       "mainMediaUrl": "",
       "mainPoster": "",
-      "headline": "\n\n",
-      "subline": "",
+      "headline": "Nostalgia que atravessa gerações: conexão emocional imediata e experiência plug-and-play.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
+      "subline": "Vinheta comercial combinando o apelo dos jogos clássicos à clareza dos itens inclusos (console, cabo HDMI, fonte bivolt e 2 controles).",
       "scenes": [
         {
           "mediaUrl": "",
@@ -826,7 +826,13 @@
         }
       ],
       "activitiesTitle": "",
-      "activities": [],
+      "activities": [
+        "Posicionamento Emocional (Gatilho de Nostalgia)",
+        "Arquitetura de Oferta e Comunicação de Kit Completo",
+        "Direção de Cena e Integração de Telas com IA",
+        "Redação Comercial de Alta Retenção",
+        "Edição de Vinheta para Performance (10s)"
+      ],
       "tools": [
         {
           "name": "Google Gemini",
