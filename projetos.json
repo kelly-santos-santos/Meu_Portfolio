@@ -251,15 +251,19 @@
     "cards": [
       {
         "title": "CRM e Jornada",
-        "desc": "Governança de dados, réguas omnichannel, acompanhamento de KPIs e retenção."
+        "desc": "Base de dados, automação omnichannel, leitura de KPIs e recorrência."
       },
       {
         "title": "Inteligência de Mercado",
-        "desc": "Análise de cenários, estruturação de funis, benchmarks e leitura de aderência e Customer Experience (CX)."
+        "desc": "Monitoramento competitivo, diagnóstico de funil, personas e experiência (CX)."
       },
       {
         "title": "Criação e IA",
-        "desc": "Campanhas, desenvolvimento de materiais e fluxos ágeis."
+        "desc": "Direção de peças, produção escalável e fluxos assistidos por IA."
+      },
+      {
+        "title": "Estratégia de Marca & Mídia",
+        "desc": "Posicionamento, matriz SWOT, arquitetura de campanha e alocação de canais."
       }
     ],
     "imageMaxWidth": "",
