@@ -683,7 +683,7 @@
       ],
       "ctaEnabled": true,
       "ctaLabel": "Testar o App na Prática ",
-      "ctaUrl": "https://sites.google.com/view/prototipomeuprojeto-fitness-ks/full-page-embed",
+      "ctaUrl": "./assets/3998-index.html",
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
