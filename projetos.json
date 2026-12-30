@@ -262,8 +262,8 @@
         "desc": "Campanhas, desenvolvimento de materiais e fluxos ágeis."
       }
     ],
-    "imageMaxWidth": "",
-    "imageMaxHeight": "",
+    "imageMaxWidth": "240px",
+    "imageMaxHeight": "180px",
     "imageFit": "contain"
   },
   "worksOverview": {
