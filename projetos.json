@@ -477,7 +477,8 @@
       "mediaMaxHeight": "270px",
       "bodySize": "12px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-5"
+      "mediaLayout": "grid-5",
+      "customBadge": "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto."
     },
     {
       "id": "work-1798501877034",
@@ -832,6 +833,53 @@
         "Direção de Cena e Integração de Telas com IA",
         "Redação Comercial de Alta Retenção",
         "Edição de Vinheta para Performance (10s)"
+      ],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary",
+      "mediaLayout": "grid-5",
+      "bodySize": "12px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "cover",
+      "customBadge": "Motion Graphic"
+    },
+    {
+      "id": "work-1798666123222",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC (Cópia)",
+      "sub": "Sandália Rasteirinha Minimalista",
+      "mainMediaUrl": "./assets/0587-videogame.mp4",
+      "mainPoster": "",
+      "headline": "Leveza e elegância em movimento: moda essencial apresentada com estética editorial.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
+      "subline": "Vinheta fashion de 10s valorizando o caimento no pé, o design delicado das tiras e a versatilidade para o uso diário.",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [
+        "Direção Criativa e Estética Editorial de Moda",
+        "Direção de Movimento e Enquadramento de Produto",
+        "Produção Audiovisual Fashion com IA Generativa",
+        "Copywriting Aspiracional e Conciso",
+        "Finalização de Vinheta para Campanhas Digitais (10s)"
       ],
       "tools": [
         {
