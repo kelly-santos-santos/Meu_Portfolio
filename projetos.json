@@ -613,10 +613,10 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaLayout": "grid-6",
+      "mediaLayout": "grid-5",
       "bodySize": "12px",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
       "mediaFit": "cover",
       "customBadge": "Motion Graphic"
     },
