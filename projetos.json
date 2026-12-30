@@ -128,12 +128,12 @@
     "programs": [
       {
         "name": "Veeva Vault CRM",
-        "pct": 75,
+        "pct": 80,
         "domain": "veeva.com",
         "customLogo": ""
       },
       {
-        "name": "Salesforce",
+        "name": "Salesforce & FSM",
         "pct": 70,
         "domain": "salesforce.com",
         "customLogo": ""
@@ -146,13 +146,13 @@
       },
       {
         "name": "Canva Pro",
-        "pct": 85,
+        "pct": 90,
         "domain": "canva.com",
         "customLogo": ""
       },
       {
         "name": "Figma",
-        "pct": 60,
+        "pct": 65,
         "domain": "figma.com",
         "customLogo": ""
       },
@@ -166,7 +166,7 @@
     "aiTools": [
       {
         "name": "Claude",
-        "pct": 80,
+        "pct": 90,
         "domain": "claude.ai",
         "customLogo": ""
       },
@@ -178,13 +178,13 @@
       },
       {
         "name": "Copilot",
-        "pct": 75,
+        "pct": 85,
         "domain": "copilot.microsoft.com",
         "customLogo": ""
       },
       {
         "name": "Perplexity",
-        "pct": 70,
+        "pct": 85,
         "domain": "perplexity.ai",
         "customLogo": ""
       },
@@ -239,8 +239,8 @@
       "Adaptabilidade e autonomia",
       "Atenção aos detalhes"
     ],
-    "imageMaxWidth": "280px",
-    "imageMaxHeight": "280px",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
     "imageFit": "contain"
   },
   "whatIDo": {
@@ -653,7 +653,7 @@
       "mediaLayout": "grid-2",
       "mediaMaxWidth": "360px",
       "mediaMaxHeight": "360px",
-      "mediaFit": "contain",
+      "mediaFit": "cover",
       "customBadge": "PROJETOS COM I.A"
     },
     {
@@ -686,10 +686,10 @@
       "ctaUrl": "https://sites.google.com/view/prototipomeuprojeto-fitness-ks/full-page-embed",
       "ctaStyle": "primary",
       "bodySize": "12px",
-      "mediaLayout": "",
-      "mediaMaxWidth": "",
-      "mediaMaxHeight": "",
-      "mediaFit": "contain",
+      "mediaLayout": "grid-2",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px",
+      "mediaFit": "cover",
       "customBadge": "pROJETOS COM I.A"
     },
     {
@@ -924,6 +924,22 @@
       "title": "DESIGN GRÁFICO",
       "sub": "Peças promocionais, folders e editorial",
       "pieces": [
+        {
+          "mediaUrl": "./assets/4930-1.jpg",
+          "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
+        },
+        {
+          "mediaUrl": "./assets/0030-3.jpg",
+          "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
+        },
+        {
+          "mediaUrl": "./assets/4898-4.jpg",
+          "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
+        },
+        {
+          "mediaUrl": "./assets/0266-6.jpg",
+          "caption": " Projeto acadêmico: (Peças para Revista Foto publicitária)"
+        },
         {
           "mediaUrl": "./assets/9684-cena-na-bancada.jpg",
           "caption": "Projeto acadêmico (PBL Edição de Imagens Raster )"
