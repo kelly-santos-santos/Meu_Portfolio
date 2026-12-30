@@ -621,6 +621,217 @@
       "customBadge": "Motion Graphic"
     },
     {
+      "id": "work-1798663067974",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC (Cópia)",
+      "sub": "Suporte Dobrável e Ajustável de Mesa",
+      "mainMediaUrl": "./assets/3286-suporte-para-celular.mp4",
+      "mainPoster": "",
+      "headline": "Design funcional em foco: praticidade e versatilidade comunicadas sem ruído.",
+      "subline": "Vinheta de produto (Product Shot) destacando articulação, estabilidade e ajuste de ângulos para rotina de trabalho e lazer.",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [
+        "Direção de Produto e Estética Visual",
+        "Roteirização Focada em Benefícios Funcionais",
+        "Geração e Direção de Movimento de Câmera com IA",
+        "Copywriting Objetivo para E-commerce",
+        "Finalização de Vinheta Comercial (10s)"
+      ],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary",
+      "mediaLayout": "grid-5",
+      "bodySize": "12px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "cover",
+      "customBadge": "Motion Graphic"
+    },
+    {
+      "id": "work-1798664613168",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC (Cópia) (Cópia)",
+      "sub": "Pingente de Turmalina Negra",
+      "mainMediaUrl": "",
+      "mainPoster": "",
+      "headline": "\n\n",
+      "subline": "",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary",
+      "mediaLayout": "grid-5",
+      "bodySize": "12px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "cover",
+      "customBadge": "Motion Graphic"
+    },
+    {
+      "id": "work-1798664614128",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC (Cópia) (Cópia) (Cópia)",
+      "sub": "Pingente de Turmalina Negra",
+      "mainMediaUrl": "",
+      "mainPoster": "",
+      "headline": "\n\n",
+      "subline": "",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary",
+      "mediaLayout": "grid-5",
+      "bodySize": "12px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "cover",
+      "customBadge": "Motion Graphic"
+    },
+    {
+      "id": "work-1798664617278",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC (Cópia) (Cópia) (Cópia) (Cópia)",
+      "sub": "Pingente de Turmalina Negra",
+      "mainMediaUrl": "",
+      "mainPoster": "",
+      "headline": "\n\n",
+      "subline": "",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary",
+      "mediaLayout": "grid-5",
+      "bodySize": "12px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "cover",
+      "customBadge": "Motion Graphic"
+    },
+    {
+      "id": "work-1798664615176",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "MOTION GRAPHIC (Cópia) (Cópia) (Cópia) (Cópia)",
+      "sub": "Pingente de Turmalina Negra",
+      "mainMediaUrl": "",
+      "mainPoster": "",
+      "headline": "\n\n",
+      "subline": "",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary",
+      "mediaLayout": "grid-5",
+      "bodySize": "12px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "cover",
+      "customBadge": "Motion Graphic"
+    },
+    {
       "id": "work-1798504103672",
       "type": "motionGraphic",
       "num": "08",
