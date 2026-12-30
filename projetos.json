@@ -469,7 +469,7 @@
           "customLogo": "./assets/4928-flow.jpg"
         }
       ],
-      "ctaEnabled": false,
+      "ctaEnabled": true,
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
