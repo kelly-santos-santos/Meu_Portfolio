@@ -128,7 +128,7 @@
     "programs": [
       {
         "name": "Veeva Vault CRM",
-        "pct": 70,
+        "pct": 80,
         "domain": "veeva.com",
         "customLogo": ""
       },
@@ -152,19 +152,19 @@
       },
       {
         "name": "Synthesia",
-        "pct": 80,
+        "pct": 85,
         "domain": "synthesia.io",
         "customLogo": ""
       },
       {
         "name": "Figma",
-        "pct": 55,
+        "pct": 65,
         "domain": "figma.com",
         "customLogo": ""
       },
       {
         "name": "CapCut",
-        "pct": 63,
+        "pct": 70,
         "domain": "capcut.com",
         "customLogo": ""
       }
@@ -172,13 +172,13 @@
     "aiTools": [
       {
         "name": "Claude",
-        "pct": 75,
+        "pct": 90,
         "domain": "claude.ai",
         "customLogo": ""
       },
       {
         "name": "Gemini",
-        "pct": 85,
+        "pct": 90,
         "domain": "gemini.google.com",
         "customLogo": ""
       },
@@ -190,7 +190,7 @@
       },
       {
         "name": "Perplexity",
-        "pct": 75,
+        "pct": 85,
         "domain": "perplexity.ai",
         "customLogo": ""
       }
@@ -239,8 +239,8 @@
       "Adaptabilidade e autonomia",
       "Atenção aos detalhes"
     ],
-    "imageMaxWidth": "240px",
-    "imageMaxHeight": "180px",
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
     "imageFit": "contain"
   },
   "whatIDo": {
