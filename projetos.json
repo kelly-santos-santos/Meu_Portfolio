@@ -445,6 +445,78 @@
   },
   "showcaseSections": [
     {
+      "id": "work-1798504103672",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "PROJETOS COM I.A",
+      "sub": "O Futuro da Candidatura Inteligente | Produto digital, demonstração de sistema e comunicação orientada a dados ",
+      "mainMediaUrl": "./assets/2302-vinheta_-painel-estrat-gico-de-candidaturas-.mp4",
+      "mainPoster": "",
+      "headline": "Menos busca manual, mais precisão estratégica.\nMonitoramento contínuo de oportunidades em CRM/Marketing, match de competências e geração dinâmica de cartas.\n\nProjeto autoral / Estudo de criação de Hub de carreiras com IA para candidaturas.\n\n",
+      "subline": "Estudo de Caso: Design de Produto, Automação e Comunicação Visual.",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": ""
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": true,
+      "ctaLabel": "Explorar Demonstração Interativa",
+      "ctaUrl": "./assets/0710-painel_de_candidaturas_modelo_portf_lio--1-.html",
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaLayout": "grid-2",
+      "mediaMaxWidth": "",
+      "mediaMaxHeight": "",
+      "mediaFit": "contain",
+      "customBadge": "PROJETOS COM I.A"
+    },
+    {
+      "id": "work-1798505491535",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "PROJETOS COM I.A",
+      "sub": "Produto digital, demonstração interativa de interface e comunicação visual para engajamento em treinos e saúde.",
+      "mainMediaUrl": "./assets/8545-projeto-fitness.mp4",
+      "mainPoster": "",
+      "headline": "Sua rotina de treinos com fluidez, dados e motivação na palma da mão.\nRealize o registro inteligente de atividades, evolução de métricas em tempo real e navegação intuitiva.",
+      "subline": "Estudo de Caso: Design de Interface, Motion Design e Comunicação de Produto.",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": ""
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": true,
+      "ctaLabel": "Testar o App na Prática ",
+      "ctaUrl": "./assets/3998-index.html",
+      "ctaStyle": "primary",
+      "bodySize": "12px",
+      "mediaLayout": "grid-2",
+      "mediaMaxWidth": "",
+      "mediaMaxHeight": "",
+      "mediaFit": "contain",
+      "customBadge": "pROJETOS COM I.A"
+    },
+    {
       "id": "work-mg-1",
       "type": "motionGraphic",
       "num": "08",
@@ -479,36 +551,6 @@
       "mediaFit": "cover",
       "mediaLayout": "grid-5",
       "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL"
-    },
-    {
-      "id": "work-1798501877034",
-      "type": "motionGraphic",
-      "num": "08",
-      "title": "ESTUDO DE PRODUTO & IA",
-      "sub": "Cuidados capilares, demonstração de uso e locução ajustada | Projeto Autoral (Estudo de IA)",
-      "mainMediaUrl": "./assets/4453-propaganda-gel-cera.mp4",
-      "mainPoster": "",
-      "headline": "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
-      "subline": "Gel Cera Ultra Forte",
-      "scenes": [],
-      "activitiesTitle": "",
-      "activities": [],
-      "tools": [
-        {
-          "name": "Google Gemini",
-          "domain": "https://gemini.google.com/?hl=pt-BR",
-          "customLogo": ""
-        }
-      ],
-      "ctaEnabled": false,
-      "ctaLabel": "",
-      "ctaUrl": "",
-      "ctaStyle": "primary",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
-      "mediaLayout": "grid-5",
-      "bodySize": "12px",
-      "mediaFit": "cover"
     },
     {
       "id": "work-1798501879302",
@@ -904,78 +946,6 @@
       "mediaMaxHeight": "270px",
       "mediaFit": "cover",
       "customBadge": "Motion Graphic"
-    },
-    {
-      "id": "work-1798504103672",
-      "type": "motionGraphic",
-      "num": "08",
-      "title": "PROJETOS COM I.A",
-      "sub": "O Futuro da Candidatura Inteligente | Produto digital, demonstração de sistema e comunicação orientada a dados ",
-      "mainMediaUrl": "./assets/2302-vinheta_-painel-estrat-gico-de-candidaturas-.mp4",
-      "mainPoster": "",
-      "headline": "Menos busca manual, mais precisão estratégica.\nMonitoramento contínuo de oportunidades em CRM/Marketing, match de competências e geração dinâmica de cartas.\n\nProjeto autoral / Estudo de criação de Hub de carreiras com IA para candidaturas.\n\n",
-      "subline": "Estudo de Caso: Design de Produto, Automação e Comunicação Visual.",
-      "scenes": [
-        {
-          "mediaUrl": "",
-          "label": ""
-        }
-      ],
-      "activitiesTitle": "",
-      "activities": [],
-      "tools": [
-        {
-          "name": "Google Gemini",
-          "domain": "https://gemini.google.com/?hl=pt-BR",
-          "customLogo": ""
-        }
-      ],
-      "ctaEnabled": true,
-      "ctaLabel": "Explorar Demonstração Interativa",
-      "ctaUrl": "./assets/0710-painel_de_candidaturas_modelo_portf_lio--1-.html",
-      "ctaStyle": "primary",
-      "bodySize": "12px",
-      "mediaLayout": "grid-2",
-      "mediaMaxWidth": "",
-      "mediaMaxHeight": "",
-      "mediaFit": "contain",
-      "customBadge": "PROJETOS COM I.A"
-    },
-    {
-      "id": "work-1798505491535",
-      "type": "motionGraphic",
-      "num": "08",
-      "title": "PROJETOS COM I.A",
-      "sub": "Produto digital, demonstração interativa de interface e comunicação visual para engajamento em treinos e saúde.",
-      "mainMediaUrl": "./assets/8545-projeto-fitness.mp4",
-      "mainPoster": "",
-      "headline": "Sua rotina de treinos com fluidez, dados e motivação na palma da mão.\nRealize o registro inteligente de atividades, evolução de métricas em tempo real e navegação intuitiva.",
-      "subline": "Estudo de Caso: Design de Interface, Motion Design e Comunicação de Produto.",
-      "scenes": [
-        {
-          "mediaUrl": "",
-          "label": ""
-        }
-      ],
-      "activitiesTitle": "",
-      "activities": [],
-      "tools": [
-        {
-          "name": "Google Gemini",
-          "domain": "https://gemini.google.com/?hl=pt-BR",
-          "customLogo": ""
-        }
-      ],
-      "ctaEnabled": true,
-      "ctaLabel": "Testar o App na Prática ",
-      "ctaUrl": "./assets/3998-index.html",
-      "ctaStyle": "primary",
-      "bodySize": "12px",
-      "mediaLayout": "grid-2",
-      "mediaMaxWidth": "",
-      "mediaMaxHeight": "",
-      "mediaFit": "contain",
-      "customBadge": "pROJETOS COM I.A"
     },
     {
       "id": "work-cc-1",
