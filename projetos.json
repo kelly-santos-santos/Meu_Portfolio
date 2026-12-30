@@ -600,6 +600,53 @@
       "customBadge": "Motion Graphic"
     },
     {
+      "id": "work-1798664617278",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "ESTUDO DE PRODUTO & IA",
+      "sub": "Contêiner 48 Carrinhos + Pista 2 em 1  | Projeto Autoral (Estudo de IA)",
+      "mainMediaUrl": "./assets/7217-conteiner-de-carrinho.mp4",
+      "mainPoster": "",
+      "headline": "Do armazenamento à corrida: alto valor percebido em uma revelação dinâmica.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto",
+      "subline": "Vinheta de alto impacto visual evidenciando o diferencial competitivo do produto, a embalagem que se transforma em pista.",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [
+        "Estratégia de Produto e Destaque de Diferencial Competitivo",
+        "Roteirização com Foco em Efeito \"Uau\" (Unboxing Visual)",
+        "Direção de Arte e Controle de Consistência com IA",
+        "Copywriting Orientado a Desejo e Valor Agregado",
+        "Montagem Dinâmica de Vinheta Comercial (10s)"
+      ],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary",
+      "mediaLayout": "grid-5",
+      "bodySize": "12px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "cover",
+      "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL"
+    },
+    {
       "id": "work-1798501882655",
       "type": "motionGraphic",
       "num": "08",
@@ -829,53 +876,6 @@
         "Alinhamento de Mensagem entre WhatsApp, E-mail e Anúncios",
         "Redação Focada em Clareza de Uso e Retenção de Clientes",
         "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto."
-      ],
-      "tools": [
-        {
-          "name": "Google Gemini",
-          "domain": "https://gemini.google.com/?hl=pt-BR",
-          "customLogo": ""
-        },
-        {
-          "name": "Google Flow",
-          "domain": "https://flow.google.com/",
-          "customLogo": ""
-        }
-      ],
-      "ctaEnabled": false,
-      "ctaLabel": "",
-      "ctaUrl": "",
-      "ctaStyle": "primary",
-      "mediaLayout": "grid-5",
-      "bodySize": "12px",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
-      "mediaFit": "cover",
-      "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL"
-    },
-    {
-      "id": "work-1798664617278",
-      "type": "motionGraphic",
-      "num": "08",
-      "title": "ESTUDO DE PRODUTO & IA",
-      "sub": "Contêiner 48 Carrinhos + Pista 2 em 1  | Projeto Autoral (Estudo de IA)",
-      "mainMediaUrl": "./assets/7217-conteiner-de-carrinho.mp4",
-      "mainPoster": "",
-      "headline": "Do armazenamento à corrida: alto valor percebido em uma revelação dinâmica.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto",
-      "subline": "Vinheta de alto impacto visual evidenciando o diferencial competitivo do produto, a embalagem que se transforma em pista.",
-      "scenes": [
-        {
-          "mediaUrl": "",
-          "label": "Cena 01"
-        }
-      ],
-      "activitiesTitle": "",
-      "activities": [
-        "Estratégia de Produto e Destaque de Diferencial Competitivo",
-        "Roteirização com Foco em Efeito \"Uau\" (Unboxing Visual)",
-        "Direção de Arte e Controle de Consistência com IA",
-        "Copywriting Orientado a Desejo e Valor Agregado",
-        "Montagem Dinâmica de Vinheta Comercial (10s)"
       ],
       "tools": [
         {
