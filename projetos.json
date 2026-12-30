@@ -128,12 +128,12 @@
     "programs": [
       {
         "name": "Veeva Vault CRM",
-        "pct": 80,
+        "pct": 75,
         "domain": "veeva.com",
         "customLogo": ""
       },
       {
-        "name": "Salesforce & FSM",
+        "name": "Salesforce",
         "pct": 70,
         "domain": "salesforce.com",
         "customLogo": ""
@@ -146,13 +146,13 @@
       },
       {
         "name": "Canva Pro",
-        "pct": 90,
+        "pct": 85,
         "domain": "canva.com",
         "customLogo": ""
       },
       {
         "name": "Figma",
-        "pct": 65,
+        "pct": 60,
         "domain": "figma.com",
         "customLogo": ""
       },
@@ -166,7 +166,7 @@
     "aiTools": [
       {
         "name": "Claude",
-        "pct": 90,
+        "pct": 80,
         "domain": "claude.ai",
         "customLogo": ""
       },
@@ -178,13 +178,13 @@
       },
       {
         "name": "Copilot",
-        "pct": 85,
+        "pct": 75,
         "domain": "copilot.microsoft.com",
         "customLogo": ""
       },
       {
         "name": "Perplexity",
-        "pct": 85,
+        "pct": 70,
         "domain": "perplexity.ai",
         "customLogo": ""
       },
@@ -239,8 +239,8 @@
       "Adaptabilidade e autonomia",
       "Atenção aos detalhes"
     ],
-    "imageMaxWidth": "",
-    "imageMaxHeight": "",
+    "imageMaxWidth": "280px",
+    "imageMaxHeight": "280px",
     "imageFit": "contain"
   },
   "whatIDo": {
