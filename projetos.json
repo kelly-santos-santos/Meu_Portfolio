@@ -266,10 +266,10 @@
         "desc": "Posicionamento, matriz SWOT, arquitetura de campanha e alocação de canais."
       }
     ],
-    "imageMaxWidth": "",
-    "imageMaxHeight": "",
+    "imageMaxWidth": "240px",
+    "imageMaxHeight": "180px",
     "imageFit": "contain",
-    "bodySize": "13px"
+    "bodySize": "12px"
   },
   "worksOverview": {
     "num": "05",
