@@ -1033,36 +1033,36 @@
       "id": "work-cc-1",
       "type": "contentCreator",
       "num": "09",
-      "title": "CRIAÇÃO DE CONTEÚDO",
-      "sub": "Conteúdo para redes sociais",
+      "title": "CONTEÚDO & CANAIS DIGITAIS",
+      "sub": "Planejamento, roteiro e linguagem para redes sociais",
       "activitiesTitle": "ATUAÇÃO",
       "activities": [
         {
-          "label": "Planejamento de pautas e calendário editorial",
+          "label": "Planejamento de pautas e calendário alinhado ao momento do público",
           "enabled": true
         },
         {
-          "label": "Roteiros curtos e objetivos para vídeos 9:16",
+          "label": "Roteiros curtos e diretos para vídeos verticais (9:16)",
           "enabled": true
         },
         {
-          "label": "Gravação, edição e adaptação por canal",
+          "label": "Gravação, edição e adaptação de formato para cada canal",
           "enabled": true
         },
         {
-          "label": "Acompanhamento de alcance e engajamento",
+          "label": "Acompanhamento de alcance, interesse e engajamento",
           "enabled": true
         },
         {
-          "label": "Copywriting e legendas estratégicas",
+          "label": "Redação clara e legendas pensadas para gerar conversa",
           "enabled": true
         },
         {
-          "label": "Produção de conteúdo com IA generativa",
+          "label": "Produção ágil de conteúdo com apoio de inteligência artificial",
           "enabled": true
         },
         {
-          "label": "Gestão de comunidade e relacionamento",
+          "label": "Acompanhamento de comentários e relacionamento com o público",
           "enabled": true
         }
       ],
@@ -1071,19 +1071,23 @@
           "title": "IA na rotina\nde Marketing",
           "mediaUrl": "./assets/5976-whatsapp-video-2026-12-28-at-20.37.45.mp4",
           "poster": "",
-          "ctaEnabled": false,
+          "ctaEnabled": true,
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
-          "mediaFit": "cover"
+          "mediaFit": "cover",
+          "ctaLabel": "Ver vídeo completo",
+          "ctaUrl": "./assets/0544-whatsapp-video-2026-12-28-at-20.37.45.mp4"
         },
         {
-          "title": "Reels Divulgação de Produto",
+          "title": "Reels Divulgação / de Produto",
           "mediaUrl": "./assets/4445-promo--o-loja-mania-de-criar.mp4",
           "poster": "",
-          "ctaEnabled": false,
+          "ctaEnabled": true,
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
-          "mediaFit": "cover"
+          "mediaFit": "cover",
+          "ctaLabel": "Ver vídeo completo",
+          "ctaUrl": "./assets/4436-promo--o-loja-mania-de-criar.mp4"
         }
       ],
       "socials": [
