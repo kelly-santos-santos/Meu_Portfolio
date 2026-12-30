@@ -647,7 +647,7 @@
       ],
       "ctaEnabled": true,
       "ctaLabel": "Explorar Demonstração Interativa",
-      "ctaUrl": "https://sites.google.com/view/painel-de-candidaturas-modelo-/full-page-embed",
+      "ctaUrl": "./assets/2011-index.html",
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
