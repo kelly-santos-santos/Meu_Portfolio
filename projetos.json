@@ -719,12 +719,12 @@
       "id": "work-1798664614128",
       "type": "motionGraphic",
       "num": "08",
-      "title": "MOTION GRAPHIC (Cópia) (Cópia) (Cópia)",
-      "sub": "Pingente de Turmalina Negra",
-      "mainMediaUrl": "",
+      "title": "MOTION GRAPHIC",
+      "sub": "Depilador Elétrico Facial (Buço e Sobrancelhas)",
+      "mainMediaUrl": "./assets/9238-depilador-eletrico.mp4",
       "mainPoster": "",
-      "headline": "\n\n",
-      "subline": "",
+      "headline": "Precisão, delicadeza e resultado imediato em uma demonstração de beleza realista.",
+      "subline": "Vinheta comercial de beleza com foco em praticidade, acabamento premium do aparelho e aplicação segura em áreas sensíveis.",
       "scenes": [
         {
           "mediaUrl": "",
@@ -732,7 +732,13 @@
         }
       ],
       "activitiesTitle": "",
-      "activities": [],
+      "activities": [
+        "Direção Criativa para Categoria de Beleza",
+        "Roteiro de Demonstração e Prova Social",
+        "Geração de Cena e Consistência de Produto com IA",
+        "Copywriting Estratégico para Conversão",
+        "Ritmo e Acabamento de Vídeo Curto (10s)"
+      ],
       "tools": [
         {
           "name": "Google Gemini",
