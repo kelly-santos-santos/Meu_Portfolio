@@ -687,9 +687,9 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "",
-      "mediaMaxWidth": "",
-      "mediaMaxHeight": "",
-      "mediaFit": "contain",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px",
+      "mediaFit": "cover",
       "customBadge": "pROJETOS COM I.A"
     },
     {
