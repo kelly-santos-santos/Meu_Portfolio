@@ -853,15 +853,15 @@
       "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL"
     },
     {
-      "id": "work-1798664613168",
+      "id": "work-1798664615176",
       "type": "motionGraphic",
       "num": "08",
       "title": "ESTUDO DE PRODUTO & IA",
-      "sub": "Bolsa Térmica Prática (Lunch Bag)  | Projeto Autoral (Estudo de IA)",
-      "mainMediaUrl": "./assets/9418-bolsa-termica.mp4",
+      "sub": "Super Game Retrô com Jogos Clássicos  | Projeto Autoral (Estudo de IA)",
+      "mainMediaUrl": "./assets/0587-videogame.mp4",
       "mainPoster": "",
-      "headline": "Estilo e conservação no dia a dia: a rotina retratada com autenticidade e desejo.\n",
-      "subline": "Vinheta estilo lifestyle/UGC que conecta o design compacto do produto à praticidade de manter refeições na temperatura ideal.",
+      "headline": "Nostalgia que atravessa gerações: conexão emocional imediata e experiência plug-and-play.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
+      "subline": "Vinheta comercial combinando o apelo dos jogos clássicos à clareza dos itens inclusos (console, cabo HDMI, fonte bivolt e 2 controles).",
       "scenes": [
         {
           "mediaUrl": "",
@@ -870,12 +870,11 @@
       ],
       "activitiesTitle": "",
       "activities": [
-        "Estratégia de Posicionamento e Lifestyle",
-        "Direção de Personagem e Humanização de Marca",
-        "Produção Audiovisual com IA Generativa",
-        "Redação Publicitária (Foco em Dor e Solução)",
-        "Edição de Vinheta para Tráfego Pago (10s)",
-        "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto."
+        "Posicionamento Emocional (Gatilho de Nostalgia)",
+        "Arquitetura de Oferta e Comunicação de Kit Completo",
+        "Direção de Cena e Integração de Telas com IA",
+        "Redação Comercial de Alta Retenção",
+        "Edição de Vinheta para Performance (10s)"
       ],
       "tools": [
         {
@@ -901,15 +900,15 @@
       "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL"
     },
     {
-      "id": "work-1798664615176",
+      "id": "work-1798664613168",
       "type": "motionGraphic",
       "num": "08",
       "title": "ESTUDO DE PRODUTO & IA",
-      "sub": "Super Game Retrô com Jogos Clássicos  | Projeto Autoral (Estudo de IA)",
-      "mainMediaUrl": "./assets/0587-videogame.mp4",
+      "sub": "Bolsa Térmica Prática (Lunch Bag)  | Projeto Autoral (Estudo de IA)",
+      "mainMediaUrl": "./assets/9418-bolsa-termica.mp4",
       "mainPoster": "",
-      "headline": "Nostalgia que atravessa gerações: conexão emocional imediata e experiência plug-and-play.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
-      "subline": "Vinheta comercial combinando o apelo dos jogos clássicos à clareza dos itens inclusos (console, cabo HDMI, fonte bivolt e 2 controles).",
+      "headline": "Estilo e conservação no dia a dia: a rotina retratada com autenticidade e desejo.\n",
+      "subline": "Vinheta estilo lifestyle/UGC que conecta o design compacto do produto à praticidade de manter refeições na temperatura ideal.",
       "scenes": [
         {
           "mediaUrl": "",
@@ -918,11 +917,12 @@
       ],
       "activitiesTitle": "",
       "activities": [
-        "Posicionamento Emocional (Gatilho de Nostalgia)",
-        "Arquitetura de Oferta e Comunicação de Kit Completo",
-        "Direção de Cena e Integração de Telas com IA",
-        "Redação Comercial de Alta Retenção",
-        "Edição de Vinheta para Performance (10s)"
+        "Estratégia de Posicionamento e Lifestyle",
+        "Direção de Personagem e Humanização de Marca",
+        "Produção Audiovisual com IA Generativa",
+        "Redação Publicitária (Foco em Dor e Solução)",
+        "Edição de Vinheta para Tráfego Pago (10s)",
+        "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto."
       ],
       "tools": [
         {
