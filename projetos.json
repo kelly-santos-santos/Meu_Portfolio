@@ -650,10 +650,10 @@
       "ctaUrl": "https://sites.google.com/view/painel-de-candidaturas-modelo-/full-page-embed",
       "ctaStyle": "primary",
       "bodySize": "12px",
-      "mediaLayout": "grid-2",
+      "mediaLayout": "",
       "mediaMaxWidth": "360px",
       "mediaMaxHeight": "360px",
-      "mediaFit": "contain",
+      "mediaFit": "cover",
       "customBadge": "PROJETOS COM I.A"
     },
     {
