@@ -268,7 +268,8 @@
     ],
     "imageMaxWidth": "240px",
     "imageMaxHeight": "180px",
-    "imageFit": "contain"
+    "imageFit": "contain",
+    "bodySize": "13px"
   },
   "worksOverview": {
     "num": "05",
