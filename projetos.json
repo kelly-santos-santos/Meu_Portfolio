@@ -662,8 +662,8 @@
       "ctaStyle": "primary",
       "mediaLayout": "grid-5",
       "bodySize": "12px",
-      "mediaMaxWidth": "240px",
-      "mediaMaxHeight": "180px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "360px",
       "mediaFit": "cover",
       "customBadge": "Motion Graphic"
     },
