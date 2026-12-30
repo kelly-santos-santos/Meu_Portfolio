@@ -116,8 +116,8 @@
         "customLogo": "./assets/3882-logo-mcp.png"
       }
     ],
-    "imageMaxWidth": "",
-    "imageMaxHeight": "",
+    "imageMaxWidth": "240px",
+    "imageMaxHeight": "180px",
     "imageFit": "contain"
   },
   "skills": {
