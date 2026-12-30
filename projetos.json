@@ -151,12 +151,6 @@
         "customLogo": ""
       },
       {
-        "name": "Synthesia",
-        "pct": 85,
-        "domain": "synthesia.io",
-        "customLogo": ""
-      },
-      {
         "name": "Figma",
         "pct": 65,
         "domain": "figma.com",
@@ -192,6 +186,12 @@
         "name": "Perplexity",
         "pct": 85,
         "domain": "perplexity.ai",
+        "customLogo": ""
+      },
+      {
+        "name": "Synthesia",
+        "pct": 85,
+        "domain": "synthesia.io",
         "customLogo": ""
       }
     ],
@@ -260,16 +260,11 @@
       {
         "title": "Criação e IA",
         "desc": "Campanhas, desenvolvimento de materiais e fluxos ágeis."
-      },
-      {
-        "title": "Estratégia de Marca & Mídia",
-        "desc": "Planejamento multicanal, posicionamento, matriz SWOT e jornadas de conversão."
       }
     ],
-    "imageMaxWidth": "240px",
-    "imageMaxHeight": "180px",
-    "imageFit": "contain",
-    "bodySize": "13px"
+    "imageMaxWidth": "",
+    "imageMaxHeight": "",
+    "imageFit": "contain"
   },
   "worksOverview": {
     "num": "05",
@@ -615,8 +610,8 @@
       "ctaStyle": "primary",
       "mediaLayout": "grid-6",
       "bodySize": "12px",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
+      "mediaMaxWidth": "280px",
+      "mediaMaxHeight": "280px",
       "mediaFit": "cover"
     },
     {
@@ -650,7 +645,7 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
-      "mediaMaxWidth": "480px",
+      "mediaMaxWidth": "360px",
       "mediaMaxHeight": "360px",
       "mediaFit": "contain",
       "customBadge": "PROJETOS COM I.A"
@@ -688,7 +683,7 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid-2",
-      "mediaMaxWidth": "480px",
+      "mediaMaxWidth": "360px",
       "mediaMaxHeight": "360px",
       "mediaFit": "contain",
       "customBadge": "pROJETOS COM I.A"
