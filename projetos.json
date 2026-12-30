@@ -766,12 +766,12 @@
       "id": "work-1798664617278",
       "type": "motionGraphic",
       "num": "08",
-      "title": "MOTION GRAPHIC (Cópia) (Cópia) (Cópia) (Cópia)",
-      "sub": "Pingente de Turmalina Negra",
-      "mainMediaUrl": "",
+      "title": "MOTION GRAPHIC ",
+      "sub": "Contêiner 48 Carrinhos + Pista 2 em 1",
+      "mainMediaUrl": "./assets/7217-conteiner-de-carrinho.mp4",
       "mainPoster": "",
-      "headline": "\n\n",
-      "subline": "",
+      "headline": "Do armazenamento à corrida: alto valor percebido em uma revelação dinâmica.\n\nProjeto autoral / Estudo de criação de vídeo com IA para avaliação de produto",
+      "subline": "Vinheta de alto impacto visual evidenciando o diferencial competitivo do produto, a embalagem que se transforma em pista.",
       "scenes": [
         {
           "mediaUrl": "",
@@ -779,7 +779,13 @@
         }
       ],
       "activitiesTitle": "",
-      "activities": [],
+      "activities": [
+        "Estratégia de Produto e Destaque de Diferencial Competitivo",
+        "Roteirização com Foco em Efeito \"Uau\" (Unboxing Visual)",
+        "Direção de Arte e Controle de Consistência com IA",
+        "Copywriting Orientado a Desejo e Valor Agregado",
+        "Montagem Dinâmica de Vinheta Comercial (10s)"
+      ],
       "tools": [
         {
           "name": "Google Gemini",
