@@ -764,6 +764,54 @@
       "mediaLayout": "grid-5"
     },
     {
+      "id": "work-1798664614128",
+      "type": "motionGraphic",
+      "num": "08",
+      "title": "ESTUDO DE PRODUTO & IA",
+      "sub": "Depilador e Esfoliante Corporal 2 em 1  | Projeto Autoral (Estudo de IA)",
+      "mainMediaUrl": "./assets/9238-depilador-eletrico.mp4",
+      "mainPoster": "",
+      "headline": "Demonstração prática em 10 segundos para tirar dúvidas antes e depois da compra.",
+      "subline": "Vídeo pensado para réguas de carrinho abandonado e pós-venda, mostrando com clareza o jeito certo de usar o lado esfoliante na pele.",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "",
+      "activities": [
+        "Estratégia de Produto e Tradução de Benefícios",
+        "Quebra de Objeções em Réguas de Conversão e Pós-venda",
+        "Criação Ágil de Criativos com Inteligência Artificial",
+        "Alinhamento de Mensagem entre WhatsApp, E-mail e Anúncios",
+        "Redação Focada em Clareza de Uso e Retenção de Clientes",
+        "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto."
+      ],
+      "tools": [
+        {
+          "name": "Google Gemini",
+          "domain": "https://gemini.google.com/?hl=pt-BR",
+          "customLogo": ""
+        },
+        {
+          "name": "Google Flow",
+          "domain": "https://flow.google.com/",
+          "customLogo": ""
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary",
+      "mediaLayout": "grid-5",
+      "bodySize": "12px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
+      "mediaFit": "cover",
+      "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL"
+    },
+    {
       "id": "work-1798503683113",
       "type": "motionGraphic",
       "num": "08",
@@ -827,54 +875,6 @@
         "Produção Audiovisual com IA Generativa",
         "Redação Publicitária (Foco em Dor e Solução)",
         "Edição de Vinheta para Tráfego Pago (10s)",
-        "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto."
-      ],
-      "tools": [
-        {
-          "name": "Google Gemini",
-          "domain": "https://gemini.google.com/?hl=pt-BR",
-          "customLogo": ""
-        },
-        {
-          "name": "Google Flow",
-          "domain": "https://flow.google.com/",
-          "customLogo": ""
-        }
-      ],
-      "ctaEnabled": false,
-      "ctaLabel": "",
-      "ctaUrl": "",
-      "ctaStyle": "primary",
-      "mediaLayout": "grid-5",
-      "bodySize": "12px",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
-      "mediaFit": "cover",
-      "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL"
-    },
-    {
-      "id": "work-1798664614128",
-      "type": "motionGraphic",
-      "num": "08",
-      "title": "ESTUDO DE PRODUTO & IA",
-      "sub": "Depilador e Esfoliante Corporal 2 em 1  | Projeto Autoral (Estudo de IA)",
-      "mainMediaUrl": "./assets/9238-depilador-eletrico.mp4",
-      "mainPoster": "",
-      "headline": "Demonstração prática em 10 segundos para tirar dúvidas antes e depois da compra.",
-      "subline": "Vídeo pensado para réguas de carrinho abandonado e pós-venda, mostrando com clareza o jeito certo de usar o lado esfoliante na pele.",
-      "scenes": [
-        {
-          "mediaUrl": "",
-          "label": "Cena 01"
-        }
-      ],
-      "activitiesTitle": "",
-      "activities": [
-        "Estratégia de Produto e Tradução de Benefícios",
-        "Quebra de Objeções em Réguas de Conversão e Pós-venda",
-        "Criação Ágil de Criativos com Inteligência Artificial",
-        "Alinhamento de Mensagem entre WhatsApp, E-mail e Anúncios",
-        "Redação Focada em Clareza de Uso e Retenção de Clientes",
         "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto."
       ],
       "tools": [
