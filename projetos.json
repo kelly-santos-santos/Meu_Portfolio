@@ -504,7 +504,7 @@
       "ctaUrl": "",
       "ctaStyle": "primary",
       "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "360px",
+      "mediaMaxHeight": "270px",
       "mediaLayout": "grid-5",
       "bodySize": "12px",
       "mediaFit": "cover"
