@@ -610,8 +610,8 @@
       "ctaStyle": "primary",
       "mediaLayout": "grid-6",
       "bodySize": "12px",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px",
       "mediaFit": "cover"
     },
     {
