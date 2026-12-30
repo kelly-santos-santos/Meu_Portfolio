@@ -815,7 +815,7 @@
       "audience": "Equipes comerciais, marketing e clientes digitais",
       "phones": [
         {
-          "theme": "light",
+          "theme": "dark",
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
           "poster": "",
@@ -827,7 +827,7 @@
           "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html"
         },
         {
-          "theme": "light",
+          "theme": "dark",
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
           "mediaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
           "poster": "",
