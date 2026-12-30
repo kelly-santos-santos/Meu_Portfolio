@@ -473,11 +473,11 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
       "bodySize": "12px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-6"
+      "mediaLayout": "grid-5"
     },
     {
       "id": "work-1798501877034",
@@ -503,9 +503,9 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
-      "mediaLayout": "grid-6",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "360px",
+      "mediaLayout": "grid-5",
       "bodySize": "12px",
       "mediaFit": "cover"
     },
@@ -534,10 +534,10 @@
       "ctaUrl": "",
       "ctaStyle": "primary",
       "bodySize": "12px",
-      "mediaMaxWidth": "280px",
-      "mediaMaxHeight": "280px",
+      "mediaMaxWidth": "480px",
+      "mediaMaxHeight": "270px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-6"
+      "mediaLayout": "grid-5"
     },
     {
       "id": "work-1798501882655",
