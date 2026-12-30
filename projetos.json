@@ -617,7 +617,8 @@
       "bodySize": "12px",
       "mediaMaxWidth": "280px",
       "mediaMaxHeight": "280px",
-      "mediaFit": "cover"
+      "mediaFit": "cover",
+      "customBadge": "Motion Graphic"
     },
     {
       "id": "work-1798504103672",
