@@ -672,11 +672,11 @@
       "type": "motionGraphic",
       "num": "08",
       "title": "MOTION GRAPHIC (Cópia) (Cópia)",
-      "sub": "Pingente de Turmalina Negra",
+      "sub": "Bolsa Térmica Prática (Lunch Bag)",
       "mainMediaUrl": "",
       "mainPoster": "",
-      "headline": "\n\n",
-      "subline": "",
+      "headline": "Estilo e conservação no dia a dia: a rotina retratada com autenticidade e desejo.\n",
+      "subline": "Vinheta estilo lifestyle/UGC que conecta o design compacto do produto à praticidade de manter refeições na temperatura ideal.",
       "scenes": [
         {
           "mediaUrl": "",
@@ -684,7 +684,14 @@
         }
       ],
       "activitiesTitle": "",
-      "activities": [],
+      "activities": [
+        "Estratégia de Posicionamento e Lifestyle",
+        "Direção de Personagem e Humanização de Marca",
+        "Produção Audiovisual com IA Generativa",
+        "Redação Publicitária (Foco em Dor e Solução)",
+        "Edição de Vinheta para Tráfego Pago (10s)",
+        "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto."
+      ],
       "tools": [
         {
           "name": "Google Gemini",
@@ -703,8 +710,8 @@
       "ctaStyle": "primary",
       "mediaLayout": "grid-5",
       "bodySize": "12px",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
+      "mediaMaxWidth": "240px",
+      "mediaMaxHeight": "180px",
       "mediaFit": "cover",
       "customBadge": "Motion Graphic"
     },
