@@ -20,7 +20,7 @@
       --pill: #efece4;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -31,7 +31,6 @@
     }
     img, video, svg, iframe { max-width: 100%; display: block; }
 
-    .serif { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 28px); }
 
     header.topbar {
@@ -59,10 +58,7 @@
     .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
     .btn.sm { padding: 7px 14px; font-size: 11.5px; }
 
-    section.band {
-      padding: clamp(44px, 6vw, 68px) 0;
-      border-bottom: 1px solid var(--line);
-    }
+    section.band { padding: clamp(44px, 6vw, 68px) 0; border-bottom: 1px solid var(--line); }
     section.band:last-of-type { border-bottom: none; }
 
     .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--taupe); margin-bottom: 8px; }
@@ -72,342 +68,142 @@
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
     .mini-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
 
-    .split-auto {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-      gap: clamp(24px, 4vw, 44px);
-      align-items: center;
-    }
+    .split-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(24px, 4vw, 44px); align-items: center; }
     .split-auto.single-col { grid-template-columns: 1fr; }
 
-    .media-box {
-      width: 100%;
-      border-radius: 22px;
-      overflow: hidden;
-      background: var(--warm);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto;
-    }
-    .media-fit {
-      width: 100%;
-      height: auto;
-      max-height: 540px;
-      object-fit: contain;
-      display: block;
-    }
-    .media-iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      display: block;
-      background: var(--warm);
-    }
-    .media-iframe-vertical {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      min-height: 360px;
-      border: none;
-      display: block;
-      background: var(--warm);
-    }
+    .media-box { width: 100%; border-radius: 22px; overflow: hidden; background: var(--warm); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+    .media-fit { width: 100%; height: auto; max-height: 540px; object-fit: contain; display: block; }
+    .media-iframe { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; background: var(--warm); }
+    .media-iframe-vertical { width: 100%; aspect-ratio: 9 / 16; min-height: 360px; border: none; display: block; background: var(--warm); }
 
-    .logo-wrap {
-      display: inline-flex; align-items: center; justify-content: center;
-      flex: 0 0 auto; overflow: hidden;
-    }
-    .logo-wrap img, .logo-wrap .brand-svg {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-    }
+    .logo-wrap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
+    .logo-wrap img, .logo-wrap .brand-svg { width: 100%; height: 100%; object-fit: contain; display: block; }
     .logo-sm { width: 16px; height: 16px; border-radius: 4px; }
     .logo-md { width: 28px; height: 28px; border-radius: 6px; }
     .logo-lg { width: 46px; height: 46px; border-radius: 12px; }
-    .logo-mono {
-      width: 100%; height: 100%;
-      display: grid; place-items: center;
-      background: var(--warm); color: var(--ink);
-      font-size: 11px; font-weight: 700; border-radius: 6px;
-      border: 1px solid var(--line);
-    }
+    .logo-mono { width: 100%; height: 100%; display: grid; place-items: center; background: var(--warm); color: var(--ink); font-size: 11px; font-weight: 700; border-radius: 6px; border: 1px solid var(--line); }
 
     .tagline { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(21px, 2.5vw, 26px); color: #2f2d28; margin: 14px 0 18px; line-height: 1.35; }
     .meta-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; margin-bottom: 20px; }
     .meta-item { display: flex; align-items: center; gap: 9px; word-break: break-word; }
     .cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-    .two-col-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 28px; align-items: start;
-    }
-    .traj-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 16px 18px; margin-bottom: 12px;
-      display: flex; align-items: flex-start; gap: 14px;
-    }
+    .two-col-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px; align-items: start; }
+    .traj-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px; }
     .traj-card-body { flex: 1; min-width: 0; }
     .traj-card strong { display: block; font-size: 14px; color: var(--ink); line-height: 1.35; }
     .traj-card .sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
     .traj-card .desc { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.48; }
 
-    .prog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-      gap: 16px; margin-bottom: 28px;
-    }
-    .prog-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 18px 12px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
+    .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 16px; margin-bottom: 28px; }
+    .prog-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .prog-name { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.25; }
-    .ring {
-      width: 64px; height: 64px; border-radius: 50%;
-      display: grid; place-items: center; font-weight: 700; font-size: 13.5px; color: var(--ink);
-      background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
-      position: relative;
-    }
+    .ring { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13.5px; color: var(--ink); background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0); position: relative; }
     .ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--surface); }
     .ring span { position: relative; z-index: 1; }
 
-    .skills-lower {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: 24px; padding-top: 24px; border-top: 1px solid var(--line);
-    }
-    .ai-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
-      gap: 14px;
-    }
+    .skills-lower { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 14px; }
     .bullet-list { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
     .bullet-list li { position: relative; padding-left: 16px; line-height: 1.5; }
     .bullet-list li::before { content: "•"; position: absolute; left: 0; color: var(--taupe); font-weight: 700; }
 
-    .eco-box {
-      margin-top: 20px; background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 16px 18px;
-    }
+    .eco-box { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      background: var(--pill); border: 1px solid var(--line); padding: 6px 12px;
-      border-radius: 999px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 7px; color: var(--ink);
-    }
+    .chip { background: var(--pill); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
 
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 16px;
-    }
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
     .white-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
     .white-card strong { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
     .white-card p { font-size: 13.5px; color: var(--muted); }
 
-    .pillars-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-      gap: 18px; margin-bottom: 28px; text-align: center;
-    }
+    .pillars-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 18px; margin-bottom: 28px; text-align: center; }
     .pillar-icon-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .icon-square {
-      width: 60px; height: 60px; border-radius: 14px;
-      background: var(--warm); border: 1px solid #d9d1c2;
-      display: grid; place-items: center; color: var(--taupe);
-    }
+    .icon-square { width: 60px; height: 60px; border-radius: 14px; background: var(--warm); border: 1px solid #d9d1c2; display: grid; place-items: center; color: var(--taupe); }
     .icon-square svg { width: 26px; height: 26px; }
     .pillar-icon-item strong { font-size: 13.5px; font-weight: 600; color: var(--ink); }
 
-    .pieces-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 16px; margin-bottom: 24px;
-    }
-    .piece-card {
-      background: var(--warm); border: 1px solid var(--line); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .piece-stage {
-      width: 100%; background: #e5dfd3;
-      display: flex; align-items: center; justify-content: center; min-height: 200px;
-    }
+    .pieces-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-bottom: 24px; }
+    .piece-card { background: var(--warm); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .piece-stage { width: 100%; background: #e5dfd3; display: flex; align-items: center; justify-content: center; min-height: 200px; }
     .piece-stage .media-fit { max-height: 380px; }
-    .piece-caption {
-      padding: 8px 12px; font-size: 12px; color: var(--muted); text-align: center;
-      background: var(--surface); border-top: 1px solid var(--line);
-    }
+    .piece-caption { padding: 8px 12px; font-size: 12px; color: var(--muted); text-align: center; background: var(--surface); border-top: 1px solid var(--line); }
 
-    .media-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-      gap: clamp(20px, 3.5vw, 36px); align-items: start;
-    }
-    .media-split-cc {
-      display: grid;
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr);
-      gap: clamp(20px, 3.5vw, 36px); align-items: start;
-    }
-    .media-split-ci {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
-      gap: clamp(20px, 3.5vw, 36px); align-items: start;
-    }
-    @media (max-width: 820px) {
-      .media-split, .media-split-cc, .media-split-ci { grid-template-columns: 1fr; }
-    }
+    .media-split { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
+    .media-split-cc { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
+    .media-split-ci { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
+    @media (max-width: 820px) { .media-split, .media-split-cc, .media-split-ci { grid-template-columns: 1fr; } }
     .media-split.single-col, .media-split-cc.single-col, .media-split-ci.single-col { grid-template-columns: 1fr; }
 
-    .vm-frame {
-      background: var(--warm); border: 1px solid #d5cdc0; border-radius: 16px;
-      overflow: hidden; box-shadow: 0 8px 24px rgba(31, 30, 26, 0.06); margin: 0 auto;
-    }
-    .vm-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: #e8e1d4; border-bottom: 1px solid #d5cdc0;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted);
-    }
+    .vm-frame { background: var(--warm); border: 1px solid #d5cdc0; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(31, 30, 26, 0.06); margin: 0 auto; }
+    .vm-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #e8e1d4; border-bottom: 1px solid #d5cdc0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
     .vm-dots { display: flex; gap: 6px; }
     .vm-dots i { width: 9px; height: 9px; border-radius: 50%; background: #a89f8e; display: block; }
-    .vm-stage {
-      width: 100%; background: #ede7dc;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; min-height: 220px;
-    }
+    .vm-stage { width: 100%; background: #ede7dc; display: flex; align-items: center; justify-content: center; position: relative; min-height: 220px; }
     .vm-stage .media-fit { max-height: 460px; }
-    .vm-timeline {
-      display: flex; gap: 6px; padding: 10px 14px;
-      background: #e9e3d7; border-top: 1px solid #d5cdc0;
-    }
+    .vm-timeline { display: flex; gap: 6px; padding: 10px 14px; background: #e9e3d7; border-top: 1px solid #d5cdc0; }
     .vm-timeline span { flex: 1; height: 6px; border-radius: 999px; background: #ccc4b4; }
     .vm-timeline span:first-child { background: var(--ink); }
 
-    .motion-card-stage {
-      width: 100%; min-height: 250px; border-radius: 16px; border: 1px solid var(--line);
-      background: linear-gradient(135deg, #fbe8d3 0%, #f3d8ba 100%);
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 24px; margin: 0 auto;
-    }
+    .motion-card-stage { width: 100%; min-height: 250px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(135deg, #fbe8d3 0%, #f3d8ba 100%); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; margin: 0 auto; }
     .motion-card-stage.has-media { padding: 0; background: #ede7dc; }
     .motion-headline { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 3.6vw, 42px); font-weight: 500; color: #4a3726; line-height: 1.08; white-space: pre-line; }
     .motion-subline { font-size: 13px; color: #7a6149; margin-top: 8px; }
 
-    .scenes-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
-      gap: 10px; margin-top: 12px;
-    }
-    .scene-thumb {
-      background: #e5dfd3; border: 1px solid var(--line); border-radius: 10px;
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-    }
+    .scenes-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); gap: 10px; margin-top: 12px; }
+    .scene-thumb { background: #e5dfd3; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .scene-thumb .media-fit { max-height: 160px; }
 
     .tools-logos-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-    .tool-badge-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--surface); border: 1px solid var(--line);
-      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
-    }
+    .tool-badge-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; }
 
-    .phones-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
-      gap: 16px; align-items: start;
-    }
-    .phone-mockup {
-      width: 100%; max-width: 265px; margin: 0 auto;
-      background: #1d1c18; border-radius: 28px; padding: 8px;
-      box-shadow: 0 12px 26px rgba(31,30,26,0.12);
-    }
+    .phones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); gap: 16px; align-items: start; }
+    .phone-mockup { width: 100%; max-width: 265px; margin: 0 auto; background: #1d1c18; border-radius: 28px; padding: 8px; box-shadow: 0 12px 26px rgba(31,30,26,0.12); }
     .phone-notch { width: 64px; height: 10px; background: #1d1c18; border-radius: 0 0 8px 8px; margin: 0 auto 4px; }
-    .phone-screen {
-      border-radius: 20px; overflow: hidden; background: #ece6da; min-height: 300px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
-    }
+    .phone-screen { border-radius: 20px; overflow: hidden; background: #ece6da; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
     .phone-screen .media-fit { max-height: 440px; }
-    .phone-overlay-title {
-      position: absolute; top: 14px; left: 10px; right: 10px;
-      background: rgba(255,255,255,0.92); color: var(--ink);
-      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
-      text-align: center; line-height: 1.25; white-space: pre-line; pointer-events: none;
-    }
+    .phone-overlay-title { position: absolute; top: 14px; left: 10px; right: 10px; background: rgba(255,255,255,0.92); color: var(--ink); border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.25; white-space: pre-line; pointer-events: none; }
     .phone-overlay-title.dark { background: rgba(31,30,26,0.84); color: #fff; }
     .phone-overlay-title.static { position: static; margin: 14px; width: calc(100% - 28px); }
-    .phone-title-bar {
-      width: 100%; padding: 8px 10px; font-size: 11.5px; font-weight: 700;
-      text-align: center; line-height: 1.25; white-space: pre-line;
-      background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line);
-    }
+    .phone-title-bar { width: 100%; padding: 8px 10px; font-size: 11.5px; font-weight: 700; text-align: center; line-height: 1.25; white-space: pre-line; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); }
     .phone-title-bar.dark { background: #262420; color: #fff; border-bottom-color: #3a3731; }
 
     .social-icons-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-    .social-link-btn {
-      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--surface); border: 1px solid var(--line); padding: 7px; transition: transform .15s;
-    }
+    .social-link-btn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); padding: 7px; transition: transform .15s; }
     .social-link-btn:hover { transform: translateY(-2px); }
 
     .camp-headline { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.25; margin-bottom: 12px; white-space: pre-line; }
 
-    .steps-6 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-      gap: 14px; text-align: center; margin-bottom: 32px;
-    }
+    .steps-6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 14px; text-align: center; margin-bottom: 32px; }
     .step-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .step-item strong { font-size: 13.5px; color: var(--ink); }
     .step-item span { font-size: 12px; color: var(--taupe); }
 
-    .extras-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 32px; align-items: start;
-    }
+    .extras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; align-items: start; }
     .lang-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 6px 0; }
     .dots { display: flex; gap: 5px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #dad2c2; }
     .dot.on { background: var(--ink); }
     .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
     .interest-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-    .interest-ico {
-      width: 30px; height: 30px; border-radius: 8px; background: var(--warm);
-      border: 1px solid var(--line); display: grid; place-items: center; color: var(--taupe);
-    }
+    .interest-ico { width: 30px; height: 30px; border-radius: 8px; background: var(--warm); border: 1px solid var(--line); display: grid; place-items: center; color: var(--taupe); }
     .quote-serif { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 19px; color: var(--ink); margin-top: 16px; line-height: 1.38; }
     .botanical-art { width: 96px; height: 110px; margin: 10px 0 0 auto; opacity: 0.48; }
 
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 14px; margin-bottom: 24px;
-    }
-    .why-card {
-      background: var(--warm); border: 1px solid var(--line); border-radius: 14px;
-      padding: 24px 18px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-bottom: 24px; }
+    .why-card { background: var(--warm); border: 1px solid var(--line); border-radius: 14px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .why-card svg { width: 24px; height: 24px; color: var(--taupe); }
     .why-card span { font-size: 13.5px; font-weight: 600; color: var(--ink); }
     .why-foot { text-align: center; font-size: 14px; color: var(--muted); }
 
-    .thank-band {
-      background: linear-gradient(135deg, #f1ece2 0%, var(--warm-strong) 100%);
-      border-top: 1px solid var(--line); position: relative; overflow: hidden;
-    }
+    .thank-band { background: linear-gradient(135deg, #f1ece2 0%, var(--warm-strong) 100%); border-top: 1px solid var(--line); position: relative; overflow: hidden; }
     .thank-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(38px, 5vw, 56px); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 14px; }
     .thank-botanical { position: absolute; right: 16px; bottom: 8px; width: 120px; height: 160px; opacity: 0.22; pointer-events: none; }
     .sec-optional-media { margin-top: 24px; }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 12px; z-index: 90; display: none;
-    }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12px; z-index: 90; display: none; }
     .toast.show { display: block; }
 
-    .media-zoom-wrap {
-      position: relative; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
+    .media-zoom-wrap { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .media-zoom-wrap img.media-fit { cursor: zoom-in; transition: transform 0.25s ease; }
     .media-zoom-wrap:hover img.media-fit { transform: scale(1.018); }
     .zoom-trigger-btn {
@@ -416,47 +212,29 @@
       border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(31, 30, 26, 0.72);
       color: #ffffff; backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 999px;
       font-size: 11px; font-weight: 600; cursor: pointer;
-      transition: background 0.2s, opacity 0.2s, transform 0.15s;
     }
     .zoom-trigger-btn svg { width: 13px; height: 13px; }
-    .zoom-trigger-btn:hover { background: rgba(31, 30, 26, 0.94); transform: scale(1.04); }
     .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn { opacity: 0; }
     .media-zoom-wrap[data-zoom-kind="image"]:hover .zoom-trigger-btn,
     .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn:focus-visible { opacity: 1; }
-    @media (hover: none) { .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn { opacity: 0.9; } }
 
-    .lightbox {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(20, 19, 16, 0.93); backdrop-filter: blur(8px);
-      display: none; flex-direction: column; color: #ffffff; user-select: none;
-    }
+    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(20, 19, 16, 0.93); backdrop-filter: blur(8px); display: none; flex-direction: column; color: #ffffff; user-select: none; }
     .lightbox.open { display: flex; }
-    .lb-topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(20, 19, 16, 0.65); flex-wrap: wrap; z-index: 5;
-    }
+    .lb-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); background: rgba(20, 19, 16, 0.65); flex-wrap: wrap; z-index: 5; }
     .lb-caption { font-size: 13px; color: #ebe6dc; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(60vw, 620px); }
     .lb-controls { display: flex; align-items: center; gap: 8px; }
-    .lb-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1);
-      color: #ffffff; height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .lb-btn { border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1); color: #ffffff; height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
     .lb-zoom-group { display: flex; align-items: center; gap: 6px; }
     .lb-zoom-group.hidden { display: none; }
     .lb-stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 20px 56px; }
-    @media (max-width: 640px) { .lb-stage { padding: 14px 12px; } }
     .lb-content { display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; }
-    .lb-content img { max-width: 90vw; max-height: 82vh; width: auto; height: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); transform-origin: center center; transition: transform 0.15s ease-out; cursor: zoom-in; touch-action: none; }
+    .lb-content img { max-width: 90vw; max-height: 82vh; width: auto; height: auto; object-fit: contain; border-radius: 10px; cursor: zoom-in; touch-action: none; }
     .lb-content img.zoomed { cursor: grab; }
-    .lb-content img.dragging { cursor: grabbing; transition: none; }
-    .lb-content video { max-width: 90vw; max-height: 82vh; width: auto; height: auto; border-radius: 12px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
-    .lb-content iframe.lb-iframe-h { width: min(90vw, 1060px); aspect-ratio: 16 / 9; max-height: 82vh; border: none; border-radius: 12px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
-    .lb-content iframe.lb-iframe-v { height: min(82vh, 760px); aspect-ratio: 9 / 16; max-width: 90vw; border: none; border-radius: 16px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
+    .lb-content img.dragging { cursor: grabbing; }
+    .lb-content video { max-width: 90vw; max-height: 82vh; width: auto; height: auto; border-radius: 12px; background: #141311; }
+    .lb-content iframe.lb-iframe-h { width: min(90vw, 1060px); aspect-ratio: 16 / 9; max-height: 82vh; border: none; border-radius: 12px; background: #141311; }
+    .lb-content iframe.lb-iframe-v { height: min(82vh, 760px); aspect-ratio: 9 / 16; max-width: 90vw; border: none; border-radius: 16px; background: #141311; }
     .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(20, 19, 16, 0.72); color: #ffffff; font-size: 22px; cursor: pointer; display: grid; place-items: center; z-index: 6; }
-    .lb-nav:hover { background: rgba(255, 255, 255, 0.22); }
     .lb-nav.prev { left: 14px; }
     .lb-nav.next { right: 14px; }
     .lb-nav.hidden { display: none; }
@@ -536,26 +314,6 @@
       { match: /github/i, domain: "github.com" },
       { match: /wix/i, domain: "wix.com" },
       { match: /python/i, domain: "python.org" },
-      { match: /n8n/i, domain: "n8n.io" },
-      { match: /zapier/i, domain: "zapier.com" },
-      { match: /hubspot/i, domain: "hubspot.com" },
-      { match: /rd\s*station/i, domain: "rdstation.com" },
-      { match: /bayer/i, domain: "bayer.com" },
-      { match: /viasat/i, domain: "viasat.com" },
-      { match: /credsystem/i, domain: "credsystem.com.br" },
-      { match: /uninter/i, domain: "uninter.com" },
-      { match: /puc\s*-?\s*rs|pucrs/i, domain: "pucrs.br" },
-      { match: /puc\s*minas/i, domain: "pucminas.br" },
-      { match: /puc\s*-?\s*rio/i, domain: "puc-rio.br" },
-      { match: /mackenzie/i, domain: "mackenzie.br" },
-      { match: /cruzeiro\s*do\s*sul/i, domain: "cruzeirodosul.edu.br" },
-      { match: /etec|paula\s*souza/i, domain: "cps.sp.gov.br" },
-      { match: /bradesco/i, domain: "ev.org.br" },
-      { match: /nestl/i, domain: "nestle.com.br" },
-      { match: /hypera/i, domain: "hypera.com.br" },
-      { match: /eurofarma/i, domain: "eurofarma.com.br" },
-      { match: /cimed/i, domain: "cimedremedios.com.br" },
-      { match: /byd/i, domain: "byd.com" },
       { match: /linkedin/i, svg: "linkedin", domain: "linkedin.com" },
       { match: /whatsapp/i, svg: "whatsapp", domain: "whatsapp.com" },
       { match: /instagram/i, svg: "instagram", domain: "instagram.com" },
@@ -565,26 +323,12 @@
       { match: /pinterest/i, svg: "pinterest", domain: "pinterest.com" }
     ];
 
-    function normPath(p = "") {
-      const s = String(p || "").trim();
-      if (!s) return "";
-      if (/^(https?:|data:|blob:)/i.test(s)) return s;
-      return s.replace(/^\.?\/?public\//i, "./");
-    }
-    function esc(v) {
-      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-    function sanitizeSize(v = "") {
-      const s = String(v ?? "").trim();
-      if (!s) return "";
-      if (/^\d+$/.test(s)) return s + "px";
-      if (/^\d+(\.\d+)?(px|%|vw|vh|rem|em)$/i.test(s)) return s;
-      return "";
-    }
-    function buildBoxStyle(maxWidth = "") {
-      const w = sanitizeSize(maxWidth);
-      return w ? ` style="max-width:${esc(w)};width:100%;"` : "";
-    }
+    const has = v => String(v ?? "").trim().length > 0;
+    const fmtNum = n => String(n).padStart(2, "0");
+    function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function normPath(p = "") { const s = String(p || "").trim(); if (!s) return ""; if (/^(https?:|data:|blob:)/i.test(s)) return s; return s.replace(/^\.?\/?public\//i, "./"); }
+    function sanitizeSize(v = "") { const s = String(v ?? "").trim(); if (!s) return ""; if (/^\d+$/.test(s)) return s + "px"; if (/^\d+(\.\d+)?(px|%|vw|vh|rem|em)$/i.test(s)) return s; return ""; }
+    function buildBoxStyle(maxWidth = "") { const w = sanitizeSize(maxWidth); return w ? ` style="max-width:${esc(w)};width:100%;"` : ""; }
     function buildMediaStyle(opts = {}) {
       const parts = [];
       const w = sanitizeSize(opts.maxWidth || opts.width);
@@ -595,17 +339,15 @@
       if (fit) parts.push(`object-fit:${fit}`);
       return parts.join(";");
     }
+
     function guessDomainFromName(name = "") {
       const clean = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      for (const row of BRAND_DOMAIN_MAP) {
-        if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" };
-      }
+      for (const row of BRAND_DOMAIN_MAP) { if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" }; }
       const token = clean.replace(/[^a-z0-9]/g, "");
-      if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) {
-        return { svg: null, domain: token + ".com" };
-      }
+      if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) return { svg: null, domain: token + ".com" };
       return { svg: null, domain: "" };
     }
+
     function renderOfficialLogo(name = "", explicitDomain = "", customLogo = "", sizeClass = "logo-md") {
       const cLogo = normPath(customLogo);
       if (cLogo) return `<span class="logo-wrap ${sizeClass}"><img src="${esc(cLogo)}" alt="${esc(name)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></span>`;
@@ -621,13 +363,10 @@
       }
       return "";
     }
-    function isVideoUrl(url = "") {
-      const u = String(url || "").trim().toLowerCase();
-      return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u);
-    }
+
+    function isVideoUrl(url = "") { const u = String(url || "").trim().toLowerCase(); return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u); }
     function getEmbedVideoInfo(url = "") {
-      const u = String(url || "").trim();
-      if (!u) return null;
+      const u = String(url || "").trim(); if (!u) return null;
       const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
       if (yt) return { provider: "youtube", isShort: /\/shorts\//i.test(u), embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0` };
       const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
@@ -701,16 +440,7 @@
       heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
     };
 
-    const BOTANICAL = `<svg class="botanical-art" viewBox="0 0 100 120" fill="none" stroke="#6f6657" stroke-width="1.2" aria-hidden="true">
-      <path d="M52 114 C52 80, 50 45, 50 10" />
-      <path d="M51 86 C34 78, 24 64, 22 48 C36 50, 46 64, 51 76" />
-      <path d="M51 70 C68 62, 78 48, 80 32 C66 34, 56 48, 51 62" />
-      <path d="M50 52 C38 44, 32 30, 34 18 C44 22, 48 34, 50 46" />
-      <path d="M50 36 C60 28, 68 20, 70 10 C60 13, 54 22, 50 30" />
-    </svg>`;
-
-    const has = v => String(v ?? "").trim().length > 0;
-    const fmtNum = n => String(n).padStart(2, "0");
+    const BOTANICAL = `<svg class="botanical-art" viewBox="0 0 100 120" fill="none" stroke="#6f6657" stroke-width="1.2" aria-hidden="true"><path d="M52 114 C52 80, 50 45, 50 10" /><path d="M51 86 C34 78, 24 64, 22 48 C36 50, 46 64, 51 76" /><path d="M51 70 C68 62, 78 48, 80 32 C66 34, 56 48, 51 62" /><path d="M50 52 C38 44, 32 30, 34 18 C44 22, 48 34, 50 46" /><path d="M50 36 C60 28, 68 20, 70 10 C60 13, 54 22, 50 30" /></svg>`;
 
     function renderPhoneCard(item, idx, theme = "light", secZoom = true) {
       const showZoom = item.zoomEnabled !== false && secZoom;
@@ -721,13 +451,7 @@
             ? `<div class="phone-title-bar ${isDark ? "dark" : ""}">${esc(item.title)}</div>`
             : `<div class="phone-overlay-title ${isDark ? "dark" : ""} ${m.html ? "" : "static"}">${esc(item.title)}</div>`)
         : "";
-      return `
-        <div class="phone-mockup">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            ${(m.kind === "iframe" || m.kind === "video") ? `${titleHtml}${m.html}` : `${m.html}${titleHtml}`}
-          </div>
-        </div>`;
+      return `<div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen">${(m.kind === "iframe" || m.kind === "video") ? `${titleHtml}${m.html}` : `${m.html}${titleHtml}`}</div></div>`;
     }
 
     function renderWorkCta(item, marginTop = "20px") {
@@ -753,108 +477,36 @@
         const pieces = (item.pieces || []).filter(p => has(p.mediaUrl));
         const deliv = (item.deliverables || []).filter(has);
         if (!pieces.length && !deliv.length && !ctaHtml) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              ${pieces.length ? `
-                <div class="pieces-grid">
-                  ${pieces.map((p, i) => {
-                    const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }, p.zoomEnabled !== false && showZoom);
-                    return `<div class="piece-card media-removable"><div class="piece-stage">${m.html}</div>${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`;
-                  }).join("")}
-                </div>` : ""}
-              ${deliv.length ? `<div>${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}
-              ${ctaHtml}
-            </div>
-          </section>`;
+        return `<section class="band" id="${secId}"><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}${pieces.length ? `<div class="pieces-grid">${pieces.map((p, i) => { const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }, p.zoomEnabled !== false && showZoom); return `<div class="piece-card media-removable"><div class="piece-stage">${m.html}</div>${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`; }).join("")}</div>` : ""}${deliv.length ? `<div>${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${ctaHtml}</div></section>`;
       }
 
       if (item.type === "videoEditing") {
         const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
-        const acts = (item.activities || []).filter(has);
-        const tools = (item.tools || []).filter(t => has(t.name));
+        const acts = (item.activities || []).filter(has), tools = (item.tools || []).filter(t => has(t.name));
         if (!media.html && !acts.length && !tools.length && !ctaHtml) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              <div class="media-split ${media.html ? "" : "single-col"}">
-                ${media.html ? `<div class="vm-frame media-removable"${buildBoxStyle(item.mediaMaxWidth)}><div class="vm-topbar"><span class="vm-dots"><i></i><i></i><i></i></span><span>${esc(item.mainTitle || "VÍDEO PRINCIPAL")}</span></div><div class="vm-stage">${media.html}</div><div class="vm-timeline"><span></span><span></span><span></span><span></span></div></div>` : ""}
-                <div>
-                  ${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
-                  ${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}
-                  ${ctaHtml}
-                </div>
-              </div>
-            </div>
-          </section>`;
+        return `<section class="band" id="${secId}"><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}<div class="media-split ${media.html ? "" : "single-col"}">${media.html ? `<div class="vm-frame media-removable"${buildBoxStyle(item.mediaMaxWidth)}><div class="vm-topbar"><span class="vm-dots"><i></i><i></i><i></i></span><span>${esc(item.mainTitle || "VÍDEO PRINCIPAL")}</span></div><div class="vm-stage">${media.html}</div><div class="vm-timeline"><span></span><span></span><span></span><span></span></div></div>` : ""}<div>${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}${ctaHtml}</div></div></div></section>`;
       }
 
       if (item.type === "motionGraphic") {
         const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
-        const scenes = (item.scenes || []).filter(s => has(s.mediaUrl));
-        const acts = (item.activities || []).filter(has);
-        const tools = (item.tools || []).filter(t => has(t.name));
-        const hasLeft = Boolean(media.html) || has(item.headline) || scenes.length > 0;
-        const hasRight = acts.length > 0 || tools.length > 0 || Boolean(ctaHtml);
+        const scenes = (item.scenes || []).filter(s => has(s.mediaUrl)), acts = (item.activities || []).filter(has), tools = (item.tools || []).filter(t => has(t.name));
+        const hasLeft = Boolean(media.html) || has(item.headline) || scenes.length > 0, hasRight = acts.length > 0 || tools.length > 0 || Boolean(ctaHtml);
         if (!hasLeft && !hasRight) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              <div class="media-split ${hasLeft && hasRight ? "" : "single-col"}">
-                ${hasLeft ? `<div>${media.html ? `<div class="motion-card-stage has-media media-removable"${buildBoxStyle(item.mediaMaxWidth)}>${media.html}</div>` : (has(item.headline) ? `<div class="motion-card-stage"><div><div class="motion-headline">${esc(item.headline)}</div>${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}</div></div>` : "")}${scenes.length ? `<div class="scenes-row">${scenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal", {}, s.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}</div>` : ""}
-                ${hasRight ? `<div>${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}${ctaHtml}</div>` : ""}
-              </div>
-            </div>
-          </section>`;
+        return `<section class="band" id="${secId}"><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}<div class="media-split ${hasLeft && hasRight ? "" : "single-col"}">${hasLeft ? `<div>${media.html ? `<div class="motion-card-stage has-media media-removable"${buildBoxStyle(item.mediaMaxWidth)}>${media.html}</div>` : (has(item.headline) ? `<div class="motion-card-stage"><div><div class="motion-headline">${esc(item.headline)}</div>${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}</div></div>` : "")}${scenes.length ? `<div class="scenes-row">${scenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal", {}, s.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}</div>` : ""}${hasRight ? `<div>${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}${ctaHtml}</div>` : ""}</div></div></section>`;
       }
 
       if (item.type === "contentCreator") {
-        const acts = (item.activities || []).filter(a => a && a.enabled && has(a.label));
-        const reels = (item.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
-        const socials = (item.socials || []).filter(s => s && s.enabled && has(s.url));
+        const acts = (item.activities || []).filter(a => a && a.enabled && has(a.label)), reels = (item.reels || []).filter(r => has(r.mediaUrl) || has(r.title)), socials = (item.socials || []).filter(s => s && s.enabled && has(s.url));
         const hasRight = reels.length > 0 || socials.length > 0;
         if (!acts.length && !hasRight && !ctaHtml) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              <div class="media-split-cc ${acts.length && hasRight ? "" : "single-col"}">
-                ${acts.length ? `<div>${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list">${acts.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>${ctaHtml}</div>` : ""}
-                ${hasRight ? `<div>${reels.length ? `<div class="phones-grid">${reels.map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}
-              </div>
-            </div>
-          </section>`;
+        return `<section class="band" id="${secId}"><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}<div class="media-split-cc ${acts.length && hasRight ? "" : "single-col"}">${acts.length ? `<div>${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list">${acts.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>${ctaHtml}</div>` : ""}${hasRight ? `<div>${reels.length ? `<div class="phones-grid">${reels.map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}</div></div></section>`;
       }
 
       if (item.type === "campaignIdea") {
-        const phones = (item.phones || []).filter(p => has(p.mediaUrl) || has(p.title));
-        const thumbs = (item.thumbs || []).filter(t => has(t.mediaUrl));
-        const hasLeft = has(item.headline) || has(item.description) || has(item.audience);
-        const hasRight = phones.length > 0 || thumbs.length > 0;
+        const phones = (item.phones || []).filter(p => has(p.mediaUrl) || has(p.title)), thumbs = (item.thumbs || []).filter(t => has(t.mediaUrl));
+        const hasLeft = has(item.headline) || has(item.description) || has(item.audience), hasRight = phones.length > 0 || thumbs.length > 0;
         if (!hasLeft && !hasRight && !ctaHtml) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              <div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"}">
-                ${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);font-size:14px;">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}
-                ${hasRight ? `<div>${phones.length ? `<div class="phones-grid">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row">${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}
-              </div>
-            </div>
-          </section>`;
+        return `<section class="band" id="${secId}"><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}<div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"}">${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);font-size:14px;">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}${hasRight ? `<div>${phones.length ? `<div class="phones-grid">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row">${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}</div></div></section>`;
       }
       return "";
     }
@@ -868,7 +520,6 @@
       document.getElementById("topbar").innerHTML = `<div class="container topbar-inner"><div class="brand">${esc(nav.brand || h.name || "")}</div><nav><a href="#sobre">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#skills">Skills</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a></nav>${has(nav.ctaLabel) ? `<a class="btn sm" href="${esc(nav.ctaHref || '#contato')}">${esc(nav.ctaLabel)}</a>` : ""}</div>`;
 
       const sections = [];
-
       const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal", { maxWidth: h.mediaMaxWidth || h.imageMaxWidth, maxHeight: h.mediaMaxHeight || h.imageMaxHeight, fit: h.mediaFit || h.imageFit }, h.zoomEnabled !== false).html;
       sections.push(`<section class="band" id="topo"><div class="container"><div class="split-auto ${heroMedia ? "" : "single-col"}"><div>${has(h.eyebrowTop) ? `<div class="eyebrow">${esc(h.eyebrowTop)}</div>` : ""}${has(h.title) ? `<h1 class="hero-title">${esc(h.title)}</h1>` : ""}${has(h.eyebrowSub) ? `<div class="eyebrow">${esc(h.eyebrowSub)}</div>` : ""}${has(h.name) ? `<div style="font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;">${esc(h.name)}</div>` : ""}${has(h.tagline) ? `<p class="tagline">${esc(h.tagline)}</p>` : ""}${(has(h.email) || has(h.location)) ? `<ul class="meta-list">${has(h.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(h.email)}</span></li>` : ""}${has(h.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(h.location)}</span></li>` : ""}</ul>` : ""}<div class="cta-row">${has(h.exploreLabel) ? `<a class="btn primary" href="#projetos">${esc(h.exploreLabel)}</a>` : ""}${has(h.linkedin) ? `<a class="btn" href="${esc(h.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div>${heroMedia ? `<div class="media-box media-removable"${buildBoxStyle(h.mediaMaxWidth || h.imageMaxWidth)}>${heroMedia}</div>` : ""}</div></div></section>`);
 
@@ -877,31 +528,24 @@
         sections.push(`<section class="band" id="sobre"><div class="container"><div class="split-auto ${aboutMedia ? "" : "single-col"}"><div>${has(ab.num) ? `<div class="sec-num">${esc(ab.num)}</div>` : ""}${has(ab.title) ? `<h2 class="sec-title">${esc(ab.title)}</h2>` : ""}${has(ab.sub) ? `<div class="sec-sub">${esc(ab.sub)}</div>` : ""}${has(ab.p1) ? `<p style="margin-bottom:14px;color:var(--ink);font-size:14.5px;">${esc(ab.p1)}</p>` : ""}${has(ab.p2) ? `<p style="margin-bottom:20px;color:var(--muted);font-size:14px;">${esc(ab.p2)}</p>` : ""}${(has(ab.foco) || has(ab.location) || has(ab.email)) ? `<ul class="meta-list" style="margin-bottom:0;">${has(ab.foco) ? `<li><strong>FOCO DE ATUAÇÃO:</strong> ${esc(ab.foco)}</li>` : ""}${has(ab.location) ? `<li><strong>LOCALIZAÇÃO:</strong> ${esc(ab.location)}</li>` : ""}${has(ab.email) ? `<li><strong>E-MAIL:</strong> ${esc(ab.email)}</li>` : ""}</ul>` : ""}</div>${aboutMedia ? `<div class="media-box media-removable"${buildBoxStyle(ab.mediaMaxWidth || ab.imageMaxWidth)}>${aboutMedia}</div>` : ""}</div></div></section>`);
       }
 
-      const eduList = (tr.education || []).filter(e => has(e.title));
-      const expList = (tr.experience || []).filter(e => has(e.role));
+      const eduList = (tr.education || []).filter(e => has(e.title)), expList = (tr.experience || []).filter(e => has(e.role));
       const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal", { maxWidth: tr.mediaMaxWidth || tr.imageMaxWidth, maxHeight: tr.mediaMaxHeight || tr.imageMaxHeight, fit: tr.mediaFit || tr.imageFit }, tr.zoomEnabled !== false).html;
       if (eduList.length || expList.length) {
         sections.push(`<section class="band" id="trajetoria"><div class="container">${has(tr.num) ? `<div class="sec-num">${esc(tr.num)}</div>` : ""}${has(tr.title) ? `<h2 class="sec-title">${esc(tr.title)}</h2>` : ""}${has(tr.sub) ? `<div class="sec-sub">${esc(tr.sub)}</div>` : ""}<div class="two-col-cards">${eduList.length ? `<div><div class="mini-label">FORMAÇÃO &amp; CERTIFICAÇÕES</div>${eduList.map(e => `<div class="traj-card">${renderOfficialLogo(e.institution || e.title, e.domain, e.customLogo, "logo-md")}<div class="traj-card-body"><strong>${esc(e.title)}</strong>${(has(e.institution) || has(e.period)) ? `<span class="sub">${esc([e.institution, e.period].filter(has).join(" • "))}</span>` : ""}</div></div>`).join("")}</div>` : ""}${expList.length ? `<div><div class="mini-label">EXPERIÊNCIA PROFISSIONAL</div>${expList.map(e => `<div class="traj-card">${renderOfficialLogo(e.company || e.role, e.domain, e.customLogo, "logo-md")}<div class="traj-card-body"><strong>${esc(e.role)}</strong>${(has(e.company) || has(e.period)) ? `<span class="sub">${esc([e.company, e.period].filter(has).join(" • "))}</span>` : ""}${has(e.details) ? `<span class="desc">${esc(e.details)}</span>` : ""}</div></div>`).join("")}</div>` : ""}</div>${trajMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(tr.mediaMaxWidth || tr.imageMaxWidth)}>${trajMedia}</div>` : ""}</div></section>`);
       }
 
-      const progs = (sk.programs || []).filter(p => has(p.name));
-      const aiTools = (sk.aiTools || []).filter(a => has(a.name));
-      const eco = (sk.ecosystem || []).filter(e => has(e.name));
-      const softs = (sk.softSkills || []).filter(has);
+      const progs = (sk.programs || []).filter(p => has(p.name)), aiTools = (sk.aiTools || []).filter(a => has(a.name)), eco = (sk.ecosystem || []).filter(e => has(e.name)), softs = (sk.softSkills || []).filter(has);
       const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal", { maxWidth: sk.mediaMaxWidth || sk.imageMaxWidth, maxHeight: sk.mediaMaxHeight || sk.imageMaxHeight, fit: sk.mediaFit || sk.imageFit }, sk.zoomEnabled !== false).html;
       if (progs.length || aiTools.length || eco.length || softs.length || skillsMedia) {
         sections.push(`<section class="band" id="skills"><div class="container">${has(sk.num) ? `<div class="sec-num">${esc(sk.num)}</div>` : ""}${has(sk.title) ? `<h2 class="sec-title">${esc(sk.title)}</h2>` : ""}${has(sk.sub) ? `<div class="sec-sub">${esc(sk.sub)}</div>` : ""}${progs.length ? `<div class="mini-label">PROGRAMAS</div><div class="prog-grid">${progs.map(p => `<div class="prog-card">${renderOfficialLogo(p.name, p.domain, p.customLogo, "logo-lg")}<div class="prog-name">${esc(p.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(p.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(p.pct) || 0))}%</span></div></div>`).join("")}</div>` : ""}${(aiTools.length || softs.length) ? `<div class="skills-lower">${aiTools.length ? `<div><div class="mini-label">FERRAMENTAS DE IA</div><div class="ai-grid">${aiTools.map(a => `<div class="prog-card">${renderOfficialLogo(a.name, a.domain, a.customLogo, "logo-lg")}<div class="prog-name">${esc(a.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(a.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(a.pct) || 0))}%</span></div></div>`).join("")}</div></div>` : ""}${softs.length ? `<div style="border-left:${aiTools.length ? '1px solid var(--line)' : 'none'};padding-left:${aiTools.length ? '24px' : '0'};"><div class="mini-label">SOFT SKILLS</div><ul class="bullet-list">${softs.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}${eco.length ? `<div class="eco-box"><div class="mini-label">ECOSSISTEMA &amp; GESTÃO</div><div class="chips-wrap">${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}</div></div>` : ""}${skillsMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(sk.mediaMaxWidth || sk.imageMaxWidth)}>${skillsMedia}</div>` : ""}</div></section>`);
       }
 
-      const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
-      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal", { maxWidth: wd.mediaMaxWidth || wd.imageMaxWidth, maxHeight: wd.mediaMaxHeight || wd.imageMaxHeight, fit: wd.mediaFit || wd.imageFit }, wd.zoomEnabled !== false).html;
+      const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc)), wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal", { maxWidth: wd.mediaMaxWidth || wd.imageMaxWidth, maxHeight: wd.mediaMaxHeight || wd.imageMaxHeight, fit: wd.mediaFit || wd.imageFit }, wd.zoomEnabled !== false).html;
       if (wdCards.length || wdMedia) {
         sections.push(`<section class="band" id="atuacao"><div class="container">${has(wd.num) ? `<div class="sec-num">${esc(wd.num)}</div>` : ""}${has(wd.title) ? `<h2 class="sec-title">${esc(wd.title)}</h2>` : ""}${has(wd.sub) ? `<div class="sec-sub">${esc(wd.sub)}</div>` : ""}${wdCards.length ? `<div class="cards-3">${wdCards.map(c => `<div class="white-card">${has(c.title) ? `<strong>${esc(c.title)}</strong>` : ""}${has(c.desc) ? `<p>${esc(c.desc)}</p>` : ""}</div>`).join("")}</div>` : ""}${wdMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wd.mediaMaxWidth || wd.imageMaxWidth)}>${wdMedia}</div>` : ""}</div></section>`);
       }
 
-      const woPillars = (wo.pillars || []).filter(p => has(p.title));
-      const woDeliv = (wo.deliverables || []).filter(has);
-      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal", { maxWidth: wo.mediaMaxWidth || wo.imageMaxWidth, maxHeight: wo.mediaMaxHeight || wo.imageMaxHeight, fit: wo.mediaFit || wo.imageFit }, wo.zoomEnabled !== false).html;
+      const woPillars = (wo.pillars || []).filter(p => has(p.title)), woDeliv = (wo.deliverables || []).filter(has), woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal", { maxWidth: wo.mediaMaxWidth || wo.imageMaxWidth, maxHeight: wo.mediaMaxHeight || wo.imageMaxHeight, fit: wo.mediaFit || wo.imageFit }, wo.zoomEnabled !== false).html;
       if (woPillars.length || woDeliv.length || woMedia) {
         sections.push(`<section class="band" id="projetos"><div class="container">${has(wo.num) ? `<div class="sec-num">${esc(wo.num)}</div>` : ""}${has(wo.title) ? `<h2 class="sec-title">${esc(wo.title)}</h2>` : ""}${has(wo.sub) ? `<div class="sec-sub">${esc(wo.sub)}</div>` : ""}${woPillars.length ? `<div class="pillars-4">${woPillars.map(p => `<div class="pillar-icon-item"><div class="icon-square">${UI_ICO[p.icon] || UI_ICO.design}</div><strong>${esc(p.title)}</strong></div>`).join("")}</div>` : ""}${woDeliv.length ? `<div>${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${woMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wo.mediaMaxWidth || wo.imageMaxWidth)}>${woMedia}</div>` : ""}</div></section>`);
       }
@@ -912,29 +556,21 @@
         if (html) { sections.push(html); currentNum++; }
       }
 
-      const wpSteps = (wp.steps || []).filter(s => has(s.title));
-      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal", { maxWidth: wp.mediaMaxWidth || wp.imageMaxWidth, maxHeight: wp.mediaMaxHeight || wp.imageMaxHeight, fit: wp.mediaFit || wp.imageFit }, wp.zoomEnabled !== false).html;
+      const wpSteps = (wp.steps || []).filter(s => has(s.title)), wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal", { maxWidth: wp.mediaMaxWidth || wp.imageMaxWidth, maxHeight: wp.mediaMaxHeight || wp.imageMaxHeight, fit: wp.mediaFit || wp.imageFit }, wp.zoomEnabled !== false).html;
       if (wpSteps.length || has(wp.methodText) || wpMedia) {
-        const wpNum = has(wp.num) ? wp.num : fmtNum(currentNum);
-        currentNum++;
+        const wpNum = has(wp.num) ? wp.num : fmtNum(currentNum); currentNum++;
         sections.push(`<section class="band" id="processo"><div class="container"><div class="sec-num">${esc(wpNum)}</div>${has(wp.title) ? `<h2 class="sec-title">${esc(wp.title)}</h2>` : ""}${has(wp.sub) ? `<div class="sec-sub">${esc(wp.sub)}</div>` : ""}${wpSteps.length ? `<div class="steps-6">${wpSteps.map(s => `<div class="step-item"><div class="icon-square">${UI_ICO[s.icon] || UI_ICO.check}</div><strong>${esc(s.title)}</strong>${has(s.sub) ? `<span>${esc(s.sub)}</span>` : ""}</div>`).join("")}</div>` : ""}${(has(wp.methodText) || wpMedia) ? `<div class="split-auto ${has(wp.methodText) && wpMedia ? "" : "single-col"}">${has(wp.methodText) ? `<div>${has(wp.methodTitle) ? `<div class="mini-label">${esc(wp.methodTitle)}</div>` : ""}<p style="color:var(--muted);font-size:14.5px;">${esc(wp.methodText)}</p></div>` : ""}${wpMedia ? `<div class="media-box media-removable"${buildBoxStyle(wp.mediaMaxWidth || wp.imageMaxWidth)}>${wpMedia}</div>` : ""}</div>` : ""}</div></section>`);
       }
 
-      const langs = (ai.languages || []).filter(l => has(l.name));
-      const ints = (ai.interests || []).filter(i => has(i.label));
-      const pers = (ai.personality || []).filter(has);
-      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal", { maxWidth: ai.mediaMaxWidth || ai.imageMaxWidth, maxHeight: ai.mediaMaxHeight || ai.imageMaxHeight, fit: ai.mediaFit || ai.imageFit }, ai.zoomEnabled !== false).html;
+      const langs = (ai.languages || []).filter(l => has(l.name)), ints = (ai.interests || []).filter(i => has(i.label)), pers = (ai.personality || []).filter(has), aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal", { maxWidth: ai.mediaMaxWidth || ai.imageMaxWidth, maxHeight: ai.mediaMaxHeight || ai.imageMaxHeight, fit: ai.mediaFit || ai.imageFit }, ai.zoomEnabled !== false).html;
       if (langs.length || ints.length || pers.length || has(ai.quote) || aiMedia) {
-        const aiNum = has(ai.num) ? ai.num : fmtNum(currentNum);
-        currentNum++;
+        const aiNum = has(ai.num) ? ai.num : fmtNum(currentNum); currentNum++;
         sections.push(`<section class="band" id="extras"><div class="container"><div class="sec-num">${esc(aiNum)}</div>${has(ai.title) ? `<h2 class="sec-title">${esc(ai.title)}</h2>` : ""}${has(ai.sub) ? `<div class="sec-sub">${esc(ai.sub)}</div>` : ""}<div class="extras-grid">${(langs.length || ints.length) ? `<div>${langs.length ? `<div class="mini-label">IDIOMAS</div><div style="margin-bottom:22px;">${langs.map(l => { const lv = Math.max(0, Math.min(5, Number(l.level) || 0)); const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < lv ? 'on' : ''}"></i>`).join(""); return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${dots}</span></div>`; }).join("")}</div>` : ""}${ints.length ? `<div class="mini-label">INTERESSES</div><div class="interests-grid">${ints.map(it => `<div class="interest-pill"><div class="interest-ico">${UI_ICO[it.icon] || UI_ICO.book}</div><span>${esc(it.label)}</span></div>`).join("")}</div>` : ""}</div>` : ""}${(pers.length || has(ai.quote)) ? `<div style="border-left:${(langs.length || ints.length) ? '1px solid var(--line)' : 'none'};padding-left:${(langs.length || ints.length) ? '28px' : '0'};">${pers.length ? `<div class="mini-label">PERSONALIDADE</div><ul class="bullet-list">${pers.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${has(ai.quote) ? `<p class="quote-serif">${esc(ai.quote)}</p>` : ""}${BOTANICAL}</div>` : ""}</div>${aiMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(ai.mediaMaxWidth || ai.imageMaxWidth)}>${aiMedia}</div>` : ""}</div></section>`);
       }
 
-      const wmCards = (wm.cards || []).filter(c => has(c.text));
-      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal", { maxWidth: wm.mediaMaxWidth || wm.imageMaxWidth, maxHeight: wm.mediaMaxHeight || wm.imageMaxHeight, fit: wm.mediaFit || wm.imageFit }, wm.zoomEnabled !== false).html;
+      const wmCards = (wm.cards || []).filter(c => has(c.text)), wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal", { maxWidth: wm.mediaMaxWidth || wm.imageMaxWidth, maxHeight: wm.mediaMaxHeight || wm.imageMaxHeight, fit: wm.mediaFit || wm.imageFit }, wm.zoomEnabled !== false).html;
       if (wmCards.length || has(wm.footerText) || wmMedia) {
-        const wmNum = has(wm.num) ? wm.num : fmtNum(currentNum);
-        currentNum++;
+        const wmNum = has(wm.num) ? wm.num : fmtNum(currentNum); currentNum++;
         sections.push(`<section class="band" id="por-que-eu"><div class="container"><div class="sec-num">${esc(wmNum)}</div>${has(wm.title) ? `<h2 class="sec-title">${esc(wm.title)}</h2>` : ""}${has(wm.sub) ? `<div class="sec-sub">${esc(wm.sub)}</div>` : ""}${wmCards.length ? `<div class="why-grid">${wmCards.map(c => `<div class="why-card">${UI_ICO[c.icon] || UI_ICO.spark}<span>${esc(c.text)}</span></div>`).join("")}</div>` : ""}${has(wm.footerText) ? `<p class="why-foot">${esc(wm.footerText)}</p>` : ""}${wmMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wm.mediaMaxWidth || wm.imageMaxWidth)}>${wmMedia}</div>` : ""}</div></section>`);
       }
 
@@ -947,50 +583,27 @@
       if (copyBtn) {
         copyBtn.onclick = () => {
           navigator.clipboard?.writeText(ty.email);
-          const el = document.getElementById("toast");
-          el.textContent = "E-mail copiado!";
-          el.classList.add("show");
-          clearTimeout(window.__tt);
-          window.__tt = setTimeout(() => el.classList.remove("show"), 2200);
+          const el = document.getElementById("toast"); el.textContent = "E-mail copiado!"; el.classList.add("show");
+          clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 2200);
         };
       }
     }
 
     const LB = (() => {
-      const overlay = document.getElementById("media-lightbox");
-      const stage = document.getElementById("lb-stage");
-      const content = document.getElementById("lb-content");
-      const captionEl = document.getElementById("lb-caption");
-      const hintEl = document.getElementById("lb-hint");
-      const zoomGroup = document.getElementById("lb-zoom-group");
-      const zoomResetBtn = document.getElementById("lb-zoom-reset");
-      const prevBtn = document.getElementById("lb-prev");
-      const nextBtn = document.getElementById("lb-next");
-
+      const overlay = document.getElementById("media-lightbox"), stage = document.getElementById("lb-stage"), content = document.getElementById("lb-content"), captionEl = document.getElementById("lb-caption"), hintEl = document.getElementById("lb-hint"), zoomGroup = document.getElementById("lb-zoom-group"), zoomResetBtn = document.getElementById("lb-zoom-reset"), prevBtn = document.getElementById("lb-prev"), nextBtn = document.getElementById("lb-next");
       let items = [], currentIdx = 0, scale = 1, tx = 0, ty = 0, dragging = false, dragMoved = false, startX = 0, startY = 0;
-
       function getImg() { return content.querySelector("img"); }
-      function applyTransform() {
-        const img = getImg(); if (!img) return;
-        if (scale <= 1) { scale = 1; tx = 0; ty = 0; }
-        img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-        img.classList.toggle("zoomed", scale > 1);
-        zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
-      }
+      function applyTransform() { const img = getImg(); if (!img) return; if (scale <= 1) { scale = 1; tx = 0; ty = 0; } img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`; img.classList.toggle("zoomed", scale > 1); zoomResetBtn.textContent = `${Math.round(scale * 100)}%`; }
       function setZoom(nextScale) { scale = Math.max(1, Math.min(3.5, nextScale)); applyTransform(); }
       function pauseInlineVideos() { document.querySelectorAll("#app video").forEach(v => { try { v.pause(); } catch (_) {} }); }
-
       function renderItem(idx, startTime = 0) {
         if (!items.length) return;
         currentIdx = (idx + items.length) % items.length;
-        const item = items[currentIdx];
-        scale = 1; tx = 0; ty = 0; content.innerHTML = "";
+        const item = items[currentIdx]; scale = 1; tx = 0; ty = 0; content.innerHTML = "";
         captionEl.textContent = (item.alt || "Visualização ampliada") + (items.length > 1 ? ` (${currentIdx + 1}/${items.length})` : "");
-        prevBtn.classList.toggle("hidden", items.length <= 1);
-        nextBtn.classList.toggle("hidden", items.length <= 1);
+        prevBtn.classList.toggle("hidden", items.length <= 1); nextBtn.classList.toggle("hidden", items.length <= 1);
         if (item.kind === "image") {
-          zoomGroup.classList.remove("hidden"); zoomResetBtn.textContent = "100%";
-          hintEl.textContent = "Clique na imagem ou use + / − / scroll do mouse para dar zoom. Arraste para mover.";
+          zoomGroup.classList.remove("hidden"); zoomResetBtn.textContent = "100%"; hintEl.textContent = "Clique na imagem ou use + / − / scroll do mouse para dar zoom. Arraste para mover.";
           const img = document.createElement("img"); img.src = item.src; img.alt = item.alt || ""; img.draggable = false;
           img.addEventListener("pointerdown", (e) => { if (scale <= 1) return; dragging = true; dragMoved = false; startX = e.clientX - tx; startY = e.clientY - ty; img.classList.add("dragging"); img.setPointerCapture?.(e.pointerId); });
           img.addEventListener("pointermove", (e) => { if (!dragging) return; const nx = e.clientX - startX; const ny = e.clientY - startY; if (Math.abs(nx - tx) > 3 || Math.abs(ny - ty) > 3) dragMoved = true; tx = nx; ty = ny; applyTransform(); });
@@ -999,24 +612,19 @@
           img.addEventListener("click", (e) => { e.stopPropagation(); if (dragMoved) { dragMoved = false; return; } if (scale <= 1) setZoom(2); else setZoom(1); });
           content.appendChild(img);
         } else if (item.kind === "video") {
-          zoomGroup.classList.add("hidden");
-          hintEl.textContent = "Use os controles do player ou o botão de tela cheia do vídeo.";
+          zoomGroup.classList.add("hidden"); hintEl.textContent = "Use os controles do player ou o botão de tela cheia do vídeo.";
           const vid = document.createElement("video"); vid.controls = true; vid.playsInline = true; vid.autoplay = true;
           if (item.poster) vid.poster = item.poster;
           const srcEl = document.createElement("source"); srcEl.src = item.src; vid.appendChild(srcEl);
           if (startTime > 0) vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = startTime; } catch (_) {} }, { once: true });
           content.appendChild(vid);
         } else if (item.kind === "iframe") {
-          zoomGroup.classList.add("hidden");
-          hintEl.textContent = "Pressione Esc ou clique fora do vídeo para fechar.";
-          const ifr = document.createElement("iframe");
-          ifr.className = item.orient === "vertical" ? "lb-iframe-v" : "lb-iframe-h";
-          ifr.src = `${item.src}${item.src.includes("?") ? "&" : "?"}autoplay=1`;
-          ifr.title = item.alt || "Vídeo"; ifr.allowFullscreen = true;
+          zoomGroup.classList.add("hidden"); hintEl.textContent = "Pressione Esc ou clique fora do vídeo para fechar.";
+          const ifr = document.createElement("iframe"); ifr.className = item.orient === "vertical" ? "lb-iframe-v" : "lb-iframe-h";
+          ifr.src = `${item.src}${item.src.includes("?") ? "&" : "?"}autoplay=1`; ifr.title = item.alt || "Vídeo"; ifr.allowFullscreen = true;
           content.appendChild(ifr);
         }
       }
-
       function openFromWrap(wrap) {
         if (!wrap) return;
         let inlineTime = 0; const inlineVid = wrap.querySelector("video");
@@ -1029,7 +637,6 @@
         renderItem(Math.max(0, allWraps.indexOf(wrap)), inlineTime);
       }
       function close() { overlay.classList.remove("open"); content.innerHTML = ""; document.body.style.overflow = ""; }
-
       document.getElementById("lb-close").onclick = close;
       document.getElementById("lb-zoom-in").onclick = () => setZoom(scale + 0.5);
       document.getElementById("lb-zoom-out").onclick = () => setZoom(scale - 0.5);
