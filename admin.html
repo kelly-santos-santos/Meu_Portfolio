@@ -3,494 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kelly Santos e Santos | Portfólio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Admin Privado | Portfólio Kelly Santos</title>
   <style>
-    :root {
-      --bg: #f6f3ec;
-      --surface: #ffffff;
-      --warm: #efe9de;
-      --warm-strong: #e7dfd1;
-      --ink: #1f1e1a;
-      --muted: #5e5a50;
-      --taupe: #8d8473;
-      --line: #e4ded1;
-      --pill: #efece4;
-    }
-
+    :root { --bg: #f6f3ec; --surface: #ffffff; --warm: #efe9de; --ink: #1f1e1a; --muted: #5e5a50; --line: #e4ded1; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.58;
-      overflow-x: hidden;
-    }
-    img, video, svg, iframe { max-width: 100%; display: block; }
-
-    .serif { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
-    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 28px); }
-
-    header.topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(246, 243, 236, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; min-height: 68px; flex-wrap: wrap; padding: 10px 0;
-    }
-    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
-    nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
-    nav a:hover { color: var(--ink); }
-
-    .btn {
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-      transition: border-color .2s, transform .15s;
-    }
-    .btn:hover { border-color: #b7afa0; transform: translateY(-1px); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(246, 243, 236, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { border-color: #b7afa0; }
     .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn.sm { padding: 7px 14px; font-size: 11.5px; }
-
-    section.band {
-      padding: clamp(44px, 6vw, 68px) 0;
-      border-bottom: 1px solid var(--line);
-    }
-    section.band:last-of-type { border-bottom: none; }
-
-    .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--taupe); margin-bottom: 8px; }
-    .sec-num { font-family: "Cormorant Garamond", Georgia, serif; font-size: 36px; font-weight: 500; color: var(--taupe); line-height: 1; margin-bottom: 4px; }
-    h1.hero-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(44px, 6.5vw, 72px); font-weight: 500; line-height: 0.98; letter-spacing: 0.03em; margin: 10px 0 12px; }
-    h2.sec-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 3.8vw, 42px); font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.08; margin-bottom: 6px; }
-    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
-    .mini-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-
-    .split-auto {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-      gap: clamp(24px, 4vw, 44px);
-      align-items: center;
-    }
-    .split-auto.single-col { grid-template-columns: 1fr; }
-
-    .media-box {
-      width: 100%;
-      border-radius: 22px;
-      overflow: hidden;
-      background: var(--warm);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto;
-    }
-    .media-fit {
-      width: 100%;
-      height: auto;
-      max-height: 540px;
-      object-fit: contain;
-      display: block;
-    }
-    .media-iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      display: block;
-      background: var(--warm);
-    }
-    .media-iframe-vertical {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      min-height: 360px;
-      border: none;
-      display: block;
-      background: var(--warm);
-    }
-
-    .logo-wrap {
-      display: inline-flex; align-items: center; justify-content: center;
-      flex: 0 0 auto; overflow: hidden;
-    }
-    .logo-wrap img, .logo-wrap .brand-svg {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-    }
-    .logo-sm { width: 16px; height: 16px; border-radius: 4px; }
+    .btn.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .btn.sm { padding: 6px 11px; font-size: 11px; }
+    .layout { max-width: 1380px; margin: 0 auto; padding: 22px; display: grid; grid-template-columns: 310px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .gh-box { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; border-radius: 12px; padding: 11px; font-size: 12px; margin-bottom: 14px; }
+    .tip { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .sec-h { font-family: Georgia, serif; font-size: 19px; font-weight: 500; margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .sec-h:first-child { margin-top: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .field input, .field textarea, .field select { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); font-family: inherit; font-size: 12.5px; background: #fff; }
+    .field textarea { min-height: 74px; resize: vertical; }
+    .media-field-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; }
+    .item-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .logo-preview-row { display: flex; align-items: center; gap: 10px; }
+    .logo-wrap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
+    .logo-wrap img, .logo-wrap .brand-svg { width: 100%; height: 100%; object-fit: contain; display: block; }
     .logo-md { width: 28px; height: 28px; border-radius: 6px; }
-    .logo-lg { width: 46px; height: 46px; border-radius: 12px; }
-    .logo-mono {
-      width: 100%; height: 100%;
-      display: grid; place-items: center;
-      background: var(--warm); color: var(--ink);
-      font-size: 11px; font-weight: 700; border-radius: 6px;
-      border: 1px solid var(--line);
-    }
-
-    .tagline { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(21px, 2.5vw, 26px); color: #2f2d28; margin: 14px 0 18px; line-height: 1.35; }
-    .meta-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; margin-bottom: 20px; }
-    .meta-item { display: flex; align-items: center; gap: 9px; word-break: break-word; }
-    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-
-    .two-col-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 28px; align-items: start;
-    }
-    .traj-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 16px 18px; margin-bottom: 12px;
-      display: flex; align-items: flex-start; gap: 14px;
-    }
-    .traj-card-body { flex: 1; min-width: 0; }
-    .traj-card strong { display: block; font-size: 14px; color: var(--ink); line-height: 1.35; }
-    .traj-card .sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .traj-card .desc { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.48; }
-
-    .prog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-      gap: 16px; margin-bottom: 28px;
-    }
-    .prog-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 18px 12px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .prog-name { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.25; }
-    .ring {
-      width: 64px; height: 64px; border-radius: 50%;
-      display: grid; place-items: center; font-weight: 700; font-size: 13.5px; color: var(--ink);
-      background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
-      position: relative;
-    }
-    .ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--surface); }
-    .ring span { position: relative; z-index: 1; }
-
-    .skills-lower {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: 24px; padding-top: 24px; border-top: 1px solid var(--line);
-    }
-    .ai-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
-      gap: 14px;
-    }
-    .bullet-list { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
-    .bullet-list li { position: relative; padding-left: 16px; line-height: 1.5; }
-    .bullet-list li::before { content: "•"; position: absolute; left: 0; color: var(--taupe); font-weight: 700; }
-
-    .eco-box {
-      margin-top: 20px; background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 16px 18px;
-    }
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      background: var(--pill); border: 1px solid var(--line); padding: 6px 12px;
-      border-radius: 999px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 7px; color: var(--ink);
-    }
-
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 16px;
-    }
-    .white-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-    .white-card strong { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
-    .white-card p { font-size: 13.5px; color: var(--muted); }
-
-    .pillars-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-      gap: 18px; margin-bottom: 28px; text-align: center;
-    }
-    .pillar-icon-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .icon-square {
-      width: 60px; height: 60px; border-radius: 14px;
-      background: var(--warm); border: 1px solid #d9d1c2;
-      display: grid; place-items: center; color: var(--taupe);
-    }
-    .icon-square svg { width: 26px; height: 26px; }
-    .pillar-icon-item strong { font-size: 13.5px; font-weight: 600; color: var(--ink); }
-
-    .pieces-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 16px; margin-bottom: 24px;
-    }
-    .piece-card {
-      background: var(--warm); border: 1px solid var(--line); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .piece-stage {
-      width: 100%; background: #e5dfd3;
-      display: flex; align-items: center; justify-content: center; min-height: 200px;
-    }
-    .piece-stage .media-fit { max-height: 380px; }
-    .piece-caption {
-      padding: 8px 12px; font-size: 12px; color: var(--muted); text-align: center;
-      background: var(--surface); border-top: 1px solid var(--line);
-    }
-
-    .media-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-      gap: clamp(20px, 3.5vw, 36px); align-items: start;
-    }
-    .media-split-cc {
-      display: grid;
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr);
-      gap: clamp(20px, 3.5vw, 36px); align-items: start;
-    }
-    .media-split-ci {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
-      gap: clamp(20px, 3.5vw, 36px); align-items: start;
-    }
-    @media (max-width: 820px) {
-      .media-split, .media-split-cc, .media-split-ci { grid-template-columns: 1fr; }
-    }
-    .media-split.single-col, .media-split-cc.single-col, .media-split-ci.single-col { grid-template-columns: 1fr; }
-
-    .vm-frame {
-      background: var(--warm); border: 1px solid #d5cdc0; border-radius: 16px;
-      overflow: hidden; box-shadow: 0 8px 24px rgba(31, 30, 26, 0.06); margin: 0 auto;
-    }
-    .vm-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: #e8e1d4; border-bottom: 1px solid #d5cdc0;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted);
-    }
-    .vm-dots { display: flex; gap: 6px; }
-    .vm-dots i { width: 9px; height: 9px; border-radius: 50%; background: #a89f8e; display: block; }
-    .vm-stage {
-      width: 100%; background: #ede7dc;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; min-height: 220px;
-    }
-    .vm-stage .media-fit { max-height: 460px; }
-    .vm-timeline {
-      display: flex; gap: 6px; padding: 10px 14px;
-      background: #e9e3d7; border-top: 1px solid #d5cdc0;
-    }
-    .vm-timeline span { flex: 1; height: 6px; border-radius: 999px; background: #ccc4b4; }
-    .vm-timeline span:first-child { background: var(--ink); }
-
-    .motion-card-stage {
-      width: 100%; min-height: 250px; border-radius: 16px; border: 1px solid var(--line);
-      background: linear-gradient(135deg, #fbe8d3 0%, #f3d8ba 100%);
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 24px; margin: 0 auto;
-    }
-    .motion-card-stage.has-media { padding: 0; background: #ede7dc; }
-    .motion-headline { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 3.6vw, 42px); font-weight: 500; color: #4a3726; line-height: 1.08; white-space: pre-line; }
-    .motion-subline { font-size: 13px; color: #7a6149; margin-top: 8px; }
-
-    .scenes-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
-      gap: 10px; margin-top: 12px;
-    }
-    .scene-thumb {
-      background: #e5dfd3; border: 1px solid var(--line); border-radius: 10px;
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-    }
-    .scene-thumb .media-fit { max-height: 160px; }
-
-    .tools-logos-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-    .tool-badge-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--surface); border: 1px solid var(--line);
-      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
-    }
-
-    .phones-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
-      gap: 16px; align-items: start;
-    }
-    .phone-mockup {
-      width: 100%; max-width: 265px; margin: 0 auto;
-      background: #1d1c18; border-radius: 28px; padding: 8px;
-      box-shadow: 0 12px 26px rgba(31,30,26,0.12);
-    }
-    .phone-notch { width: 64px; height: 10px; background: #1d1c18; border-radius: 0 0 8px 8px; margin: 0 auto 4px; }
-    .phone-screen {
-      border-radius: 20px; overflow: hidden; background: #ece6da; min-height: 300px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
-    }
-    .phone-screen .media-fit { max-height: 440px; }
-    .phone-overlay-title {
-      position: absolute; top: 14px; left: 10px; right: 10px;
-      background: rgba(255,255,255,0.92); color: var(--ink);
-      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
-      text-align: center; line-height: 1.25; white-space: pre-line; pointer-events: none;
-    }
-    .phone-overlay-title.dark { background: rgba(31,30,26,0.84); color: #fff; }
-    .phone-overlay-title.static { position: static; margin: 14px; width: calc(100% - 28px); }
-    .phone-title-bar {
-      width: 100%; padding: 8px 10px; font-size: 11.5px; font-weight: 700;
-      text-align: center; line-height: 1.25; white-space: pre-line;
-      background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line);
-    }
-    .phone-title-bar.dark { background: #262420; color: #fff; border-bottom-color: #3a3731; }
-
-    .social-icons-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-    .social-link-btn {
-      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--surface); border: 1px solid var(--line); padding: 7px; transition: transform .15s;
-    }
-    .social-link-btn:hover { transform: translateY(-2px); }
-
-    .camp-headline { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.25; margin-bottom: 12px; white-space: pre-line; }
-
-    .steps-6 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-      gap: 14px; text-align: center; margin-bottom: 32px;
-    }
-    .step-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .step-item strong { font-size: 13.5px; color: var(--ink); }
-    .step-item span { font-size: 12px; color: var(--taupe); }
-
-    .extras-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 32px; align-items: start;
-    }
-    .lang-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 6px 0; }
-    .dots { display: flex; gap: 5px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #dad2c2; }
-    .dot.on { background: var(--ink); }
-    .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
-    .interest-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-    .interest-ico {
-      width: 30px; height: 30px; border-radius: 8px; background: var(--warm);
-      border: 1px solid var(--line); display: grid; place-items: center; color: var(--taupe);
-    }
-    .quote-serif { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 19px; color: var(--ink); margin-top: 16px; line-height: 1.38; }
-    .botanical-art { width: 96px; height: 110px; margin: 10px 0 0 auto; opacity: 0.48; }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 14px; margin-bottom: 24px;
-    }
-    .why-card {
-      background: var(--warm); border: 1px solid var(--line); border-radius: 14px;
-      padding: 24px 18px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .why-card svg { width: 24px; height: 24px; color: var(--taupe); }
-    .why-card span { font-size: 13.5px; font-weight: 600; color: var(--ink); }
-    .why-foot { text-align: center; font-size: 14px; color: var(--muted); }
-
-    .thank-band {
-      background: linear-gradient(135deg, #f1ece2 0%, var(--warm-strong) 100%);
-      border-top: 1px solid var(--line); position: relative; overflow: hidden;
-    }
-    .thank-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(38px, 5vw, 56px); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 14px; }
-    .thank-botanical { position: absolute; right: 16px; bottom: 8px; width: 120px; height: 160px; opacity: 0.22; pointer-events: none; }
-    .sec-optional-media { margin-top: 24px; }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 12px; z-index: 90; display: none;
-    }
+    .logo-sm { width: 18px; height: 18px; border-radius: 4px; }
+    .logo-mono { width: 100%; height: 100%; display: grid; place-items: center; background: var(--warm); font-size: 10px; font-weight: 700; border-radius: 6px; border: 1px solid var(--line); }
+    .check-card { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; font-size: 13px; }
+    .check-card input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--ink); cursor: pointer; flex: 0 0 auto; }
+    .add-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; padding: 12px; background: var(--warm); border: 1px solid var(--line); border-radius: 14px; }
+    .work-nav-list { display: grid; gap: 8px; margin-bottom: 18px; }
+    .work-nav-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+    .work-nav-item.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .work-nav-item.active .work-type-tag { background: rgba(255,255,255,0.18); color: #fff; border-color: transparent; }
+    .work-type-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+    .work-editor-card { background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 18px; }
+    .kind-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--warm); color: var(--ink); margin-left: 6px; }
+    .kind-badge.yt { background: #fee2e2; color: #991b1b; }
+    .kind-badge.vid { background: #e0f2fe; color: #075985; }
+    .kind-badge.img { background: #dcfce7; color: #166534; }
+    .status-log { margin-top: 10px; padding: 10px; border-radius: 10px; font-size: 11.5px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); word-break: break-word; display: none; }
+    .status-log.show { display: block; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12px; z-index: 90; display: none; }
     .toast.show { display: block; }
-
-    .media-zoom-wrap {
-      position: relative; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .media-zoom-wrap img.media-fit { cursor: zoom-in; transition: transform 0.25s ease; }
-    .media-zoom-wrap:hover img.media-fit { transform: scale(1.018); }
-    .zoom-trigger-btn {
-      position: absolute; top: 10px; right: 10px; z-index: 8;
-      display: inline-flex; align-items: center; gap: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(31, 30, 26, 0.72);
-      color: #ffffff; backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 600; cursor: pointer;
-      transition: background 0.2s, opacity 0.2s, transform 0.15s;
-    }
-    .zoom-trigger-btn svg { width: 13px; height: 13px; }
-    .zoom-trigger-btn:hover { background: rgba(31, 30, 26, 0.94); transform: scale(1.04); }
-    .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn { opacity: 0; }
-    .media-zoom-wrap[data-zoom-kind="image"]:hover .zoom-trigger-btn,
-    .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn:focus-visible { opacity: 1; }
-    @media (hover: none) { .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn { opacity: 0.9; } }
-
-    .lightbox {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(20, 19, 16, 0.93); backdrop-filter: blur(8px);
-      display: none; flex-direction: column; color: #ffffff; user-select: none;
-    }
-    .lightbox.open { display: flex; }
-    .lb-topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(20, 19, 16, 0.65); flex-wrap: wrap; z-index: 5;
-    }
-    .lb-caption { font-size: 13px; color: #ebe6dc; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(60vw, 620px); }
-    .lb-controls { display: flex; align-items: center; gap: 8px; }
-    .lb-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1);
-      color: #ffffff; height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .lb-zoom-group { display: flex; align-items: center; gap: 6px; }
-    .lb-zoom-group.hidden { display: none; }
-    .lb-stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 20px 56px; }
-    @media (max-width: 640px) { .lb-stage { padding: 14px 12px; } }
-    .lb-content { display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; }
-    .lb-content img { max-width: 90vw; max-height: 82vh; width: auto; height: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); transform-origin: center center; transition: transform 0.15s ease-out; cursor: zoom-in; touch-action: none; }
-    .lb-content img.zoomed { cursor: grab; }
-    .lb-content img.dragging { cursor: grabbing; transition: none; }
-    .lb-content video { max-width: 90vw; max-height: 82vh; width: auto; height: auto; border-radius: 12px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
-    .lb-content iframe.lb-iframe-h { width: min(90vw, 1060px); aspect-ratio: 16 / 9; max-height: 82vh; border: none; border-radius: 12px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
-    .lb-content iframe.lb-iframe-v { height: min(82vh, 760px); aspect-ratio: 9 / 16; max-width: 90vw; border: none; border-radius: 16px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
-    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(20, 19, 16, 0.72); color: #ffffff; font-size: 22px; cursor: pointer; display: grid; place-items: center; z-index: 6; }
-    .lb-nav:hover { background: rgba(255, 255, 255, 0.22); }
-    .lb-nav.prev { left: 14px; }
-    .lb-nav.next { right: 14px; }
-    .lb-nav.hidden { display: none; }
-    .lb-hint { text-align: center; font-size: 11.5px; color: rgba(235, 230, 220, 0.7); padding: 8px 16px 12px; }
-  
-.computer-mockup{max-width:640px;width:100%;margin:auto}.computer-screen{border:8px solid #1d1c18;border-radius:14px;padding:8px;background:#ede7dc;overflow:hidden}.computer-stand{width:25%;height:16px;background:#1d1c18;margin:auto}
-.media-layout-grid{display:grid!important;grid-template-columns:repeat(var(--media-cols,2),minmax(0,1fr))!important}.media-layout-column{display:flex!important;flex-direction:column}.media-layout-row{display:flex!important;flex-wrap:wrap}.media-layout-row>*{flex:1 1 180px}
-@media(max-width:650px){.media-layout-grid{grid-template-columns:repeat(min(2,var(--media-cols,2)),minmax(0,1fr))!important}}
-</style>
+  </style>
 </head>
 <body>
-  <header class="topbar" id="topbar"></header>
-  <main id="app"></main>
-  <div class="toast" id="toast"></div>
+  <header>
+    <div class="brand">ADMIN PRIVADO • PORTFÓLIO COMPLETO</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn sm" href="./index.html" target="_blank">Ver Site Público ↗</a>
+      <button class="btn sm" id="btn-dl-json">Baixar projetos.json</button>
+      <button class="btn sm primary" id="btn-push">☁ Gravar projetos.json no GitHub</button>
+    </div>
+  </header>
 
-  <div class="lightbox" id="media-lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
-    <div class="lb-topbar">
-      <div class="lb-caption" id="lb-caption"></div>
-      <div class="lb-controls">
-        <div class="lb-zoom-group" id="lb-zoom-group">
-          <button type="button" class="lb-btn" id="lb-zoom-out" title="Diminuir zoom (−)">−</button>
-          <button type="button" class="lb-btn" id="lb-zoom-reset" title="Restaurar 100%">100%</button>
-          <button type="button" class="lb-btn" id="lb-zoom-in" title="Aumentar zoom (+)">+</button>
-        </div>
-        <button type="button" class="lb-btn" id="lb-close" title="Fechar (Esc)">✕</button>
+  <main class="layout">
+    <aside class="card">
+      <div class="gh-box"><strong>100% salvo no GitHub (sem depender do computador):</strong><br>Informe seu Token com permissão <em>Contents: Read &amp; Write</em>. Os botões <strong>⬆ Subir</strong> enviam imagens/vídeos direto para <code>assets/</code> no GitHub.</div>
+      <div class="field"><label>Usuário GitHub</label><input id="gh-owner" value="kelly-santos-santos" /></div>
+      <div class="field"><label>Repositório</label><input id="gh-repo" value="Meu_Portfolio" /></div>
+      <div class="field"><label>Branch</label><input id="gh-branch" value="main" /></div>
+      <div class="field"><label>Token GitHub (Contents R/W)</label><input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" /></div>
+      <div class="status-log" id="gh-status"></div>
+    </aside>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-pane="pane-inicio">Capa &amp; 01 Sobre</button>
+        <button class="tab-btn" data-pane="pane-traj">02 Trajetória</button>
+        <button class="tab-btn" data-pane="pane-skills">03 Skills &amp; 04 Atuação</button>
+        <button class="tab-btn" data-pane="pane-visao">05 Visão Geral</button>
+        <button class="tab-btn" data-pane="pane-works">06+ Trabalhos &amp; Projetos</button>
+        <button class="tab-btn" data-pane="pane-final">Processo, Extras, Por Que Eu &amp; Obrigada</button>
+        <button class="tab-btn" data-pane="pane-json">JSON</button>
       </div>
-    </div>
-    <div class="lb-stage" id="lb-stage">
-      <button type="button" class="lb-nav prev" id="lb-prev" aria-label="Anterior">‹</button>
-      <div class="lb-content" id="lb-content"></div>
-      <button type="button" class="lb-nav next" id="lb-next" aria-label="Próximo">›</button>
-    </div>
-    <div class="lb-hint" id="lb-hint"></div>
-  </div>
+
+      <div class="pane active" id="pane-inicio">
+        <h3 class="sec-h">Topo &amp; Capa (Hero)</h3>
+        <div class="grid-2">
+          <div class="field"><label>Marca no Topo</label><input id="nav-brand" /></div>
+          <div class="field"><label>Eyebrow Superior</label><input id="h-top" /></div>
+          <div class="field"><label>Título Principal</label><input id="h-title" /></div>
+          <div class="field"><label>Subtítulo de Especialidade</label><input id="h-sub" /></div>
+          <div class="field"><label>Nome</label><input id="h-name" /></div>
+          <div class="field"><label>E-mail (vazio oculta)</label><input id="h-email" /></div>
+          <div class="field"><label>Localização (vazio oculta)</label><input id="h-loc" /></div>
+          <div class="field"><label>Texto Botão Projetos</label><input id="h-explore" /></div>
+          <div class="field"><label>Link LinkedIn (vazio oculta)</label><input id="h-li" /></div>
+          <div class="field"><label>Link WhatsApp (vazio oculta)</label><input id="h-wa" /></div>
+        </div>
+        <div class="field"><label>Tagline em Itálico</label><textarea id="h-tag"></textarea></div>
+        <div class="field"><label>Imagem da Capa</label><div class="media-field-row"><input id="h-img" placeholder="./assets/kelly.jpeg" /><button type="button" class="btn sm" onclick="uploadToInput('h-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('h-img')">Limpar</button></div></div>
+        <div id="media-ctrl-hero"></div>
+
+        <h3 class="sec-h">01. Sobre Mim</h3>
+        <div class="grid-2"><div class="field"><label>Título</label><input id="ab-title" /></div><div class="field"><label>Subtítulo</label><input id="ab-sub" /></div></div>
+        <div class="field"><label>Parágrafo 1</label><textarea id="ab-p1"></textarea></div>
+        <div class="field"><label>Parágrafo 2</label><textarea id="ab-p2"></textarea></div>
+        <div class="grid-3"><div class="field"><label>Foco de Atuação</label><input id="ab-foco" /></div><div class="field"><label>Localização</label><input id="ab-loc" /></div><div class="field"><label>E-mail</label><input id="ab-email" /></div></div>
+        <div class="field"><label>Foto Sobre Mim</label><div class="media-field-row"><input id="ab-img" placeholder="Deixe vazio ou suba uma foto" /><button type="button" class="btn sm" onclick="uploadToInput('ab-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('ab-img')">Limpar</button></div></div>
+        <div id="media-ctrl-about"></div>
+        <button class="btn primary" id="save-inicio">Aplicar Capa &amp; Sobre</button>
+      </div>
+
+      <div class="pane" id="pane-traj">
+        <div class="grid-2"><div class="field"><label>Título da Seção 02</label><input id="tr-title" /></div><div class="field"><label>Subtítulo da Seção 02</label><input id="tr-sub" /></div></div>
+        <h3 class="sec-h">Formação &amp; Certificações</h3><div id="edu-editor"></div><button type="button" class="btn sm" id="add-edu" style="margin-bottom:18px;">+ Adicionar Formação</button>
+        <h3 class="sec-h">Experiência Profissional</h3><div id="exp-editor"></div><button type="button" class="btn sm" id="add-exp" style="margin-bottom:18px;">+ Adicionar Experiência</button>
+        <div class="field"><label>Imagem Opcional da Seção 02</label><div class="media-field-row"><input id="tr-img" placeholder="Opcional" /><button type="button" class="btn sm" onclick="uploadToInput('tr-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('tr-img')">Limpar</button></div></div>
+        <div id="media-ctrl-trajetoria"></div>
+        <button class="btn primary" id="save-traj">Aplicar Trajetória</button>
+      </div>
+
+      <div class="pane" id="pane-skills">
+        <div class="grid-2"><div class="field"><label>Título da Seção 03</label><input id="sk-title" /></div><div class="field"><label>Subtítulo da Seção 03</label><input id="sk-sub" /></div></div>
+        <h3 class="sec-h">Programas (com % e logo oficial)</h3><div id="progs-editor"></div><button type="button" class="btn sm" id="add-prog" style="margin-bottom:16px;">+ Adicionar Programa</button>
+        <h3 class="sec-h">Ferramentas de IA (com % e logo oficial)</h3><div id="ai-editor"></div><button type="button" class="btn sm" id="add-ai" style="margin-bottom:16px;">+ Adicionar IA</button>
+        <h3 class="sec-h">Ecossistema (Pills com logo oficial)</h3><div id="eco-editor"></div><button type="button" class="btn sm" id="add-eco" style="margin-bottom:16px;">+ Adicionar Ferramenta</button>
+        <div class="field"><label>Soft Skills (1 por linha)</label><textarea id="sk-soft"></textarea></div>
+        <div class="field"><label>Imagem Opcional da Seção 03</label><div class="media-field-row"><input id="sk-img" placeholder="Opcional" /><button type="button" class="btn sm" onclick="uploadToInput('sk-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('sk-img')">Limpar</button></div></div>
+        <div id="media-ctrl-skills"></div>
+
+        <h3 class="sec-h">04. O Que Eu Faço</h3>
+        <div class="grid-2"><div class="field"><label>Título da Seção 04</label><input id="wd-title" /></div><div class="field"><label>Subtítulo da Seção 04</label><input id="wd-sub" /></div></div>
+        <div id="wd-editor"></div><button type="button" class="btn sm" id="add-wd" style="margin-bottom:12px;">+ Adicionar Card</button>
+        <div class="field"><label>Imagem Opcional da Seção 04</label><div class="media-field-row"><input id="wd-img" placeholder="Opcional" /><button type="button" class="btn sm" onclick="uploadToInput('wd-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('wd-img')">Limpar</button></div></div>
+        <div id="media-ctrl-whatIDo"></div>
+        <button class="btn primary" id="save-skills">Aplicar 03 &amp; 04</button>
+      </div>
+
+      <div class="pane" id="pane-visao">
+        <h3 class="sec-h">05. Visão Geral</h3>
+        <div class="grid-2"><div class="field"><label>Título da Seção 05</label><input id="wo-title" /></div><div class="field"><label>Subtítulo da Seção 05</label><input id="wo-sub" /></div></div>
+        <div class="field"><label>4 Pilares (1 por linha: icone[design,video,motion,creator] | Título)</label><textarea id="wo-pillars"></textarea></div>
+        <div class="field"><label>Título da Lista de Entregas</label><input id="wo-deliv-title" /></div>
+        <div class="field"><label>Entregas (1 por linha)</label><textarea id="wo-deliv"></textarea></div>
+        <div class="field"><label>Imagem Opcional da Seção 05</label><div class="media-field-row"><input id="wo-img" placeholder="Opcional" /><button type="button" class="btn sm" onclick="uploadToInput('wo-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('wo-img')">Limpar</button></div></div>
+        <div id="media-ctrl-worksOverview"></div>
+        <button class="btn primary" id="save-visao">Aplicar 05 Visão Geral</button>
+      </div>
+
+      <div class="pane" id="pane-works">
+        <div class="add-bar">
+          <strong style="width:100%;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Adicionar novo bloco de trabalho:</strong>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('videoGallery')">+ Galeria de Vídeos</button>
+            <button type="button" class="btn sm primary" onclick="addWorkSection('graphicDesign')">+ Design Gráfico</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('videoEditing')">+ Edição de Vídeo</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('motionGraphic')">+ Motion Graphic</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('contentCreator')">+ Criação de Conteúdo</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('campaignIdea')">+ Ideia de Campanha</button>
+        </div>
+        <div class="work-nav-list" id="work-nav-list"></div>
+        <div id="work-editor-container"></div>
+      </div>
+
+      <div class="pane" id="pane-final">
+        <h3 class="sec-h">Processo de Trabalho (numeração automática)</h3>
+        <div class="grid-2"><div class="field"><label>Título</label><input id="wp-title" /></div><div class="field"><label>Subtítulo</label><input id="wp-sub" /></div></div>
+        <div class="field"><label>6 Etapas (1 por linha: icone[search,plan,bulb,design,prod,check] | Título | Subtítulo)</label><textarea id="wp-steps"></textarea></div>
+        <div class="field"><label>Título do Texto do Método</label><input id="wp-method-title" /></div>
+        <div class="field"><label>Como conduzo os projetos</label><textarea id="wp-text"></textarea></div>
+        <div class="field"><label>Imagem do Processo</label><div class="media-field-row"><input id="wp-img" placeholder="Opcional" /><button type="button" class="btn sm" onclick="uploadToInput('wp-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('wp-img')">Limpar</button></div></div>
+        <div id="media-ctrl-workProcess"></div>
+
+        <h3 class="sec-h">Informações Extras</h3>
+        <div class="grid-2"><div class="field"><label>Título</label><input id="ai-title" /></div><div class="field"><label>Subtítulo</label><input id="ai-sub" /></div></div>
+        <div class="field"><label>Idiomas (1 por linha: Nome | Nível 1 a 5)</label><textarea id="ai-langs"></textarea></div>
+        <div class="field"><label>Interesses (1 por linha: icone[book,tv,plane,spark] | Rótulo)</label><textarea id="ai-ints"></textarea></div>
+        <div class="field"><label>Personalidade (1 por linha)</label><textarea id="ai-pers"></textarea></div>
+        <div class="field"><label>Citação</label><input id="ai-quote" /></div>
+        <div class="field"><label>Imagem Opcional</label><div class="media-field-row"><input id="ai-img" placeholder="Opcional" /><button type="button" class="btn sm" onclick="uploadToInput('ai-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('ai-img')">Limpar</button></div></div>
+        <div id="media-ctrl-additionalInfo"></div>
+
+        <h3 class="sec-h">Por Que Eu?</h3>
+        <div class="grid-2"><div class="field"><label>Título</label><input id="wm-title" /></div><div class="field"><label>Subtítulo</label><input id="wm-sub" /></div></div>
+        <div class="field"><label>6 Diferenciais (1 por linha: icone[design,chat,users,clock,spark,heart] | Texto)</label><textarea id="wm-cards"></textarea></div>
+        <div class="field"><label>Frase de fechamento</label><input id="wm-foot" /></div>
+        <div class="field"><label>Imagem Opcional</label><div class="media-field-row"><input id="wm-img" placeholder="Opcional" /><button type="button" class="btn sm" onclick="uploadToInput('wm-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('wm-img')">Limpar</button></div></div>
+        <div id="media-ctrl-whyMe"></div>
+
+        <h3 class="sec-h">Obrigada / Contato Final</h3>
+        <div class="grid-2"><div class="field"><label>Título</label><input id="ty-title" /></div><div class="field"><label>Telefone</label><input id="ty-phone" /></div><div class="field"><label>E-mail</label><input id="ty-email" /></div><div class="field"><label>Localização</label><input id="ty-loc" /></div><div class="field"><label>LinkedIn</label><input id="ty-li" /></div><div class="field"><label>WhatsApp</label><input id="ty-wa" /></div></div>
+        <div class="field"><label>Mensagem Parágrafo 1</label><textarea id="ty-m1"></textarea></div>
+        <div class="field"><label>Mensagem Parágrafo 2</label><textarea id="ty-m2"></textarea></div>
+        <div class="field"><label>Foto Final</label><div class="media-field-row"><input id="ty-img" placeholder="./assets/kelly.jpeg" /><button type="button" class="btn sm" onclick="uploadToInput('ty-img','image/*')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="clearInput('ty-img')">Limpar</button></div></div>
+        <div id="media-ctrl-thankYou"></div>
+        <button class="btn primary" id="save-final">Aplicar Processo, Extras, Por Que Eu &amp; Obrigada</button>
+      </div>
+
+      <div class="pane" id="pane-json">
+        <button class="btn sm" id="btn-apply-raw" style="margin-bottom:10px;">Aplicar JSON colado</button>
+        <textarea id="json-raw" style="min-height:480px;font-family:monospace;font-size:11.5px;"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="hidden-uploader" style="display:none;" />
+  <div class="toast" id="toast"></div>
 
   <script>
     const OFFICIAL_BRAND_SVGS = {
@@ -569,45 +293,36 @@
       { match: /pinterest/i, svg: "pinterest", domain: "pinterest.com" }
     ];
 
-    function normPath(p = "") {
-      const s = String(p || "").trim();
-      if (!s) return "";
-      if (/^(https?:|data:|blob:)/i.test(s)) return s;
-      return s.replace(/^\.?\/?public\//i, "./");
-    }
-    function esc(v) {
-      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-    function sanitizeSize(v = "") {
-      const s = String(v ?? "").trim();
-      if (!s) return "";
-      if (/^\d+$/.test(s)) return s + "px";
-      if (/^\d+(\.\d+)?(px|%|vw|vh|rem|em)$/i.test(s)) return s;
-      return "";
-    }
-    function buildBoxStyle(maxWidth = "") {
-      const w = sanitizeSize(maxWidth);
-      return w ? ` style="max-width:${esc(w)};width:100%;"` : "";
-    }
-    function buildMediaStyle(opts = {}) {
-      const parts = [];
-      const w = sanitizeSize(opts.maxWidth || opts.width);
-      const h = sanitizeSize(opts.maxHeight || opts.height);
-      const fit = (opts.fit === "cover" || opts.fit === "contain") ? opts.fit : "";
-      if (w) parts.push(`width:100%;max-width:${w};margin-left:auto;margin-right:auto`);
-      if (h) parts.push(`height:${h};max-height:${h}`);
-      if (fit) parts.push(`object-fit:${fit}`);
-      return parts.join(";");
-    }
+    const SIZE_PRESETS=[
+{label:'Livre (Padrão)',w:'',h:''},{label:'Miniatura 150×150',w:'150px',h:'150px'},
+{label:'Quadrado 360×360',w:'360px',h:'360px'},{label:'Quadrado 1080×1080',w:'1080px',h:'1080px'},
+{label:'Vertical 9:16 270×480',w:'270px',h:'480px'},{label:'Reels 1080×1920',w:'1080px',h:'1920px'},
+{label:'Retrato 4:5 1080×1350',w:'1080px',h:'1350px'},
+{label:'Horizontal 16:9 640×360',w:'640px',h:'360px'},
+{label:'HD 1280×720',w:'1280px',h:'720px'},
+{label:'Full HD 1920×1080',w:'1920px',h:'1080px'},
+{label:'Paisagem 4:3 1200×900',w:'1200px',h:'900px'},
+{label:'Banner 1200×628',w:'1200px',h:'628px'},
+{label:'Largura total 100%',w:'100%',h:''}];
+
+    const ICON_MODES = [
+      { value: "auto", label: "Automático pelo nome" },
+      { value: "gemini", label: "Google Gemini" },
+      { value: "claude", label: "Claude" },
+      { value: "chatgpt", label: "ChatGPT" },
+      { value: "canva", label: "Canva" },
+      { value: "figma", label: "Figma" },
+      { value: "salesforce", label: "Salesforce" },
+      { value: "custom", label: "Manual (URL / Upload)" }
+    ];
+
+    function normPath(p = "") { const s = String(p || "").trim(); if (!s) return ""; if (/^(https?:|data:|blob:)/i.test(s)) return s; return s.replace(/^\.?\/?public\//i, "./"); }
+    function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function guessDomainFromName(name = "") {
       const clean = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      for (const row of BRAND_DOMAIN_MAP) {
-        if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" };
-      }
+      for (const row of BRAND_DOMAIN_MAP) { if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" }; }
       const token = clean.replace(/[^a-z0-9]/g, "");
-      if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) {
-        return { svg: null, domain: token + ".com" };
-      }
+      if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) return { svg: null, domain: token + ".com" };
       return { svg: null, domain: "" };
     }
     function renderOfficialLogo(name = "", explicitDomain = "", customLogo = "", sizeClass = "logo-md") {
@@ -625,48 +340,16 @@
       }
       return "";
     }
-    function isVideoUrl(url = "") {
-      const u = String(url || "").trim().toLowerCase();
-      return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u);
-    }
+    function isVideoUrl(url = "") { const u = String(url || "").trim().toLowerCase(); return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u); }
     function getEmbedVideoInfo(url = "") {
-      const u = String(url || "").trim();
-      if (!u) return null;
+      const u = String(url || "").trim(); if (!u) return null;
       const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
       if (yt) return { provider: "youtube", isShort: /\/shorts\//i.test(u), embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0` };
       const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
       if (vimeo) return { provider: "vimeo", isShort: false, embedUrl: `https://player.vimeo.com/video/${vimeo[1]}` };
       return null;
     }
-
-    const ZOOM_BTN_HTML = `<button type="button" class="zoom-trigger-btn" aria-label="Ampliar mídia" title="Ampliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Ampliar</span></button>`;
-
-    
-function extractEmbed(v){const s=String(v||'').trim();if(!/^<iframe\b/i.test(s))return '';const el=new DOMParser().parseFromString(s,'text/html').body.firstElementChild;if(!el||el.tagName!=='IFRAME')return '';try{const u=new URL(el.getAttribute('src')||'',location.href);return u.protocol==='https:'?u.href:'';}catch{return '';}}
-function safeHref(v){let s=String(v||'').trim();if(/^<a\b/i.test(s)){const el=new DOMParser().parseFromString(s,'text/html').body.firstElementChild;s=el?.tagName==='A'?(el.getAttribute('href')||''):'';}return /^(https?:\/\/|mailto:|tel:|#|\.\/)/i.test(s)?s:'';}
-function renderItemCtaPublic(item){const url=safeHref(item.ctaUrl);return item.ctaEnabled&&url?`<div class="cta-row" style="margin-top:10px"><a class="btn primary sm" href="${esc(url)}" ${/^https?:/i.test(url)?'target="_blank" rel="noopener"':''}>${esc(item.ctaLabel||'Ver projeto ↗')}</a></div>`:'';}
-function frameMedia(html,frame){if(frame==='computer')return `<div class="computer-mockup"><div class="computer-screen">${html}</div><div class="computer-stand"></div></div>`;if(frame==='phone')return `<div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen">${html}</div></div>`;return html;}
-function layoutClass(layout){return ['grid','row','column'].includes(layout)?'media-layout-'+layout:'';}
-
-function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal", sizeOpts = {}, showZoom = true) {
-      const embed=extractEmbed(mediaUrl); const m = embed || normPath(mediaUrl), p = normPath(posterUrl);
-      if (!m) return { html: "", kind: "empty" };
-      const styleAttr = buildMediaStyle(sizeOpts) ? ` style="${esc(buildMediaStyle(sizeOpts))}"` : "";
-      const zoomBtn = showZoom ? ZOOM_BTN_HTML : "";
-      if(embed)return {kind:'iframe',html:`<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(embed)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="${orientation==='vertical'?'media-iframe-vertical':'media-iframe'}" src="${esc(embed)}" title="${esc(alt)}" loading="lazy" allowfullscreen></iframe>${zoomBtn}</div>`};
-      const emb = getEmbedVideoInfo(m);
-      if (emb) {
-        const isVert = (orientation === "vertical" || emb.isShort);
-        const cls = isVert ? "media-iframe-vertical" : "media-iframe";
-        const orient = isVert ? "vertical" : "horizontal";
-        return { kind: "iframe", html: `<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(emb.embedUrl)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${orient}"><iframe class="${cls}"${styleAttr} src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${zoomBtn}</div>` };
-      }
-      if (isVideoUrl(m)) {
-        return { kind: "video", html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><video class="media-fit"${styleAttr} controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${zoomBtn}</div>` };
-      }
-      return { kind: "image", html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><img class="media-fit"${styleAttr} src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />${zoomBtn}</div>` };
-    }
-
+    function detectMediaKind(url = "") { if (/^\s*<iframe\b/i.test(url)) return "html"; const u = normPath(url); if (!u) return "empty"; const emb = getEmbedVideoInfo(u); if (emb) return emb.provider === "youtube" ? (emb.isShort ? "youtube-short" : "youtube") : "vimeo"; if (isVideoUrl(u)) return "video"; return "image"; }
     function normalizePortfolioData(raw) {
       const d = JSON.parse(JSON.stringify(raw || {}));
       if (!Array.isArray(d.showcaseSections)) {
@@ -690,391 +373,304 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
       return d;
     }
 
-    const UI_ICO = {
-      mail: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
-      pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
-      phone: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92z"/></svg>`,
-      design: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>`,
-      video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
-      motion: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>`,
-      creator: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
-      search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
-      plan: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
-      bulb: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`,
-      prod: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
-      check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>`,
-      book: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
-      tv: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
-      plane: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.3.8 5.2 3.1L7 13l-2.5-.5-.6.6 2 2 2 2 .6-.6L8 14l2.2-1.6 3.1 5.2.8-.3c.5-.2.8-.6.7-1.1z"/></svg>`,
-      spark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>`,
-      chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
-      users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>`,
-      clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
+    const TYPE_LABELS = { graphicDesign: "Design Gráfico", videoEditing: "Edição de Vídeo", motionGraphic: "Motion Graphic", contentCreator: "Criação de Conteúdo", campaignIdea: "Ideia de Campanha", videoGallery: "Galeria de Vídeos" };
+    let state = null, selectedWorkIdx = 0, uploadTarget = null;
+
+    function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 2800); }
+    function setStatus(msg) { const el = document.getElementById("gh-status"); el.textContent = msg; el.classList.add("show"); }
+    function b64Utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function fileToRawB64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(file); }); }
+    const getLines = id => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
+    function mediaKindBadge(url) { const k = detectMediaKind(url); if (k === "youtube") return `<span class="kind-badge yt">▶ YouTube 16:9</span>`; if (k === "youtube-short") return `<span class="kind-badge yt">▶ YouTube Shorts 9:16</span>`; if (k === "vimeo") return `<span class="kind-badge vid">▶ Vimeo</span>`; if (k === "html") return `<span class="kind-badge vid">HTML iframe</span>`; if (k === "video") return `<span class="kind-badge vid">🎬 Vídeo</span>`; if (k === "image") return `<span class="kind-badge img">🖼 Imagem</span>`; return ""; }
+
+    function renderMediaControls(path, obj) {
+      const cur = `${obj.mediaMaxWidth || obj.imageMaxWidth || ""}|${obj.mediaMaxHeight || obj.imageMaxHeight || ""}`;
+      return `
+        <div class="check-card">
+          <input type="checkbox" ${obj.zoomEnabled !== false ? "checked" : ""} onchange="setPathProp('${path}','zoomEnabled',this.checked)" />
+          <label>Exibir botão "Ampliar" (opcional)</label>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Tamanho da mídia</label><select onchange="setSizePreset('${path}',this.value)">${SIZE_PRESETS.map(p => `<option value="${p.w}|${p.h}" ${cur===`${p.w}|${p.h}`?'selected':''}>${p.label}</option>`).join("")}</select></div>
+          <div class="field"><label>Largura máx.</label><input value="${esc(obj.mediaMaxWidth || obj.imageMaxWidth || '')}" onchange="setPathProp('${path}','mediaMaxWidth',this.value)" /></div>
+          <div class="field"><label>Ajuste</label><select onchange="setPathProp('${path}','mediaFit',this.value)"><option value="contain" ${(obj.mediaFit||'contain')==='contain'?'selected':''}>Inteira (contain)</option><option value="cover" ${obj.mediaFit==='cover'?'selected':''}>Preencher (cover)</option></select></div>
+        </div><div class="grid-3">
+        <div class="field"><label>Moldura</label><select onchange="setPathProp('${path}','frameType',this.value)">${[['none','Sem moldura'],['phone','Celular'],['computer','Computador']].map(([v,l])=>`<option value="${v}" ${(obj.frameType||'none')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+        <div class="field"><label>Disposição</label><select onchange="setPathProp('${path}','mediaLayout',this.value)">${[['auto','Automática'],['row','Lado a lado'],['column','Vertical'],['grid','Grade']].map(([v,l])=>`<option value="${v}" ${(obj.mediaLayout||'auto')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+        <div class="field"><label>Colunas (1 a 6)</label><select onchange="setPathProp('${path}','gridColumns',Number(this.value))">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${Number(obj.gridColumns||2)===n?'selected':''}>${n}</option>`).join('')}</select></div>
+        </div>`;
+    }
+
+    function renderFixedMediaControls() {
+      [["hero","hero"],["about","about"],["trajetoria","trajetoria"],["skills","skills"],["whatIDo","whatIDo"],["worksOverview","worksOverview"],["workProcess","workProcess"],["additionalInfo","additionalInfo"],["whyMe","whyMe"],["thankYou","thankYou"]].forEach(([id, key]) => {
+        const el = document.getElementById("media-ctrl-" + id);
+        if (el && state[key]) el.innerHTML = renderMediaControls(key, state[key]);
+      });
+    }
+
+    window.setPathProp = (path, key, val) => { const o = path.split(".").reduce((acc, k) => acc && acc[k], state); if (o) o[key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); };
+    window.setSizePreset = (path, val) => { const [w, h] = String(val || "|").split("|"); window.setPathProp(path, "mediaMaxWidth", w || ""); window.setPathProp(path, "mediaMaxHeight", h || ""); renderFixedMediaControls(); renderWorksTab(); };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        syncFixedTabsToState();
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === btn.dataset.pane));
+        if (btn.dataset.pane === "pane-json") document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      };
+    });
+
+    async function githubPut(path, base64Content, commitMsg) {
+      const owner = document.getElementById("gh-owner").value.trim(), repo = document.getElementById("gh-repo").value.trim(), branch = document.getElementById("gh-branch").value.trim() || "main", token = document.getElementById("gh-token").value.trim();
+      if (!token) throw new Error("Informe seu Token GitHub na coluna esquerda.");
+      const api = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+      let sha;
+      const g = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers });
+      if (g.ok) sha = (await g.json()).sha;
+      const p = await fetch(api, { method: "PUT", headers, body: JSON.stringify({ message: commitMsg, content: base64Content, branch, ...(sha ? { sha } : {}) }) });
+      if (!p.ok) { const err = await p.json().catch(() => ({})); throw new Error(`HTTP ${p.status}: ${err.message || "Falha na API do GitHub"}`); }
+      return p.json();
+    }
+
+    window.uploadToInput = (inputId, accept = "image/*", onDone = null) => { uploadTarget = { inputId, onDone }; const up = document.getElementById("hidden-uploader"); up.accept = accept; up.value = ""; up.click(); };
+    window.clearInput = (inputId) => { const el = document.getElementById(inputId); if (el) el.value = ""; };
+
+    document.getElementById("hidden-uploader").onchange = async (e) => {
+      const file = e.target.files?.[0]; if (!file || !uploadTarget) return;
+      try {
+        const safe = Date.now().toString().slice(-4) + "-" + file.name.toLowerCase().replace(/[^a-z0-9._-]/g, "-");
+        setStatus("Enviando assets/" + safe + " para o GitHub...");
+        const b64 = await fileToRawB64(file);
+        await githubPut("assets/" + safe, b64, "Upload via Admin: assets/" + safe);
+        const rel = "./assets/" + safe;
+        if (uploadTarget.inputId) { const inp = document.getElementById(uploadTarget.inputId); if (inp) inp.value = rel; }
+        if (uploadTarget.onDone) uploadTarget.onDone(rel);
+        setStatus("Arquivo salvo em " + rel + "! Clique em Gravar projetos.json no GitHub para publicar.");
+        toast("Upload concluído em assets/!");
+      } catch (err) { setStatus("Erro no upload: " + err.message); toast("Erro no upload (verifique o Token)."); }
     };
 
-    const BOTANICAL = `<svg class="botanical-art" viewBox="0 0 100 120" fill="none" stroke="#6f6657" stroke-width="1.2" aria-hidden="true">
-      <path d="M52 114 C52 80, 50 45, 50 10" />
-      <path d="M51 86 C34 78, 24 64, 22 48 C36 50, 46 64, 51 76" />
-      <path d="M51 70 C68 62, 78 48, 80 32 C66 34, 56 48, 51 62" />
-      <path d="M50 52 C38 44, 32 30, 34 18 C44 22, 48 34, 50 46" />
-      <path d="M50 36 C60 28, 68 20, 70 10 C60 13, 54 22, 50 30" />
-    </svg>`;
-
-    const has = v => String(v ?? "").trim().length > 0;
-    const fmtNum = n => String(n).padStart(2, "0");
-
-    function renderPhoneCard(item, idx, theme = "light", secZoom = true) {
-      const showZoom = item.zoomEnabled !== false && secZoom;
-      const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
-      const isDark = theme === "dark";
-      const titleHtml = has(item.title)
-        ? (m.kind === "iframe" || m.kind === "video"
-            ? `<div class="phone-title-bar ${isDark ? "dark" : ""}">${esc(item.title)}</div>`
-            : `<div class="phone-overlay-title ${isDark ? "dark" : ""} ${m.html ? "" : "static"}">${esc(item.title)}</div>`)
-        : "";
-      const inside=(m.kind==='iframe'||m.kind==='video')?`${titleHtml}${m.html}`:`${m.html}${titleHtml}`;
-      return `<div>${frameMedia(inside,item.frameType||'phone')}${renderItemCtaPublic(item)}</div>`;
+    function createWorkTemplate(type) {
+      const id = "work-" + Date.now();
+      const baseCta = { ctaEnabled: false, ctaLabel: "Ver Projeto Completo ↗", ctaUrl: "", ctaStyle: "primary" };
+      if (type === "videoGallery") return {id,type,title:'GALERIA DE VÍDEOS',sub:'',mediaLayout:'grid',gridColumns:2,zoomEnabled:false,cards:[],...baseCta};
+      if (type === "graphicDesign") return { id, type, title: "DESIGN GRÁFICO", sub: "Peças promocionais, folders e editorial", pieces: [{ mediaUrl: "", caption: "Peça 01" }, { mediaUrl: "", caption: "Peça 02" }], deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""], ...baseCta, ctaLabel: "Ver Projeto Completo ↗" };
+      if (type === "videoEditing") return { id, type, title: "EDIÇÃO DE VÍDEO", sub: "Produção audiovisual e vinhetas", mainMediaUrl: "", mainPoster: "", mainTitle: "VÍDEO PRINCIPAL", activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "", iconMode: "auto" }], ...baseCta, ctaLabel: "Ver Demonstração do Produto ↗" };
+      if (type === "motionGraphic") return { id, type, title: "MOTION GRAPHIC", sub: "Animações, vinhetas e comunicação", mainMediaUrl: "", mainPoster: "", headline: "TÍTULO DO MOTION", subline: "Subtítulo opcional", scenes: [{ mediaUrl: "", label: "Cena 01" }], activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "", iconMode: "auto" }], ...baseCta, ctaLabel: "Assistir Projeto Completo ↗" };
+      if (type === "contentCreator") return { id, type, title: "CRIAÇÃO DE CONTEÚDO", sub: "Conteúdo vertical para redes sociais", activitiesTitle: "ATUAÇÃO", activities: [{ label: "Planejamento de pautas e calendário editorial", enabled: true }], reels: [{ title: "Vídeo 01", mediaUrl: "", poster: "" }], socials: [{ id: "linkedin", name: "LinkedIn", enabled: true, url: "" }, { id: "instagram", name: "Instagram", enabled: true, url: "" }, { id: "tiktok", name: "TikTok", enabled: false, url: "" }, { id: "youtube", name: "YouTube", enabled: false, url: "" }, { id: "facebook", name: "Facebook", enabled: false, url: "" }, { id: "pinterest", name: "Pinterest", enabled: false, url: "" }, { id: "whatsapp", name: "WhatsApp", enabled: false, url: "" }], ...baseCta, ctaLabel: "Ver Mais Conteúdos ↗" };
+      return { id, type: "campaignIdea", title: "IDEIA DE CAMPANHA", sub: "Conceito estratégico de comunicação digital", conceptLabel: "CONCEITO", headline: "Headline da campanha", description: "", audienceLabel: "PÚBLICO-ALVO", audience: "", phones: [{ theme: "dark", title: "Peça 01", mediaUrl: "", poster: "" }], thumbs: [{ mediaUrl: "", caption: "" }], ...baseCta, ctaLabel: "Ver Campanha Completa ↗" };
     }
 
-    function renderWorkCta(item, marginTop = "20px") {
-      const enabled = item.ctaEnabled !== undefined ? Boolean(item.ctaEnabled) : Boolean(item.demoEnabled);
-      const rawUrl = String(item.ctaUrl || item.demoUrl || "").trim();
-      if (!enabled || !has(rawUrl)) return "";
-      const url = rawUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(rawUrl) ? rawUrl : normPath(rawUrl);
-      const isExternal = /^https?:/i.test(url);
-      const label = String(item.ctaLabel || item.demoLabel || "Ver Projeto Completo ↗").trim();
-      const btnCls = item.ctaStyle === "secondary" ? "btn" : "btn primary";
-      return `<div class="cta-row" style="margin-top:${marginTop};"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>${esc(label)}</a></div>`;
+    window.addWorkSection = (type) => { state.showcaseSections.push(createWorkTemplate(type)); selectedWorkIdx = state.showcaseSections.length - 1; renderWorksTab(); toast(`Novo bloco de ${TYPE_LABELS[type]} adicionado!`); };
+    window.selectWork = (idx) => { selectedWorkIdx = idx; renderWorksTab(); };
+    window.moveWork = (idx, dir, ev) => { ev.stopPropagation(); const t = idx + dir; if (t < 0 || t >= state.showcaseSections.length) return; const arr = state.showcaseSections; [arr[idx], arr[t]] = [arr[t], arr[idx]]; selectedWorkIdx = t; renderWorksTab(); };
+    window.duplicateWork = (idx, ev) => { ev.stopPropagation(); const copy = JSON.parse(JSON.stringify(state.showcaseSections[idx])); copy.id = "work-" + Date.now(); copy.title = (copy.title || "Projeto") + " (Cópia)"; state.showcaseSections.splice(idx + 1, 0, copy); selectedWorkIdx = idx + 1; renderWorksTab(); toast("Bloco duplicado!"); };
+    window.deleteWork = (idx, ev) => { ev.stopPropagation(); if (!confirm("Remover este bloco de trabalho?")) return; state.showcaseSections.splice(idx, 1); selectedWorkIdx = Math.max(0, Math.min(selectedWorkIdx, state.showcaseSections.length - 1)); renderWorksTab(); toast("Bloco removido."); };
+
+    function renderLogoSkillList(arrPath, list, withPct) {
+      return (list || []).map((it, i) => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="logo-preview-row">${renderOfficialLogo(it.name, it.domain, it.customLogo, "logo-md") || '<span style="font-size:11px;color:#991b1b;">Sem logo automático</span>'}<strong>${esc(it.name || 'Item')}</strong></div>
+            <button type="button" class="btn sm danger" onclick="removeArr('${arrPath}',${i})">Remover</button>
+          </div>
+          <div class="${withPct ? 'grid-3' : 'grid-2'}">
+            <div class="field"><label>Nome</label><input value="${esc(it.name)}" onchange="setField('${arrPath}',${i},'name',this.value,true)" /></div>
+            ${withPct ? `<div class="field"><label>Nível (%)</label><input type="number" min="0" max="100" value="${Number(it.pct)||0}" onchange="setField('${arrPath}',${i},'pct',Number(this.value))" /></div>` : ""}
+            <div class="field"><label>Modo / Ícone</label>
+              <select onchange="setToolIconMode('${arrPath}',${i},this.value)">
+                ${ICON_MODES.map(m => `<option value="${m.value}" ${(it.iconMode||'auto')===m.value?'selected':''}>${m.label}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Domínio/Chave (ex: canva.com)</label><input value="${esc(it.domain || '')}" onchange="setField('${arrPath}',${i},'domain',this.value,true)" /></div>
+            <div class="field"><label>Logo Personalizado (caso não encontre automaticamente)</label>
+              <div class="media-field-row">
+                <input value="${esc(it.customLogo || '')}" onchange="setField('${arrPath}',${i},'customLogo',this.value,true)" />
+                <button type="button" class="btn sm" onclick="uploadArrLogo('${arrPath}',${i},'customLogo')">⬆ Logo</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join("");
     }
 
-    function renderShowcaseItem(item, seqNum) {
-      const numLabel = has(item.customNum) ? item.customNum : fmtNum(seqNum);
-      const secId = esc(item.id || ("work-" + seqNum));
-      const ctaHtml = renderWorkCta(item, "20px");
-      const showZoom = item.zoomEnabled !== false;
-      const headTitle = has(item.groupTitle) ? item.groupTitle : item.title;
-      const headSub = has(item.groupSub) ? item.groupSub : item.sub;
+    window.setToolIconMode = (arrPath, i, mode) => {
+      const arr = getByPath(arrPath); if (!arr || !arr[i]) return;
+      arr[i].iconMode = mode;
+      if (mode === "auto") arr[i].domain = "";
+      else if (mode !== "custom") arr[i].domain = mode;
+      renderEditors(); renderWorksTab();
+    };
 
-      if (item.type === "graphicDesign") {
-        const pieces = (item.pieces || []).filter(p => has(p.mediaUrl));
-        const deliv = (item.deliverables || []).filter(has);
-        if (!pieces.length && !deliv.length && !ctaHtml) return "";
+    
+    function renderGalleryEditor(w,basePath,idx){
+      const cards=w.cards||[];
+      return `<h4 class="sec-h">Vídeos e detalhes individuais</h4>${cards.map((c,j)=>`<div class="item-box"><div class="item-top"><strong>Card ${j+1}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.cards',${j})">Remover</button></div>
+      <div class="grid-3"><div class="field"><label>Número</label><input value="${esc(c.number||'')}" onchange="setField('${basePath}.cards',${j},'number',this.value)"></div><div class="field"><label>Título</label><input value="${esc(c.title||'')}" onchange="setField('${basePath}.cards',${j},'title',this.value)"></div><div class="field"><label>Subtítulo</label><input value="${esc(c.subtitle||'')}" onchange="setField('${basePath}.cards',${j},'subtitle',this.value)"></div></div>
+      <div class="field"><label>Mídia / link / HTML iframe</label><div class="media-field-row"><input value="${esc(c.mediaUrl||'')}" onchange="setField('${basePath}.cards',${j},'mediaUrl',this.value)"><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.cards',${j},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.cards',${j},'mediaUrl','')">Limpar</button></div></div>
+      <div class="grid-3"><div class="field"><label>Moldura</label><select onchange="setField('${basePath}.cards',${j},'frameType',this.value)">${[['none','Sem moldura'],['phone','Celular'],['computer','Computador']].map(([v,l])=>`<option value="${v}" ${(c.frameType||'none')===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="field"><label>Largura</label><input value="${esc(c.mediaMaxWidth||'')}" onchange="setField('${basePath}.cards',${j},'mediaMaxWidth',this.value)"></div><div class="field"><label>Altura</label><input value="${esc(c.mediaMaxHeight||'')}" onchange="setField('${basePath}.cards',${j},'mediaMaxHeight',this.value)"></div></div>
+      <div class="check-card"><input type="checkbox" ${c.zoomEnabled===true?'checked':''} onchange="setField('${basePath}.cards',${j},'zoomEnabled',this.checked)"><label>Exibir Ampliar neste vídeo</label></div>
+      ${[['highlight','Destaque'],['description','Descrição'],['context','Contexto']].map(([k,l])=>`<div class="field"><label>${l}</label><textarea onchange="setField('${basePath}.cards',${j},'${k}',this.value)">${esc(c[k]||'')}</textarea></div>`).join('')}
+      <div class="field"><label>Bullets (1 por linha)</label><textarea onchange="setField('${basePath}.cards',${j},'bullets',this.value.split('\n').filter(Boolean))">${esc((c.bullets||[]).join('\n'))}</textarea></div>
+      <h4 class="sec-h">Ferramentas / Logos</h4>${renderLogoSkillList(`${basePath}.cards.${j}.tools`,c.tools||[],false)}<button type="button" class="btn sm" onclick="addGalleryTool(${idx},${j})">+ Ferramenta</button>
+      <div class="check-card"><input type="checkbox" ${c.ctaEnabled?'checked':''} onchange="setField('${basePath}.cards',${j},'ctaEnabled',this.checked)"><label>CTA individual</label></div>
+      <div class="grid-2"><div class="field"><label>Texto CTA</label><input value="${esc(c.ctaLabel||'')}" onchange="setField('${basePath}.cards',${j},'ctaLabel',this.value)"></div><div class="field"><label>Link CTA / HTML a</label><input value="${esc(c.ctaUrl||'')}" onchange="setField('${basePath}.cards',${j},'ctaUrl',this.value)"></div></div></div>`).join('')}
+      <button type="button" class="btn sm" onclick="addGalleryCard(${idx})">+ Adicionar vídeo / card</button>`;
+    }
+    window.addGalleryCard=idx=>{const w=state.showcaseSections[idx];if(!Array.isArray(w.cards))w.cards=[];w.cards.push({title:'',mediaUrl:'',zoomEnabled:false,tools:[],bullets:[],ctaEnabled:false});renderWorksTab();};
+    window.addGalleryTool=(idx,j)=>{const c=state.showcaseSections[idx].cards[j];if(!Array.isArray(c.tools))c.tools=[];c.tools.push({name:'',domain:'',customLogo:'',iconMode:'auto'});renderWorksTab();};
+
+    function renderWorksTab() {
+      const list = state.showcaseSections || [];
+      if (selectedWorkIdx >= list.length) selectedWorkIdx = Math.max(0, list.length - 1);
+
+      document.getElementById("work-nav-list").innerHTML = list.map((w, i) => {
+        const num = String(6 + i).padStart(2, "0");
         return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              ${pieces.length ? `
-                <div class="pieces-grid">
-                  ${pieces.map((p, i) => {
-                    const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }, p.zoomEnabled !== false && showZoom);
-                    return `<div class="piece-card media-removable"><div class="piece-stage">${frameMedia(m.html,p.frameType||item.frameType||'none')}</div>${renderItemCtaPublic(p)}${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`;
-                  }).join("")}
-                </div>` : ""}
-              ${deliv.length ? `<div>${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}
-              ${ctaHtml}
+          <div class="work-nav-item ${i === selectedWorkIdx ? "active" : ""}" onclick="selectWork(${i})">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong>${num}</strong>
+              <span>${esc(w.title || "(Sem título)")}</span>
+              <span class="work-type-tag">${esc(TYPE_LABELS[w.type] || w.type)}</span>
+              ${(w.ctaEnabled && (w.ctaUrl || w.demoUrl)) ? `<span class="work-type-tag">CTA ativo</span>` : ""}
             </div>
-          </section>`;
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="btn sm" onclick="moveWork(${i},-1,event)" title="Subir">↑</button>
+              <button type="button" class="btn sm" onclick="moveWork(${i},1,event)" title="Descer">↓</button>
+              <button type="button" class="btn sm" onclick="duplicateWork(${i},event)" title="Duplicar">⧉</button>
+              <button type="button" class="btn sm danger" onclick="deleteWork(${i},event)" title="Excluir">×</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      const box = document.getElementById("work-editor-container"), w = list[selectedWorkIdx];
+      if (!w) { box.innerHTML = `<div class="tip">Nenhum trabalho cadastrado. Use os botões acima para adicionar o primeiro.</div>`; return; }
+
+      const basePath = `showcaseSections.${selectedWorkIdx}`;
+      const numPreview = String(6 + selectedWorkIdx).padStart(2, "0");
+
+      let bodyHtml = `
+        <div class="work-editor-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <h3 style="font-family:Georgia,serif;font-size:20px;font-weight:500;">Editando Bloco ${numPreview}: ${esc(w.title || "")}</h3>
+            <span class="work-type-tag">${esc(TYPE_LABELS[w.type] || w.type)}</span>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Número (opcional)</label><input value="${esc(w.customNum || '')}" placeholder="${numPreview}" onchange="setWorkProp(${selectedWorkIdx},'customNum',this.value,false)" /></div>
+            <div class="field"><label>Título da Seção</label><input value="${esc(w.title || '')}" onchange="setWorkProp(${selectedWorkIdx},'title',this.value,true)" /></div>
+            <div class="field"><label>Subtítulo da Seção</label><input value="${esc(w.sub || '')}" onchange="setWorkProp(${selectedWorkIdx},'sub',this.value,false)" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Título do Grupo (seção agrupada)</label><input value="${esc(w.groupTitle || '')}" onchange="setWorkProp(${selectedWorkIdx},'groupTitle',this.value,false)" /></div>
+            <div class="field"><label>Subtítulo do Grupo (seção agrupada)</label><input value="${esc(w.groupSub || '')}" onchange="setWorkProp(${selectedWorkIdx},'groupSub',this.value,false)" /></div>
+          </div>
+          ${renderMediaControls(basePath, w)}`;
+
+      if (w.type === "graphicDesign") {
+        bodyHtml += `<h4 class="sec-h">Peças</h4>${(w.pieces || []).map((p, i) => `<div class="item-box"><div class="item-top"><strong>Peça ${i + 1} ${mediaKindBadge(p.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.pieces',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Imagem, Vídeo ou YouTube</label><div class="media-field-row"><input value="${esc(p.mediaUrl || '')}" onchange="setField('${basePath}.pieces',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.pieces',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.pieces',${i},'mediaUrl','',true)">Limpar</button></div></div><div class="field"><label>Legenda</label><input value="${esc(p.caption || '')}" onchange="setField('${basePath}.pieces',${i},'caption',this.value)" /></div></div></div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'pieces',{mediaUrl:'',caption:''})" style="margin-bottom:14px;">+ Adicionar Peça</button><div class="field"><label>Entregas (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'deliverables',this.value)">${esc((w.deliverables || []).join("\n"))}</textarea></div>`;
+      }
+      if (w.type === "videoEditing") {
+        bodyHtml += `<div class="field"><label>Vídeo Principal, YouTube ou Imagem ${mediaKindBadge(w.mainMediaUrl)}</label><div class="media-field-row"><input value="${esc(w.mainMediaUrl || '')}" onchange="setWorkProp(${selectedWorkIdx},'mainMediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadWorkProp(${selectedWorkIdx},'mainMediaUrl','image/*,video/mp4,video/webm')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainMediaUrl','',true)">Limpar</button></div></div><div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div><h4 class="sec-h">Ferramentas</h4>${renderLogoSkillList(`${basePath}.tools`, w.tools || [], false)}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'tools',{name:'',domain:'',customLogo:'',iconMode:'auto'})">+ Adicionar Ferramenta</button>`;
+      }
+      if (w.type === "motionGraphic") {
+        bodyHtml += `<div class="field"><label>Vídeo, YouTube ou Imagem Principal ${mediaKindBadge(w.mainMediaUrl)}</label><div class="media-field-row"><input value="${esc(w.mainMediaUrl || '')}" onchange="setWorkProp(${selectedWorkIdx},'mainMediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadWorkProp(${selectedWorkIdx},'mainMediaUrl','image/*,video/mp4,video/webm')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainMediaUrl','',true)">Limpar</button></div></div><div class="grid-2"><div class="field"><label>Headline</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div><div class="field"><label>Subtítulo</label><input value="${esc(w.subline || '')}" onchange="setWorkProp(${selectedWorkIdx},'subline',this.value,false)" /></div></div><div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div><h4 class="sec-h">Ferramentas</h4>${renderLogoSkillList(`${basePath}.tools`, w.tools || [], false)}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'tools',{name:'',domain:'',customLogo:'',iconMode:'auto'})">+ Adicionar Ferramenta</button>`;
+      }
+      if (w.type === "contentCreator") {
+        bodyHtml += `<h4 class="sec-h">Frentes</h4>${(w.activities || []).map((a, i) => `<div class="check-card"><input type="checkbox" ${a.enabled ? "checked" : ""} onchange="setField('${basePath}.activities',${i},'enabled',this.checked)" /><input value="${esc(a.label)}" onchange="setField('${basePath}.activities',${i},'label',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" /><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.activities',${i})">×</button></div>`).join("")}<h4 class="sec-h">Celulares Verticais</h4>${(w.reels || []).map((r, i) => `<div class="item-box"><div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(r.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.reels',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Título</label><input value="${esc((r.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.reels',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div><div class="field"><label>Mídia</label><div class="media-field-row"><input value="${esc(r.mediaUrl || '')}" onchange="setField('${basePath}.reels',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.reels',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.reels',${i},'mediaUrl','',true)">Limpar</button></div></div></div></div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'reels',{title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
+      }
+      if (w.type === "campaignIdea") {
+        bodyHtml += `<div class="field"><label>Headline</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div><div class="field"><label>Descrição</label><textarea onchange="setWorkProp(${selectedWorkIdx},'description',this.value,false)">${esc(w.description || '')}</textarea></div><h4 class="sec-h">Celulares</h4>${(w.phones || []).map((ph, i) => `<div class="item-box"><div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(ph.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.phones',${i})">Remover</button></div><div class="grid-3"><div class="field"><label>Tema</label><select onchange="setField('${basePath}.phones',${i},'theme',this.value)"><option value="dark" ${ph.theme==='dark'?'selected':''}>Escuro</option><option value="light" ${ph.theme==='light'?'selected':''}>Claro</option></select></div><div class="field"><label>Texto</label><input value="${esc((ph.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.phones',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div><div class="field"><label>Mídia</label><div class="media-field-row"><input value="${esc(ph.mediaUrl || '')}" onchange="setField('${basePath}.phones',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.phones',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.phones',${i},'mediaUrl','',true)">Limpar</button></div></div></div></div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'phones',{theme:'dark',title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
       }
 
-      if (item.type === "videoEditing") {
-        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
-        const acts = (item.activities || []).filter(has);
-        const tools = (item.tools || []).filter(t => has(t.name));
-        if (!media.html && !acts.length && !tools.length && !ctaHtml) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              <div class="media-split ${media.html ? "" : "single-col"}">
-                ${media.html ? `<div class="vm-frame media-removable"${buildBoxStyle(item.mediaMaxWidth)}><div class="vm-topbar"><span class="vm-dots"><i></i><i></i><i></i></span><span>${esc(item.mainTitle || "VÍDEO PRINCIPAL")}</span></div><div class="vm-stage">${media.html}</div><div class="vm-timeline"><span></span><span></span><span></span><span></span></div></div>` : ""}
-                <div>
-                  ${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
-                  ${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}
-                  ${ctaHtml}
-                </div>
-              </div>
-            </div>
-          </section>`;
-      }
-
-      if (item.type === "motionGraphic") {
-        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
-        const scenes = (item.scenes || []).filter(s => has(s.mediaUrl));
-        const acts = (item.activities || []).filter(has);
-        const tools = (item.tools || []).filter(t => has(t.name));
-        const hasLeft = Boolean(media.html) || has(item.headline) || scenes.length > 0;
-        const hasRight = acts.length > 0 || tools.length > 0 || Boolean(ctaHtml);
-        if (!hasLeft && !hasRight) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              <div class="media-split ${hasLeft && hasRight ? "" : "single-col"}">
-                ${hasLeft ? `<div>${media.html ? `<div class="motion-card-stage has-media media-removable"${buildBoxStyle(item.mediaMaxWidth)}>${media.html}</div>` : (has(item.headline) ? `<div class="motion-card-stage"><div><div class="motion-headline">${esc(item.headline)}</div>${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}</div></div>` : "")}${scenes.length ? `<div class="scenes-row">${scenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal", {}, s.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}</div>` : ""}
-                ${hasRight ? `<div>${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}${ctaHtml}</div>` : ""}
-              </div>
-            </div>
-          </section>`;
-      }
-
-      if (item.type === "contentCreator") {
-        const acts = (item.activities || []).filter(a => a && a.enabled && has(a.label));
-        const reels = (item.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
-        const socials = (item.socials || []).filter(s => s && s.enabled && has(s.url));
-        const hasRight = reels.length > 0 || socials.length > 0;
-        if (!acts.length && !hasRight && !ctaHtml) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              <div class="media-split-cc ${acts.length && hasRight ? "" : "single-col"}">
-                ${acts.length ? `<div>${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list">${acts.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>${ctaHtml}</div>` : ""}
-                ${hasRight ? `<div>${reels.length ? `<div class="phones-grid ${layoutClass(item.mediaLayout)}" style="--media-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${reels.slice(0,item.mediaLayout==='grid'?6:undefined).map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}
-              </div>
-            </div>
-          </section>`;
-      }
-
-      if (item.type === "campaignIdea") {
-        const phones = (item.phones || []).filter(p => has(p.mediaUrl) || has(p.title));
-        const thumbs = (item.thumbs || []).filter(t => has(t.mediaUrl));
-        const hasLeft = has(item.headline) || has(item.description) || has(item.audience);
-        const hasRight = phones.length > 0 || thumbs.length > 0;
-        if (!hasLeft && !hasRight && !ctaHtml) return "";
-        return `
-          <section class="band" id="${secId}">
-            <div class="container">
-              <div class="sec-num">${esc(numLabel)}</div>
-              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
-              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-              <div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"}">
-                ${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);font-size:14px;">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}
-                ${hasRight ? `<div>${phones.length ? `<div class="phones-grid ${layoutClass(item.mediaLayout)}" style="--media-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${phones.slice(0,item.mediaLayout==='grid'?6:undefined).map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row">${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}
-              </div>
-            </div>
-          </section>`;
-      }
-      return "";
+      const ctaOn = w.ctaEnabled !== undefined ? Boolean(w.ctaEnabled) : Boolean(w.demoEnabled);
+      bodyHtml += `<h4 class="sec-h">Botão CTA desta Seção (Opcional)</h4><div class="check-card"><input type="checkbox" id="w-cta-chk" ${ctaOn ? "checked" : ""} onchange="setWorkCtaProp(${selectedWorkIdx},'ctaEnabled',this.checked)" /><label for="w-cta-chk">Habilitar botão CTA</label></div><div class="grid-3"><div class="field"><label>Texto</label><input value="${esc(w.ctaLabel || '')}" onchange="setWorkCtaProp(${selectedWorkIdx},'ctaLabel',this.value)" /></div><div class="field"><label>Link</label><input value="${esc(w.ctaUrl || '')}" onchange="setWorkCtaProp(${selectedWorkIdx},'ctaUrl',this.value)" /></div><div class="field"><label>Estilo</label><select onchange="setWorkCtaProp(${selectedWorkIdx},'ctaStyle',this.value)"><option value="primary" ${w.ctaStyle==='primary'?'selected':''}>Escuro</option><option value="secondary" ${w.ctaStyle==='secondary'?'selected':''}>Claro</option></select></div></div></div>`;
+      box.innerHTML = bodyHtml;
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     }
 
-    function renderPortfolio(raw) {
-      const d = normalizePortfolioData(raw);
-      const nav = d.nav || {}, h = d.hero || {}, ab = d.about || {}, tr = d.trajetoria || {}, sk = d.skills || {};
-      const wd = d.whatIDo || {}, wo = d.worksOverview || {}, wp = d.workProcess || {}, ai = d.additionalInfo || {}, wm = d.whyMe || {}, ty = d.thankYou || {};
+    window.setWorkProp = (idx, key, val, rerender) => { state.showcaseSections[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); if (rerender) renderWorksTab(); };
+    window.setWorkCtaProp = (idx, key, val) => { state.showcaseSections[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); };
+    window.setWorkLines = (idx, key, val) => { state.showcaseSections[idx][key] = val.split("\n").map(s => s.trim()).filter(Boolean); document.getElementById("json-raw").value = JSON.stringify(state, null, 2); };
+    window.pushToWorkArr = (idx, key, obj) => { if (!Array.isArray(state.showcaseSections[idx][key])) state.showcaseSections[idx][key] = []; state.showcaseSections[idx][key].push(obj); renderWorksTab(); };
+    window.uploadWorkProp = (idx, key, accept) => { uploadToInput(null, accept, (rel) => { setWorkProp(idx, key, rel, true); }); };
+    function getByPath(path) { return path.split(".").reduce((acc, k) => acc[k], state); }
+    window.setField = (arrPath, idx, key, val, rerender = false) => { const arr = getByPath(arrPath); if (arr && arr[idx]) arr[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); if (rerender) { if (arrPath.startsWith("showcaseSections.")) renderWorksTab(); else renderEditors(); } };
+    window.removeArr = (arrPath, idx) => { const arr = getByPath(arrPath); if (arr) arr.splice(idx, 1); if (arrPath.startsWith("showcaseSections.")) renderWorksTab(); else renderEditors(); };
+    window.uploadArrLogo = (arrPath, idx, key) => { uploadToInput(null, "image/*", (rel) => { setField(arrPath, idx, key, rel, true); }); };
+    window.uploadArrMedia = (arrPath, idx, key) => { uploadToInput(null, "image/*,video/mp4,video/webm", (rel) => { setField(arrPath, idx, key, rel, true); }); };
 
-      document.title = `${h.name || nav.brand || "Portfólio"} | Portfólio`;
-      document.getElementById("topbar").innerHTML = `<div class="container topbar-inner"><div class="brand">${esc(nav.brand || h.name || "")}</div><nav><a href="#sobre">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#skills">Skills</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a></nav>${has(nav.ctaLabel) ? `<a class="btn sm" href="${esc(nav.ctaHref || '#contato')}">${esc(nav.ctaLabel)}</a>` : ""}</div>`;
+    function renderEditors() {
+      const h = state.hero, ab = state.about, tr = state.trajetoria, sk = state.skills, wd = state.whatIDo, wo = state.worksOverview, wp = state.workProcess, ai = state.additionalInfo, wm = state.whyMe, ty = state.thankYou;
+      document.getElementById("nav-brand").value = state.nav?.brand || "";
+      document.getElementById("h-top").value = h.eyebrowTop || ""; document.getElementById("h-title").value = h.title || ""; document.getElementById("h-sub").value = h.eyebrowSub || ""; document.getElementById("h-name").value = h.name || ""; document.getElementById("h-email").value = h.email || ""; document.getElementById("h-loc").value = h.location || ""; document.getElementById("h-explore").value = h.exploreLabel || ""; document.getElementById("h-li").value = h.linkedin || ""; document.getElementById("h-wa").value = h.whatsapp || ""; document.getElementById("h-tag").value = h.tagline || ""; document.getElementById("h-img").value = h.image || "";
+      document.getElementById("ab-title").value = ab.title || ""; document.getElementById("ab-sub").value = ab.sub || ""; document.getElementById("ab-p1").value = ab.p1 || ""; document.getElementById("ab-p2").value = ab.p2 || ""; document.getElementById("ab-foco").value = ab.foco || ""; document.getElementById("ab-loc").value = ab.location || ""; document.getElementById("ab-email").value = ab.email || ""; document.getElementById("ab-img").value = ab.image || "";
+      document.getElementById("tr-title").value = tr.title || ""; document.getElementById("tr-sub").value = tr.sub || ""; document.getElementById("tr-img").value = tr.image || "";
+      document.getElementById("edu-editor").innerHTML = (tr.education || []).map((e, i) => `<div class="item-box"><div class="item-top"><div class="logo-preview-row">${renderOfficialLogo(e.institution || e.title, e.domain, e.customLogo, "logo-md")}<strong>Formação ${i + 1}</strong></div><button type="button" class="btn sm danger" onclick="removeArr('trajetoria.education',${i})">Remover</button></div><div class="grid-3"><div class="field"><label>Curso</label><input value="${esc(e.title)}" onchange="setField('trajetoria.education',${i},'title',this.value)" /></div><div class="field"><label>Instituição</label><input value="${esc(e.institution)}" onchange="setField('trajetoria.education',${i},'institution',this.value,true)" /></div><div class="field"><label>Período</label><input value="${esc(e.period)}" onchange="setField('trajetoria.education',${i},'period',this.value)" /></div></div></div>`).join("");
+      document.getElementById("exp-editor").innerHTML = (tr.experience || []).map((e, i) => `<div class="item-box"><div class="item-top"><div class="logo-preview-row">${renderOfficialLogo(e.company || e.role, e.domain, e.customLogo, "logo-md")}<strong>Experiência ${i + 1}</strong></div><button type="button" class="btn sm danger" onclick="removeArr('trajetoria.experience',${i})">Remover</button></div><div class="grid-3"><div class="field"><label>Cargo</label><input value="${esc(e.role)}" onchange="setField('trajetoria.experience',${i},'role',this.value)" /></div><div class="field"><label>Empresa</label><input value="${esc(e.company)}" onchange="setField('trajetoria.experience',${i},'company',this.value,true)" /></div><div class="field"><label>Período</label><input value="${esc(e.period)}" onchange="setField('trajetoria.experience',${i},'period',this.value)" /></div></div></div>`).join("");
+      document.getElementById("sk-title").value = sk.title || ""; document.getElementById("sk-sub").value = sk.sub || "";
+      document.getElementById("progs-editor").innerHTML = renderLogoSkillList("skills.programs", sk.programs, true);
+      document.getElementById("ai-editor").innerHTML = renderLogoSkillList("skills.aiTools", sk.aiTools, true);
+      document.getElementById("eco-editor").innerHTML = renderLogoSkillList("skills.ecosystem", sk.ecosystem, false);
+      document.getElementById("sk-soft").value = (sk.softSkills || []).join("\n"); document.getElementById("sk-img").value = sk.image || "";
+      document.getElementById("wd-title").value = wd.title || ""; document.getElementById("wd-sub").value = wd.sub || "";
+      document.getElementById("wd-editor").innerHTML = (wd.cards || []).map((c, i) => `<div class="item-box"><div class="item-top"><strong>Card ${i + 1}</strong><button type="button" class="btn sm danger" onclick="removeArr('whatIDo.cards',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Título</label><input value="${esc(c.title)}" onchange="setField('whatIDo.cards',${i},'title',this.value)" /></div><div class="field"><label>Descrição</label><input value="${esc(c.desc)}" onchange="setField('whatIDo.cards',${i},'desc',this.value)" /></div></div></div>`).join("");
+      document.getElementById("wd-img").value = wd.image || "";
+      document.getElementById("wo-title").value = wo.title || ""; document.getElementById("wo-sub").value = wo.sub || ""; document.getElementById("wo-pillars").value = (wo.pillars || []).map(p => `${p.icon} | ${p.title}`).join("\n"); document.getElementById("wo-deliv-title").value = wo.deliverablesTitle || ""; document.getElementById("wo-deliv").value = (wo.deliverables || []).join("\n"); document.getElementById("wo-img").value = wo.image || "";
+      document.getElementById("wp-title").value = wp.title || ""; document.getElementById("wp-sub").value = wp.sub || ""; document.getElementById("wp-steps").value = (wp.steps || []).map(s => `${s.icon} | ${s.title} | ${s.sub}`).join("\n"); document.getElementById("wp-method-title").value = wp.methodTitle || ""; document.getElementById("wp-text").value = wp.methodText || ""; document.getElementById("wp-img").value = wp.image || "";
+      document.getElementById("ai-title").value = ai.title || ""; document.getElementById("ai-sub").value = ai.sub || ""; document.getElementById("ai-langs").value = (ai.languages || []).map(l => `${l.name} | ${l.level}`).join("\n"); document.getElementById("ai-ints").value = (ai.interests || []).map(i => `${i.icon} | ${i.label}`).join("\n"); document.getElementById("ai-pers").value = (ai.personality || []).join("\n"); document.getElementById("ai-quote").value = ai.quote || ""; document.getElementById("ai-img").value = ai.image || "";
+      document.getElementById("wm-title").value = wm.title || ""; document.getElementById("wm-sub").value = wm.sub || ""; document.getElementById("wm-cards").value = (wm.cards || []).map(c => `${c.icon} | ${c.text}`).join("\n"); document.getElementById("wm-foot").value = wm.footerText || ""; document.getElementById("wm-img").value = wm.image || "";
+      document.getElementById("ty-title").value = ty.title || ""; document.getElementById("ty-phone").value = ty.phone || ""; document.getElementById("ty-email").value = ty.email || ""; document.getElementById("ty-loc").value = ty.location || ""; document.getElementById("ty-li").value = ty.linkedin || ""; document.getElementById("ty-wa").value = ty.whatsapp || ""; document.getElementById("ty-m1").value = ty.message1 || ""; document.getElementById("ty-m2").value = ty.message2 || ""; document.getElementById("ty-img").value = ty.image || "";
 
-      const sections = [];
-
-      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal", { maxWidth: h.mediaMaxWidth || h.imageMaxWidth, maxHeight: h.mediaMaxHeight || h.imageMaxHeight, fit: h.mediaFit || h.imageFit }, h.zoomEnabled !== false).html;
-      sections.push(`<section class="band" id="topo"><div class="container"><div class="split-auto ${heroMedia ? "" : "single-col"}"><div>${has(h.eyebrowTop) ? `<div class="eyebrow">${esc(h.eyebrowTop)}</div>` : ""}${has(h.title) ? `<h1 class="hero-title">${esc(h.title)}</h1>` : ""}${has(h.eyebrowSub) ? `<div class="eyebrow">${esc(h.eyebrowSub)}</div>` : ""}${has(h.name) ? `<div style="font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;">${esc(h.name)}</div>` : ""}${has(h.tagline) ? `<p class="tagline">${esc(h.tagline)}</p>` : ""}${(has(h.email) || has(h.location)) ? `<ul class="meta-list">${has(h.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(h.email)}</span></li>` : ""}${has(h.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(h.location)}</span></li>` : ""}</ul>` : ""}<div class="cta-row">${has(h.exploreLabel) ? `<a class="btn primary" href="#projetos">${esc(h.exploreLabel)}</a>` : ""}${has(h.linkedin) ? `<a class="btn" href="${esc(h.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div>${heroMedia ? `<div class="media-box media-removable"${buildBoxStyle(h.mediaMaxWidth || h.imageMaxWidth)}>${heroMedia}</div>` : ""}</div></div></section>`);
-
-      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal", { maxWidth: ab.mediaMaxWidth || ab.imageMaxWidth, maxHeight: ab.mediaMaxHeight || ab.imageMaxHeight, fit: ab.mediaFit || ab.imageFit }, ab.zoomEnabled !== false).html;
-      if (has(ab.p1) || has(ab.p2) || aboutMedia) {
-        sections.push(`<section class="band" id="sobre"><div class="container"><div class="split-auto ${aboutMedia ? "" : "single-col"}"><div>${has(ab.num) ? `<div class="sec-num">${esc(ab.num)}</div>` : ""}${has(ab.title) ? `<h2 class="sec-title">${esc(ab.title)}</h2>` : ""}${has(ab.sub) ? `<div class="sec-sub">${esc(ab.sub)}</div>` : ""}${has(ab.p1) ? `<p style="margin-bottom:14px;color:var(--ink);font-size:14.5px;">${esc(ab.p1)}</p>` : ""}${has(ab.p2) ? `<p style="margin-bottom:20px;color:var(--muted);font-size:14px;">${esc(ab.p2)}</p>` : ""}${(has(ab.foco) || has(ab.location) || has(ab.email)) ? `<ul class="meta-list" style="margin-bottom:0;">${has(ab.foco) ? `<li><strong>FOCO DE ATUAÇÃO:</strong> ${esc(ab.foco)}</li>` : ""}${has(ab.location) ? `<li><strong>LOCALIZAÇÃO:</strong> ${esc(ab.location)}</li>` : ""}${has(ab.email) ? `<li><strong>E-MAIL:</strong> ${esc(ab.email)}</li>` : ""}</ul>` : ""}</div>${aboutMedia ? `<div class="media-box media-removable"${buildBoxStyle(ab.mediaMaxWidth || ab.imageMaxWidth)}>${aboutMedia}</div>` : ""}</div></div></section>`);
-      }
-
-      const eduList = (tr.education || []).filter(e => has(e.title));
-      const expList = (tr.experience || []).filter(e => has(e.role));
-      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal", { maxWidth: tr.mediaMaxWidth || tr.imageMaxWidth, maxHeight: tr.mediaMaxHeight || tr.imageMaxHeight, fit: tr.mediaFit || tr.imageFit }, tr.zoomEnabled !== false).html;
-      if (eduList.length || expList.length) {
-        sections.push(`<section class="band" id="trajetoria"><div class="container">${has(tr.num) ? `<div class="sec-num">${esc(tr.num)}</div>` : ""}${has(tr.title) ? `<h2 class="sec-title">${esc(tr.title)}</h2>` : ""}${has(tr.sub) ? `<div class="sec-sub">${esc(tr.sub)}</div>` : ""}<div class="two-col-cards">${eduList.length ? `<div><div class="mini-label">FORMAÇÃO &amp; CERTIFICAÇÕES</div>${eduList.map(e => `<div class="traj-card">${renderOfficialLogo(e.institution || e.title, e.domain, e.customLogo, "logo-md")}<div class="traj-card-body"><strong>${esc(e.title)}</strong>${(has(e.institution) || has(e.period)) ? `<span class="sub">${esc([e.institution, e.period].filter(has).join(" • "))}</span>` : ""}</div></div>`).join("")}</div>` : ""}${expList.length ? `<div><div class="mini-label">EXPERIÊNCIA PROFISSIONAL</div>${expList.map(e => `<div class="traj-card">${renderOfficialLogo(e.company || e.role, e.domain, e.customLogo, "logo-md")}<div class="traj-card-body"><strong>${esc(e.role)}</strong>${(has(e.company) || has(e.period)) ? `<span class="sub">${esc([e.company, e.period].filter(has).join(" • "))}</span>` : ""}${has(e.details) ? `<span class="desc">${esc(e.details)}</span>` : ""}</div></div>`).join("")}</div>` : ""}</div>${trajMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(tr.mediaMaxWidth || tr.imageMaxWidth)}>${trajMedia}</div>` : ""}</div></section>`);
-      }
-
-      const progs = (sk.programs || []).filter(p => has(p.name));
-      const aiTools = (sk.aiTools || []).filter(a => has(a.name));
-      const eco = (sk.ecosystem || []).filter(e => has(e.name));
-      const softs = (sk.softSkills || []).filter(has);
-      const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal", { maxWidth: sk.mediaMaxWidth || sk.imageMaxWidth, maxHeight: sk.mediaMaxHeight || sk.imageMaxHeight, fit: sk.mediaFit || sk.imageFit }, sk.zoomEnabled !== false).html;
-      if (progs.length || aiTools.length || eco.length || softs.length || skillsMedia) {
-        sections.push(`<section class="band" id="skills"><div class="container">${has(sk.num) ? `<div class="sec-num">${esc(sk.num)}</div>` : ""}${has(sk.title) ? `<h2 class="sec-title">${esc(sk.title)}</h2>` : ""}${has(sk.sub) ? `<div class="sec-sub">${esc(sk.sub)}</div>` : ""}${progs.length ? `<div class="mini-label">PROGRAMAS</div><div class="prog-grid">${progs.map(p => `<div class="prog-card">${renderOfficialLogo(p.name, p.domain, p.customLogo, "logo-lg")}<div class="prog-name">${esc(p.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(p.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(p.pct) || 0))}%</span></div></div>`).join("")}</div>` : ""}${(aiTools.length || softs.length) ? `<div class="skills-lower">${aiTools.length ? `<div><div class="mini-label">FERRAMENTAS DE IA</div><div class="ai-grid">${aiTools.map(a => `<div class="prog-card">${renderOfficialLogo(a.name, a.domain, a.customLogo, "logo-lg")}<div class="prog-name">${esc(a.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(a.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(a.pct) || 0))}%</span></div></div>`).join("")}</div></div>` : ""}${softs.length ? `<div style="border-left:${aiTools.length ? '1px solid var(--line)' : 'none'};padding-left:${aiTools.length ? '24px' : '0'};"><div class="mini-label">SOFT SKILLS</div><ul class="bullet-list">${softs.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}${eco.length ? `<div class="eco-box"><div class="mini-label">ECOSSISTEMA &amp; GESTÃO</div><div class="chips-wrap">${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}</div></div>` : ""}${skillsMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(sk.mediaMaxWidth || sk.imageMaxWidth)}>${skillsMedia}</div>` : ""}</div></section>`);
-      }
-
-      const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
-      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal", { maxWidth: wd.mediaMaxWidth || wd.imageMaxWidth, maxHeight: wd.mediaMaxHeight || wd.imageMaxHeight, fit: wd.mediaFit || wd.imageFit }, wd.zoomEnabled !== false).html;
-      if (wdCards.length || wdMedia) {
-        sections.push(`<section class="band" id="atuacao"><div class="container">${has(wd.num) ? `<div class="sec-num">${esc(wd.num)}</div>` : ""}${has(wd.title) ? `<h2 class="sec-title">${esc(wd.title)}</h2>` : ""}${has(wd.sub) ? `<div class="sec-sub">${esc(wd.sub)}</div>` : ""}${wdCards.length ? `<div class="cards-3">${wdCards.map(c => `<div class="white-card">${has(c.title) ? `<strong>${esc(c.title)}</strong>` : ""}${has(c.desc) ? `<p>${esc(c.desc)}</p>` : ""}</div>`).join("")}</div>` : ""}${wdMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wd.mediaMaxWidth || wd.imageMaxWidth)}>${wdMedia}</div>` : ""}</div></section>`);
-      }
-
-      const woPillars = (wo.pillars || []).filter(p => has(p.title));
-      const woDeliv = (wo.deliverables || []).filter(has);
-      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal", { maxWidth: wo.mediaMaxWidth || wo.imageMaxWidth, maxHeight: wo.mediaMaxHeight || wo.imageMaxHeight, fit: wo.mediaFit || wo.imageFit }, wo.zoomEnabled !== false).html;
-      if (woPillars.length || woDeliv.length || woMedia) {
-        sections.push(`<section class="band" id="projetos"><div class="container">${has(wo.num) ? `<div class="sec-num">${esc(wo.num)}</div>` : ""}${has(wo.title) ? `<h2 class="sec-title">${esc(wo.title)}</h2>` : ""}${has(wo.sub) ? `<div class="sec-sub">${esc(wo.sub)}</div>` : ""}${woPillars.length ? `<div class="pillars-4">${woPillars.map(p => `<div class="pillar-icon-item"><div class="icon-square">${UI_ICO[p.icon] || UI_ICO.design}</div><strong>${esc(p.title)}</strong></div>`).join("")}</div>` : ""}${woDeliv.length ? `<div>${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${woMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wo.mediaMaxWidth || wo.imageMaxWidth)}>${woMedia}</div>` : ""}</div></section>`);
-      }
-
-      let currentNum = 6;
-      for (const item of (d.showcaseSections || [])) {
-        const html = renderShowcaseItem(item, currentNum);
-        if (html) { sections.push(html); currentNum++; }
-      }
-
-      const wpSteps = (wp.steps || []).filter(s => has(s.title));
-      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal", { maxWidth: wp.mediaMaxWidth || wp.imageMaxWidth, maxHeight: wp.mediaMaxHeight || wp.imageMaxHeight, fit: wp.mediaFit || wp.imageFit }, wp.zoomEnabled !== false).html;
-      if (wpSteps.length || has(wp.methodText) || wpMedia) {
-        const wpNum = has(wp.num) ? wp.num : fmtNum(currentNum);
-        currentNum++;
-        sections.push(`<section class="band" id="processo"><div class="container"><div class="sec-num">${esc(wpNum)}</div>${has(wp.title) ? `<h2 class="sec-title">${esc(wp.title)}</h2>` : ""}${has(wp.sub) ? `<div class="sec-sub">${esc(wp.sub)}</div>` : ""}${wpSteps.length ? `<div class="steps-6">${wpSteps.map(s => `<div class="step-item"><div class="icon-square">${UI_ICO[s.icon] || UI_ICO.check}</div><strong>${esc(s.title)}</strong>${has(s.sub) ? `<span>${esc(s.sub)}</span>` : ""}</div>`).join("")}</div>` : ""}${(has(wp.methodText) || wpMedia) ? `<div class="split-auto ${has(wp.methodText) && wpMedia ? "" : "single-col"}">${has(wp.methodText) ? `<div>${has(wp.methodTitle) ? `<div class="mini-label">${esc(wp.methodTitle)}</div>` : ""}<p style="color:var(--muted);font-size:14.5px;">${esc(wp.methodText)}</p></div>` : ""}${wpMedia ? `<div class="media-box media-removable"${buildBoxStyle(wp.mediaMaxWidth || wp.imageMaxWidth)}>${wpMedia}</div>` : ""}</div>` : ""}</div></section>`);
-      }
-
-      const langs = (ai.languages || []).filter(l => has(l.name));
-      const ints = (ai.interests || []).filter(i => has(i.label));
-      const pers = (ai.personality || []).filter(has);
-      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal", { maxWidth: ai.mediaMaxWidth || ai.imageMaxWidth, maxHeight: ai.mediaMaxHeight || ai.imageMaxHeight, fit: ai.mediaFit || ai.imageFit }, ai.zoomEnabled !== false).html;
-      if (langs.length || ints.length || pers.length || has(ai.quote) || aiMedia) {
-        const aiNum = has(ai.num) ? ai.num : fmtNum(currentNum);
-        currentNum++;
-        sections.push(`<section class="band" id="extras"><div class="container"><div class="sec-num">${esc(aiNum)}</div>${has(ai.title) ? `<h2 class="sec-title">${esc(ai.title)}</h2>` : ""}${has(ai.sub) ? `<div class="sec-sub">${esc(ai.sub)}</div>` : ""}<div class="extras-grid">${(langs.length || ints.length) ? `<div>${langs.length ? `<div class="mini-label">IDIOMAS</div><div style="margin-bottom:22px;">${langs.map(l => { const lv = Math.max(0, Math.min(5, Number(l.level) || 0)); const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < lv ? 'on' : ''}"></i>`).join(""); return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${dots}</span></div>`; }).join("")}</div>` : ""}${ints.length ? `<div class="mini-label">INTERESSES</div><div class="interests-grid">${ints.map(it => `<div class="interest-pill"><div class="interest-ico">${UI_ICO[it.icon] || UI_ICO.book}</div><span>${esc(it.label)}</span></div>`).join("")}</div>` : ""}</div>` : ""}${(pers.length || has(ai.quote)) ? `<div style="border-left:${(langs.length || ints.length) ? '1px solid var(--line)' : 'none'};padding-left:${(langs.length || ints.length) ? '28px' : '0'};">${pers.length ? `<div class="mini-label">PERSONALIDADE</div><ul class="bullet-list">${pers.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${has(ai.quote) ? `<p class="quote-serif">${esc(ai.quote)}</p>` : ""}${BOTANICAL}</div>` : ""}</div>${aiMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(ai.mediaMaxWidth || ai.imageMaxWidth)}>${aiMedia}</div>` : ""}</div></section>`);
-      }
-
-      const wmCards = (wm.cards || []).filter(c => has(c.text));
-      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal", { maxWidth: wm.mediaMaxWidth || wm.imageMaxWidth, maxHeight: wm.mediaMaxHeight || wm.imageMaxHeight, fit: wm.mediaFit || wm.imageFit }, wm.zoomEnabled !== false).html;
-      if (wmCards.length || has(wm.footerText) || wmMedia) {
-        const wmNum = has(wm.num) ? wm.num : fmtNum(currentNum);
-        currentNum++;
-        sections.push(`<section class="band" id="por-que-eu"><div class="container"><div class="sec-num">${esc(wmNum)}</div>${has(wm.title) ? `<h2 class="sec-title">${esc(wm.title)}</h2>` : ""}${has(wm.sub) ? `<div class="sec-sub">${esc(wm.sub)}</div>` : ""}${wmCards.length ? `<div class="why-grid">${wmCards.map(c => `<div class="why-card">${UI_ICO[c.icon] || UI_ICO.spark}<span>${esc(c.text)}</span></div>`).join("")}</div>` : ""}${has(wm.footerText) ? `<p class="why-foot">${esc(wm.footerText)}</p>` : ""}${wmMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wm.mediaMaxWidth || wm.imageMaxWidth)}>${wmMedia}</div>` : ""}</div></section>`);
-      }
-
-      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal", { maxWidth: ty.mediaMaxWidth || ty.imageMaxWidth, maxHeight: ty.mediaMaxHeight || ty.imageMaxHeight, fit: ty.mediaFit || ty.imageFit }, ty.zoomEnabled !== false).html;
-      sections.push(`<section class="band thank-band" id="contato"><div class="container"><div class="split-auto ${tyMedia ? "" : "single-col"}">${tyMedia ? `<div class="media-box media-removable"${buildBoxStyle(ty.mediaMaxWidth || ty.imageMaxWidth)}>${tyMedia}</div>` : ""}<div>${has(ty.title) ? `<h2 class="thank-title">${esc(ty.title)}</h2>` : ""}${has(ty.message1) ? `<p style="color:var(--muted);font-size:15px;margin-bottom:10px;">${esc(ty.message1)}</p>` : ""}${has(ty.message2) ? `<p style="color:var(--muted);font-size:15px;margin-bottom:24px;">${esc(ty.message2)}</p>` : ""}<ul class="meta-list" style="margin-bottom:20px;">${has(ty.phone) ? `<li class="meta-item">${UI_ICO.phone}<span>${esc(ty.phone)}</span></li>` : ""}${has(ty.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(ty.email)}</span></li>` : ""}${has(ty.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(ty.location)}</span></li>` : ""}</ul><div class="cta-row">${has(ty.email) ? `<button class="btn primary" id="copy-email-btn">${UI_ICO.mail}<span>Copiar E-mail</span></button>` : ""}${has(ty.linkedin) ? `<a class="btn" href="${esc(ty.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(ty.whatsapp) ? `<a class="btn" href="${esc(ty.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div></div></div><svg class="thank-botanical" viewBox="0 0 100 140" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true"><path d="M55 135 C52 95, 50 55, 52 10" /><path d="M52 105 C32 95, 22 80, 20 62 C36 65, 48 80, 52 95" /><path d="M52 84 C72 74, 82 58, 84 40 C68 44, 58 58, 52 74" /><path d="M51 60 C36 50, 28 36, 30 20 C42 26, 48 40, 51 54" /></svg></section>`);
-
-      document.getElementById("app").innerHTML = sections.join("");
-
-      const copyBtn = document.getElementById("copy-email-btn");
-      if (copyBtn) {
-        copyBtn.onclick = () => {
-          navigator.clipboard?.writeText(ty.email);
-          const el = document.getElementById("toast");
-          el.textContent = "E-mail copiado!";
-          el.classList.add("show");
-          clearTimeout(window.__tt);
-          window.__tt = setTimeout(() => el.classList.remove("show"), 2200);
-        };
-      }
+      renderFixedMediaControls();
+      renderWorksTab();
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     }
 
-    const LB = (() => {
-      const overlay = document.getElementById("media-lightbox");
-      const stage = document.getElementById("lb-stage");
-      const content = document.getElementById("lb-content");
-      const captionEl = document.getElementById("lb-caption");
-      const hintEl = document.getElementById("lb-hint");
-      const zoomGroup = document.getElementById("lb-zoom-group");
-      const zoomResetBtn = document.getElementById("lb-zoom-reset");
-      const prevBtn = document.getElementById("lb-prev");
-      const nextBtn = document.getElementById("lb-next");
+    function syncFixedTabsToState() {
+      if (!state) return;
+      state.nav.brand = document.getElementById("nav-brand").value.trim();
+      Object.assign(state.hero, { eyebrowTop: document.getElementById("h-top").value.trim(), title: document.getElementById("h-title").value.trim(), eyebrowSub: document.getElementById("h-sub").value.trim(), name: document.getElementById("h-name").value.trim(), email: document.getElementById("h-email").value.trim(), location: document.getElementById("h-loc").value.trim(), exploreLabel: document.getElementById("h-explore").value.trim(), linkedin: document.getElementById("h-li").value.trim(), whatsapp: document.getElementById("h-wa").value.trim(), tagline: document.getElementById("h-tag").value.trim(), image: document.getElementById("h-img").value.trim() });
+      Object.assign(state.about, { title: document.getElementById("ab-title").value.trim(), sub: document.getElementById("ab-sub").value.trim(), p1: document.getElementById("ab-p1").value.trim(), p2: document.getElementById("ab-p2").value.trim(), foco: document.getElementById("ab-foco").value.trim(), location: document.getElementById("ab-loc").value.trim(), email: document.getElementById("ab-email").value.trim(), image: document.getElementById("ab-img").value.trim() });
+      state.trajetoria.title = document.getElementById("tr-title").value.trim(); state.trajetoria.sub = document.getElementById("tr-sub").value.trim(); state.trajetoria.image = document.getElementById("tr-img").value.trim();
+      state.skills.title = document.getElementById("sk-title").value.trim(); state.skills.sub = document.getElementById("sk-sub").value.trim(); state.skills.softSkills = getLines("sk-soft"); state.skills.image = document.getElementById("sk-img").value.trim();
+      state.whatIDo.title = document.getElementById("wd-title").value.trim(); state.whatIDo.sub = document.getElementById("wd-sub").value.trim(); state.whatIDo.image = document.getElementById("wd-img").value.trim();
+      state.worksOverview.title = document.getElementById("wo-title").value.trim(); state.worksOverview.sub = document.getElementById("wo-sub").value.trim(); state.worksOverview.pillars = getLines("wo-pillars").map(l => { const [icon, title] = l.split("|").map(x => (x || "").trim()); return { icon: icon || "design", title: title || "" }; }); state.worksOverview.deliverablesTitle = document.getElementById("wo-deliv-title").value.trim(); state.worksOverview.deliverables = getLines("wo-deliv"); state.worksOverview.image = document.getElementById("wo-img").value.trim();
+      state.workProcess.title = document.getElementById("wp-title").value.trim(); state.workProcess.sub = document.getElementById("wp-sub").value.trim(); state.workProcess.steps = getLines("wp-steps").map(l => { const [icon, title, sub] = l.split("|").map(x => (x || "").trim()); return { icon: icon || "check", title: title || "", sub: sub || "" }; }); state.workProcess.methodTitle = document.getElementById("wp-method-title").value.trim(); state.workProcess.methodText = document.getElementById("wp-text").value.trim(); state.workProcess.image = document.getElementById("wp-img").value.trim();
+      state.additionalInfo.title = document.getElementById("ai-title").value.trim(); state.additionalInfo.sub = document.getElementById("ai-sub").value.trim(); state.additionalInfo.languages = getLines("ai-langs").map(l => { const [name, level] = l.split("|").map(x => (x || "").trim()); return { name, level: Math.max(1, Math.min(5, Number(level) || 3)) }; }); state.additionalInfo.interests = getLines("ai-ints").map(l => { const [icon, label] = l.split("|").map(x => (x || "").trim()); return { icon: icon || "book", label: label || "" }; }); state.additionalInfo.personality = getLines("ai-pers"); state.additionalInfo.quote = document.getElementById("ai-quote").value.trim(); state.additionalInfo.image = document.getElementById("ai-img").value.trim();
+      state.whyMe.title = document.getElementById("wm-title").value.trim(); state.whyMe.sub = document.getElementById("wm-sub").value.trim(); state.whyMe.cards = getLines("wm-cards").map(l => { const [icon, text] = l.split("|").map(x => (x || "").trim()); return { icon: icon || "spark", text: text || "" }; }); state.whyMe.footerText = document.getElementById("wm-foot").value.trim(); state.whyMe.image = document.getElementById("wm-img").value.trim();
+      Object.assign(state.thankYou, { title: document.getElementById("ty-title").value.trim(), phone: document.getElementById("ty-phone").value.trim(), email: document.getElementById("ty-email").value.trim(), location: document.getElementById("ty-loc").value.trim(), linkedin: document.getElementById("ty-li").value.trim(), whatsapp: document.getElementById("ty-wa").value.trim(), message1: document.getElementById("ty-m1").value.trim(), message2: document.getElementById("ty-m2").value.trim(), image: document.getElementById("ty-img").value.trim() });
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+    }
 
-      let items = [], currentIdx = 0, scale = 1, tx = 0, ty = 0, dragging = false, dragMoved = false, startX = 0, startY = 0;
-
-      function getImg() { return content.querySelector("img"); }
-      function applyTransform() {
-        const img = getImg(); if (!img) return;
-        if (scale <= 1) { scale = 1; tx = 0; ty = 0; }
-        img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-        img.classList.toggle("zoomed", scale > 1);
-        zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
-      }
-      function setZoom(nextScale) { scale = Math.max(1, Math.min(3.5, nextScale)); applyTransform(); }
-      function pauseInlineVideos() { document.querySelectorAll("#app video").forEach(v => { try { v.pause(); } catch (_) {} }); }
-
-      function renderItem(idx, startTime = 0) {
-        if (!items.length) return;
-        currentIdx = (idx + items.length) % items.length;
-        const item = items[currentIdx];
-        scale = 1; tx = 0; ty = 0; content.innerHTML = "";
-        captionEl.textContent = (item.alt || "Visualização ampliada") + (items.length > 1 ? ` (${currentIdx + 1}/${items.length})` : "");
-        prevBtn.classList.toggle("hidden", items.length <= 1);
-        nextBtn.classList.toggle("hidden", items.length <= 1);
-        if (item.kind === "image") {
-          zoomGroup.classList.remove("hidden"); zoomResetBtn.textContent = "100%";
-          hintEl.textContent = "Clique na imagem ou use + / − / scroll do mouse para dar zoom. Arraste para mover.";
-          const img = document.createElement("img"); img.src = item.src; img.alt = item.alt || ""; img.draggable = false;
-          img.addEventListener("pointerdown", (e) => { if (scale <= 1) return; dragging = true; dragMoved = false; startX = e.clientX - tx; startY = e.clientY - ty; img.classList.add("dragging"); img.setPointerCapture?.(e.pointerId); });
-          img.addEventListener("pointermove", (e) => { if (!dragging) return; const nx = e.clientX - startX; const ny = e.clientY - startY; if (Math.abs(nx - tx) > 3 || Math.abs(ny - ty) > 3) dragMoved = true; tx = nx; ty = ny; applyTransform(); });
-          const endDrag = () => { if (!dragging) return; dragging = false; img.classList.remove("dragging"); };
-          img.addEventListener("pointerup", endDrag); img.addEventListener("pointercancel", endDrag);
-          img.addEventListener("click", (e) => { e.stopPropagation(); if (dragMoved) { dragMoved = false; return; } if (scale <= 1) setZoom(2); else setZoom(1); });
-          content.appendChild(img);
-        } else if (item.kind === "video") {
-          zoomGroup.classList.add("hidden");
-          hintEl.textContent = "Use os controles do player ou o botão de tela cheia do vídeo.";
-          const vid = document.createElement("video"); vid.controls = true; vid.playsInline = true; vid.autoplay = true;
-          if (item.poster) vid.poster = item.poster;
-          const srcEl = document.createElement("source"); srcEl.src = item.src; vid.appendChild(srcEl);
-          if (startTime > 0) vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = startTime; } catch (_) {} }, { once: true });
-          content.appendChild(vid);
-        } else if (item.kind === "iframe") {
-          zoomGroup.classList.add("hidden");
-          hintEl.textContent = "Pressione Esc ou clique fora do vídeo para fechar.";
-          const ifr = document.createElement("iframe");
-          ifr.className = item.orient === "vertical" ? "lb-iframe-v" : "lb-iframe-h";
-          ifr.src = `${item.src}${item.src.includes("?") ? "&" : "?"}autoplay=1`;
-          ifr.title = item.alt || "Vídeo"; ifr.allowFullscreen = true;
-          content.appendChild(ifr);
-        }
-      }
-
-      function openFromWrap(wrap) {
-        if (!wrap) return;
-        let inlineTime = 0; const inlineVid = wrap.querySelector("video");
-        if (inlineVid && !isNaN(inlineVid.currentTime)) inlineTime = inlineVid.currentTime;
-        pauseInlineVideos();
-        const section = wrap.closest("section.band") || document;
-        const allWraps = [...section.querySelectorAll(".media-zoom-wrap")].filter(w => w.dataset.zoomSrc);
-        items = allWraps.map(w => ({ kind: w.dataset.zoomKind, src: w.dataset.zoomSrc, poster: w.dataset.zoomPoster || "", alt: w.dataset.zoomAlt || "", orient: w.dataset.zoomOrient || "horizontal" }));
-        overlay.classList.add("open"); document.body.style.overflow = "hidden";
-        renderItem(Math.max(0, allWraps.indexOf(wrap)), inlineTime);
-      }
-      function close() { overlay.classList.remove("open"); content.innerHTML = ""; document.body.style.overflow = ""; }
-
-      document.getElementById("lb-close").onclick = close;
-      document.getElementById("lb-zoom-in").onclick = () => setZoom(scale + 0.5);
-      document.getElementById("lb-zoom-out").onclick = () => setZoom(scale - 0.5);
-      zoomResetBtn.onclick = () => setZoom(1);
-      prevBtn.onclick = (e) => { e.stopPropagation(); renderItem(currentIdx - 1); };
-      nextBtn.onclick = (e) => { e.stopPropagation(); renderItem(currentIdx + 1); };
-      stage.addEventListener("click", (e) => { if (e.target === stage || e.target === content) close(); });
-      stage.addEventListener("wheel", (e) => { if (!overlay.classList.contains("open") || !getImg()) return; e.preventDefault(); setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25)); }, { passive: false });
-      document.addEventListener("keydown", (e) => {
-        if (!overlay.classList.contains("open")) return;
-        if (e.key === "Escape") close();
-        else if (e.key === "ArrowRight" && items.length > 1) renderItem(currentIdx + 1);
-        else if (e.key === "ArrowLeft" && items.length > 1) renderItem(currentIdx - 1);
-        else if ((e.key === "+" || e.key === "=") && getImg()) setZoom(scale + 0.5);
-        else if (e.key === "-" && getImg()) setZoom(scale - 0.5);
-        else if (e.key === "0" && getImg()) setZoom(1);
-      });
-      document.getElementById("app").addEventListener("click", (e) => {
-        const triggerBtn = e.target.closest(".zoom-trigger-btn");
-        if (triggerBtn) { e.preventDefault(); e.stopPropagation(); openFromWrap(triggerBtn.closest(".media-zoom-wrap")); return; }
-        const clickedImg = e.target.closest(".media-zoom-wrap[data-zoom-kind='image'] img.media-fit");
-        if (clickedImg && clickedImg.closest(".media-zoom-wrap").querySelector(".zoom-trigger-btn")) { e.preventDefault(); openFromWrap(clickedImg.closest(".media-zoom-wrap")); }
-      });
-      document.getElementById("app").addEventListener("dblclick", (e) => {
-        const clickedVid = e.target.closest(".media-zoom-wrap[data-zoom-kind='video'] video.media-fit");
-        if (clickedVid) { e.preventDefault(); openFromWrap(clickedVid.closest(".media-zoom-wrap")); }
-      });
-      return { openFromWrap, close };
-    })();
+    document.getElementById("add-edu").onclick = () => { state.trajetoria.education.push({ title: "", institution: "", period: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-exp").onclick = () => { state.trajetoria.experience.push({ role: "", company: "", period: "", details: "", domain: "", customLogo: "" }); renderEditors(); };
+    document.getElementById("add-prog").onclick = () => { state.skills.programs.push({ name: "", pct: 80, domain: "", customLogo: "", iconMode: "auto" }); renderEditors(); };
+    document.getElementById("add-ai").onclick = () => { state.skills.aiTools.push({ name: "", pct: 85, domain: "", customLogo: "", iconMode: "auto" }); renderEditors(); };
+    document.getElementById("add-eco").onclick = () => { state.skills.ecosystem.push({ name: "", domain: "", customLogo: "", iconMode: "auto" }); renderEditors(); };
+    document.getElementById("add-wd").onclick = () => { state.whatIDo.cards.push({ title: "", desc: "" }); renderEditors(); };
+    ["save-inicio", "save-traj", "save-skills", "save-visao", "save-final"].forEach(id => { document.getElementById(id).onclick = () => { syncFixedTabsToState(); toast("Alterações aplicadas! Clique em Gravar no GitHub para publicar."); }; });
+    document.getElementById("btn-apply-raw").onclick = () => { try { state = normalizePortfolioData(JSON.parse(document.getElementById("json-raw").value)); renderEditors(); toast("JSON aplicado!"); } catch (e) { alert("JSON inválido: " + e.message); } };
+    document.getElementById("btn-dl-json").onclick = () => { syncFixedTabsToState(); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "projetos.json"; a.click(); };
+    document.getElementById("btn-push").onclick = async () => {
+      try {
+        syncFixedTabsToState();
+        setStatus("Gravando projetos.json no GitHub...");
+        if (!state.meta) state.meta = {};
+        state.meta.updated_at = new Date().toISOString().slice(0, 10);
+        await githubPut("projetos.json", b64Utf8(JSON.stringify(state, null, 2)), "Atualiza projetos.json via Admin");
+        setStatus("Gravado com sucesso no GitHub! A Vercel publicará automaticamente em cerca de 1 minuto.");
+        toast("Gravado no GitHub!");
+      } catch (e) { setStatus("Erro ao gravar: " + e.message); toast("Falha ao gravar no GitHub."); }
+    };
 
     (async () => {
       try {
         const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("Arquivo projetos.json não encontrado na raiz.");
-        renderPortfolio(await res.json());
-      } catch (e) {
-        document.getElementById("app").innerHTML = `<div class="container" style="padding:60px 24px;"><h2 class="sec-title">Erro ao carregar portfólio</h2><p style="color:var(--muted);">${esc(e.message)}</p></div>`;
-      }
+        state = normalizePortfolioData(await res.json());
+        renderEditors();
+      } catch (e) { setStatus("Erro ao carregar projetos.json: " + e.message); }
     })();
   </script>
 </body>
