@@ -602,12 +602,12 @@
       "id": "work-mg-1",
       "type": "motionGraphic",
       "num": "08",
-      "title": "ESTUDO DE PRODUTO & IA",
-      "sub": "Vinheta Redoxon - Tripla Ação",
+      "title": "ESTRATÉGIA DE PRODUTO & CRM",
+      "sub": "Vinheta Redoxon — Tripla Ação (Projeto acadêmico)",
       "mainMediaUrl": "./assets/6254-vinheta-redoxon-tcc---kelly-santos-e-santos.mp4",
       "mainPoster": "",
-      "headline": "Projeto acadêmico (Trabalho de Conclusão de Curso)",
-      "subline": "Redoxon - Tripla Ação",
+      "headline": "Comunicação clara em 10 segundos para destacar benefícios e fortalecer a confiança no produto.",
+      "subline": "Trabalho de Conclusão de Curso focado em apresentar os atributos do Redoxon Tripla Ação de forma rápida e objetiva para campanhas digitais.",
       "scenes": [],
       "activitiesTitle": "",
       "activities": [],
@@ -679,7 +679,7 @@
       "mediaMaxWidth": "480px",
       "mediaMaxHeight": "270px",
       "mediaFit": "cover",
-      "customBadge": "Motion Graphic"
+      "customBadge": "ESTRATÉGIA DE PRODUTO & CRM"
     },
     {
       "id": "work-1798664617278",
@@ -1192,31 +1192,23 @@
       "pieces": [
         {
           "mediaUrl": "./assets/1943-6.jpg",
-          "caption": "Peça digital — Experiência de compra multidispositivo (Mania de Criar)",
-          "mediaMaxWidth": "360px",
-          "mediaMaxHeight": "360px",
-          "mediaFit": "cover"
+          "caption": "Peça Publicitária"
+        },
+        {
+          "mediaUrl": "./assets/5396-8.jpg",
+          "caption": "Peça Publicitária"
         },
         {
           "mediaUrl": "./assets/6903-folder-interno-com-sangria.jpg",
-          "caption": "Projeto acadêmico — Folder editorial e organização de oferta (Bepantol)",
-          "mediaMaxWidth": "360px",
-          "mediaMaxHeight": "360px",
-          "mediaFit": "cover"
+          "caption": "Folder - Projeto acadêmico (PBL: Revista Fotopublicitária)"
         },
         {
           "mediaUrl": "./assets/3850-folder-interno-com-sangria--1-.jpg",
-          "caption": "Projeto acadêmico — Anúncio completo de produto (Bepantol)",
-          "mediaMaxWidth": "360px",
-          "mediaMaxHeight": "360px",
-          "mediaFit": "cover"
+          "caption": "Anúncio - Projeto acadêmico (PBL: Revista Fotopublicitária)"
         },
         {
           "mediaUrl": "./assets/9249-projeto-acad-mico--pbl-cria--o-e-edi--o-de-imagens-vetoriais-.jpg",
-          "caption": "Projeto acadêmico — Identidade visual e síntese de marca em vetor",
-          "mediaMaxWidth": "360px",
-          "mediaMaxHeight": "360px",
-          "mediaFit": "cover"
+          "caption": "Projeto acadêmico — Estudo de marca e vetor"
         }
       ],
       "deliverablesTitle": "O QUE FOI ENTREGUE",
@@ -1241,7 +1233,7 @@
   "blockTypeLabels": {
     "graphicDesign": "Design Gráfico",
     "videoEditing": "Edição de Vídeo",
-    "motionGraphic": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL",
+    "motionGraphic": "ESTRATÉGIA DE PRODUTO & CRM",
     "contentCreator": "Criação de Conteúdo",
     "campaignIdea": "IDEIA DE CAMPANHA E JORNADA DE MARKETING"
   },
