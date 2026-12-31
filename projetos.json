@@ -550,7 +550,11 @@
       "scenes": [
         {
           "mediaUrl": "",
-          "label": ""
+          "label": "",
+          "mediaMaxWidth": "360px",
+          "mediaMaxHeight": "360px",
+          "mediaFit": "contain",
+          "mediaLayout": "grid2"
         }
       ],
       "activitiesTitle": "",
@@ -573,11 +577,12 @@
       "ctaUrl": "./assets/0710-painel_de_candidaturas_modelo_portf_lio--1-.html",
       "ctaStyle": "primary",
       "bodySize": "12px",
-      "mediaLayout": "grid-2",
+      "mediaLayout": "grid2",
       "mediaMaxWidth": "360px",
       "mediaMaxHeight": "360px",
       "mediaFit": "contain",
-      "customBadge": "PROJETOS COM I.A"
+      "customBadge": "PROJETOS COM I.A",
+      "ctaAlign": "center"
     },
     {
       "id": "work-1798505491535",
