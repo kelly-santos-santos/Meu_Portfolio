@@ -462,9 +462,42 @@
     .lb-nav.hidden { display: none; }
     .lb-hint { text-align: center; font-size: 11.5px; color: rgba(235, 230, 220, 0.7); padding: 8px 16px 12px; }
   
-.computer-mockup{max-width:640px;width:100%;margin:auto}.computer-screen{border:8px solid #1d1c18;border-radius:14px;padding:8px;background:#ede7dc;overflow:hidden}.computer-stand{width:25%;height:16px;background:#1d1c18;margin:auto}
-.media-layout-grid{display:grid!important;grid-template-columns:repeat(var(--media-cols,2),minmax(0,1fr))!important}.media-layout-column{display:flex!important;flex-direction:column}.media-layout-row{display:flex!important;flex-wrap:wrap}.media-layout-row>*{flex:1 1 180px}
-@media(max-width:650px){.media-layout-grid{grid-template-columns:repeat(min(2,var(--media-cols,2)),minmax(0,1fr))!important}}
+/* Galerias de projetos conforme referencias */
+.project-gallery{display:grid;grid-template-columns:repeat(var(--gallery-cols,2),minmax(0,1fr));gap:14px;align-items:start}
+.project-gallery.layout-row{display:flex;flex-wrap:wrap}.project-gallery.layout-row>*{flex:1 1 210px}
+.project-gallery.layout-column{grid-template-columns:1fr}
+.project-gallery.layout-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.project-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;min-width:0}
+.project-card .project-media{background:#1d1c18;min-height:120px}.project-card .media-fit{max-height:380px}
+.project-card .project-body{padding:12px;font-size:12px;color:var(--muted)}
+.project-card .project-body h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:500;color:var(--ink);line-height:1.15;margin:4px 0}
+.project-card .project-body p{margin:7px 0;white-space:pre-line}.project-card .project-body strong{color:var(--ink)}
+.project-card .project-body .bullet-list{font-size:12px;gap:5px;margin:8px 0}
+.project-toggle{display:block;width:calc(100% - 16px);margin:8px;border:0;border-radius:999px;background:var(--ink);color:white;padding:8px;cursor:pointer;font-size:11px;font-weight:600}
+.project-card .project-details[hidden]{display:none}.project-card .tool-badge-pill{font-size:11px}.project-card .btn{margin-top:9px}
+.computer-mockup{width:100%;max-width:640px;margin:auto}.computer-screen{border:8px solid #1d1c18;border-radius:14px;padding:8px;background:#eae5da;overflow:hidden}.computer-stand{width:25%;height:16px;background:#1d1c18;margin:auto;border-radius:0 0 8px 8px}
+@media(max-width:650px){.project-gallery{grid-template-columns:repeat(min(2,var(--gallery-cols,2)),minmax(0,1fr))}.project-gallery.layout-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}}
+
+/* Dispositivos com proporções reais e tela horizontal */
+.computer-mockup{width:100%;max-width:640px;margin:auto;padding-bottom:0!important}
+.computer-screen{aspect-ratio:16/10;border:10px solid #22221f;border-bottom-width:18px;border-radius:16px 16px 8px 8px;padding:0;background:#0d0d0d;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.computer-screen .media-zoom-wrap,.computer-screen iframe,.computer-screen video,.computer-screen img{max-width:100%;max-height:100%;width:100%;object-fit:contain}
+.computer-stand{width:20%;height:24px;background:linear-gradient(#44443f,#20201e);margin:auto;position:relative;border-radius:0 0 3px 3px}
+.computer-stand:after{content:'';position:absolute;left:-55%;right:-55%;bottom:-7px;height:8px;background:#242421;border-radius:8px}
+.phone-mockup{width:min(100%,270px);aspect-ratio:9/19.5;background:#1d1c18;border:7px solid #1d1c18;border-radius:38px;padding:4px;display:flex;flex-direction:column;box-shadow:0 12px 26px #0002}
+.phone-notch{flex:none;width:32%;height:13px;background:#0c0c0c;border-radius:0 0 12px 12px;margin:0 auto -1px;z-index:2}
+.phone-screen{flex:1;min-height:0;aspect-ratio:9/18;border-radius:28px;overflow:hidden}
+.phone-screen .media-zoom-wrap{width:100%;min-height:0;flex:1}
+.phone-screen iframe,.phone-screen img,.phone-screen video{max-height:100%;width:100%;object-fit:contain}
+.project-gallery.layout-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-gallery.layout-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.project-gallery.layout-grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.project-gallery.layout-center{display:flex;flex-direction:column;align-items:center}
+.project-gallery.layout-center>*{width:min(100%,640px)}
+.project-gallery.layout-reverse{display:flex;flex-direction:row-reverse;flex-wrap:wrap}
+.project-gallery.layout-stack-media,.project-gallery.layout-stack-text{grid-template-columns:1fr}
+.project-gallery.layout-stack-text>*{display:flex;flex-direction:column-reverse}
+@media(max-width:680px){.project-gallery.layout-grid3,.project-gallery.layout-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -642,18 +675,35 @@
     const ZOOM_BTN_HTML = `<button type="button" class="zoom-trigger-btn" aria-label="Ampliar mídia" title="Ampliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Ampliar</span></button>`;
 
     
-function extractEmbed(v){const s=String(v||'').trim();if(!/^<iframe\b/i.test(s))return '';const el=new DOMParser().parseFromString(s,'text/html').body.firstElementChild;if(!el||el.tagName!=='IFRAME')return '';try{const u=new URL(el.getAttribute('src')||'',location.href);return u.protocol==='https:'?u.href:'';}catch{return '';}}
-function safeHref(v){let s=String(v||'').trim();if(/^<a\b/i.test(s)){const el=new DOMParser().parseFromString(s,'text/html').body.firstElementChild;s=el?.tagName==='A'?(el.getAttribute('href')||''):'';}return /^(https?:\/\/|mailto:|tel:|#|\.\/)/i.test(s)?s:'';}
-function renderItemCtaPublic(item){const url=safeHref(item.ctaUrl);return item.ctaEnabled&&url?`<div class="cta-row" style="margin-top:10px"><a class="btn primary sm" href="${esc(url)}" ${/^https?:/i.test(url)?'target="_blank" rel="noopener"':''}>${esc(item.ctaLabel||'Ver projeto ↗')}</a></div>`:'';}
-function frameMedia(html,frame){if(frame==='computer')return `<div class="computer-mockup"><div class="computer-screen">${html}</div><div class="computer-stand"></div></div>`;if(frame==='phone')return `<div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen">${html}</div></div>`;return html;}
-function layoutClass(layout){return ['grid','row','column'].includes(layout)?'media-layout-'+layout:'';}
+function safeEmbedSource(value){
+ const v=String(value||'').trim(); if(!/^<iframe\b/i.test(v)) return '';
+ const doc=new DOMParser().parseFromString(v,'text/html');const el=doc.body.firstElementChild;
+ if(!el||el.tagName!=='IFRAME'||doc.body.children.length!==1)return '';
+ try {const u=new URL(el.getAttribute('src')||'',location.href);return u.protocol==='https:'?u.href:'';}catch(_){return '';}
+}
+function renderFramedMedia(html,kind='none'){
+ if(kind==='computer')return `<div class="computer-mockup"><div class="computer-screen">${html}</div><div class="computer-stand"></div></div>`;
+ if(kind==='phone')return `<div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen">${html}</div></div>`;
+ return html;
+}
+function galleryClass(layout){return ['row','column','grid','grid2','grid3','grid4','reverse','stack-media','stack-text','center'].includes(layout)?'layout-'+layout:'layout-row';}
+function safeLink(v){let s=String(v||'').trim();if(/^<a\b/i.test(s)){const el=new DOMParser().parseFromString(s,'text/html').body.firstElementChild;s=el?.tagName==='A'?el.getAttribute('href')||'':'';}return /^(https?:\/\/|mailto:|tel:|#|\.\/)/i.test(s)?s:'';}
+function renderGalleryCard(card,index,section){
+ const media=renderAutoMedia(card.mediaUrl||'',card.poster||'',card.title||'Projeto',card.orientation||'horizontal',{maxWidth:card.mediaMaxWidth,maxHeight:card.mediaMaxHeight,fit:card.mediaFit},card.zoomEnabled===true && section.zoomEnabled!==false);
+ const tools=(card.tools||[]).filter(t=>t&&t.name);
+ const bullets=(card.bullets||[]).filter(Boolean);
+ const link=safeLink(card.ctaUrl);
+ const details=card.description||card.highlight||card.context||bullets.length||tools.length||link;
+ return `<article class="project-card"><div class="project-media">${renderFramedMedia(media.html,card.frameType||'none')}</div>${details?`<button type="button" class="project-toggle" aria-expanded="true" onclick="const d=this.parentElement.querySelector('.project-details');d.hidden=!d.hidden;this.setAttribute('aria-expanded',String(!d.hidden));this.textContent=d.hidden?'Mostrar detalhes ▾':'Ocultar detalhes ⌃'">Ocultar detalhes ⌃</button>`:''}<div class="project-details"><div class="project-body">${card.number?`<div class="sec-num" style="font-size:16px">${esc(card.number)}</div>`:''}${card.title?`<h3>${esc(card.title)}</h3>`:''}${card.subtitle?`<p>${esc(card.subtitle)}</p>`:''}${card.highlight?`<p><strong>${esc(card.highlight)}</strong></p>`:''}${card.description?`<p>${esc(card.description)}</p>`:''}${card.context?`<p>${esc(card.context)}</p>`:''}${bullets.length?`<ul class="bullet-list">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${tools.length?`<div class="tools-logos-row">${tools.map(t=>`<span class="tool-badge-pill">${renderOfficialLogo(t.name,t.domain,t.customLogo,'logo-sm')}${esc(t.name)}</span>`).join('')}</div>`:''}${card.ctaEnabled&&link?`<a class="btn primary sm" href="${esc(link)}" ${/^https?:/i.test(link)?'target="_blank" rel="noopener"':''}>${esc(card.ctaLabel||'Ver projeto ↗')}</a>`:''}</div></div></article>`;
+}
 
 function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal", sizeOpts = {}, showZoom = true) {
-      const embed=extractEmbed(mediaUrl); const m = embed || normPath(mediaUrl), p = normPath(posterUrl);
+      const embedSource=safeEmbedSource(mediaUrl);
+      const m = embedSource || normPath(mediaUrl), p = normPath(posterUrl);
       if (!m) return { html: "", kind: "empty" };
       const styleAttr = buildMediaStyle(sizeOpts) ? ` style="${esc(buildMediaStyle(sizeOpts))}"` : "";
       const zoomBtn = showZoom ? ZOOM_BTN_HTML : "";
-      if(embed)return {kind:'iframe',html:`<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(embed)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="${orientation==='vertical'?'media-iframe-vertical':'media-iframe'}" src="${esc(embed)}" title="${esc(alt)}" loading="lazy" allowfullscreen></iframe>${zoomBtn}</div>`};
+      if(embedSource){const vert=orientation==='vertical';return {kind:'iframe',html:`<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(embedSource)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${vert?'vertical':'horizontal'}"><iframe class="${vert?'media-iframe-vertical':'media-iframe'}"${styleAttr} src="${esc(embedSource)}" title="${esc(alt)}" loading="lazy" allowfullscreen></iframe>${zoomBtn}</div>`};}
       const emb = getEmbedVideoInfo(m);
       if (emb) {
         const isVert = (orientation === "vertical" || emb.isShort);
@@ -734,14 +784,21 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
             : `<div class="phone-overlay-title ${isDark ? "dark" : ""} ${m.html ? "" : "static"}">${esc(item.title)}</div>`)
         : "";
       const inside=(m.kind==='iframe'||m.kind==='video')?`${titleHtml}${m.html}`:`${m.html}${titleHtml}`;
-      return `<div>${frameMedia(inside,item.frameType||'phone')}${renderItemCtaPublic(item)}</div>`;
+      return `<div>${renderFramedMedia(inside,item.frameType||'phone')}${renderItemCtaPublic(item)}</div>`;
     }
 
+    function renderItemCtaPublic(item){
+      if(!item || !item.ctaEnabled) return '';
+      const url=safeLink(item.ctaUrl||item.demoUrl||'');
+      if(!url) return '';
+      const label=String(item.ctaLabel||'Ver projeto').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      return `<div style="margin-top:12px"><a class="btn" href="${url.replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer">${label}</a></div>`;
+    }
     function renderWorkCta(item, marginTop = "20px") {
       const enabled = item.ctaEnabled !== undefined ? Boolean(item.ctaEnabled) : Boolean(item.demoEnabled);
-      const rawUrl = String(item.ctaUrl || item.demoUrl || "").trim();
-      if (!enabled || !has(rawUrl)) return "";
-      const url = rawUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(rawUrl) ? rawUrl : normPath(rawUrl);
+      const rawUrl = safeLink(item.ctaUrl || item.demoUrl || '');
+      if (!enabled || !rawUrl) return '';
+      const url = rawUrl;
       const isExternal = /^https?:/i.test(url);
       const label = String(item.ctaLabel || item.demoLabel || "Ver Projeto Completo ↗").trim();
       const btnCls = item.ctaStyle === "secondary" ? "btn" : "btn primary";
@@ -752,10 +809,18 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
       const numLabel = has(item.customNum) ? item.customNum : fmtNum(seqNum);
       const secId = esc(item.id || ("work-" + seqNum));
       const ctaHtml = renderWorkCta(item, "20px");
+      const extraTools = (item.tools||[]).filter(t=>t&&has(t.name));
+      const extraToolsHtml = extraTools.length?`<div class="tools-logos-row" style="margin-top:12px">${extraTools.map(t=>`<span class="tool-badge-pill">${renderOfficialLogo(t.name,t.domain,t.customLogo,'logo-sm')}${esc(t.name)}</span>`).join('')}</div>`:'';
       const showZoom = item.zoomEnabled !== false;
       const headTitle = has(item.groupTitle) ? item.groupTitle : item.title;
       const headSub = has(item.groupSub) ? item.groupSub : item.sub;
 
+      if (item.type === "videoGallery" || (item.type === "videoEditing" && Array.isArray(item.cards) && item.cards.length)) {
+        const cards=(item.cards||[]).filter(c=>c&&((c.mediaUrl||'').trim()||(c.title||'').trim()));
+        if(!cards.length)return '';
+        const cols=Math.max(1,Math.min(6,Number(item.gridColumns)||2));
+        return `<section class="band" id="${secId}"><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(headTitle)?`<h2 class="sec-title">${esc(headTitle)}</h2>`:''}${has(headSub)?`<div class="sec-sub">${esc(headSub)}</div>`:''}<div class="project-gallery ${galleryClass(item.mediaLayout)}" style="--gallery-cols:${cols}">${cards.slice(0,item.mediaLayout==='grid'?6:undefined).map((c,j)=>renderGalleryCard(c,j,item)).join('')}</div>${ctaHtml}</div></section>`;
+      }
       if (item.type === "graphicDesign") {
         const pieces = (item.pieces || []).filter(p => has(p.mediaUrl));
         const deliv = (item.deliverables || []).filter(has);
@@ -770,11 +835,11 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
                 <div class="pieces-grid">
                   ${pieces.map((p, i) => {
                     const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }, p.zoomEnabled !== false && showZoom);
-                    return `<div class="piece-card media-removable"><div class="piece-stage">${frameMedia(m.html,p.frameType||item.frameType||'none')}</div>${renderItemCtaPublic(p)}${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`;
+                    return `<div class="piece-card media-removable"><div class="piece-stage">${renderFramedMedia(m.html,p.frameType||item.frameType||'none')}</div>${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`;
                   }).join("")}
                 </div>` : ""}
               ${deliv.length ? `<div>${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}
-              ${ctaHtml}
+              ${extraToolsHtml}${ctaHtml}
             </div>
           </section>`;
       }
@@ -838,7 +903,7 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
               ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
               <div class="media-split-cc ${acts.length && hasRight ? "" : "single-col"}">
                 ${acts.length ? `<div>${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list">${acts.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>${ctaHtml}</div>` : ""}
-                ${hasRight ? `<div>${reels.length ? `<div class="phones-grid ${layoutClass(item.mediaLayout)}" style="--media-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${reels.slice(0,item.mediaLayout==='grid'?6:undefined).map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}
+                ${hasRight ? `<div>${reels.length ? `<div class="phones-grid project-gallery ${galleryClass(item.mediaLayout)}" style="--gallery-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${reels.slice(0,item.mediaLayout==='grid'?6:undefined).map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}
               </div>
             </div>
           </section>`;
@@ -858,7 +923,7 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
               ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
               <div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"}">
                 ${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);font-size:14px;">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}
-                ${hasRight ? `<div>${phones.length ? `<div class="phones-grid ${layoutClass(item.mediaLayout)}" style="--media-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${phones.slice(0,item.mediaLayout==='grid'?6:undefined).map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row">${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}
+                ${hasRight ? `<div>${phones.length ? `<div class="phones-grid project-gallery ${galleryClass(item.mediaLayout)}" style="--gallery-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${phones.slice(0,item.mediaLayout==='grid'?6:undefined).map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row">${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}
               </div>
             </div>
           </section>`;
@@ -866,6 +931,7 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
       return "";
     }
 
+    function skillLogo(item){const size=/^(32|46|64|96|128)px$/.test(item.logoSize||'')?item.logoSize:'46px';return `<span style="width:${size};height:${size};display:inline-flex;align-items:center;justify-content:center">${renderOfficialLogo(item.name,item.domain,item.customLogo,'logo-lg')}</span>`;}
     function renderPortfolio(raw) {
       const d = normalizePortfolioData(raw);
       const nav = d.nav || {}, h = d.hero || {}, ab = d.about || {}, tr = d.trajetoria || {}, sk = d.skills || {};
@@ -897,7 +963,7 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
       const softs = (sk.softSkills || []).filter(has);
       const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal", { maxWidth: sk.mediaMaxWidth || sk.imageMaxWidth, maxHeight: sk.mediaMaxHeight || sk.imageMaxHeight, fit: sk.mediaFit || sk.imageFit }, sk.zoomEnabled !== false).html;
       if (progs.length || aiTools.length || eco.length || softs.length || skillsMedia) {
-        sections.push(`<section class="band" id="skills"><div class="container">${has(sk.num) ? `<div class="sec-num">${esc(sk.num)}</div>` : ""}${has(sk.title) ? `<h2 class="sec-title">${esc(sk.title)}</h2>` : ""}${has(sk.sub) ? `<div class="sec-sub">${esc(sk.sub)}</div>` : ""}${progs.length ? `<div class="mini-label">PROGRAMAS</div><div class="prog-grid">${progs.map(p => `<div class="prog-card">${renderOfficialLogo(p.name, p.domain, p.customLogo, "logo-lg")}<div class="prog-name">${esc(p.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(p.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(p.pct) || 0))}%</span></div></div>`).join("")}</div>` : ""}${(aiTools.length || softs.length) ? `<div class="skills-lower">${aiTools.length ? `<div><div class="mini-label">FERRAMENTAS DE IA</div><div class="ai-grid">${aiTools.map(a => `<div class="prog-card">${renderOfficialLogo(a.name, a.domain, a.customLogo, "logo-lg")}<div class="prog-name">${esc(a.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(a.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(a.pct) || 0))}%</span></div></div>`).join("")}</div></div>` : ""}${softs.length ? `<div style="border-left:${aiTools.length ? '1px solid var(--line)' : 'none'};padding-left:${aiTools.length ? '24px' : '0'};"><div class="mini-label">SOFT SKILLS</div><ul class="bullet-list">${softs.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}${eco.length ? `<div class="eco-box"><div class="mini-label">ECOSSISTEMA &amp; GESTÃO</div><div class="chips-wrap">${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}</div></div>` : ""}${skillsMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(sk.mediaMaxWidth || sk.imageMaxWidth)}>${skillsMedia}</div>` : ""}</div></section>`);
+        sections.push(`<section class="band" id="skills"><div class="container">${has(sk.num) ? `<div class="sec-num">${esc(sk.num)}</div>` : ""}${has(sk.title) ? `<h2 class="sec-title">${esc(sk.title)}</h2>` : ""}${has(sk.sub) ? `<div class="sec-sub">${esc(sk.sub)}</div>` : ""}${progs.length ? `<div class="mini-label">PROGRAMAS</div><div class="prog-grid">${progs.map(p => `<div class="prog-card">${skillLogo(p)}<div class="prog-name">${esc(p.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(p.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(p.pct) || 0))}%</span></div></div>`).join("")}</div>` : ""}${(aiTools.length || softs.length) ? `<div class="skills-lower">${aiTools.length ? `<div><div class="mini-label">FERRAMENTAS DE IA</div><div class="ai-grid">${aiTools.map(a => `<div class="prog-card">${skillLogo(a)}<div class="prog-name">${esc(a.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(a.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(a.pct) || 0))}%</span></div></div>`).join("")}</div></div>` : ""}${softs.length ? `<div style="border-left:${aiTools.length ? '1px solid var(--line)' : 'none'};padding-left:${aiTools.length ? '24px' : '0'};"><div class="mini-label">SOFT SKILLS</div><ul class="bullet-list">${softs.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}${eco.length ? `<div class="eco-box"><div class="mini-label">ECOSSISTEMA &amp; GESTÃO</div><div class="chips-wrap">${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}</div></div>` : ""}${skillsMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(sk.mediaMaxWidth || sk.imageMaxWidth)}>${skillsMedia}</div>` : ""}</div></section>`);
       }
 
       const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
