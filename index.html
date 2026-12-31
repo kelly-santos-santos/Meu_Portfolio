@@ -590,7 +590,9 @@
       const w = sanitizeSize(opts.maxWidth || opts.width);
       const h = sanitizeSize(opts.maxHeight || opts.height);
       const fit = (opts.fit === "cover" || opts.fit === "contain") ? opts.fit : "";
-      if (w) parts.push(`width:100%;max-width:${w};margin-left:auto;margin-right:auto`); if (h) parts.push(`height:${h};max-height:${h}`); if (fit) parts.push(`object-fit:${fit}`);
+      if (w) parts.push(`width:100%;max-width:${w};margin-left:auto;margin-right:auto`);
+      if (h) parts.push(`height:${h};max-height:${h}`);
+      if (fit) parts.push(`object-fit:${fit}`);
       return parts.join(";");
     }
     function guessDomainFromName(name = "") {
@@ -610,7 +612,10 @@
       const domClean = String(explicitDomain || "").trim().toLowerCase();
       if (domClean && OFFICIAL_BRAND_SVGS[domClean]) return `<span class="logo-wrap ${sizeClass}">${OFFICIAL_BRAND_SVGS[domClean]}</span>`;
       const auto = guessDomainFromName(name);
-      if (auto.svg && OFFICIAL_BRAND_SVGS[auto.svg]) return `<span class="logo-wrap ${sizeClass}">${OFFICIAL_BRAND_SVGS[auto.svg]}</span>`; const domain = (domClean && domClean.includes(".")) ? domClean.replace(/^https?:\/\//, "").split("/")[0] : auto.domain; if (domain) { const fav = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+      if (auto.svg && OFFICIAL_BRAND_SVGS[auto.svg]) return `<span class="logo-wrap ${sizeClass}">${OFFICIAL_BRAND_SVGS[auto.svg]}</span>`;
+      const domain = (domClean && domClean.includes(".")) ? domClean.replace(/^https?:\/\//, "").split("/")[0] : auto.domain;
+      if (domain) {
+        const fav = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
         const initials = esc((name || domain).trim().slice(0, 2).toUpperCase());
         return `<span class="logo-wrap ${sizeClass}"><img src="${fav}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<span class=\\'logo-mono\\'>${initials}</span>'" /></span>`;
       }
@@ -624,7 +629,9 @@
       const u = String(url || "").trim();
       if (!u) return null;
       const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
-      if (yt) return { provider: "youtube", isShort: /\/shorts\//i.test(u), embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0` }; const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i); if (vimeo) return { provider: "vimeo", isShort: false, embedUrl: `https://player.vimeo.com/video/${vimeo[1]}` };
+      if (yt) return { provider: "youtube", isShort: /\/shorts\//i.test(u), embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0` };
+      const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+      if (vimeo) return { provider: "vimeo", isShort: false, embedUrl: `https://player.vimeo.com/video/${vimeo[1]}` };
       return null;
     }
 
@@ -691,4 +698,377 @@
       chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
       users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>`,
       clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      heart: `<svg
+      heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
+    };
+
+    const BOTANICAL = `<svg class="botanical-art" viewBox="0 0 100 120" fill="none" stroke="#6f6657" stroke-width="1.2" aria-hidden="true">
+      <path d="M52 114 C52 80, 50 45, 50 10" />
+      <path d="M51 86 C34 78, 24 64, 22 48 C36 50, 46 64, 51 76" />
+      <path d="M51 70 C68 62, 78 48, 80 32 C66 34, 56 48, 51 62" />
+      <path d="M50 52 C38 44, 32 30, 34 18 C44 22, 48 34, 50 46" />
+      <path d="M50 36 C60 28, 68 20, 70 10 C60 13, 54 22, 50 30" />
+    </svg>`;
+
+    const has = v => String(v ?? "").trim().length > 0;
+    const fmtNum = n => String(n).padStart(2, "0");
+
+    function renderPhoneCard(item, idx, theme = "light", secZoom = true) {
+      const showZoom = item.zoomEnabled !== false && secZoom;
+      const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
+      const isDark = theme === "dark";
+      const titleHtml = has(item.title)
+        ? (m.kind === "iframe" || m.kind === "video"
+            ? `<div class="phone-title-bar ${isDark ? "dark" : ""}">${esc(item.title)}</div>`
+            : `<div class="phone-overlay-title ${isDark ? "dark" : ""} ${m.html ? "" : "static"}">${esc(item.title)}</div>`)
+        : "";
+      return `
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            ${(m.kind === "iframe" || m.kind === "video") ? `${titleHtml}${m.html}` : `${m.html}${titleHtml}`}
+          </div>
+        </div>`;
+    }
+
+    function renderWorkCta(item, marginTop = "20px") {
+      const enabled = item.ctaEnabled !== undefined ? Boolean(item.ctaEnabled) : Boolean(item.demoEnabled);
+      const rawUrl = String(item.ctaUrl || item.demoUrl || "").trim();
+      if (!enabled || !has(rawUrl)) return "";
+      const url = rawUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(rawUrl) ? rawUrl : normPath(rawUrl);
+      const isExternal = /^https?:/i.test(url);
+      const label = String(item.ctaLabel || item.demoLabel || "Ver Projeto Completo ↗").trim();
+      const btnCls = item.ctaStyle === "secondary" ? "btn" : "btn primary";
+      return `<div class="cta-row" style="margin-top:${marginTop};"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>${esc(label)}</a></div>`;
+    }
+
+    function renderShowcaseItem(item, seqNum) {
+      const numLabel = has(item.customNum) ? item.customNum : fmtNum(seqNum);
+      const secId = esc(item.id || ("work-" + seqNum));
+      const ctaHtml = renderWorkCta(item, "20px");
+      const showZoom = item.zoomEnabled !== false;
+      const headTitle = has(item.groupTitle) ? item.groupTitle : item.title;
+      const headSub = has(item.groupSub) ? item.groupSub : item.sub;
+
+      if (item.type === "graphicDesign") {
+        const pieces = (item.pieces || []).filter(p => has(p.mediaUrl));
+        const deliv = (item.deliverables || []).filter(has);
+        if (!pieces.length && !deliv.length && !ctaHtml) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
+              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
+              ${pieces.length ? `
+                <div class="pieces-grid">
+                  ${pieces.map((p, i) => {
+                    const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }, p.zoomEnabled !== false && showZoom);
+                    return `<div class="piece-card media-removable"><div class="piece-stage">${m.html}</div>${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`;
+                  }).join("")}
+                </div>` : ""}
+              ${deliv.length ? `<div>${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}
+              ${ctaHtml}
+            </div>
+          </section>`;
+      }
+
+      if (item.type === "videoEditing") {
+        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
+        const acts = (item.activities || []).filter(has);
+        const tools = (item.tools || []).filter(t => has(t.name));
+        if (!media.html && !acts.length && !tools.length && !ctaHtml) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
+              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
+              <div class="media-split ${media.html ? "" : "single-col"}">
+                ${media.html ? `<div class="vm-frame media-removable"${buildBoxStyle(item.mediaMaxWidth)}><div class="vm-topbar"><span class="vm-dots"><i></i><i></i><i></i></span><span>${esc(item.mainTitle || "VÍDEO PRINCIPAL")}</span></div><div class="vm-stage">${media.html}</div><div class="vm-timeline"><span></span><span></span><span></span><span></span></div></div>` : ""}
+                <div>
+                  ${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+                  ${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}
+                  ${ctaHtml}
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (item.type === "motionGraphic") {
+        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
+        const scenes = (item.scenes || []).filter(s => has(s.mediaUrl));
+        const acts = (item.activities || []).filter(has);
+        const tools = (item.tools || []).filter(t => has(t.name));
+        const hasLeft = Boolean(media.html) || has(item.headline) || scenes.length > 0;
+        const hasRight = acts.length > 0 || tools.length > 0 || Boolean(ctaHtml);
+        if (!hasLeft && !hasRight) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
+              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
+              <div class="media-split ${hasLeft && hasRight ? "" : "single-col"}">
+                ${hasLeft ? `<div>${media.html ? `<div class="motion-card-stage has-media media-removable"${buildBoxStyle(item.mediaMaxWidth)}>${media.html}</div>` : (has(item.headline) ? `<div class="motion-card-stage"><div><div class="motion-headline">${esc(item.headline)}</div>${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}</div></div>` : "")}${scenes.length ? `<div class="scenes-row">${scenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal", {}, s.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}</div>` : ""}
+                ${hasRight ? `<div>${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}${ctaHtml}</div>` : ""}
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (item.type === "contentCreator") {
+        const acts = (item.activities || []).filter(a => a && a.enabled && has(a.label));
+        const reels = (item.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
+        const socials = (item.socials || []).filter(s => s && s.enabled && has(s.url));
+        const hasRight = reels.length > 0 || socials.length > 0;
+        if (!acts.length && !hasRight && !ctaHtml) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
+              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
+              <div class="media-split-cc ${acts.length && hasRight ? "" : "single-col"}">
+                ${acts.length ? `<div>${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list">${acts.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>${ctaHtml}</div>` : ""}
+                ${hasRight ? `<div>${reels.length ? `<div class="phones-grid">${reels.map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (item.type === "campaignIdea") {
+        const phones = (item.phones || []).filter(p => has(p.mediaUrl) || has(p.title));
+        const thumbs = (item.thumbs || []).filter(t => has(t.mediaUrl));
+        const hasLeft = has(item.headline) || has(item.description) || has(item.audience);
+        const hasRight = phones.length > 0 || thumbs.length > 0;
+        if (!hasLeft && !hasRight && !ctaHtml) return "";
+        return `
+          <section class="band" id="${secId}">
+            <div class="container">
+              <div class="sec-num">${esc(numLabel)}</div>
+              ${has(headTitle) ? `<h2 class="sec-title">${esc(headTitle)}</h2>` : ""}
+              ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
+              <div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"}">
+                ${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);font-size:14px;">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}
+                ${hasRight ? `<div>${phones.length ? `<div class="phones-grid">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row">${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}
+              </div>
+            </div>
+          </section>`;
+      }
+      return "";
+    }
+
+    function renderPortfolio(raw) {
+      const d = normalizePortfolioData(raw);
+      const nav = d.nav || {}, h = d.hero || {}, ab = d.about || {}, tr = d.trajetoria || {}, sk = d.skills || {};
+      const wd = d.whatIDo || {}, wo = d.worksOverview || {}, wp = d.workProcess || {}, ai = d.additionalInfo || {}, wm = d.whyMe || {}, ty = d.thankYou || {};
+
+      document.title = `${h.name || nav.brand || "Portfólio"} | Portfólio`;
+      document.getElementById("topbar").innerHTML = `<div class="container topbar-inner"><div class="brand">${esc(nav.brand || h.name || "")}</div><nav><a href="#sobre">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#skills">Skills</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a></nav>${has(nav.ctaLabel) ? `<a class="btn sm" href="${esc(nav.ctaHref || '#contato')}">${esc(nav.ctaLabel)}</a>` : ""}</div>`;
+
+      const sections = [];
+
+      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal", { maxWidth: h.mediaMaxWidth || h.imageMaxWidth, maxHeight: h.mediaMaxHeight || h.imageMaxHeight, fit: h.mediaFit || h.imageFit }, h.zoomEnabled !== false).html;
+      sections.push(`<section class="band" id="topo"><div class="container"><div class="split-auto ${heroMedia ? "" : "single-col"}"><div>${has(h.eyebrowTop) ? `<div class="eyebrow">${esc(h.eyebrowTop)}</div>` : ""}${has(h.title) ? `<h1 class="hero-title">${esc(h.title)}</h1>` : ""}${has(h.eyebrowSub) ? `<div class="eyebrow">${esc(h.eyebrowSub)}</div>` : ""}${has(h.name) ? `<div style="font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;">${esc(h.name)}</div>` : ""}${has(h.tagline) ? `<p class="tagline">${esc(h.tagline)}</p>` : ""}${(has(h.email) || has(h.location)) ? `<ul class="meta-list">${has(h.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(h.email)}</span></li>` : ""}${has(h.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(h.location)}</span></li>` : ""}</ul>` : ""}<div class="cta-row">${has(h.exploreLabel) ? `<a class="btn primary" href="#projetos">${esc(h.exploreLabel)}</a>` : ""}${has(h.linkedin) ? `<a class="btn" href="${esc(h.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div>${heroMedia ? `<div class="media-box media-removable"${buildBoxStyle(h.mediaMaxWidth || h.imageMaxWidth)}>${heroMedia}</div>` : ""}</div></div></section>`);
+
+      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal", { maxWidth: ab.mediaMaxWidth || ab.imageMaxWidth, maxHeight: ab.mediaMaxHeight || ab.imageMaxHeight, fit: ab.mediaFit || ab.imageFit }, ab.zoomEnabled !== false).html;
+      if (has(ab.p1) || has(ab.p2) || aboutMedia) {
+        sections.push(`<section class="band" id="sobre"><div class="container"><div class="split-auto ${aboutMedia ? "" : "single-col"}"><div>${has(ab.num) ? `<div class="sec-num">${esc(ab.num)}</div>` : ""}${has(ab.title) ? `<h2 class="sec-title">${esc(ab.title)}</h2>` : ""}${has(ab.sub) ? `<div class="sec-sub">${esc(ab.sub)}</div>` : ""}${has(ab.p1) ? `<p style="margin-bottom:14px;color:var(--ink);font-size:14.5px;">${esc(ab.p1)}</p>` : ""}${has(ab.p2) ? `<p style="margin-bottom:20px;color:var(--muted);font-size:14px;">${esc(ab.p2)}</p>` : ""}${(has(ab.foco) || has(ab.location) || has(ab.email)) ? `<ul class="meta-list" style="margin-bottom:0;">${has(ab.foco) ? `<li><strong>FOCO DE ATUAÇÃO:</strong> ${esc(ab.foco)}</li>` : ""}${has(ab.location) ? `<li><strong>LOCALIZAÇÃO:</strong> ${esc(ab.location)}</li>` : ""}${has(ab.email) ? `<li><strong>E-MAIL:</strong> ${esc(ab.email)}</li>` : ""}</ul>` : ""}</div>${aboutMedia ? `<div class="media-box media-removable"${buildBoxStyle(ab.mediaMaxWidth || ab.imageMaxWidth)}>${aboutMedia}</div>` : ""}</div></div></section>`);
+      }
+
+      const eduList = (tr.education || []).filter(e => has(e.title));
+      const expList = (tr.experience || []).filter(e => has(e.role));
+      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal", { maxWidth: tr.mediaMaxWidth || tr.imageMaxWidth, maxHeight: tr.mediaMaxHeight || tr.imageMaxHeight, fit: tr.mediaFit || tr.imageFit }, tr.zoomEnabled !== false).html;
+      if (eduList.length || expList.length) {
+        sections.push(`<section class="band" id="trajetoria"><div class="container">${has(tr.num) ? `<div class="sec-num">${esc(tr.num)}</div>` : ""}${has(tr.title) ? `<h2 class="sec-title">${esc(tr.title)}</h2>` : ""}${has(tr.sub) ? `<div class="sec-sub">${esc(tr.sub)}</div>` : ""}<div class="two-col-cards">${eduList.length ? `<div><div class="mini-label">FORMAÇÃO &amp; CERTIFICAÇÕES</div>${eduList.map(e => `<div class="traj-card">${renderOfficialLogo(e.institution || e.title, e.domain, e.customLogo, "logo-md")}<div class="traj-card-body"><strong>${esc(e.title)}</strong>${(has(e.institution) || has(e.period)) ? `<span class="sub">${esc([e.institution, e.period].filter(has).join(" • "))}</span>` : ""}</div></div>`).join("")}</div>` : ""}${expList.length ? `<div><div class="mini-label">EXPERIÊNCIA PROFISSIONAL</div>${expList.map(e => `<div class="traj-card">${renderOfficialLogo(e.company || e.role, e.domain, e.customLogo, "logo-md")}<div class="traj-card-body"><strong>${esc(e.role)}</strong>${(has(e.company) || has(e.period)) ? `<span class="sub">${esc([e.company, e.period].filter(has).join(" • "))}</span>` : ""}${has(e.details) ? `<span class="desc">${esc(e.details)}</span>` : ""}</div></div>`).join("")}</div>` : ""}</div>${trajMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(tr.mediaMaxWidth || tr.imageMaxWidth)}>${trajMedia}</div>` : ""}</div></section>`);
+      }
+
+      const progs = (sk.programs || []).filter(p => has(p.name));
+      const aiTools = (sk.aiTools || []).filter(a => has(a.name));
+      const eco = (sk.ecosystem || []).filter(e => has(e.name));
+      const softs = (sk.softSkills || []).filter(has);
+      const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal", { maxWidth: sk.mediaMaxWidth || sk.imageMaxWidth, maxHeight: sk.mediaMaxHeight || sk.imageMaxHeight, fit: sk.mediaFit || sk.imageFit }, sk.zoomEnabled !== false).html;
+      if (progs.length || aiTools.length || eco.length || softs.length || skillsMedia) {
+        sections.push(`<section class="band" id="skills"><div class="container">${has(sk.num) ? `<div class="sec-num">${esc(sk.num)}</div>` : ""}${has(sk.title) ? `<h2 class="sec-title">${esc(sk.title)}</h2>` : ""}${has(sk.sub) ? `<div class="sec-sub">${esc(sk.sub)}</div>` : ""}${progs.length ? `<div class="mini-label">PROGRAMAS</div><div class="prog-grid">${progs.map(p => `<div class="prog-card">${renderOfficialLogo(p.name, p.domain, p.customLogo, "logo-lg")}<div class="prog-name">${esc(p.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(p.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(p.pct) || 0))}%</span></div></div>`).join("")}</div>` : ""}${(aiTools.length || softs.length) ? `<div class="skills-lower">${aiTools.length ? `<div><div class="mini-label">FERRAMENTAS DE IA</div><div class="ai-grid">${aiTools.map(a => `<div class="prog-card">${renderOfficialLogo(a.name, a.domain, a.customLogo, "logo-lg")}<div class="prog-name">${esc(a.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(a.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(a.pct) || 0))}%</span></div></div>`).join("")}</div></div>` : ""}${softs.length ? `<div style="border-left:${aiTools.length ? '1px solid var(--line)' : 'none'};padding-left:${aiTools.length ? '24px' : '0'};"><div class="mini-label">SOFT SKILLS</div><ul class="bullet-list">${softs.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}${eco.length ? `<div class="eco-box"><div class="mini-label">ECOSSISTEMA &amp; GESTÃO</div><div class="chips-wrap">${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}</div></div>` : ""}${skillsMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(sk.mediaMaxWidth || sk.imageMaxWidth)}>${skillsMedia}</div>` : ""}</div></section>`);
+      }
+
+      const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
+      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal", { maxWidth: wd.mediaMaxWidth || wd.imageMaxWidth, maxHeight: wd.mediaMaxHeight || wd.imageMaxHeight, fit: wd.mediaFit || wd.imageFit }, wd.zoomEnabled !== false).html;
+      if (wdCards.length || wdMedia) {
+        sections.push(`<section class="band" id="atuacao"><div class="container">${has(wd.num) ? `<div class="sec-num">${esc(wd.num)}</div>` : ""}${has(wd.title) ? `<h2 class="sec-title">${esc(wd.title)}</h2>` : ""}${has(wd.sub) ? `<div class="sec-sub">${esc(wd.sub)}</div>` : ""}${wdCards.length ? `<div class="cards-3">${wdCards.map(c => `<div class="white-card">${has(c.title) ? `<strong>${esc(c.title)}</strong>` : ""}${has(c.desc) ? `<p>${esc(c.desc)}</p>` : ""}</div>`).join("")}</div>` : ""}${wdMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wd.mediaMaxWidth || wd.imageMaxWidth)}>${wdMedia}</div>` : ""}</div></section>`);
+      }
+
+      const woPillars = (wo.pillars || []).filter(p => has(p.title));
+      const woDeliv = (wo.deliverables || []).filter(has);
+      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal", { maxWidth: wo.mediaMaxWidth || wo.imageMaxWidth, maxHeight: wo.mediaMaxHeight || wo.imageMaxHeight, fit: wo.mediaFit || wo.imageFit }, wo.zoomEnabled !== false).html;
+      if (woPillars.length || woDeliv.length || woMedia) {
+        sections.push(`<section class="band" id="projetos"><div class="container">${has(wo.num) ? `<div class="sec-num">${esc(wo.num)}</div>` : ""}${has(wo.title) ? `<h2 class="sec-title">${esc(wo.title)}</h2>` : ""}${has(wo.sub) ? `<div class="sec-sub">${esc(wo.sub)}</div>` : ""}${woPillars.length ? `<div class="pillars-4">${woPillars.map(p => `<div class="pillar-icon-item"><div class="icon-square">${UI_ICO[p.icon] || UI_ICO.design}</div><strong>${esc(p.title)}</strong></div>`).join("")}</div>` : ""}${woDeliv.length ? `<div>${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${woMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wo.mediaMaxWidth || wo.imageMaxWidth)}>${woMedia}</div>` : ""}</div></section>`);
+      }
+
+      let currentNum = 6;
+      for (const item of (d.showcaseSections || [])) {
+        const html = renderShowcaseItem(item, currentNum);
+        if (html) { sections.push(html); currentNum++; }
+      }
+
+      const wpSteps = (wp.steps || []).filter(s => has(s.title));
+      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal", { maxWidth: wp.mediaMaxWidth || wp.imageMaxWidth, maxHeight: wp.mediaMaxHeight || wp.imageMaxHeight, fit: wp.mediaFit || wp.imageFit }, wp.zoomEnabled !== false).html;
+      if (wpSteps.length || has(wp.methodText) || wpMedia) {
+        const wpNum = has(wp.num) ? wp.num : fmtNum(currentNum);
+        currentNum++;
+        sections.push(`<section class="band" id="processo"><div class="container"><div class="sec-num">${esc(wpNum)}</div>${has(wp.title) ? `<h2 class="sec-title">${esc(wp.title)}</h2>` : ""}${has(wp.sub) ? `<div class="sec-sub">${esc(wp.sub)}</div>` : ""}${wpSteps.length ? `<div class="steps-6">${wpSteps.map(s => `<div class="step-item"><div class="icon-square">${UI_ICO[s.icon] || UI_ICO.check}</div><strong>${esc(s.title)}</strong>${has(s.sub) ? `<span>${esc(s.sub)}</span>` : ""}</div>`).join("")}</div>` : ""}${(has(wp.methodText) || wpMedia) ? `<div class="split-auto ${has(wp.methodText) && wpMedia ? "" : "single-col"}">${has(wp.methodText) ? `<div>${has(wp.methodTitle) ? `<div class="mini-label">${esc(wp.methodTitle)}</div>` : ""}<p style="color:var(--muted);font-size:14.5px;">${esc(wp.methodText)}</p></div>` : ""}${wpMedia ? `<div class="media-box media-removable"${buildBoxStyle(wp.mediaMaxWidth || wp.imageMaxWidth)}>${wpMedia}</div>` : ""}</div>` : ""}</div></section>`);
+      }
+
+      const langs = (ai.languages || []).filter(l => has(l.name));
+      const ints = (ai.interests || []).filter(i => has(i.label));
+      const pers = (ai.personality || []).filter(has);
+      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal", { maxWidth: ai.mediaMaxWidth || ai.imageMaxWidth, maxHeight: ai.mediaMaxHeight || ai.imageMaxHeight, fit: ai.mediaFit || ai.imageFit }, ai.zoomEnabled !== false).html;
+      if (langs.length || ints.length || pers.length || has(ai.quote) || aiMedia) {
+        const aiNum = has(ai.num) ? ai.num : fmtNum(currentNum);
+        currentNum++;
+        sections.push(`<section class="band" id="extras"><div class="container"><div class="sec-num">${esc(aiNum)}</div>${has(ai.title) ? `<h2 class="sec-title">${esc(ai.title)}</h2>` : ""}${has(ai.sub) ? `<div class="sec-sub">${esc(ai.sub)}</div>` : ""}<div class="extras-grid">${(langs.length || ints.length) ? `<div>${langs.length ? `<div class="mini-label">IDIOMAS</div><div style="margin-bottom:22px;">${langs.map(l => { const lv = Math.max(0, Math.min(5, Number(l.level) || 0)); const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < lv ? 'on' : ''}"></i>`).join(""); return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${dots}</span></div>`; }).join("")}</div>` : ""}${ints.length ? `<div class="mini-label">INTERESSES</div><div class="interests-grid">${ints.map(it => `<div class="interest-pill"><div class="interest-ico">${UI_ICO[it.icon] || UI_ICO.book}</div><span>${esc(it.label)}</span></div>`).join("")}</div>` : ""}</div>` : ""}${(pers.length || has(ai.quote)) ? `<div style="border-left:${(langs.length || ints.length) ? '1px solid var(--line)' : 'none'};padding-left:${(langs.length || ints.length) ? '28px' : '0'};">${pers.length ? `<div class="mini-label">PERSONALIDADE</div><ul class="bullet-list">${pers.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${has(ai.quote) ? `<p class="quote-serif">${esc(ai.quote)}</p>` : ""}${BOTANICAL}</div>` : ""}</div>${aiMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(ai.mediaMaxWidth || ai.imageMaxWidth)}>${aiMedia}</div>` : ""}</div></section>`);
+      }
+
+      const wmCards = (wm.cards || []).filter(c => has(c.text));
+      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal", { maxWidth: wm.mediaMaxWidth || wm.imageMaxWidth, maxHeight: wm.mediaMaxHeight || wm.imageMaxHeight, fit: wm.mediaFit || wm.imageFit }, wm.zoomEnabled !== false).html;
+      if (wmCards.length || has(wm.footerText) || wmMedia) {
+        const wmNum = has(wm.num) ? wm.num : fmtNum(currentNum);
+        currentNum++;
+        sections.push(`<section class="band" id="por-que-eu"><div class="container"><div class="sec-num">${esc(wmNum)}</div>${has(wm.title) ? `<h2 class="sec-title">${esc(wm.title)}</h2>` : ""}${has(wm.sub) ? `<div class="sec-sub">${esc(wm.sub)}</div>` : ""}${wmCards.length ? `<div class="why-grid">${wmCards.map(c => `<div class="why-card">${UI_ICO[c.icon] || UI_ICO.spark}<span>${esc(c.text)}</span></div>`).join("")}</div>` : ""}${has(wm.footerText) ? `<p class="why-foot">${esc(wm.footerText)}</p>` : ""}${wmMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wm.mediaMaxWidth || wm.imageMaxWidth)}>${wmMedia}</div>` : ""}</div></section>`);
+      }
+
+      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal", { maxWidth: ty.mediaMaxWidth || ty.imageMaxWidth, maxHeight: ty.mediaMaxHeight || ty.imageMaxHeight, fit: ty.mediaFit || ty.imageFit }, ty.zoomEnabled !== false).html;
+      sections.push(`<section class="band thank-band" id="contato"><div class="container"><div class="split-auto ${tyMedia ? "" : "single-col"}">${tyMedia ? `<div class="media-box media-removable"${buildBoxStyle(ty.mediaMaxWidth || ty.imageMaxWidth)}>${tyMedia}</div>` : ""}<div>${has(ty.title) ? `<h2 class="thank-title">${esc(ty.title)}</h2>` : ""}${has(ty.message1) ? `<p style="color:var(--muted);font-size:15px;margin-bottom:10px;">${esc(ty.message1)}</p>` : ""}${has(ty.message2) ? `<p style="color:var(--muted);font-size:15px;margin-bottom:24px;">${esc(ty.message2)}</p>` : ""}<ul class="meta-list" style="margin-bottom:20px;">${has(ty.phone) ? `<li class="meta-item">${UI_ICO.phone}<span>${esc(ty.phone)}</span></li>` : ""}${has(ty.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(ty.email)}</span></li>` : ""}${has(ty.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(ty.location)}</span></li>` : ""}</ul><div class="cta-row">${has(ty.email) ? `<button class="btn primary" id="copy-email-btn">${UI_ICO.mail}<span>Copiar E-mail</span></button>` : ""}${has(ty.linkedin) ? `<a class="btn" href="${esc(ty.linkedin)}" target="_blank" rel="noopener">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(ty.whatsapp) ? `<a class="btn" href="${esc(ty.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div></div></div><svg class="thank-botanical" viewBox="0 0 100 140" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true"><path d="M55 135 C52 95, 50 55, 52 10" /><path d="M52 105 C32 95, 22 80, 20 62 C36 65, 48 80, 52 95" /><path d="M52 84 C72 74, 82 58, 84 40 C68 44, 58 58, 52 74" /><path d="M51 60 C36 50, 28 36, 30 20 C42 26, 48 40, 51 54" /></svg></section>`);
+
+      document.getElementById("app").innerHTML = sections.join("");
+
+      const copyBtn = document.getElementById("copy-email-btn");
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(ty.email);
+          const el = document.getElementById("toast");
+          el.textContent = "E-mail copiado!";
+          el.classList.add("show");
+          clearTimeout(window.__tt);
+          window.__tt = setTimeout(() => el.classList.remove("show"), 2200);
+        };
+      }
+    }
+
+    const LB = (() => {
+      const overlay = document.getElementById("media-lightbox");
+      const stage = document.getElementById("lb-stage");
+      const content = document.getElementById("lb-content");
+      const captionEl = document.getElementById("lb-caption");
+      const hintEl = document.getElementById("lb-hint");
+      const zoomGroup = document.getElementById("lb-zoom-group");
+      const zoomResetBtn = document.getElementById("lb-zoom-reset");
+      const prevBtn = document.getElementById("lb-prev");
+      const nextBtn = document.getElementById("lb-next");
+
+      let items = [], currentIdx = 0, scale = 1, tx = 0, ty = 0, dragging = false, dragMoved = false, startX = 0, startY = 0;
+
+      function getImg() { return content.querySelector("img"); }
+      function applyTransform() {
+        const img = getImg(); if (!img) return;
+        if (scale <= 1) { scale = 1; tx = 0; ty = 0; }
+        img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+        img.classList.toggle("zoomed", scale > 1);
+        zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
+      }
+      function setZoom(nextScale) { scale = Math.max(1, Math.min(3.5, nextScale)); applyTransform(); }
+      function pauseInlineVideos() { document.querySelectorAll("#app video").forEach(v => { try { v.pause(); } catch (_) {} }); }
+
+      function renderItem(idx, startTime = 0) {
+        if (!items.length) return;
+        currentIdx = (idx + items.length) % items.length;
+        const item = items[currentIdx];
+        scale = 1; tx = 0; ty = 0; content.innerHTML = "";
+        captionEl.textContent = (item.alt || "Visualização ampliada") + (items.length > 1 ? ` (${currentIdx + 1}/${items.length})` : "");
+        prevBtn.classList.toggle("hidden", items.length <= 1);
+        nextBtn.classList.toggle("hidden", items.length <= 1);
+        if (item.kind === "image") {
+          zoomGroup.classList.remove("hidden"); zoomResetBtn.textContent = "100%";
+          hintEl.textContent = "Clique na imagem ou use + / − / scroll do mouse para dar zoom. Arraste para mover.";
+          const img = document.createElement("img"); img.src = item.src; img.alt = item.alt || ""; img.draggable = false;
+          img.addEventListener("pointerdown", (e) => { if (scale <= 1) return; dragging = true; dragMoved = false; startX = e.clientX - tx; startY = e.clientY - ty; img.classList.add("dragging"); img.setPointerCapture?.(e.pointerId); });
+          img.addEventListener("pointermove", (e) => { if (!dragging) return; const nx = e.clientX - startX; const ny = e.clientY - startY; if (Math.abs(nx - tx) > 3 || Math.abs(ny - ty) > 3) dragMoved = true; tx = nx; ty = ny; applyTransform(); });
+          const endDrag = () => { if (!dragging) return; dragging = false; img.classList.remove("dragging"); };
+          img.addEventListener("pointerup", endDrag); img.addEventListener("pointercancel", endDrag);
+          img.addEventListener("click", (e) => { e.stopPropagation(); if (dragMoved) { dragMoved = false; return; } if (scale <= 1) setZoom(2); else setZoom(1); });
+          content.appendChild(img);
+        } else if (item.kind === "video") {
+          zoomGroup.classList.add("hidden");
+          hintEl.textContent = "Use os controles do player ou o botão de tela cheia do vídeo.";
+          const vid = document.createElement("video"); vid.controls = true; vid.playsInline = true; vid.autoplay = true;
+          if (item.poster) vid.poster = item.poster;
+          const srcEl = document.createElement("source"); srcEl.src = item.src; vid.appendChild(srcEl);
+          if (startTime > 0) vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = startTime; } catch (_) {} }, { once: true });
+          content.appendChild(vid);
+        } else if (item.kind === "iframe") {
+          zoomGroup.classList.add("hidden");
+          hintEl.textContent = "Pressione Esc ou clique fora do vídeo para fechar.";
+          const ifr = document.createElement("iframe");
+          ifr.className = item.orient === "vertical" ? "lb-iframe-v" : "lb-iframe-h";
+          ifr.src = `${item.src}${item.src.includes("?") ? "&" : "?"}autoplay=1`;
+          ifr.title = item.alt || "Vídeo"; ifr.allowFullscreen = true;
+          content.appendChild(ifr);
+        }
+      }
+
+      function openFromWrap(wrap) {
+        if (!wrap) return;
+        let inlineTime = 0; const inlineVid = wrap.querySelector("video");
+        if (inlineVid && !isNaN(inlineVid.currentTime)) inlineTime = inlineVid.currentTime;
+        pauseInlineVideos();
+        const section = wrap.closest("section.band") || document;
+        const allWraps = [...section.querySelectorAll(".media-zoom-wrap")].filter(w => w.dataset.zoomSrc);
+        items = allWraps.map(w => ({ kind: w.dataset.zoomKind, src: w.dataset.zoomSrc, poster: w.dataset.zoomPoster || "", alt: w.dataset.zoomAlt || "", orient: w.dataset.zoomOrient || "horizontal" }));
+        overlay.classList.add("open"); document.body.style.overflow = "hidden";
+        renderItem(Math.max(0, allWraps.indexOf(wrap)), inlineTime);
+      }
+      function close() { overlay.classList.remove("open"); content.innerHTML = ""; document.body.style.overflow = ""; }
+
+      document.getElementById("lb-close").onclick = close;
+      document.getElementById("lb-zoom-in").onclick = () => setZoom(scale + 0.5);
+      document.getElementById("lb-zoom-out").onclick = () => setZoom(scale - 0.5);
+      zoomResetBtn.onclick = () => setZoom(1);
+      prevBtn.onclick = (e) => { e.stopPropagation(); renderItem(currentIdx - 1); };
+      nextBtn.onclick = (e) => { e.stopPropagation(); renderItem(currentIdx + 1); };
+      stage.addEventListener("click", (e) => { if (e.target === stage || e.target === content) close(); });
+      stage.addEventListener("wheel", (e) => { if (!overlay.classList.contains("open") || !getImg()) return; e.preventDefault(); setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25)); }, { passive: false });
+      document.addEventListener("keydown", (e) => {
+        if (!overlay.classList.contains("open")) return;
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowRight" && items.length > 1) renderItem(currentIdx + 1);
+        else if (e.key === "ArrowLeft" && items.length > 1) renderItem(currentIdx - 1);
+        else if ((e.key === "+" || e.key === "=") && getImg()) setZoom(scale + 0.5);
+        else if (e.key === "-" && getImg()) setZoom(scale - 0.5);
+        else if (e.key === "0" && getImg()) setZoom(1);
+      });
+      document.getElementById("app").addEventListener("click", (e) => {
+        const triggerBtn = e.target.closest(".zoom-trigger-btn");
+        if (triggerBtn) { e.preventDefault(); e.stopPropagation(); openFromWrap(triggerBtn.closest(".media-zoom-wrap")); return; }
+        const clickedImg = e.target.closest(".media-zoom-wrap[data-zoom-kind='image'] img.media-fit");
+        if (clickedImg) { e.preventDefault(); openFromWrap(clickedImg.closest(".media-zoom-wrap")); }
+      });
+      document.getElementById("app").addEventListener("dblclick", (e) => {
+        const clickedVid = e.target.closest(".media-zoom-wrap[data-zoom-kind='video'] video.media-fit");
+        if (clickedVid) { e.preventDefault(); openFromWrap(clickedVid.closest(".media-zoom-wrap")); }
+      });
+      return { openFromWrap, close };
+    })();
+
+    (async () => {
+      try {
+        const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("Arquivo projetos.json não encontrado na raiz.");
+        renderPortfolio(await res.json());
+      } catch (e) {
+        document.getElementById("app").innerHTML = `<div class="container" style="padding:60px 24px;"><h2 class="sec-title">Erro ao carregar portfólio</h2><p style="color:var(--muted);">${esc(e.message)}</p></div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
