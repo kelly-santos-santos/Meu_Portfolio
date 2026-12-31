@@ -1182,7 +1182,8 @@
       "mediaMaxHeight": "480px",
       "mediaFit": "cover",
       "mediaLayout": "grid2",
-      "frameType": "phone"
+      "frameType": "phone",
+      "ctaAlign": "center"
     },
     {
       "id": "work-ve-1",
