@@ -479,7 +479,8 @@
           "ctaEnabled": true,
           "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
           "frameType": "computer",
-          "mediaLayout": "grid2"
+          "mediaLayout": "grid2",
+          "ctaAlign": "center"
         },
         {
           "theme": "dark",
@@ -488,12 +489,13 @@
           "poster": "",
           "mediaMaxWidth": "270px",
           "mediaMaxHeight": "480px",
-          "mediaFit": "contain",
+          "mediaFit": "cover",
           "ctaLabel": "Ver fluxo na prática",
           "ctaEnabled": true,
           "ctaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
           "mediaLayout": "grid2",
-          "frameType": "phone"
+          "frameType": "phone",
+          "ctaAlign": "center"
         }
       ],
       "thumbs": [
