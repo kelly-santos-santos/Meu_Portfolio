@@ -161,7 +161,8 @@
       <div class="pane" id="pane-works">
         <div class="add-bar">
           <strong style="width:100%;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Adicionar novo bloco de trabalho:</strong>
-          <button type="button" class="btn sm primary" onclick="addWorkSection('graphicDesign')">+ Design Gráfico</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('videoGallery')">+ Galeria de Vídeos</button>
+            <button type="button" class="btn sm primary" onclick="addWorkSection('graphicDesign')">+ Design Gráfico</button>
           <button type="button" class="btn sm primary" onclick="addWorkSection('videoEditing')">+ Edição de Vídeo</button>
           <button type="button" class="btn sm primary" onclick="addWorkSection('motionGraphic')">+ Motion Graphic</button>
           <button type="button" class="btn sm primary" onclick="addWorkSection('contentCreator')">+ Criação de Conteúdo</button>
@@ -292,13 +293,17 @@
       { match: /pinterest/i, svg: "pinterest", domain: "pinterest.com" }
     ];
 
-    const SIZE_PRESETS = [
-      { label: "Livre (Padrão)", w: "", h: "" },
-      { label: "Médio 1:1 (360 × 360)", w: "360px", h: "360px" },
-      { label: "Vertical 9:16 (270 × 480)", w: "270px", h: "480px" },
-      { label: "Horizontal 16:9 (640 × 360)", w: "640px", h: "360px" },
-      { label: "Largura total (100%)", w: "100%", h: "" }
-    ];
+    const SIZE_PRESETS=[
+{label:'Livre (Padrão)',w:'',h:''},{label:'Miniatura 150×150',w:'150px',h:'150px'},
+{label:'Quadrado 360×360',w:'360px',h:'360px'},{label:'Quadrado 1080×1080',w:'1080px',h:'1080px'},
+{label:'Vertical 9:16 270×480',w:'270px',h:'480px'},{label:'Reels 1080×1920',w:'1080px',h:'1920px'},
+{label:'Retrato 4:5 1080×1350',w:'1080px',h:'1350px'},
+{label:'Horizontal 16:9 640×360',w:'640px',h:'360px'},
+{label:'HD 1280×720',w:'1280px',h:'720px'},
+{label:'Full HD 1920×1080',w:'1920px',h:'1080px'},
+{label:'Paisagem 4:3 1200×900',w:'1200px',h:'900px'},
+{label:'Banner 1200×628',w:'1200px',h:'628px'},
+{label:'Largura total 100%',w:'100%',h:''}];
 
     const ICON_MODES = [
       { value: "auto", label: "Automático pelo nome" },
@@ -344,7 +349,7 @@
       if (vimeo) return { provider: "vimeo", isShort: false, embedUrl: `https://player.vimeo.com/video/${vimeo[1]}` };
       return null;
     }
-    function detectMediaKind(url = "") { const u = normPath(url); if (!u) return "empty"; const emb = getEmbedVideoInfo(u); if (emb) return emb.provider === "youtube" ? (emb.isShort ? "youtube-short" : "youtube") : "vimeo"; if (isVideoUrl(u)) return "video"; return "image"; }
+    function detectMediaKind(url = "") { if (/^\s*<iframe\b/i.test(url)) return "html"; const u = normPath(url); if (!u) return "empty"; const emb = getEmbedVideoInfo(u); if (emb) return emb.provider === "youtube" ? (emb.isShort ? "youtube-short" : "youtube") : "vimeo"; if (isVideoUrl(u)) return "video"; return "image"; }
     function normalizePortfolioData(raw) {
       const d = JSON.parse(JSON.stringify(raw || {}));
       if (!Array.isArray(d.showcaseSections)) {
@@ -368,7 +373,7 @@
       return d;
     }
 
-    const TYPE_LABELS = { graphicDesign: "Design Gráfico", videoEditing: "Edição de Vídeo", motionGraphic: "Motion Graphic", contentCreator: "Criação de Conteúdo", campaignIdea: "Ideia de Campanha" };
+    const TYPE_LABELS = { graphicDesign: "Design Gráfico", videoEditing: "Edição de Vídeo", motionGraphic: "Motion Graphic", contentCreator: "Criação de Conteúdo", campaignIdea: "Ideia de Campanha", videoGallery: "Galeria de Vídeos" };
     let state = null, selectedWorkIdx = 0, uploadTarget = null;
 
     function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 2800); }
@@ -376,7 +381,7 @@
     function b64Utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
     function fileToRawB64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(file); }); }
     const getLines = id => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
-    function mediaKindBadge(url) { const k = detectMediaKind(url); if (k === "youtube") return `<span class="kind-badge yt">▶ YouTube 16:9</span>`; if (k === "youtube-short") return `<span class="kind-badge yt">▶ YouTube Shorts 9:16</span>`; if (k === "vimeo") return `<span class="kind-badge vid">▶ Vimeo</span>`; if (k === "video") return `<span class="kind-badge vid">🎬 Vídeo</span>`; if (k === "image") return `<span class="kind-badge img">🖼 Imagem</span>`; return ""; }
+    function mediaKindBadge(url) { const k = detectMediaKind(url); if (k === "youtube") return `<span class="kind-badge yt">▶ YouTube 16:9</span>`; if (k === "youtube-short") return `<span class="kind-badge yt">▶ YouTube Shorts 9:16</span>`; if (k === "vimeo") return `<span class="kind-badge vid">▶ Vimeo</span>`; if (k === "html") return `<span class="kind-badge vid">HTML iframe</span>`; if (k === "video") return `<span class="kind-badge vid">🎬 Vídeo</span>`; if (k === "image") return `<span class="kind-badge img">🖼 Imagem</span>`; return ""; }
 
     function renderMediaControls(path, obj) {
       const cur = `${obj.mediaMaxWidth || obj.imageMaxWidth || ""}|${obj.mediaMaxHeight || obj.imageMaxHeight || ""}`;
@@ -389,6 +394,10 @@
           <div class="field"><label>Tamanho da mídia</label><select onchange="setSizePreset('${path}',this.value)">${SIZE_PRESETS.map(p => `<option value="${p.w}|${p.h}" ${cur===`${p.w}|${p.h}`?'selected':''}>${p.label}</option>`).join("")}</select></div>
           <div class="field"><label>Largura máx.</label><input value="${esc(obj.mediaMaxWidth || obj.imageMaxWidth || '')}" onchange="setPathProp('${path}','mediaMaxWidth',this.value)" /></div>
           <div class="field"><label>Ajuste</label><select onchange="setPathProp('${path}','mediaFit',this.value)"><option value="contain" ${(obj.mediaFit||'contain')==='contain'?'selected':''}>Inteira (contain)</option><option value="cover" ${obj.mediaFit==='cover'?'selected':''}>Preencher (cover)</option></select></div>
+        </div><div class="grid-3">
+        <div class="field"><label>Moldura</label><select onchange="setPathProp('${path}','frameType',this.value)">${[['none','Sem moldura'],['phone','Celular'],['computer','Computador']].map(([v,l])=>`<option value="${v}" ${(obj.frameType||'none')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+        <div class="field"><label>Disposição</label><select onchange="setPathProp('${path}','mediaLayout',this.value)">${[['auto','Automática'],['row','Lado a lado'],['column','Vertical'],['grid','Grade']].map(([v,l])=>`<option value="${v}" ${(obj.mediaLayout||'auto')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+        <div class="field"><label>Colunas (1 a 6)</label><select onchange="setPathProp('${path}','gridColumns',Number(this.value))">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${Number(obj.gridColumns||2)===n?'selected':''}>${n}</option>`).join('')}</select></div>
         </div>`;
     }
 
@@ -445,6 +454,7 @@
     function createWorkTemplate(type) {
       const id = "work-" + Date.now();
       const baseCta = { ctaEnabled: false, ctaLabel: "Ver Projeto Completo ↗", ctaUrl: "", ctaStyle: "primary" };
+      if (type === "videoGallery") return {id,type,title:'GALERIA DE VÍDEOS',sub:'',mediaLayout:'grid',gridColumns:2,zoomEnabled:false,cards:[],...baseCta};
       if (type === "graphicDesign") return { id, type, title: "DESIGN GRÁFICO", sub: "Peças promocionais, folders e editorial", pieces: [{ mediaUrl: "", caption: "Peça 01" }, { mediaUrl: "", caption: "Peça 02" }], deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""], ...baseCta, ctaLabel: "Ver Projeto Completo ↗" };
       if (type === "videoEditing") return { id, type, title: "EDIÇÃO DE VÍDEO", sub: "Produção audiovisual e vinhetas", mainMediaUrl: "", mainPoster: "", mainTitle: "VÍDEO PRINCIPAL", activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "", iconMode: "auto" }], ...baseCta, ctaLabel: "Ver Demonstração do Produto ↗" };
       if (type === "motionGraphic") return { id, type, title: "MOTION GRAPHIC", sub: "Animações, vinhetas e comunicação", mainMediaUrl: "", mainPoster: "", headline: "TÍTULO DO MOTION", subline: "Subtítulo opcional", scenes: [{ mediaUrl: "", label: "Cena 01" }], activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "", iconMode: "auto" }], ...baseCta, ctaLabel: "Assistir Projeto Completo ↗" };
@@ -493,6 +503,24 @@
       else if (mode !== "custom") arr[i].domain = mode;
       renderEditors(); renderWorksTab();
     };
+
+    
+    function renderGalleryEditor(w,basePath,idx){
+      const cards=w.cards||[];
+      return `<h4 class="sec-h">Vídeos e detalhes individuais</h4>${cards.map((c,j)=>`<div class="item-box"><div class="item-top"><strong>Card ${j+1}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.cards',${j})">Remover</button></div>
+      <div class="grid-3"><div class="field"><label>Número</label><input value="${esc(c.number||'')}" onchange="setField('${basePath}.cards',${j},'number',this.value)"></div><div class="field"><label>Título</label><input value="${esc(c.title||'')}" onchange="setField('${basePath}.cards',${j},'title',this.value)"></div><div class="field"><label>Subtítulo</label><input value="${esc(c.subtitle||'')}" onchange="setField('${basePath}.cards',${j},'subtitle',this.value)"></div></div>
+      <div class="field"><label>Mídia / link / HTML iframe</label><div class="media-field-row"><input value="${esc(c.mediaUrl||'')}" onchange="setField('${basePath}.cards',${j},'mediaUrl',this.value)"><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.cards',${j},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.cards',${j},'mediaUrl','')">Limpar</button></div></div>
+      <div class="grid-3"><div class="field"><label>Moldura</label><select onchange="setField('${basePath}.cards',${j},'frameType',this.value)">${[['none','Sem moldura'],['phone','Celular'],['computer','Computador']].map(([v,l])=>`<option value="${v}" ${(c.frameType||'none')===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="field"><label>Largura</label><input value="${esc(c.mediaMaxWidth||'')}" onchange="setField('${basePath}.cards',${j},'mediaMaxWidth',this.value)"></div><div class="field"><label>Altura</label><input value="${esc(c.mediaMaxHeight||'')}" onchange="setField('${basePath}.cards',${j},'mediaMaxHeight',this.value)"></div></div>
+      <div class="check-card"><input type="checkbox" ${c.zoomEnabled===true?'checked':''} onchange="setField('${basePath}.cards',${j},'zoomEnabled',this.checked)"><label>Exibir Ampliar neste vídeo</label></div>
+      ${[['highlight','Destaque'],['description','Descrição'],['context','Contexto']].map(([k,l])=>`<div class="field"><label>${l}</label><textarea onchange="setField('${basePath}.cards',${j},'${k}',this.value)">${esc(c[k]||'')}</textarea></div>`).join('')}
+      <div class="field"><label>Bullets (1 por linha)</label><textarea onchange="setField('${basePath}.cards',${j},'bullets',this.value.split('\n').filter(Boolean))">${esc((c.bullets||[]).join('\n'))}</textarea></div>
+      <h4 class="sec-h">Ferramentas / Logos</h4>${renderLogoSkillList(`${basePath}.cards.${j}.tools`,c.tools||[],false)}<button type="button" class="btn sm" onclick="addGalleryTool(${idx},${j})">+ Ferramenta</button>
+      <div class="check-card"><input type="checkbox" ${c.ctaEnabled?'checked':''} onchange="setField('${basePath}.cards',${j},'ctaEnabled',this.checked)"><label>CTA individual</label></div>
+      <div class="grid-2"><div class="field"><label>Texto CTA</label><input value="${esc(c.ctaLabel||'')}" onchange="setField('${basePath}.cards',${j},'ctaLabel',this.value)"></div><div class="field"><label>Link CTA / HTML a</label><input value="${esc(c.ctaUrl||'')}" onchange="setField('${basePath}.cards',${j},'ctaUrl',this.value)"></div></div></div>`).join('')}
+      <button type="button" class="btn sm" onclick="addGalleryCard(${idx})">+ Adicionar vídeo / card</button>`;
+    }
+    window.addGalleryCard=idx=>{const w=state.showcaseSections[idx];if(!Array.isArray(w.cards))w.cards=[];w.cards.push({title:'',mediaUrl:'',zoomEnabled:false,tools:[],bullets:[],ctaEnabled:false});renderWorksTab();};
+    window.addGalleryTool=(idx,j)=>{const c=state.showcaseSections[idx].cards[j];if(!Array.isArray(c.tools))c.tools=[];c.tools.push({name:'',domain:'',customLogo:'',iconMode:'auto'});renderWorksTab();};
 
     function renderWorksTab() {
       const list = state.showcaseSections || [];
