@@ -1175,8 +1175,8 @@
           "customLogo": ""
         }
       ],
-      "ctaEnabled": false,
-      "ctaLabel": "Assistir estudo completo",
+      "ctaEnabled": true,
+      "ctaLabel": "Assista o comercial na íntegra",
       "ctaUrl": "./assets/3046-campanha-_meu-_segredo_-maggi.mp4",
       "ctaStyle": "primary",
       "mediaMaxWidth": "480px",
