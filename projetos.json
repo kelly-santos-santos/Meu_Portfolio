@@ -448,35 +448,35 @@
       "id": "work-ci-1",
       "type": "campaignIdea",
       "num": "10",
-      "title": "IDEIA DE CAMPANHA E JORNADA DE MARKETING",
-      "sub": "Conceito estratégico de comunicação digital",
+      "title": "JORNADA DO CLIENTE & CRM",
+      "sub": "Conceito estratégico de comunicação multicanal",
       "conceptLabel": "CONCEITO",
-      "headline": "Menos ruído na jornada.\nMais valor em cada contato.",
-      "description": "Proposta omnichannel integrando conteúdo educativo, segmentação inteligente em CRM e peças de alta legibilidade para fortalecer o relacionamento com o público.",
+      "headline": "Menos excesso de mensagens.\nMais valor em cada contato.",
+      "description": "Proposta de comunicação integrada entre canais, unindo conteúdo útil, segmentação inteligente e textos fáceis de ler para fortalecer o relacionamento e evitar que o cliente ignore a marca.",
       "audienceLabel": "PÚBLICO-ALVO",
-      "audience": "Equipes comerciais, marketing e clientes digitais",
+      "audience": "Equipes de marketing, vendas e clientes digitais",
       "phones": [
         {
           "theme": "dark",
           "title": "Foco no que\nrealmente gera\nresultado",
-          "mediaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
+          "mediaUrl": "./assets/6419-3.png",
           "poster": "",
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
-          "mediaFit": "contain",
-          "ctaLabel": "Acessar conteúdo",
+          "mediaFit": "cover",
+          "ctaLabel": "Ler newsletter",
           "ctaEnabled": true,
           "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html"
         },
         {
           "theme": "dark",
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
-          "mediaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
+          "mediaUrl": "./assets/0350-4.png",
           "poster": "",
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
           "mediaFit": "contain",
-          "ctaLabel": "Ver automação na prática",
+          "ctaLabel": "Ver fluxo na prática",
           "ctaEnabled": true,
           "ctaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html"
         }
@@ -1255,7 +1255,7 @@
     "videoEditing": "Edição de Vídeo",
     "motionGraphic": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL",
     "contentCreator": "Criação de Conteúdo",
-    "campaignIdea": "Ideia de Campanha"
+    "campaignIdea": "IDEIA DE CAMPANHA E JORNADA DE MARKETING"
   },
   "customCategories": []
 }
