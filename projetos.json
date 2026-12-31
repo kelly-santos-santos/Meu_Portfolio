@@ -130,37 +130,43 @@
         "name": "Veeva Vault CRM",
         "pct": 80,
         "domain": "veeva.com",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "Salesforce & FSM",
         "pct": 70,
         "domain": "salesforce.com",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "Excel & Dados",
         "pct": 75,
         "domain": "excel",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "Canva Pro",
         "pct": 90,
         "domain": "canva.com",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "Figma",
         "pct": 65,
         "domain": "figma.com",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "CapCut",
         "pct": 70,
         "domain": "capcut.com",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       }
     ],
     "aiTools": [
@@ -168,31 +174,36 @@
         "name": "Claude",
         "pct": 90,
         "domain": "claude.ai",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "Gemini",
         "pct": 90,
         "domain": "gemini.google.com",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "Copilot",
         "pct": 85,
         "domain": "copilot.microsoft.com",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "Perplexity",
         "pct": 85,
         "domain": "perplexity.ai",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       },
       {
         "name": "Synthesia",
         "pct": 85,
         "domain": "synthesia.io",
-        "customLogo": ""
+        "customLogo": "",
+        "logoSize": "32px"
       }
     ],
     "ecosystem": [
