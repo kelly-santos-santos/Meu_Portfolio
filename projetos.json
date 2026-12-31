@@ -472,13 +472,13 @@
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/4056-3.1.png",
           "poster": "",
-          "mediaMaxWidth": "240px",
-          "mediaMaxHeight": "180px",
+          "mediaMaxWidth": "1024px",
+          "mediaMaxHeight": "768px",
           "mediaFit": "contain",
           "ctaLabel": "Ler newsletter",
           "ctaEnabled": true,
           "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
-          "frameType": "none",
+          "frameType": "computer",
           "mediaLayout": "grid2"
         },
         {
@@ -1253,6 +1253,63 @@
       ],
       "ctaEnabled": false,
       "ctaLabel": "",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
+    },
+    {
+      "id": "work-1798740926544",
+      "type": "videoEditing",
+      "title": "EDIÇÃO DE VÍDEO",
+      "sub": "Produção audiovisual e vinhetas",
+      "mainMediaUrl": "",
+      "mainPoster": "",
+      "mainTitle": "VÍDEO PRINCIPAL",
+      "activitiesTitle": "ATUAÇÃO",
+      "activities": [
+        ""
+      ],
+      "tools": [
+        {
+          "name": "CapCut",
+          "domain": "capcut.com",
+          "customLogo": "",
+          "iconMode": "auto"
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "Ver Demonstração do Produto ↗",
+      "ctaUrl": "",
+      "ctaStyle": "primary"
+    },
+    {
+      "id": "work-1798740927219",
+      "type": "motionGraphic",
+      "title": "MOTION GRAPHIC",
+      "sub": "Animações, vinhetas e comunicação",
+      "mainMediaUrl": "",
+      "mainPoster": "",
+      "headline": "TÍTULO DO MOTION",
+      "subline": "Subtítulo opcional",
+      "scenes": [
+        {
+          "mediaUrl": "",
+          "label": "Cena 01"
+        }
+      ],
+      "activitiesTitle": "ATUAÇÃO",
+      "activities": [
+        ""
+      ],
+      "tools": [
+        {
+          "name": "Adobe After Effects",
+          "domain": "aftereffects",
+          "customLogo": "",
+          "iconMode": "auto"
+        }
+      ],
+      "ctaEnabled": false,
+      "ctaLabel": "Assistir Projeto Completo ↗",
       "ctaUrl": "",
       "ctaStyle": "primary"
     }
