@@ -161,7 +161,8 @@
       <div class="pane" id="pane-works">
         <div class="add-bar">
           <strong style="width:100%;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Adicionar novo bloco de trabalho:</strong>
-          <button type="button" class="btn sm primary" onclick="addWorkSection('graphicDesign')">+ Design Gráfico</button>
+          <button type="button" class="btn sm primary" onclick="addWorkSection('videoGallery')">+ Galeria de Vídeos</button>
+            <button type="button" class="btn sm primary" onclick="addWorkSection('graphicDesign')">+ Design Gráfico</button>
           <button type="button" class="btn sm primary" onclick="addWorkSection('videoEditing')">+ Edição de Vídeo</button>
           <button type="button" class="btn sm primary" onclick="addWorkSection('motionGraphic')">+ Motion Graphic</button>
           <button type="button" class="btn sm primary" onclick="addWorkSection('contentCreator')">+ Criação de Conteúdo</button>
@@ -293,13 +294,9 @@
     ];
 
     const SIZE_PRESETS = [
-      { label: "Livre (Padrão)", w: "", h: "" },
-      { label: "Médio 1:1 (360 × 360)", w: "360px", h: "360px" },
-      { label: "Vertical 9:16 (270 × 480)", w: "270px", h: "480px" },
-      { label: "Horizontal 16:9 (640 × 360)", w: "640px", h: "360px" },
-      { label: "Largura total (100%)", w: "100%", h: "" }
-    ];
-
+      ['Livre (Padrão)','',''],['Miniatura 150 × 150','150px','150px'],['Quadrado 360 × 360','360px','360px'],['Quadrado 1080 × 1080','1080px','1080px'],['Retrato 3:4 (900 × 1200)','900px','1200px'],['Retrato 4:5 (1080 × 1350)','1080px','1350px'],['Vertical 9:16 (270 × 480)','270px','480px'],['Stories / Reels (1080 × 1920)','1080px','1920px'],['Horizontal 16:9 (640 × 360)','640px','360px'],['HD (1280 × 720)','1280px','720px'],['Full HD (1920 × 1080)','1920px','1080px'],['4K UHD (3840 × 2160)','3840px','2160px'],['Paisagem 4:3 (1024 × 768)','1024px','768px'],['Banner (1200 × 628)','1200px','628px'],['Ultrawide 21:9 (2560 × 1080)','2560px','1080px'],['Largura total (100%)','100%',''],['Personalizado','custom','custom']
+    ].map(([label,w,h])=>({label,w,h}));
+    const LAYOUT_OPTIONS = [['row','Lado a lado (Padrão)'],['reverse','Invertido (mídia à direita / texto à esquerda)'],['stack-media','Empilhado (mídia em cima / texto embaixo)'],['stack-text','Empilhado (texto em cima / mídia embaixo)'],['grid2','Grade 2 colunas'],['grid3','Grade 3 colunas'],['grid4','Grade 4 colunas'],['center','Centralizado']];
     const ICON_MODES = [
       { value: "auto", label: "Automático pelo nome" },
       { value: "gemini", label: "Google Gemini" },
@@ -344,7 +341,7 @@
       if (vimeo) return { provider: "vimeo", isShort: false, embedUrl: `https://player.vimeo.com/video/${vimeo[1]}` };
       return null;
     }
-    function detectMediaKind(url = "") { const u = normPath(url); if (!u) return "empty"; const emb = getEmbedVideoInfo(u); if (emb) return emb.provider === "youtube" ? (emb.isShort ? "youtube-short" : "youtube") : "vimeo"; if (isVideoUrl(u)) return "video"; return "image"; }
+    function detectMediaKind(url = "") { if (/^\s*<iframe\b/i.test(url)) return "html"; const u = normPath(url); if (!u) return "empty"; const emb = getEmbedVideoInfo(u); if (emb) return emb.provider === "youtube" ? (emb.isShort ? "youtube-short" : "youtube") : "vimeo"; if (isVideoUrl(u)) return "video"; return "image"; }
     function normalizePortfolioData(raw) {
       const d = JSON.parse(JSON.stringify(raw || {}));
       if (!Array.isArray(d.showcaseSections)) {
@@ -368,24 +365,28 @@
       return d;
     }
 
-    const TYPE_LABELS = { graphicDesign: "Design Gráfico", videoEditing: "Edição de Vídeo", motionGraphic: "Motion Graphic", contentCreator: "Criação de Conteúdo", campaignIdea: "Ideia de Campanha" };
+    const TYPE_LABELS = { graphicDesign: "Design Gráfico", videoEditing: "Edição de Vídeo", motionGraphic: "Motion Graphic", contentCreator: "Criação de Conteúdo", campaignIdea: "Ideia de Campanha", videoGallery: "Galeria de Vídeos" };
     let state = null, selectedWorkIdx = 0, uploadTarget = null;
 
+    let draftTimer;
+    function markDirty(){clearTimeout(draftTimer);draftTimer=setTimeout(()=>{if(!state)return;try{localStorage.setItem('kelly-portfolio-draft',JSON.stringify(state));setStatus('Rascunho salvo neste navegador. Ainda não publicado no GitHub.');}catch(e){setStatus('Não foi possível salvar rascunho local: '+e.message);}},300);}
     function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 2800); }
     function setStatus(msg) { const el = document.getElementById("gh-status"); el.textContent = msg; el.classList.add("show"); }
     function b64Utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
     function fileToRawB64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(file); }); }
     const getLines = id => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
-    function mediaKindBadge(url) { const k = detectMediaKind(url); if (k === "youtube") return `<span class="kind-badge yt">▶ YouTube 16:9</span>`; if (k === "youtube-short") return `<span class="kind-badge yt">▶ YouTube Shorts 9:16</span>`; if (k === "vimeo") return `<span class="kind-badge vid">▶ Vimeo</span>`; if (k === "video") return `<span class="kind-badge vid">🎬 Vídeo</span>`; if (k === "image") return `<span class="kind-badge img">🖼 Imagem</span>`; return ""; }
+    function mediaKindBadge(url) { const k = detectMediaKind(url); if (k === "youtube") return `<span class="kind-badge yt">▶ YouTube 16:9</span>`; if (k === "youtube-short") return `<span class="kind-badge yt">▶ YouTube Shorts 9:16</span>`; if (k === "vimeo") return `<span class="kind-badge vid">▶ Vimeo</span>`; if (k === "html") return `<span class="kind-badge vid">HTML iframe</span>`; if (k === "video") return `<span class="kind-badge vid">🎬 Vídeo</span>`; if (k === "image") return `<span class="kind-badge img">🖼 Imagem</span>`; return ""; }
 
-    function renderMediaControls(path,obj,individual=false){
+    function renderMediaControls(path,obj) {
       const cur=`${obj.mediaMaxWidth||obj.imageMaxWidth||''}|${obj.mediaMaxHeight||obj.imageMaxHeight||''}`;
-      const presets=SIZE_PRESETS.map(p=>`<option value="${p.w}|${p.h}" ${cur===`${p.w}|${p.h}`?'selected':''}>${p.label}</option>`).join('');
+      const known=SIZE_PRESETS.some(p=>`${p.w}|${p.h}`===cur);
+      const selected=known?cur:'custom|custom';
       return `<div class="check-card"><input type="checkbox" ${obj.zoomEnabled===true?'checked':''} onchange="setPathProp('${path}','zoomEnabled',this.checked)"><label>Exibir botão "Ampliar" (opcional)</label></div>
-      <div class="grid-3"><div class="field"><label>Tamanho da mídia</label><select onchange="setSizePreset('${path}',this.value)">${presets}</select></div>
+      <div class="grid-3"><div class="field"><label>Tamanho da mídia</label><select onchange="setSizePreset('${path}',this.value)">${SIZE_PRESETS.map(p=>`<option value="${p.w}|${p.h}" ${selected===`${p.w}|${p.h}`?'selected':''}>${p.label}</option>`).join('')}</select></div>
       <div class="field"><label>Ajuste</label><select onchange="setPathProp('${path}','mediaFit',this.value)"><option value="contain" ${(obj.mediaFit||'contain')==='contain'?'selected':''}>Inteira (contain)</option><option value="cover" ${obj.mediaFit==='cover'?'selected':''}>Preencher (cover)</option></select></div>
-      <div class="field"><label>Moldura</label><select onchange="setPathProp('${path}','frameType',this.value)">${[['none','Sem moldura'],['phone','Celular'],['computer','Tela de computador']].map(([v,l])=>`<option value="${v}" ${(obj.frameType||(individual?'phone':'none'))===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
-      <div class="field"><label>Disposição</label><select onchange="setPathProp('${path}','mediaLayout',this.value);this.nextElementSibling.hidden=this.value!=='grid'"><option value="auto" ${(obj.mediaLayout||'auto')==='auto'?'selected':''}>Automática</option><option value="row" ${obj.mediaLayout==='row'?'selected':''}>Lado a lado</option><option value="column" ${obj.mediaLayout==='column'?'selected':''}>Coluna vertical</option><option value="grid" ${obj.mediaLayout==='grid'?'selected':''}>Grade</option></select><div ${obj.mediaLayout==='grid'?'':'hidden'} style="margin-top:8px"><label>Colunas da grade (1 a 6)</label><select onchange="setPathProp('${path}','gridColumns',Number(this.value))">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${Number(obj.gridColumns||2)===n?'selected':''}>${n}</option>`).join('')}</select></div></div>`;
+      <div class="field"><label>Moldura</label><select onchange="setPathProp('${path}','frameType',this.value)">${[['none','Sem moldura'],['phone','Celular real (vertical)'],['computer','Monitor horizontal com base']].map(([v,l])=>`<option value="${v}" ${(obj.frameType||'none')===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
+      <div class="grid-2"><div class="field"><label>Disposição</label><select onchange="setPathProp('${path}','mediaLayout',this.value)">${LAYOUT_OPTIONS.map(([v,l])=>`<option value="${v}" ${(obj.mediaLayout||'row')===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
+      <div class="grid-2"><div class="field"><label>Largura personalizada (px ou %)</label><input value="${esc(obj.mediaMaxWidth||'')}" placeholder="Ex.: 480px" onchange="setPathProp('${path}','mediaMaxWidth',this.value)"></div><div class="field"><label>Altura personalizada (px)</label><input value="${esc(obj.mediaMaxHeight||'')}" placeholder="Ex.: 800px" onchange="setPathProp('${path}','mediaMaxHeight',this.value)"></div></div>`;
     }
     function renderFixedMediaControls() {
       [["hero","hero"],["about","about"],["trajetoria","trajetoria"],["skills","skills"],["whatIDo","whatIDo"],["worksOverview","worksOverview"],["workProcess","workProcess"],["additionalInfo","additionalInfo"],["whyMe","whyMe"],["thankYou","thankYou"]].forEach(([id, key]) => {
@@ -394,15 +395,15 @@
       });
     }
 
-    window.setPathProp = (path, key, val) => { const o = path.split(".").reduce((acc, k) => acc && acc[k], state); if (o) o[key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); };
-    window.setSizePreset = (path, val) => { const [w, h] = String(val || "|").split("|"); window.setPathProp(path, "mediaMaxWidth", w || ""); window.setPathProp(path, "mediaMaxHeight", h || ""); renderFixedMediaControls(); renderWorksTab(); };
+    window.setPathProp = (path, key, val) => { const o = path.split(".").reduce((acc, k) => acc && acc[k], state); if (o) o[key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty(); };
+    window.setSizePreset = (path, val) => { const [w, h] = String(val || "|").split("|"); if(w==="custom") return; window.setPathProp(path, "mediaMaxWidth", w || ""); window.setPathProp(path, "mediaMaxHeight", h || ""); renderFixedMediaControls(); renderWorksTab(); };
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
         syncFixedTabsToState();
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
         document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === btn.dataset.pane));
-        if (btn.dataset.pane === "pane-json") document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+        if (btn.dataset.pane === "pane-json") document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty();
       };
     });
 
@@ -413,9 +414,9 @@
       const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
       let sha;
       const g = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers });
-      if (g.ok) sha = (await g.json()).sha;
+      if (g.ok) sha = (await g.json()).sha; else if(g.status!==404) {const e=await g.json().catch(()=>({}));throw new Error(`Consulta GitHub HTTP ${g.status}: ${e.message||'sem detalhes'}`);}
       const p = await fetch(api, { method: "PUT", headers, body: JSON.stringify({ message: commitMsg, content: base64Content, branch, ...(sha ? { sha } : {}) }) });
-      if (!p.ok) { const err = await p.json().catch(() => ({})); throw new Error(`HTTP ${p.status}: ${err.message || "Falha na API do GitHub"}`); }
+      if (!p.ok) { const err = await p.json().catch(() => ({})); throw new Error(`HTTP ${p.status}: ${err.message || "Falha na API do GitHub"}${p.status===409?' (conflito de versão: recarregue antes de tentar novamente)':''}`); }
       return p.json();
     }
 
@@ -440,6 +441,7 @@
     function createWorkTemplate(type) {
       const id = "work-" + Date.now();
       const baseCta = { ctaEnabled: false, ctaLabel: "Ver Projeto Completo ↗", ctaUrl: "", ctaStyle: "primary" };
+      if (type === "videoGallery") return {id,type,title:'GALERIA DE VÍDEOS',sub:'',mediaLayout:'grid',gridColumns:2,zoomEnabled:false,cards:[],...baseCta};
       if (type === "graphicDesign") return { id, type, title: "DESIGN GRÁFICO", sub: "Peças promocionais, folders e editorial", pieces: [{ mediaUrl: "", caption: "Peça 01" }, { mediaUrl: "", caption: "Peça 02" }], deliverablesTitle: "O QUE FOI ENTREGUE", deliverables: [""], ...baseCta, ctaLabel: "Ver Projeto Completo ↗" };
       if (type === "videoEditing") return { id, type, title: "EDIÇÃO DE VÍDEO", sub: "Produção audiovisual e vinhetas", mainMediaUrl: "", mainPoster: "", mainTitle: "VÍDEO PRINCIPAL", activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "CapCut", domain: "capcut.com", customLogo: "", iconMode: "auto" }], ...baseCta, ctaLabel: "Ver Demonstração do Produto ↗" };
       if (type === "motionGraphic") return { id, type, title: "MOTION GRAPHIC", sub: "Animações, vinhetas e comunicação", mainMediaUrl: "", mainPoster: "", headline: "TÍTULO DO MOTION", subline: "Subtítulo opcional", scenes: [{ mediaUrl: "", label: "Cena 01" }], activitiesTitle: "ATUAÇÃO", activities: [""], tools: [{ name: "Adobe After Effects", domain: "aftereffects", customLogo: "", iconMode: "auto" }], ...baseCta, ctaLabel: "Assistir Projeto Completo ↗" };
@@ -469,6 +471,7 @@
               </select>
             </div>
           </div>
+          ${withPct?`<div class="field"><label>Tamanho da mídia / logo deste bloco</label><select onchange="setField('${arrPath}',${i},'logoSize',this.value)">${[['32px','Pequeno 32px'],['46px','Padrão 46px'],['64px','Médio 64px'],['96px','Grande 96px'],['128px','Extra grande 128px']].map(([v,l])=>`<option value="${v}" ${(it.logoSize||'46px')===v?'selected':''}>${l}</option>`).join('')}</select></div>`:''}
           <div class="grid-2">
             <div class="field"><label>Domínio/Chave (ex: canva.com)</label><input value="${esc(it.domain || '')}" onchange="setField('${arrPath}',${i},'domain',this.value,true)" /></div>
             <div class="field"><label>Logo Personalizado (caso não encontre automaticamente)</label>
@@ -489,8 +492,35 @@
       renderEditors(); renderWorksTab();
     };
 
-    function renderItemCta(path,obj){return `<div class="check-card"><input type="checkbox" ${obj.ctaEnabled?'checked':''} onchange="setPathProp('${path}','ctaEnabled',this.checked)"><label>CTA desta mídia (opcional)</label></div><div class="grid-2"><div class="field"><label>Texto CTA</label><input value="${esc(obj.ctaLabel||'')}" onchange="setPathProp('${path}','ctaLabel',this.value)"></div><div class="field"><label>Link CTA / HTML &lt;a&gt;</label><textarea onchange="setPathProp('${path}','ctaUrl',this.value)">${esc(obj.ctaUrl||'')}</textarea></div></div>`;}
-    window.applyWorkMediaSettings=idx=>{const w=state.showcaseSections[idx];const settings=['mediaMaxWidth','mediaMaxHeight','mediaFit','frameType','zoomEnabled','mediaLayout','gridColumns'];for(const key of ['pieces','reels','phones','thumbs','scenes','cards'])for(const m of w[key]||[])for(const prop of settings)if(w[prop]!==undefined)m[prop]=w[prop];renderWorksTab();toast('Tamanho e moldura aplicados às mídias deste bloco.');};
+    
+    function renderGalleryEditor(w,basePath,idx){
+      const cards=w.cards||[];
+      return `<h4 class="sec-h">Vídeos e detalhes individuais</h4>${cards.map((c,j)=>`<div class="item-box"><div class="item-top"><strong>Card ${j+1}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.cards',${j})">Remover</button></div>
+      <div class="grid-3"><div class="field"><label>Número</label><input value="${esc(c.number||'')}" onchange="setField('${basePath}.cards',${j},'number',this.value)"></div><div class="field"><label>Título</label><input value="${esc(c.title||'')}" onchange="setField('${basePath}.cards',${j},'title',this.value)"></div><div class="field"><label>Subtítulo</label><input value="${esc(c.subtitle||'')}" onchange="setField('${basePath}.cards',${j},'subtitle',this.value)"></div></div>
+      <div class="field"><label>Mídia / link / HTML iframe</label><div class="media-field-row"><input value="${esc(c.mediaUrl||'')}" onchange="setField('${basePath}.cards',${j},'mediaUrl',this.value)"><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.cards',${j},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.cards',${j},'mediaUrl','')">Limpar</button></div></div>
+      <div class="grid-3"><div class="field"><label>Moldura</label><select onchange="setField('${basePath}.cards',${j},'frameType',this.value)">${[['none','Sem moldura'],['phone','Celular'],['computer','Computador']].map(([v,l])=>`<option value="${v}" ${(c.frameType||'none')===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="field"><label>Largura</label><input value="${esc(c.mediaMaxWidth||'')}" onchange="setField('${basePath}.cards',${j},'mediaMaxWidth',this.value)"></div><div class="field"><label>Altura</label><input value="${esc(c.mediaMaxHeight||'')}" onchange="setField('${basePath}.cards',${j},'mediaMaxHeight',this.value)"></div></div>
+      <div class="check-card"><input type="checkbox" ${c.zoomEnabled===true?'checked':''} onchange="setField('${basePath}.cards',${j},'zoomEnabled',this.checked)"><label>Exibir Ampliar neste vídeo</label></div>
+      ${[['highlight','Destaque'],['description','Descrição'],['context','Contexto']].map(([k,l])=>`<div class="field"><label>${l}</label><textarea onchange="setField('${basePath}.cards',${j},'${k}',this.value)">${esc(c[k]||'')}</textarea></div>`).join('')}
+      <div class="field"><label>Bullets (1 por linha)</label><textarea onchange="setField('${basePath}.cards',${j},'bullets',this.value.split('\n').filter(Boolean))">${esc((c.bullets||[]).join('\n'))}</textarea></div>
+      <h4 class="sec-h">Ferramentas / Logos</h4>${renderLogoSkillList(`${basePath}.cards.${j}.tools`,c.tools||[],false)}<button type="button" class="btn sm" onclick="addGalleryTool(${idx},${j})">+ Ferramenta</button>
+      <div class="check-card"><input type="checkbox" ${c.ctaEnabled?'checked':''} onchange="setField('${basePath}.cards',${j},'ctaEnabled',this.checked)"><label>CTA individual</label></div>
+      <div class="grid-2"><div class="field"><label>Texto CTA</label><input value="${esc(c.ctaLabel||'')}" onchange="setField('${basePath}.cards',${j},'ctaLabel',this.value)"></div><div class="field"><label>Link CTA / HTML a</label><input value="${esc(c.ctaUrl||'')}" onchange="setField('${basePath}.cards',${j},'ctaUrl',this.value)"></div></div>${extraMediaEditor(`${basePath}.cards.${j}`,c,idx,'cards',j)}</div>`).join('')}
+      <button type="button" class="btn sm" onclick="addGalleryCard(${idx})">+ Adicionar vídeo / card</button>`;
+    }
+    window.addGalleryCard=idx=>{const w=state.showcaseSections[idx];if(!Array.isArray(w.cards))w.cards=[];w.cards.push({title:'',mediaUrl:'',zoomEnabled:false,tools:[],bullets:[],ctaEnabled:false});renderWorksTab();};
+    window.addGalleryTool=(idx,j)=>{const c=state.showcaseSections[idx].cards[j];if(!Array.isArray(c.tools))c.tools=[];c.tools.push({name:'',domain:'',customLogo:'',iconMode:'auto'});renderWorksTab();};
+
+    window.applyWorkMediaSettings=idx=>{const w=state.showcaseSections[idx];const keys=['mediaMaxWidth','mediaMaxHeight','mediaFit','frameType','zoomEnabled','mediaLayout'];for(const coll of ['pieces','reels','phones','thumbs','scenes','cards'])for(const m of w[coll]||[])for(const k of keys)m[k]=w[k];markDirty();renderWorksTab();toast('Configurações aplicadas.');};
+    window.applyMediaFrom = (idx,collection,i) => {
+      const work=state.showcaseSections[idx], src=work[collection]?.[i]; if(!src)return;
+      const keys=['mediaMaxWidth','mediaMaxHeight','mediaFit','frameType','zoomEnabled','mediaLayout'];
+      for(const name of ['pieces','reels','phones','thumbs','scenes','cards']) for(const target of (work[name]||[])) for(const key of keys) target[key]=src[key];
+      for(const key of keys) work[key]=src[key];
+      markDirty(); renderWorksTab(); toast('Configurações aplicadas às mídias do bloco.');
+    };
+    function extraMediaEditor(path,item,idx,collection,i){return renderMediaControls(path,item)+`<button type="button" class="btn sm" onclick="applyMediaFrom(${idx},'${collection}',${i})">Aplicar configurações em todas as mídias do bloco</button>`+renderItemCtaEditor(path,item);}
+    function renderItemCtaEditor(path,item){return `<div class="check-card"><input type="checkbox" ${item.ctaEnabled?'checked':''} onchange="setPathProp('${path}','ctaEnabled',this.checked)"><label>CTA individual (opcional)</label></div><div class="grid-2"><div class="field"><label>Texto CTA</label><input value="${esc(item.ctaLabel||'')}" onchange="setPathProp('${path}','ctaLabel',this.value)"></div><div class="field"><label>Link CTA / HTML &lt;a&gt;</label><textarea onchange="setPathProp('${path}','ctaUrl',this.value)">${esc(item.ctaUrl||'')}</textarea></div></div>`;}
+    function extraWorkTools(path,w,idx){return `<h4 class="sec-h">Ferramentas deste bloco</h4>${renderLogoSkillList(path+'.tools',w.tools||[],false)}<button type="button" class="btn sm" onclick="pushToWorkArr(${idx},'tools',{name:'',domain:'',customLogo:'',iconMode:'auto'})">+ Adicionar Ferramenta</button>`;}
     function renderWorksTab() {
       const list = state.showcaseSections || [];
       if (selectedWorkIdx >= list.length) selectedWorkIdx = Math.max(0, list.length - 1);
@@ -535,10 +565,10 @@
             <div class="field"><label>Título do Grupo (seção agrupada)</label><input value="${esc(w.groupTitle || '')}" onchange="setWorkProp(${selectedWorkIdx},'groupTitle',this.value,false)" /></div>
             <div class="field"><label>Subtítulo do Grupo (seção agrupada)</label><input value="${esc(w.groupSub || '')}" onchange="setWorkProp(${selectedWorkIdx},'groupSub',this.value,false)" /></div>
           </div>
-          ${renderMediaControls(basePath, w)}<button type="button" class="btn sm" onclick="applyWorkMediaSettings(${selectedWorkIdx})">Aplicar este tamanho/ajuste em todas as mídias deste bloco</button>`;
+          ${renderMediaControls(basePath, w)}`;
 
       if (w.type === "graphicDesign") {
-        bodyHtml += `<h4 class="sec-h">Peças</h4>${(w.pieces || []).map((p, i) => `<div class="item-box"><div class="item-top"><strong>Peça ${i + 1} ${mediaKindBadge(p.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.pieces',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Imagem, Vídeo ou YouTube</label><div class="media-field-row"><input value="${esc(p.mediaUrl || '')}" onchange="setField('${basePath}.pieces',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.pieces',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.pieces',${i},'mediaUrl','',true)">Limpar</button></div></div><div class="field"><label>Legenda</label><input value="${esc(p.caption || '')}" onchange="setField('${basePath}.pieces',${i},'caption',this.value)" /></div></div></div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'pieces',{mediaUrl:'',caption:''})" style="margin-bottom:14px;">+ Adicionar Peça</button><div class="field"><label>Entregas (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'deliverables',this.value)">${esc((w.deliverables || []).join("\n"))}</textarea></div>`;
+        bodyHtml += `<h4 class="sec-h">Peças</h4>${(w.pieces || []).map((p, i) => `<div class="item-box"><div class="item-top"><strong>Peça ${i + 1} ${mediaKindBadge(p.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.pieces',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Imagem, Vídeo ou YouTube</label><div class="media-field-row"><input value="${esc(p.mediaUrl || '')}" onchange="setField('${basePath}.pieces',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.pieces',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.pieces',${i},'mediaUrl','',true)">Limpar</button></div></div><div class="field"><label>Legenda</label><input value="${esc(p.caption || '')}" onchange="setField('${basePath}.pieces',${i},'caption',this.value)" /></div></div>${extraMediaEditor(`${basePath}.pieces.${i}`,p,selectedWorkIdx,'pieces',i)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'pieces',{mediaUrl:'',caption:''})" style="margin-bottom:14px;">+ Adicionar Peça</button><div class="field"><label>Entregas (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'deliverables',this.value)">${esc((w.deliverables || []).join("\n"))}</textarea></div>`;
       }
       if (w.type === "videoEditing") {
         bodyHtml += `<div class="field"><label>Vídeo Principal, YouTube ou Imagem ${mediaKindBadge(w.mainMediaUrl)}</label><div class="media-field-row"><input value="${esc(w.mainMediaUrl || '')}" onchange="setWorkProp(${selectedWorkIdx},'mainMediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadWorkProp(${selectedWorkIdx},'mainMediaUrl','image/*,video/mp4,video/webm')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainMediaUrl','',true)">Limpar</button></div></div><div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div><h4 class="sec-h">Ferramentas</h4>${renderLogoSkillList(`${basePath}.tools`, w.tools || [], false)}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'tools',{name:'',domain:'',customLogo:'',iconMode:'auto'})">+ Adicionar Ferramenta</button>`;
@@ -547,25 +577,28 @@
         bodyHtml += `<div class="field"><label>Vídeo, YouTube ou Imagem Principal ${mediaKindBadge(w.mainMediaUrl)}</label><div class="media-field-row"><input value="${esc(w.mainMediaUrl || '')}" onchange="setWorkProp(${selectedWorkIdx},'mainMediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadWorkProp(${selectedWorkIdx},'mainMediaUrl','image/*,video/mp4,video/webm')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setWorkProp(${selectedWorkIdx},'mainMediaUrl','',true)">Limpar</button></div></div><div class="grid-2"><div class="field"><label>Headline</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div><div class="field"><label>Subtítulo</label><input value="${esc(w.subline || '')}" onchange="setWorkProp(${selectedWorkIdx},'subline',this.value,false)" /></div></div><div class="field"><label>Atuação (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'activities',this.value)">${esc((w.activities || []).join("\n"))}</textarea></div><h4 class="sec-h">Ferramentas</h4>${renderLogoSkillList(`${basePath}.tools`, w.tools || [], false)}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'tools',{name:'',domain:'',customLogo:'',iconMode:'auto'})">+ Adicionar Ferramenta</button>`;
       }
       if (w.type === "contentCreator") {
-        bodyHtml += `<h4 class="sec-h">Frentes</h4>${(w.activities || []).map((a, i) => `<div class="check-card"><input type="checkbox" ${a.enabled ? "checked" : ""} onchange="setField('${basePath}.activities',${i},'enabled',this.checked)" /><input value="${esc(a.label)}" onchange="setField('${basePath}.activities',${i},'label',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" /><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.activities',${i})">×</button></div>`).join("")}<h4 class="sec-h">Celulares Verticais</h4>${(w.reels || []).map((r, i) => `<div class="item-box"><div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(r.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.reels',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Título</label><input value="${esc((r.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.reels',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div><div class="field"><label>Mídia</label><div class="media-field-row"><input value="${esc(r.mediaUrl || '')}" onchange="setField('${basePath}.reels',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.reels',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.reels',${i},'mediaUrl','',true)">Limpar</button></div></div></div>${renderMediaControls(`${basePath}.reels.${i}`,r,true)}${renderItemCta(`${basePath}.reels.${i}`,r)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'reels',{title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
+        bodyHtml += `<h4 class="sec-h">Frentes</h4>${(w.activities || []).map((a, i) => `<div class="check-card"><input type="checkbox" ${a.enabled ? "checked" : ""} onchange="setField('${basePath}.activities',${i},'enabled',this.checked)" /><input value="${esc(a.label)}" onchange="setField('${basePath}.activities',${i},'label',this.value)" style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid var(--line);" /><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.activities',${i})">×</button></div>`).join("")}<h4 class="sec-h">Celulares Verticais</h4>${(w.reels || []).map((r, i) => `<div class="item-box"><div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(r.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.reels',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Título</label><input value="${esc((r.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.reels',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div><div class="field"><label>Mídia</label><div class="media-field-row"><input value="${esc(r.mediaUrl || '')}" onchange="setField('${basePath}.reels',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.reels',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.reels',${i},'mediaUrl','',true)">Limpar</button></div></div></div>${extraMediaEditor(`${basePath}.reels.${i}`,r,selectedWorkIdx,'reels',i)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'reels',{title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
       }
       if (w.type === "campaignIdea") {
-        bodyHtml += `<div class="field"><label>Headline</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div><div class="field"><label>Descrição</label><textarea onchange="setWorkProp(${selectedWorkIdx},'description',this.value,false)">${esc(w.description || '')}</textarea></div><h4 class="sec-h">Celulares</h4>${(w.phones || []).map((ph, i) => `<div class="item-box"><div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(ph.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.phones',${i})">Remover</button></div><div class="grid-3"><div class="field"><label>Tema</label><select onchange="setField('${basePath}.phones',${i},'theme',this.value)"><option value="dark" ${ph.theme==='dark'?'selected':''}>Escuro</option><option value="light" ${ph.theme==='light'?'selected':''}>Claro</option></select></div><div class="field"><label>Texto</label><input value="${esc((ph.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.phones',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div><div class="field"><label>Mídia</label><div class="media-field-row"><input value="${esc(ph.mediaUrl || '')}" onchange="setField('${basePath}.phones',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.phones',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.phones',${i},'mediaUrl','',true)">Limpar</button></div></div></div>${renderMediaControls(`${basePath}.phones.${i}`,ph,true)}${renderItemCta(`${basePath}.phones.${i}`,ph)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'phones',{theme:'dark',title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
+        bodyHtml += `<div class="field"><label>Headline</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div><div class="field"><label>Descrição</label><textarea onchange="setWorkProp(${selectedWorkIdx},'description',this.value,false)">${esc(w.description || '')}</textarea></div><h4 class="sec-h">Celulares</h4>${(w.phones || []).map((ph, i) => `<div class="item-box"><div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(ph.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.phones',${i})">Remover</button></div><div class="grid-3"><div class="field"><label>Tema</label><select onchange="setField('${basePath}.phones',${i},'theme',this.value)"><option value="dark" ${ph.theme==='dark'?'selected':''}>Escuro</option><option value="light" ${ph.theme==='light'?'selected':''}>Claro</option></select></div><div class="field"><label>Texto</label><input value="${esc((ph.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.phones',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div><div class="field"><label>Mídia</label><div class="media-field-row"><input value="${esc(ph.mediaUrl || '')}" onchange="setField('${basePath}.phones',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.phones',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.phones',${i},'mediaUrl','',true)">Limpar</button></div></div></div>${extraMediaEditor(`${basePath}.phones.${i}`,ph,selectedWorkIdx,'phones',i)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'phones',{theme:'dark',title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
       }
 
+      if(w.type==='videoGallery') bodyHtml+=renderGalleryEditor(w,basePath,selectedWorkIdx);
+      if(!['videoEditing','motionGraphic'].includes(w.type)) bodyHtml+=extraWorkTools(basePath,w,selectedWorkIdx);
+      bodyHtml+=`<button type="button" class="btn sm" onclick="applyWorkMediaSettings(${selectedWorkIdx})">Aplicar configurações do bloco a todas as mídias</button>`;
       const ctaOn = w.ctaEnabled !== undefined ? Boolean(w.ctaEnabled) : Boolean(w.demoEnabled);
       bodyHtml += `<h4 class="sec-h">Botão CTA desta Seção (Opcional)</h4><div class="check-card"><input type="checkbox" id="w-cta-chk" ${ctaOn ? "checked" : ""} onchange="setWorkCtaProp(${selectedWorkIdx},'ctaEnabled',this.checked)" /><label for="w-cta-chk">Habilitar botão CTA</label></div><div class="grid-3"><div class="field"><label>Texto</label><input value="${esc(w.ctaLabel || '')}" onchange="setWorkCtaProp(${selectedWorkIdx},'ctaLabel',this.value)" /></div><div class="field"><label>Link</label><input value="${esc(w.ctaUrl || '')}" onchange="setWorkCtaProp(${selectedWorkIdx},'ctaUrl',this.value)" /></div><div class="field"><label>Estilo</label><select onchange="setWorkCtaProp(${selectedWorkIdx},'ctaStyle',this.value)"><option value="primary" ${w.ctaStyle==='primary'?'selected':''}>Escuro</option><option value="secondary" ${w.ctaStyle==='secondary'?'selected':''}>Claro</option></select></div></div></div>`;
       box.innerHTML = bodyHtml;
-      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty();
     }
 
-    window.setWorkProp = (idx, key, val, rerender) => { state.showcaseSections[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); if (rerender) renderWorksTab(); };
-    window.setWorkCtaProp = (idx, key, val) => { state.showcaseSections[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); };
-    window.setWorkLines = (idx, key, val) => { state.showcaseSections[idx][key] = val.split("\n").map(s => s.trim()).filter(Boolean); document.getElementById("json-raw").value = JSON.stringify(state, null, 2); };
+    window.setWorkProp = (idx, key, val, rerender) => { state.showcaseSections[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty(); if (rerender) renderWorksTab(); };
+    window.setWorkCtaProp = (idx, key, val) => { state.showcaseSections[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty(); };
+    window.setWorkLines = (idx, key, val) => { state.showcaseSections[idx][key] = val.split("\n").map(s => s.trim()).filter(Boolean); document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty(); };
     window.pushToWorkArr = (idx, key, obj) => { if (!Array.isArray(state.showcaseSections[idx][key])) state.showcaseSections[idx][key] = []; state.showcaseSections[idx][key].push(obj); renderWorksTab(); };
     window.uploadWorkProp = (idx, key, accept) => { uploadToInput(null, accept, (rel) => { setWorkProp(idx, key, rel, true); }); };
     function getByPath(path) { return path.split(".").reduce((acc, k) => acc[k], state); }
-    window.setField = (arrPath, idx, key, val, rerender = false) => { const arr = getByPath(arrPath); if (arr && arr[idx]) arr[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); if (rerender) { if (arrPath.startsWith("showcaseSections.")) renderWorksTab(); else renderEditors(); } };
+    window.setField = (arrPath, idx, key, val, rerender = false) => { const arr = getByPath(arrPath); if (arr && arr[idx]) arr[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty(); if (rerender) { if (arrPath.startsWith("showcaseSections.")) renderWorksTab(); else renderEditors(); } };
     window.removeArr = (arrPath, idx) => { const arr = getByPath(arrPath); if (arr) arr.splice(idx, 1); if (arrPath.startsWith("showcaseSections.")) renderWorksTab(); else renderEditors(); };
     window.uploadArrLogo = (arrPath, idx, key) => { uploadToInput(null, "image/*", (rel) => { setField(arrPath, idx, key, rel, true); }); };
     window.uploadArrMedia = (arrPath, idx, key) => { uploadToInput(null, "image/*,video/mp4,video/webm", (rel) => { setField(arrPath, idx, key, rel, true); }); };
@@ -594,7 +627,7 @@
 
       renderFixedMediaControls();
       renderWorksTab();
-      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty();
     }
 
     function syncFixedTabsToState() {
@@ -610,7 +643,7 @@
       state.additionalInfo.title = document.getElementById("ai-title").value.trim(); state.additionalInfo.sub = document.getElementById("ai-sub").value.trim(); state.additionalInfo.languages = getLines("ai-langs").map(l => { const [name, level] = l.split("|").map(x => (x || "").trim()); return { name, level: Math.max(1, Math.min(5, Number(level) || 3)) }; }); state.additionalInfo.interests = getLines("ai-ints").map(l => { const [icon, label] = l.split("|").map(x => (x || "").trim()); return { icon: icon || "book", label: label || "" }; }); state.additionalInfo.personality = getLines("ai-pers"); state.additionalInfo.quote = document.getElementById("ai-quote").value.trim(); state.additionalInfo.image = document.getElementById("ai-img").value.trim();
       state.whyMe.title = document.getElementById("wm-title").value.trim(); state.whyMe.sub = document.getElementById("wm-sub").value.trim(); state.whyMe.cards = getLines("wm-cards").map(l => { const [icon, text] = l.split("|").map(x => (x || "").trim()); return { icon: icon || "spark", text: text || "" }; }); state.whyMe.footerText = document.getElementById("wm-foot").value.trim(); state.whyMe.image = document.getElementById("wm-img").value.trim();
       Object.assign(state.thankYou, { title: document.getElementById("ty-title").value.trim(), phone: document.getElementById("ty-phone").value.trim(), email: document.getElementById("ty-email").value.trim(), location: document.getElementById("ty-loc").value.trim(), linkedin: document.getElementById("ty-li").value.trim(), whatsapp: document.getElementById("ty-wa").value.trim(), message1: document.getElementById("ty-m1").value.trim(), message2: document.getElementById("ty-m2").value.trim(), image: document.getElementById("ty-img").value.trim() });
-      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty();
     }
 
     document.getElementById("add-edu").onclick = () => { state.trajetoria.education.push({ title: "", institution: "", period: "", domain: "", customLogo: "" }); renderEditors(); };
@@ -629,7 +662,7 @@
         if (!state.meta) state.meta = {};
         state.meta.updated_at = new Date().toISOString().slice(0, 10);
         await githubPut("projetos.json", b64Utf8(JSON.stringify(state, null, 2)), "Atualiza projetos.json via Admin");
-        setStatus("Gravado com sucesso no GitHub! A Vercel publicará automaticamente em cerca de 1 minuto.");
+        setStatus("Gravado no GitHub. A publicação depende do serviço de deploy configurado."); localStorage.removeItem('kelly-portfolio-draft');
         toast("Gravado no GitHub!");
       } catch (e) { setStatus("Erro ao gravar: " + e.message); toast("Falha ao gravar no GitHub."); }
     };
@@ -637,7 +670,10 @@
     (async () => {
       try {
         const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
+        if(!res.ok)throw new Error('HTTP '+res.status+' ao carregar projetos.json');
         state = normalizePortfolioData(await res.json());
+        const draft=localStorage.getItem('kelly-portfolio-draft');
+        if(draft && confirm('Há um rascunho local. Deseja recuperar suas alterações não publicadas?')) {try{state=normalizePortfolioData(JSON.parse(draft));}catch(_){}}
         renderEditors();
       } catch (e) { setStatus("Erro ao carregar projetos.json: " + e.message); }
     })();
