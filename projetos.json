@@ -461,12 +461,14 @@
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/4056-3.1.png",
           "poster": "",
-          "mediaMaxWidth": "240px",
-          "mediaMaxHeight": "180px",
-          "mediaFit": "contain",
+          "mediaMaxWidth": "640px",
+          "mediaMaxHeight": "360px",
+          "mediaFit": "cover",
           "ctaLabel": "Ler newsletter",
           "ctaEnabled": true,
-          "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html"
+          "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
+          "frameType": "computer",
+          "mediaLayout": "grid"
         },
         {
           "theme": "dark",
@@ -519,7 +521,8 @@
       "mediaMaxHeight": "180px",
       "mediaFit": "contain",
       "mediaLayout": "grid-2",
-      "tools": []
+      "tools": [],
+      "frameType": "none"
     },
     {
       "id": "work-1798504103672",
