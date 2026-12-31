@@ -1202,11 +1202,15 @@
       "pieces": [
         {
           "mediaUrl": "./assets/1943-6.jpg",
-          "caption": "Peça Publicitária"
+          "caption": "Peça digital — Experiência de compra multidispositivo (Mania de Criar)",
+          "mediaMaxWidth": "360px",
+          "mediaMaxHeight": "360px"
         },
         {
           "mediaUrl": "./assets/5396-8.jpg",
-          "caption": "Peça Publicitária"
+          "caption": "Peça de relacionamento — Ativação de canais de contato (QR Code)",
+          "mediaMaxWidth": "360px",
+          "mediaMaxHeight": "360px"
         },
         {
           "mediaUrl": "./assets/6903-folder-interno-com-sangria.jpg",
