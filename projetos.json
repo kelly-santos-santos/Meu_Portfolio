@@ -1147,9 +1147,9 @@
       "id": "work-ve-1",
       "type": "videoEditing",
       "num": "07",
-      "title": "EDIÇÃO DE VÍDEO",
-      "sub": "Produção audiovisual e vinhetas 16:9",
-      "mainMediaUrl": "./assets/6050-campanha-_meu-_segredo_-maggi.mp4",
+      "title": "ROTEIRO & VÍDEO COMERCIAL",
+      "sub": "Estudo audiovisual e comunicação em formato 16:9",
+      "mainMediaUrl": "./assets/9328-meu-segredo.png",
       "mainPoster": "",
       "mainTitle": "Maggi – Meu Segredo",
       "demoEnabled": false,
@@ -1157,11 +1157,11 @@
       "demoUrl": "",
       "activitiesTitle": "ATUAÇÃO",
       "activities": [
-        "Roteiro de TV",
-        "Cliente: Maggi – Meu Segredo",
-        "Peça: Merchandising / 30”",
-        "Título:  Peça merchandising para Maggi no programa Mais Você",
-        "Projeto acadêmico (PBL - LABORATÓRIO DE EDIÇÃO AUDIOVISUAL UNINTER)"
+        "Desenvolvimento de roteiro comercial de 30 segundos",
+        "Marca de estudo: Maggi – Meu Segredo",
+        "Formato: Demonstração e inserção em programa de TV (simulação)",
+        "Projeto acadêmico — Laboratório de Edição Audiovisual (UNINTER)",
+        "Edição, ritmo e finalização de vídeo (Canva)"
       ],
       "tools": [
         {
@@ -1176,8 +1176,8 @@
         }
       ],
       "ctaEnabled": false,
-      "ctaLabel": "Ver Demonstração do Produto ↗",
-      "ctaUrl": "",
+      "ctaLabel": "Assistir estudo completo",
+      "ctaUrl": "./assets/3046-campanha-_meu-_segredo_-maggi.mp4",
       "ctaStyle": "primary",
       "mediaMaxWidth": "480px",
       "mediaMaxHeight": "360px",
