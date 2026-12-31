@@ -17,6 +17,11 @@
     .layout { max-width: 1380px; margin: 0 auto; padding: 22px; display: grid; grid-template-columns: 310px 1fr; gap: 22px; align-items: start; }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pane { display: none; }
+    .pane.active { display: block; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
     @media (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
@@ -25,15 +30,13 @@
     .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); font-family: inherit; font-size: 12.5px; background: #fff; }
     .item-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .check-card { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; margin-bottom: 10px; font-size: 13px; }
-    .logo-wrap { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 6px; }
-    .logo-wrap img, .logo-wrap svg { width: 100%; height: 100%; object-fit: contain; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12px; display: none; }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">ADMIN PRIVADO • PORTFÓLIO</div>
+    <div class="brand">ADMIN PRIVADO • PORTFÓLIO COMPLETO</div>
     <div style="display:flex;gap:8px;">
       <a class="btn sm" href="./index.html" target="_blank">Ver Site ↗</a>
       <button class="btn sm primary" id="btn-push">☁ Gravar projetos.json no GitHub</button>
@@ -49,7 +52,25 @@
       <div id="gh-status" style="font-size:11.5px;color:var(--muted);"></div>
     </aside>
 
-    <section class="card" id="editor-root"></section>
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-pane="p-skills">03 Skills &amp; Ferramentas</button>
+        <button class="tab-btn" data-pane="p-works">06+ Trabalhos &amp; Projetos</button>
+        <button class="tab-btn" data-pane="p-json">JSON</button>
+      </div>
+
+      <div class="pane active" id="p-skills">
+        <div id="skills-editor"></div>
+      </div>
+
+      <div class="pane" id="p-works">
+        <div id="works-editor"></div>
+      </div>
+
+      <div class="pane" id="p-json">
+        <textarea id="json-raw" style="min-height:460px;font-family:monospace;font-size:11.5px;"></textarea>
+      </div>
+    </section>
   </main>
 
   <input type="file" id="icon-uploader" accept="image/*" style="display:none;" />
@@ -63,7 +84,6 @@
       { label: "Horizontal 16:9 (640 × 360)", w: "640px", h: "360px" },
       { label: "Largura total (100%)", w: "100%", h: "" }
     ];
-
     const ICON_CHOICES = [
       { value: "auto", label: "Automático pelo nome da ferramenta" },
       { value: "gemini", label: "Google Gemini" },
@@ -75,133 +95,56 @@
       { value: "custom", label: "Ícone manual (URL / Upload)" }
     ];
 
-    let state = null;
-    let uploadToolIdx = null;
-    let uploadToolSection = "skills";
-
+    let state = null, uploadCtx = null;
     const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 2400); }
 
-    function renderMediaSizeAndZoom(obj, pathPrefix) {
-      const cur = `${obj.mediaMaxWidth || ""}|${obj.mediaMaxHeight || ""}`;
-      return `
-        <div class="check-card">
-          <input type="checkbox" ${obj.zoomEnabled !== false ? "checked" : ""} onchange="setNested('${pathPrefix}','zoomEnabled',this.checked)" />
-          <label>Exibir botão "Ampliar" (opcional)</label>
-        </div>
-        <div class="grid-3">
-          <div class="field">
-            <label>Tamanho da mídia</label>
-            <select onchange="applySizePreset('${pathPrefix}',this.value)">
-              ${SIZE_PRESETS.map(p => `<option value="${p.w}|${p.h}" ${cur===`${p.w}|${p.h}`?'selected':''}>${p.label}</option>`).join("")}
-            </select>
-          </div>
-          <div class="field">
-            <label>Largura máx.</label>
-            <input value="${esc(obj.mediaMaxWidth || '')}" oninput="setNested('${pathPrefix}','mediaMaxWidth',this.value)" />
-          </div>
-          <div class="field">
-            <label>Ajuste</label>
-            <select onchange="setNested('${pathPrefix}','mediaFit',this.value)">
-              <option value="contain" ${(obj.mediaFit||'contain')==='contain'?'selected':''}>Inteira (contain)</option>
-              <option value="cover" ${obj.mediaFit==='cover'?'selected':''}>Preencher (cover)</option>
-            </select>
-          </div>
-        </div>`;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === btn.dataset.pane));
+        if (btn.dataset.pane === "p-json") document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
+      };
+    });
+
+    function renderSizeBlock(obj, path) {
+      const cur = `${obj.mediaMaxWidth || obj.imageMaxWidth || ""}|${obj.mediaMaxHeight || obj.imageMaxHeight || ""}`;
+      return `<div class="check-card"><input type="checkbox" ${obj.zoomEnabled !== false ? "checked" : ""} onchange="setPath('${path}','zoomEnabled',this.checked)" /><label>Exibir botão "Ampliar" (opcional)</label></div>
+      <div class="grid-3">
+        <div class="field"><label>Tamanho da mídia</label><select onchange="setPreset('${path}',this.value)">${SIZE_PRESETS.map(p => `<option value="${p.w}|${p.h}" ${cur===`${p.w}|${p.h}`?'selected':''}>${p.label}</option>`).join("")}</select></div>
+        <div class="field"><label>Largura máx.</label><input value="${esc(obj.mediaMaxWidth || obj.imageMaxWidth || '')}" oninput="setPath('${path}','mediaMaxWidth',this.value)" /></div>
+        <div class="field"><label>Ajuste</label><select onchange="setPath('${path}','mediaFit',this.value)"><option value="contain" ${(obj.mediaFit||'contain')==='contain'?'selected':''}>Inteira (contain)</option><option value="cover" ${obj.mediaFit==='cover'?'selected':''}>Preencher (cover)</option></select></div>
+      </div>`;
     }
 
-    function renderToolPicker(list, sectionKey) {
-      return (list || []).map((t, i) => `
-        <div class="item-box">
-          <div class="grid-3">
-            <div class="field">
-              <label>Nome da ferramenta</label>
-              <input value="${esc(t.name || '')}" placeholder="Ex: Google Gemini" oninput="updateToolName('${sectionKey}',${i},this.value)" />
-            </div>
-            <div class="field">
-              <label>Ícone (automático ou selecionável)</label>
-              <select onchange="updateToolIcon('${sectionKey}',${i},this.value)">
-                ${ICON_CHOICES.map(c => `<option value="${c.value}" ${(t.iconMode||'auto')===c.value?'selected':''}>${c.label}</option>`).join("")}
-              </select>
-            </div>
-            <div class="field">
-              <label>Ícone manual (se não automático)</label>
-              <div style="display:flex;gap:6px;">
-                <input value="${esc(t.customLogo || '')}" placeholder="./assets/icone.png" oninput="updateToolCustomLogo('${sectionKey}',${i},this.value)" />
-                <button type="button" class="btn sm" onclick="triggerIconUpload('${sectionKey}',${i})">⬆</button>
-              </div>
-            </div>
-          </div>
-        </div>`).join("");
+    function renderToolsEditor(list, path) {
+      return (list || []).map((t, i) => `<div class="item-box"><div class="grid-3">
+        <div class="field"><label>Ferramenta</label><input value="${esc(t.name||'')}" oninput="setToolName('${path}',${i},this.value)" /></div>
+        <div class="field"><label>Ícone</label><select onchange="setToolMode('${path}',${i},this.value)">${ICON_CHOICES.map(c => `<option value="${c.value}" ${(t.iconMode||'auto')===c.value?'selected':''}>${c.label}</option>`).join("")}</select></div>
+        <div class="field"><label>Ícone manual</label><div style="display:flex;gap:6px;"><input value="${esc(t.customLogo||'')}" oninput="setToolLogo('${path}',${i},this.value)" /><button type="button" class="btn sm" onclick="pickIcon('${path}',${i})">⬆</button></div></div>
+      </div></div>`).join("");
     }
 
-    window.setNested = (path, key, val) => {
-      const target = path.split(".").reduce((acc, k) => acc && acc[k], state);
-      if (target) target[key] = val;
-    };
-    window.applySizePreset = (path, val) => {
-      const [w, h] = String(val || "|").split("|");
-      window.setNested(path, "mediaMaxWidth", w || "");
-      window.setNested(path, "mediaMaxHeight", h || "");
-      renderEditor();
-    };
-    window.updateToolName = (sec, i, val) => {
-      const list = sec === "skills" ? state.skills.aiTools : state.showcaseSections[0].tools;
-      list[i].name = val;
-      if ((list[i].iconMode || "auto") === "auto") {
-        list[i].domain = /gemini/i.test(val) ? "gemini" : /claude/i.test(val) ? "claude" : /chatgpt/i.test(val) ? "chatgpt" : /figma/i.test(val) ? "figma" : /canva/i.test(val) ? "canva" : "";
-      }
-    };
-    window.updateToolIcon = (sec, i, val) => {
-      const list = sec === "skills" ? state.skills.aiTools : state.showcaseSections[0].tools;
-      list[i].iconMode = val;
-      list[i].domain = val === "auto" || val === "custom" ? "" : val;
-      renderEditor();
-    };
-    window.updateToolCustomLogo = (sec, i, val) => {
-      const list = sec === "skills" ? state.skills.aiTools : state.showcaseSections[0].tools;
-      list[i].customLogo = val;
-      list[i].iconMode = "custom";
-    };
-    window.triggerIconUpload = (sec, i) => {
-      uploadToolSection = sec; uploadToolIdx = i;
-      const up = document.getElementById("icon-uploader"); up.value = ""; up.click();
-    };
-    document.getElementById("icon-uploader").onchange = e => {
-      const f = e.target.files?.[0]; if (!f || uploadToolIdx === null) return;
-      const url = `./assets/${Date.now().toString().slice(-4)}-${f.name.replace(/[^a-z0-9._-]/gi,"-")}`;
-      window.updateToolCustomLogo(uploadToolSection, uploadToolIdx, url);
-      renderEditor();
-      toast("Caminho do ícone definido: " + url);
-    };
+    window.setPath = (path, k, v) => { const o = path.split(".").reduce((a, x) => a && a[x], state); if (o) o[k] = v; };
+    window.setPreset = (path, val) => { const [w, h] = String(val||"|").split("|"); window.setPath(path, "mediaMaxWidth", w||""); window.setPath(path, "mediaMaxHeight", h||""); renderAll(); toast("Tamanho aplicado!"); };
+    window.setToolName = (path, i, v) => { const arr = path.split(".").reduce((a, x) => a && a[x], state); if (!arr || !arr[i]) return; arr[i].name = v; if ((arr[i].iconMode||"auto") === "auto") arr[i].domain = /gemini/i.test(v)?"gemini":/claude/i.test(v)?"claude":/chatgpt/i.test(v)?"chatgpt":/figma/i.test(v)?"figma":/canva/i.test(v)?"canva":""; };
+    window.setToolMode = (path, i, v) => { const arr = path.split(".").reduce((a, x) => a && a[x], state); if (!arr || !arr[i]) return; arr[i].iconMode = v; arr[i].domain = (v==="auto"||v==="custom")?"":v; renderAll(); };
+    window.setToolLogo = (path, i, v) => { const arr = path.split(".").reduce((a, x) => a && a[x], state); if (!arr || !arr[i]) return; arr[i].customLogo = v; arr[i].iconMode = "custom"; };
+    window.pickIcon = (path, i) => { uploadCtx = { path, i }; const up = document.getElementById("icon-uploader"); up.value = ""; up.click(); };
+    document.getElementById("icon-uploader").onchange = e => { const f = e.target.files?.[0]; if (!f || !uploadCtx) return; window.setToolLogo(uploadCtx.path, uploadCtx.i, `./assets/${Date.now().toString().slice(-4)}-${f.name.replace(/[^a-z0-9._-]/gi,"-")}`); renderAll(); };
 
-    function renderEditor() {
-      const first = (state.showcaseSections && state.showcaseSections[0]) || { tools: [] };
-      if (!state.skills) state.skills = { aiTools: [] };
-      if (!Array.isArray(state.skills.aiTools)) state.skills.aiTools = [];
-      if (!Array.isArray(first.tools)) first.tools = [];
-
-      document.getElementById("editor-root").innerHTML = `
-        <h3 style="margin-bottom:10px;">03. Skills &amp; Ferramentas (Anexo 1 &amp; 2)</h3>
-        ${renderMediaSizeAndZoom(state.skills, "skills")}
-        <h4 style="margin:14px 0 8px;">Ferramentas de IA (Anexo 4 &amp; 5)</h4>
-        ${renderToolPicker(state.skills.aiTools, "skills")}
-        <button type="button" class="btn sm" onclick="state.skills.aiTools.push({name:'',iconMode:'auto',domain:'',customLogo:''});renderEditor();">+ Adicionar ferramenta</button>
-
-        <h3 style="margin:22px 0 10px;">Cabeçalho editável da seção agrupada (Anexo 3)</h3>
-        <div class="grid-3">
-          <div class="field"><label>Número</label><input value="${esc(first.customNum || '09')}" oninput="setNested('showcaseSections.0','customNum',this.value)" /></div>
-          <div class="field"><label>Título (vermelho)</label><input value="${esc(first.groupTitle || first.title || '')}" oninput="setNested('showcaseSections.0','groupTitle',this.value)" /></div>
-          <div class="field"><label>Subtítulo (vermelho)</label><input value="${esc(first.groupSub || first.sub || '')}" oninput="setNested('showcaseSections.0','groupSub',this.value)" /></div>
-        </div>
-      `;
+    function renderAll() {
+      state.skills = state.skills || { aiTools: [] };
+      state.skills.aiTools = state.skills.aiTools || [];
+      state.showcaseSections = state.showcaseSections || [];
+      document.getElementById("skills-editor").innerHTML = `<h3 style="margin-bottom:10px;">03. Skills &amp; Ferramentas</h3>${renderSizeBlock(state.skills,"skills")}<h4 style="margin:12px 0 8px;">Ferramentas de IA</h4>${renderToolsEditor(state.skills.aiTools,"skills.aiTools")}<button type="button" class="btn sm" onclick="state.skills.aiTools.push({name:'',iconMode:'auto',domain:'',customLogo:''});renderAll();">+ Adicionar ferramenta</button>`;
+      const first = state.showcaseSections[0] || { tools: [] };
+      first.tools = first.tools || [];
+      document.getElementById("works-editor").innerHTML = `<h3 style="margin-bottom:10px;">Cabeçalho editável da seção agrupada</h3><div class="grid-3"><div class="field"><label>Número</label><input value="${esc(first.customNum||'')}" oninput="setPath('showcaseSections.0','customNum',this.value)" /></div><div class="field"><label>Título</label><input value="${esc(first.groupTitle||first.title||'')}" oninput="setPath('showcaseSections.0','groupTitle',this.value)" /></div><div class="field"><label>Subtítulo</label><input value="${esc(first.groupSub||first.sub||'')}" oninput="setPath('showcaseSections.0','groupSub',this.value)" /></div></div><h4 style="margin:12px 0 8px;">Ferramentas do bloco</h4>${renderToolsEditor(first.tools,"showcaseSections.0.tools")}`;
     }
 
     document.getElementById("btn-push").onclick = async () => {
-      const owner = document.getElementById("gh-owner").value.trim();
-      const repo = document.getElementById("gh-repo").value.trim();
-      const branch = document.getElementById("gh-branch").value.trim() || "main";
-      const token = document.getElementById("gh-token").value.trim();
+      const owner = document.getElementById("gh-owner").value.trim(), repo = document.getElementById("gh-repo").value.trim(), branch = document.getElementById("gh-branch").value.trim() || "main", token = document.getElementById("gh-token").value.trim();
       if (!token) { toast("Informe o Token GitHub."); return; }
       const api = `https://api.github.com/repos/${owner}/${repo}/contents/projetos.json`;
       const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
@@ -214,14 +157,8 @@
     };
 
     (async () => {
-      try {
-        const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
-        state = await res.json();
-        if (!Array.isArray(state.showcaseSections)) state.showcaseSections = [];
-        renderEditor();
-      } catch (e) {
-        document.getElementById("editor-root").innerHTML = `<p>Erro ao carregar projetos.json: ${esc(e.message)}</p>`;
-      }
+      try { const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" }); state = await res.json(); renderAll(); }
+      catch (e) { document.getElementById("skills-editor").innerHTML = `<p>Erro ao carregar projetos.json: ${esc(e.message)}</p>`; }
     })();
   </script>
 </body>
