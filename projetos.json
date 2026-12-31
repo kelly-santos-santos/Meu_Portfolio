@@ -459,11 +459,11 @@
         {
           "theme": "dark",
           "title": "Foco no que\nrealmente gera\nresultado",
-          "mediaUrl": "./assets/6419-3.png",
+          "mediaUrl": "./assets/4056-3.1.png",
           "poster": "",
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
-          "mediaFit": "cover",
+          "mediaFit": "contain",
           "ctaLabel": "Ler newsletter",
           "ctaEnabled": true,
           "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html"
