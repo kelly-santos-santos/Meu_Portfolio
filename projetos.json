@@ -6,7 +6,7 @@
     "updated_at": "2026-12-31"
   },
   "nav": {
-    "brand": "KELLY SANTOS E SANTOS",
+    "brand": "",
     "ctaLabel": "Contato",
     "ctaHref": "#contato"
   },
@@ -1108,22 +1108,26 @@
           "mediaUrl": "./assets/0032-1.png",
           "poster": "",
           "ctaEnabled": true,
-          "mediaMaxWidth": "240px",
-          "mediaMaxHeight": "180px",
+          "mediaMaxWidth": "270px",
+          "mediaMaxHeight": "480px",
           "mediaFit": "cover",
           "ctaLabel": "Ver vídeo completo",
-          "ctaUrl": "./assets/0544-whatsapp-video-2026-12-28-at-20.37.45.mp4"
+          "ctaUrl": "./assets/0544-whatsapp-video-2026-12-28-at-20.37.45.mp4",
+          "frameType": "phone",
+          "mediaLayout": "grid2"
         },
         {
           "title": "Reels Divulgação / de Produto",
           "mediaUrl": "./assets/8549-2.png",
           "poster": "",
           "ctaEnabled": true,
-          "mediaMaxWidth": "240px",
-          "mediaMaxHeight": "180px",
+          "mediaMaxWidth": "270px",
+          "mediaMaxHeight": "480px",
           "mediaFit": "cover",
           "ctaLabel": "Ver vídeo completo",
-          "ctaUrl": "./assets/4436-promo--o-loja-mania-de-criar.mp4"
+          "ctaUrl": "./assets/4436-promo--o-loja-mania-de-criar.mp4",
+          "frameType": "phone",
+          "mediaLayout": "grid2"
         }
       ],
       "socials": [
@@ -1174,10 +1178,11 @@
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "240px",
-      "mediaMaxHeight": "180px",
+      "mediaMaxWidth": "270px",
+      "mediaMaxHeight": "480px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-2"
+      "mediaLayout": "grid2",
+      "frameType": "phone"
     },
     {
       "id": "work-ve-1",
