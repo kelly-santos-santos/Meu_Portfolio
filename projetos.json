@@ -610,7 +610,11 @@
       "subline": "Trabalho de Conclusão de Curso focado em apresentar os atributos do Redoxon Tripla Ação de forma rápida e objetiva para campanhas digitais.",
       "scenes": [],
       "activitiesTitle": "",
-      "activities": [],
+      "activities": [
+        "Roteiro e direção criativa voltados para benefício do produto",
+        "Estruturação de mensagem clara para comunicação rápida",
+        "Produção e finalização de vinheta comercial (TCC)"
+      ],
       "tools": [
         {
           "name": "Google Gemini",
@@ -820,7 +824,7 @@
       "type": "motionGraphic",
       "num": "08",
       "title": "ESTRATÉGIA DE PRODUTO & CRM",
-      "sub": "Skincare, demonstração de rotina e direção criativa com IA  | Projeto autoral",
+      "sub": "Linha Vitamina C Dermachem | Projeto autoral",
       "mainMediaUrl": "./assets/0802-propaganda-skincarer.mp4",
       "mainPoster": "",
       "headline": "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto.",
