@@ -486,14 +486,13 @@
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
           "mediaUrl": "./assets/9507-5.png",
           "poster": "",
-          "mediaMaxWidth": "1920px",
-          "mediaMaxHeight": "1080px",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
           "mediaFit": "cover",
           "ctaLabel": "Ver fluxo na prática",
           "ctaEnabled": true,
           "ctaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
-          "mediaLayout": "row",
-          "frameType": "phone"
+          "mediaLayout": "row"
         }
       ],
       "thumbs": [
