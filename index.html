@@ -150,7 +150,6 @@
       .pieces-grid.layout-grid-5, .pieces-grid.layout-grid-6 { grid-template-columns: 1fr; }
     }
 
-    /* Grade agrupada de vídeos com texto minimizado e expansão por CTA */
     .media-group-grid { display: grid; gap: 18px; align-items: start; margin-top: 8px; }
     .media-group-grid.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .media-group-grid.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -182,9 +181,7 @@
       width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
       padding: 7px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background .18s, border-color .18s;
     }
-    .group-toggle-btn:hover { background: var(--warm); border-color: #b7afa0; }
     .group-toggle-btn[aria-expanded="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
     .group-card-details {
       display: none; padding: 14px 14px 16px; background: var(--surface);
@@ -205,193 +202,59 @@
     .media-split-cc { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
     .media-split-ci { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); gap: clamp(20px, 3.5vw, 36px); align-items: start; }
 
-    .media-split.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    .media-split.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-    .media-split.layout-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-    .media-split.layout-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
-    .media-split.layout-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
-    @media (max-width: 820px) {
-      .media-split.layout-grid-2, .media-split.layout-grid-3, .media-split.layout-grid-4,
-      .media-split.layout-grid-5, .media-split.layout-grid-6 { grid-template-columns: 1fr !important; }
-    }
-
-    @media (min-width: 821px) {
-      .media-split.layout-reverse > :first-child,
-      .media-split-cc.layout-reverse > :first-child,
-      .media-split-ci.layout-reverse > :first-child { order: 2; }
-      .media-split.layout-reverse > :last-child,
-      .media-split-cc.layout-reverse > :last-child,
-      .media-split-ci.layout-reverse > :last-child { order: 1; }
-    }
-    .layout-stack-top { grid-template-columns: 1fr !important; }
-    .layout-stack-bottom { grid-template-columns: 1fr !important; display: flex !important; flex-direction: column-reverse; }
-    .layout-center-block { grid-template-columns: 1fr !important; text-align: center; justify-items: center; }
-    .layout-center-block .bullet-list { display: inline-grid; text-align: left; }
-    .layout-center-block .tools-logos-row, .layout-center-block .cta-row { justify-content: center; }
-
-    @media (max-width: 820px) {
-      .media-split, .media-split-cc, .media-split-ci { grid-template-columns: 1fr; }
-    }
-    .media-split.single-col, .media-split-cc.single-col, .media-split-ci.single-col { grid-template-columns: 1fr; }
-
-    .vm-frame { background: var(--warm); border: 1px solid #d5cdc0; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(31,30,26,0.06); margin: 0 auto; width: 100%; }
-    .vm-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #e8e1d4; border-bottom: 1px solid #d5cdc0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
-    .vm-dots { display: flex; gap: 6px; }
-    .vm-dots i { width: 9px; height: 9px; border-radius: 50%; background: #a89f8e; display: block; }
-    .vm-stage { width: 100%; background: #000; display: flex; align-items: center; justify-content: center; position: relative; }
-    .vm-timeline { display: flex; gap: 6px; padding: 10px 14px; background: #e9e3d7; border-top: 1px solid #d5cdc0; }
-    .vm-timeline span { flex: 1; height: 6px; border-radius: 999px; background: #ccc4b4; }
-    .vm-timeline span:first-child { background: var(--ink); }
-
-    .motion-card-stage { width: 100%; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(135deg, #fbe8d3 0%, #f3d8ba 100%); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; margin: 0 auto; }
-    .motion-card-stage.has-media { padding: 0; background: #000; }
-    .motion-caption-box { width: 100%; padding: 16px 20px; background: #f5e6d3; border-top: 1px solid var(--line); text-align: left; }
-    .motion-headline { font-family: var(--font-body) !important; font-size: 14px !important; font-weight: 600; color: #3d3124; line-height: 1.5; white-space: pre-line; }
-    .motion-subline { font-size: 12.5px; color: #6b5a47; margin-top: 6px; }
-
     .tools-logos-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .tool-badge-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; }
 
     .phones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px; align-items: start; }
-    .phones-grid.layout-stack { grid-template-columns: 1fr; }
-    .phones-grid.layout-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .phones-grid.layout-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .phones-grid.layout-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .phones-grid.layout-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .phones-grid.layout-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .phones-grid.layout-center { display: flex; flex-wrap: wrap; justify-content: center; }
-    @media (max-width: 960px) {
-      .phones-grid.layout-grid-5, .phones-grid.layout-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 820px) {
-      .phones-grid.layout-grid-2, .phones-grid.layout-grid-3, .phones-grid.layout-grid-4,
-      .phones-grid.layout-grid-5, .phones-grid.layout-grid-6 { grid-template-columns: 1fr; }
-    }
-
     .phone-unit { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
     .phone-mockup {
       width: 100%; max-width: 295px; margin: 0 auto;
       background: linear-gradient(145deg, #2d2c29 0%, #141413 55%, #2a2926 100%);
-      border-radius: 40px; padding: 10px;
-      border: 2px solid #484640;
+      border-radius: 40px; padding: 10px; border: 2px solid #484640;
       box-shadow: 0 22px 42px rgba(20, 19, 16, 0.28), inset 0 0 0 1px rgba(255,255,255,0.12);
       position: relative;
     }
-    .phone-mockup::before { content: ""; position: absolute; right: -4px; top: 96px; width: 3px; height: 48px; border-radius: 0 3px 3px 0; background: #3f3d38; }
-    .phone-mockup::after { content: ""; position: absolute; left: -4px; top: 82px; width: 3px; height: 32px; border-radius: 3px 0 0 3px; background: #3f3d38; box-shadow: 0 44px 0 #3f3d38; }
-    .phone-screen {
-      border-radius: 31px; overflow: hidden; background: #ffffff;
-      display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
-      position: relative; width: 100%; aspect-ratio: 9 / 19;
-    }
-    .phone-statusbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 16px 4px; background: #ffffff; color: #111111;
-      font-size: 11px; font-weight: 700; letter-spacing: -0.01em; position: relative; z-index: 6; flex: 0 0 auto;
-    }
+    .phone-screen { border-radius: 31px; overflow: hidden; background: #ffffff; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; position: relative; width: 100%; aspect-ratio: 9 / 19; }
+    .phone-statusbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 4px; background: #ffffff; color: #111111; font-size: 11px; font-weight: 700; position: relative; z-index: 6; flex: 0 0 auto; }
     .phone-statusbar.dark { background: #1c1b19; color: #ffffff; }
     .phone-island { width: 74px; height: 18px; border-radius: 999px; background: #111111; position: absolute; left: 50%; transform: translateX(-50%); top: 6px; }
-    .phone-status-icons { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; }
     .phone-screen-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; position: relative; width: 100%; overflow: hidden; }
-    .phone-screen.only-text .phone-screen-body { justify-content: center; align-items: center; }
     .phone-screen-body .media-zoom-wrap { flex: 1; min-height: 0; height: 100%; overflow: hidden; }
-    .phone-screen-body video.media-fit, .phone-screen-body img.media-fit { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover; object-position: center; }
     .phone-screen-body iframe.media-iframe-html { flex: 1; width: 100% !important; height: 100% !important; min-height: 0; border: none; background: #fff; overflow: hidden !important; pointer-events: none; }
-    .phone-title-bar { width: 100%; padding: 9px 12px; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.3; white-space: pre-line; background: #ffffff; color: var(--ink); border-bottom: 1px solid var(--line); flex: 0 0 auto; display: block; }
+    .phone-title-bar { width: 100%; padding: 9px 12px; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.3; white-space: pre-line; background: #ffffff; color: var(--ink); border-bottom: 1px solid var(--line); }
     .phone-title-bar.dark { background: #1c1b19; color: #fff; border-bottom-color: #3a3731; }
-    .phone-overlay-title { background: rgba(255,255,255,0.94); color: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.3; white-space: pre-line; margin: 14px; width: calc(100% - 28px); }
-    .phone-overlay-title.dark { background: rgba(28,27,25,0.9); color: #fff; }
     .phone-home-bar { padding: 8px 0 6px; background: #ffffff; display: flex; justify-content: center; flex: 0 0 auto; }
     .phone-home-bar.dark { background: #1c1b19; }
     .phone-home-bar span { width: 92px; height: 4px; border-radius: 999px; background: #1f1e1a; opacity: 0.78; }
     .phone-home-bar.dark span { background: #ffffff; opacity: 0.65; }
     .phone-cta-wrap { display: flex; justify-content: center; width: 100%; }
 
-    .social-icons-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-    .social-link-btn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); padding: 7px; transition: transform .15s; }
-    a.social-link-btn:hover { transform: translateY(-2px); }
-    span.social-link-btn { opacity: 0.92; cursor: default; }
-
-    .camp-headline { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.25; margin-bottom: 12px; white-space: pre-line; }
-    .steps-6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 14px; text-align: center; margin-bottom: 32px; }
-    .step-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .step-item strong { font-size: 13.5px; color: var(--ink); }
-    .step-item span { font-size: 12px; color: var(--taupe); }
-
-    .extras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; align-items: start; }
-    .lang-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 6px 0; }
-    .dots { display: flex; gap: 5px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #dad2c2; }
-    .dot.on { background: var(--ink); }
-    .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
-    .interest-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-    .interest-ico { width: 30px; height: 30px; border-radius: 8px; background: var(--warm); border: 1px solid var(--line); display: grid; place-items: center; color: var(--taupe); }
-    .quote-serif { font-family: var(--font-heading); font-style: italic; font-size: 19px; color: var(--ink); margin-top: 16px; line-height: 1.38; }
-    .botanical-art { width: 96px; height: 110px; margin: 10px 0 0 auto; opacity: 0.48; }
-
-    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-bottom: 24px; }
-    .why-card { background: var(--warm); border: 1px solid var(--line); border-radius: 14px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .why-card svg { width: 24px; height: 24px; color: var(--taupe); }
-    .why-card span { font-size: 13.5px; font-weight: 600; color: var(--ink); }
-    .why-foot { text-align: center; font-size: 14px; color: var(--muted); }
-
-    .thank-band { background: linear-gradient(135deg, #f1ece2 0%, var(--warm-strong) 100%); border-top: 1px solid var(--line); position: relative; overflow: hidden; }
-    .thank-title { font-family: var(--font-heading); font-size: clamp(38px, 5vw, 56px); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 14px; }
-    .thank-botanical { position: absolute; right: 16px; bottom: 8px; width: 120px; height: 160px; opacity: 0.22; pointer-events: none; }
-    .sec-optional-media { margin-top: 24px; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12px; z-index: 90; display: none; }
-    .toast.show { display: block; }
-
     .media-zoom-wrap { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
-    .media-zoom-wrap img.media-fit { cursor: zoom-in; transition: transform 0.25s ease; }
-    .media-zoom-wrap:hover img.media-fit { transform: scale(1.015); }
     .zoom-trigger-btn { position: absolute; top: 10px; right: 10px; z-index: 8; display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.35); background: rgba(31,30,26,0.72); color: #fff; backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .zoom-trigger-btn svg { width: 13px; height: 13px; }
     .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn { opacity: 0; }
     .media-zoom-wrap[data-zoom-kind="image"]:hover .zoom-trigger-btn { opacity: 1; }
-    @media (hover: none) { .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn { opacity: 0.9; } }
 
-    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(20,19,16,0.93); backdrop-filter: blur(8px); display: none; flex-direction: column; color: #fff; user-select: none; }
+    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(20,19,16,0.93); backdrop-filter: blur(8px); display: none; flex-direction: column; color: #fff; }
     .lightbox.open { display: flex; }
-    .lb-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.12); background: rgba(20,19,16,0.65); flex-wrap: wrap; z-index: 5; }
-    .lb-caption { font-size: 13px; color: #ebe6dc; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(60vw, 620px); }
+    .lb-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.12); background: rgba(20,19,16,0.65); flex-wrap: wrap; }
+    .lb-caption { font-size: 13px; color: #ebe6dc; font-weight: 500; }
     .lb-controls { display: flex; align-items: center; gap: 8px; }
-    .lb-btn { border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); color: #fff; height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .lb-zoom-group { display: flex; align-items: center; gap: 6px; }
-    .lb-zoom-group.hidden { display: none; }
+    .lb-btn { border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); color: #fff; height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .lb-stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 20px 56px; gap: 20px; }
-    .lb-main-col { display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; flex: 1; min-width: 0; }
-    .lb-content { display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; width: 100%; height: 100%; }
-    .lb-content img { max-width: 90vw; max-height: 82vh; width: auto; height: auto; object-fit: contain; border-radius: 10px; cursor: zoom-in; touch-action: none; }
-    .lb-content img.zoomed { cursor: grab; }
-    .lb-content img.dragging { cursor: grabbing; }
-    .lb-content video { max-width: 100%; max-height: 80vh; width: auto; height: auto; border-radius: 12px; background: #141311; }
-    .lb-content iframe.lb-iframe-h { width: min(90vw, 1060px); aspect-ratio: 16 / 9; max-height: 82vh; border: none; border-radius: 12px; background: #fff; }
-    .lb-content iframe.lb-iframe-v { height: min(82vh, 760px); aspect-ratio: 9 / 16; max-width: 90vw; border: none; border-radius: 16px; background: #fff; }
+    .lb-main-col { display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0; }
+    .lb-content { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    .lb-content img, .lb-content video { max-width: 100%; max-height: 80vh; border-radius: 12px; }
     .lb-content iframe.lb-iframe-html { width: min(94vw, 1200px); height: 84vh; border: none; border-radius: 12px; background: #fff; }
-    .lb-details {
-      width: 320px; max-width: 90vw; max-height: 80vh; overflow-y: auto;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 16px; padding: 18px; color: #f6f3ec; user-select: text;
-    }
+    .lb-details { width: 320px; max-width: 90vw; max-height: 80vh; overflow-y: auto; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 18px; color: #f6f3ec; }
     .lb-details.hidden { display: none; }
-    .lb-details h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 500; margin-bottom: 6px; color: #fff; }
-    .lb-details .lb-sub { font-size: 13px; color: #d6d0c4; margin-bottom: 12px; }
-    .lb-details .lb-head { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; white-space: pre-line; color: #fff; }
-    .lb-details .lb-subline { font-size: 12.5px; color: #d6d0c4; margin-bottom: 12px; }
-    .lb-details ul { list-style: none; display: grid; gap: 6px; font-size: 12.5px; color: #e5dfd3; margin-bottom: 14px; }
-    .lb-details ul li::before { content: "• "; color: #b7afa0; }
-    .lb-details .lb-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-    .lb-details .tool-badge-pill { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; }
-    @media (max-width: 860px) {
-      .lb-stage { flex-direction: column; padding: 14px 16px; overflow-y: auto; }
-      .lb-details { width: 100%; max-height: none; }
-    }
-    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(20,19,16,0.72); color: #fff; font-size: 22px; cursor: pointer; display: grid; place-items: center; z-index: 6; }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(20,19,16,0.72); color: #fff; font-size: 22px; cursor: pointer; }
     .lb-nav.prev { left: 14px; }
     .lb-nav.next { right: 14px; }
     .lb-nav.hidden { display: none; }
     .lb-hint { text-align: center; font-size: 11.5px; color: rgba(235,230,220,0.7); padding: 8px 16px 12px; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12px; z-index: 90; display: none; }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
@@ -403,11 +266,6 @@
     <div class="lb-topbar">
       <div class="lb-caption" id="lb-caption"></div>
       <div class="lb-controls">
-        <div class="lb-zoom-group" id="lb-zoom-group">
-          <button type="button" class="lb-btn" id="lb-zoom-out">−</button>
-          <button type="button" class="lb-btn" id="lb-zoom-reset">100%</button>
-          <button type="button" class="lb-btn" id="lb-zoom-in">+</button>
-        </div>
         <button type="button" class="lb-btn" id="lb-close">✕</button>
       </div>
     </div>
@@ -422,76 +280,36 @@
 
   <script>
     const OFFICIAL_BRAND_SVGS = {
-      canva: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#3B6EF6"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#cg)"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14">Canva</text></svg>`,
+      canva: `<svg viewBox="0 0 48 48" class="brand-svg"><circle cx="24" cy="24" r="22" fill="#00C4CC"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Canva</text></svg>`,
       figma: `<svg viewBox="0 0 38 57" class="brand-svg"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`,
-      excel: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="14" y="6" width="28" height="36" rx="4" fill="#185C37"/><path fill="#21A366" d="M14 6h14v12H14z"/><path fill="#107C41" d="M28 18h14v12H28z"/><path fill="#33C481" d="M28 6h14v12H28z"/><rect x="4" y="13" width="22" height="22" rx="3" fill="#107C41"/><path fill="#fff" d="M10.5 30l4.3-6.2-3.9-5.8h3.1l2.4 3.8 2.4-3.8h3l-3.9 5.8 4.3 6.2h-3.2l-2.6-4.1L13.7 30h-3.2z"/></svg>`,
-      powerbi: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="6" y="24" width="9" height="18" rx="2" fill="#E6AD10"/><rect x="19" y="15" width="9" height="27" rx="2" fill="#F2C811"/><rect x="32" y="6" width="9" height="36" rx="2" fill="#F9E154"/></svg>`,
-      premiere: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#00005B"/><text x="24" y="31" text-anchor="middle" fill="#9999FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Pr</text></svg>`,
-      illustrator: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#330000"/><text x="24" y="31" text-anchor="middle" fill="#FF9A00" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ai</text></svg>`,
-      photoshop: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#001E36"/><text x="24" y="31" text-anchor="middle" fill="#31A8FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ps</text></svg>`,
-      aftereffects: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="9" fill="#00005B"/><text x="24" y="31" text-anchor="middle" fill="#D291FF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21">Ae</text></svg>`,
-      gemini: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="#EEF3FC"/><path fill="url(#gg)" d="M24 8c1.2 9.5 6.5 14.8 16 16-9.5 1.2-14.8 6.5-16 16-1.2-9.5-6.5-14.8-16-16 9.5-1.2 14.8-6.5 16-16z"/></svg>`,
-      claude: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="12" fill="#D97757"/><path stroke="#FFF" stroke-width="3" stroke-linecap="round" d="M24 10v28M10 24h28M14 14l20 20M34 14L14 34"/></svg>`,
-      chatgpt: `<svg viewBox="0 0 48 48" class="brand-svg"><circle cx="24" cy="24" r="22" fill="#10A37F"/><path fill="none" stroke="#fff" stroke-width="2.4" d="M24 12a6 6 0 0 1 5.2 3l4.2 7.3a6 6 0 0 1-5.2 9h-8.4a6 6 0 0 1-5.2-9L18.8 15a6 6 0 0 1 5.2-3z"/><circle cx="24" cy="24" r="3.5" fill="#fff"/></svg>`,
-      salesforce: `<svg viewBox="0 0 48 48" class="brand-svg"><path fill="#00A1E0" d="M20 12c3.5 0 6.6 1.8 8.4 4.5 1.1-.5 2.4-.8 3.7-.8 5.2 0 9.4 4.1 9.4 9.2 0 4.9-3.9 9-8.9 9.2H14.5C9.8 34.1 6 30.3 6 25.6c0-4.1 2.9-7.6 6.8-8.3C14 14.2 16.8 12 20 12z"/><text x="24" y="26.5" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="8.5">salesforce</text></svg>`,
-      linkedin: `<svg viewBox="0 0 24 24" class="brand-svg"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.5 18.5v-8H5v8h2.5zM6.25 9.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19 18.5v-4.4c0-2.35-1.25-3.45-2.92-3.45-1.35 0-1.95.74-2.29 1.26v-1.41H11.3v8h2.49v-4.45c0-.24.02-.48.09-.65.19-.48.63-.97 1.37-.97.96 0 1.35.73 1.35 1.81v4.26H19z"/></svg>`,
-      whatsapp: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#25D366"/><path fill="#fff" d="M16.9 14.3c-.26-.13-1.56-.77-1.8-.86-.24-.09-.42-.13-.59.13-.18.26-.68.86-.83 1.03-.15.18-.31.2-.57.07-.26-.13-1.11-.41-2.12-1.31-.78-.7-1.31-1.56-1.46-1.82-.15-.26-.02-.4.11-.53.12-.12.26-.31.4-.46.13-.15.18-.26.26-.44.09-.18.04-.33-.02-.46-.07-.13-.59-1.43-.81-1.96-.21-.51-.43-.44-.59-.45h-.51c-.18 0-.46.07-.7.33-.24.26-.92.9-.92 2.2 0 1.3.95 2.55 1.08 2.73.13.18 1.86 2.84 4.51 3.98.63.27 1.12.43 1.51.55.63.2 1.21.17 1.66.1.51-.08 1.56-.64 1.78-1.25.22-.62.22-1.14.15-1.25-.06-.11-.24-.18-.5-.31z"/></svg>`,
-      instagram: `<svg viewBox="0 0 24 24" class="brand-svg"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg>`,
-      tiktok: `<svg viewBox="0 0 24 24" class="brand-svg"><rect width="24" height="24" rx="6" fill="#111"/><path fill="#25F4EE" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z" transform="translate(-0.5,-0.4)"/><path fill="#FE2C55" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z" transform="translate(0.5,0.4)"/><path fill="#fff" d="M16.6 8.2a4 4 0 0 1-2.4-3.2h-2v9.6a1.9 1.9 0 1 1-1.3-1.8v-2.1a4 4 0 1 0 3.3 3.9V9.6a6 6 0 0 0 2.4.7V8.2z"/></svg>`,
-      youtube: `<svg viewBox="0 0 24 24" class="brand-svg"><rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0000"/><polygon points="10,8.5 16,12 10,15.5" fill="#fff"/></svg>`,
-      facebook: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M15.1 12.8l.4-2.5h-2.4V8.7c0-.7.3-1.3 1.4-1.3h1.1V5.2s-1-.2-1.9-.2c-2 0-3.2 1.2-3.2 3.3v2h-2.2v2.5h2.2v6h2.6v-6h2z"/></svg>`,
-      pinterest: `<svg viewBox="0 0 24 24" class="brand-svg"><circle cx="12" cy="12" r="11" fill="#E60023"/><path fill="#fff" d="M12.2 6C8.8 6 7 8.4 7 10.9c0 1.4.7 2.7 1.8 3.1.2.1.3 0 .4-.2l.3-1.1c0-.1 0-.2-.1-.3-.4-.5-.6-1.1-.6-1.8 0-1.9 1.4-3.5 3.6-3.5 1.9 0 3.1 1.2 3.1 2.9 0 2.1-1 3.7-2.4 3.7-.8 0-1.4-.6-1.2-1.4.2-.9.7-1.9.7-2.6 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.3 1.1-.1 2.4 0 2.6.1.1.2.1.3 0 .1-.2 1.1-1.4 1.4-2.6l.5-1.8c.3.5 1 .9 1.8.9 2.4 0 4.1-2.2 4.1-5.1C17.3 7.9 15.1 6 12.2 6z"/></svg>`
+      gemini: `<svg viewBox="0 0 48 48" class="brand-svg"><circle cx="24" cy="24" r="22" fill="#EEF3FC"/><path fill="#4285F4" d="M24 8c1.2 9.5 6.5 14.8 16 16-9.5 1.2-14.8 6.5-16 16-1.2-9.5-6.5-14.8-16-16 9.5-1.2 14.8-6.5 16-16z"/></svg>`,
+      claude: `<svg viewBox="0 0 48 48" class="brand-svg"><rect x="2" y="2" width="44" height="44" rx="12" fill="#D97757"/><path stroke="#FFF" stroke-width="3" d="M24 10v28M10 24h28"/></svg>`,
+      chatgpt: `<svg viewBox="0 0 48 48" class="brand-svg"><circle cx="24" cy="24" r="22" fill="#10A37F"/><circle cx="24" cy="24" r="6" fill="#fff"/></svg>`,
+      salesforce: `<svg viewBox="0 0 48 48" class="brand-svg"><path fill="#00A1E0" d="M20 12c3.5 0 6.6 1.8 8.4 4.5 6.5 0 11.6 4.8 11.6 10.6 0 5.5-4.3 9.9-9.8 10.2H14.5C9.8 37.3 6 33.5 6 28.8c0-4.1 2.9-7.6 6.8-8.3C14 14.2 16.8 12 20 12z"/></svg>`
     };
 
     const BRAND_DOMAIN_MAP = [
       { match: /veeva/i, domain: "veeva.com" },
-      { match: /salesforce|trailhead/i, svg: "salesforce", domain: "salesforce.com" },
-      { match: /excel/i, svg: "excel", domain: "microsoft.com" },
-      { match: /power\s*bi/i, svg: "powerbi", domain: "powerbi.microsoft.com" },
+      { match: /salesforce/i, svg: "salesforce", domain: "salesforce.com" },
+      { match: /excel/i, domain: "microsoft.com" },
       { match: /canva/i, svg: "canva", domain: "canva.com" },
       { match: /figma/i, svg: "figma", domain: "figma.com" },
-      { match: /synthesia/i, domain: "synthesia.io" },
       { match: /capcut/i, domain: "capcut.com" },
-      { match: /premiere|\bpr\b/i, svg: "premiere", domain: "adobe.com" },
-      { match: /illustrator|\bai\b/i, svg: "illustrator", domain: "adobe.com" },
-      { match: /photoshop|\bps\b/i, svg: "photoshop", domain: "adobe.com" },
-      { match: /after\s*effects|\bae\b/i, svg: "aftereffects", domain: "adobe.com" },
       { match: /claude/i, svg: "claude", domain: "claude.ai" },
       { match: /gemini/i, svg: "gemini", domain: "gemini.google.com" },
       { match: /flow/i, domain: "labs.google" },
-      { match: /chatgpt|openai/i, svg: "chatgpt", domain: "chatgpt.com" },
       { match: /copilot/i, domain: "copilot.microsoft.com" },
       { match: /perplexity/i, domain: "perplexity.ai" },
-      { match: /azure/i, domain: "azure.microsoft.com" },
-      { match: /trello/i, domain: "trello.com" },
-      { match: /notion/i, domain: "notion.so" },
-      { match: /github/i, domain: "github.com" },
-      { match: /wix/i, domain: "wix.com" },
-      { match: /python/i, domain: "python.org" },
-      { match: /bayer/i, domain: "bayer.com" },
-      { match: /viasat/i, domain: "viasat.com" },
-      { match: /credsystem/i, domain: "credsystem.com.br" },
-      { match: /uninter/i, domain: "uninter.com" },
-      { match: /puc\s*-?\s*rs|pucrs/i, domain: "pucrs.br" },
-      { match: /puc\s*minas/i, domain: "pucminas.br" },
-      { match: /puc\s*-?\s*rio/i, domain: "puc-rio.br" },
-      { match: /mackenzie/i, domain: "mackenzie.br" },
-      { match: /cruzeiro\s*do\s*sul/i, domain: "cruzeirodosul.edu.br" },
-      { match: /etec|paula\s*souza/i, domain: "cps.sp.gov.br" },
-      { match: /bradesco/i, domain: "ev.org.br" },
-      { match: /linkedin/i, svg: "linkedin", domain: "linkedin.com" },
-      { match: /whatsapp/i, svg: "whatsapp", domain: "whatsapp.com" },
-      { match: /instagram/i, svg: "instagram", domain: "instagram.com" },
-      { match: /tiktok/i, svg: "tiktok", domain: "tiktok.com" },
-      { match: /youtube/i, svg: "youtube", domain: "youtube.com" },
-      { match: /facebook/i, svg: "facebook", domain: "facebook.com" },
-      { match: /pinterest/i, svg: "pinterest", domain: "pinterest.com" }
+      { match: /synthesia/i, domain: "synthesia.io" }
     ];
 
-    function normPath(p = "") { const s = String(p || "").trim(); if (!s) return ""; if (/^(https?:|data:|blob:)/i.test(s)) return s; return s.replace(/^\.?\/?public\//i, "./"); }
+    const has = v => String(v ?? "").trim().length > 0;
+    const fmtNum = n => String(n).padStart(2, "0");
     function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function normPath(p = "") { const s = String(p || "").trim(); if (!s) return ""; if (/^(https?:|data:|blob:)/i.test(s)) return s; return s.replace(/^\.?\/?public\//i, "./"); }
     function sanitizeSize(v = "") { const s = String(v ?? "").trim(); if (!s) return ""; if (/^\d+$/.test(s)) return s + "px"; if (/^\d+(\.\d+)?(px|%|vw|vh|rem|em)$/i.test(s)) return s; return ""; }
     function buildBoxStyle(maxWidth = "") { const w = sanitizeSize(maxWidth); return w ? ` style="max-width:${esc(w)};width:100%;"` : ""; }
+
     function buildMediaStyle(opts = {}) {
       const parts = [];
       const w = sanitizeSize(opts.maxWidth || opts.width);
@@ -502,50 +320,17 @@
       if (fit) parts.push(`object-fit:${fit}`);
       return parts.join(";");
     }
-    function buildSectionTypoStyle(obj = {}) {
-      if (!obj || typeof obj !== "object") return "";
-      const parts = [];
-      if (obj.headingFont) parts.push(`--font-heading:"${obj.headingFont}",Georgia,serif`);
-      if (obj.bodyFont) parts.push(`--font-body:"${obj.bodyFont}",-apple-system,sans-serif;font-family:"${obj.bodyFont}",-apple-system,sans-serif`);
-      const hSize = sanitizeSize(obj.headingSize), bSize = sanitizeSize(obj.bodySize);
-      if (hSize) parts.push(`--size-sec-title:${hSize};--size-hero:${hSize}`);
-      if (bSize) parts.push(`--size-body:${bSize};font-size:${bSize}`);
-      return parts.length ? ` style="${esc(parts.join(";"))}"` : "";
-    }
-    function applyGlobalTypography(typo = {}) {
-      const root = document.documentElement;
-      if (!typo || typeof typo !== "object") return;
-      if (typo.headingFont) root.style.setProperty("--font-heading", `"${typo.headingFont}", Georgia, serif`);
-      if (typo.bodyFont) root.style.setProperty("--font-body", `"${typo.bodyFont}", -apple-system, BlinkMacSystemFont, sans-serif`);
-      if (sanitizeSize(typo.heroSize)) root.style.setProperty("--size-hero", sanitizeSize(typo.heroSize));
-      if (sanitizeSize(typo.secTitleSize)) root.style.setProperty("--size-sec-title", sanitizeSize(typo.secTitleSize));
-      if (sanitizeSize(typo.bodySize)) root.style.setProperty("--size-body", sanitizeSize(typo.bodySize));
-    }
-    function getLayoutClasses(layout = "") {
-      if (layout === "reverse") return "layout-reverse";
-      if (layout === "stack-top") return "layout-stack-top";
-      if (layout === "stack-bottom") return "layout-stack-bottom";
-      if (layout === "center") return "layout-center-block";
-      return "";
-    }
-    function getGridLayoutClass(layout = "") {
-      if (layout === "stack-top" || layout === "stack-bottom" || layout === "stack") return "layout-stack";
-      if (layout === "grid-2") return "layout-grid-2";
-      if (layout === "grid-3") return "layout-grid-3";
-      if (layout === "grid-4") return "layout-grid-4";
-      if (layout === "grid-5") return "layout-grid-5";
-      if (layout === "grid-6") return "layout-grid-6";
-      if (layout === "center") return "layout-center";
-      return "";
-    }
 
     function guessDomainFromName(name = "") {
       const clean = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      for (const row of BRAND_DOMAIN_MAP) { if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" }; }
+      for (const row of BRAND_DOMAIN_MAP) {
+        if (row.match.test(clean)) return { svg: row.svg || null, domain: row.domain || "" };
+      }
       const token = clean.replace(/[^a-z0-9]/g, "");
       if (token.length >= 3 && token.length <= 20 && !/\s/.test(name.trim())) return { svg: null, domain: token + ".com" };
       return { svg: null, domain: "" };
     }
+
     function renderOfficialLogo(name = "", explicitDomain = "", customLogo = "", sizeClass = "logo-md") {
       const cLogo = normPath(customLogo);
       if (cLogo) return `<span class="logo-wrap ${sizeClass}"><img src="${esc(cLogo)}" alt="${esc(name)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></span>`;
@@ -559,486 +344,181 @@
         const initials = esc((name || domain).trim().slice(0, 2).toUpperCase());
         return `<span class="logo-wrap ${sizeClass}"><img src="${fav}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<span class=\\'logo-mono\\'>${initials}</span>'" /></span>`;
       }
-      return "";
-    }
-    function isVideoUrl(url = "") { const u = String(url || "").trim().toLowerCase(); return /^data:video\//i.test(u) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u); }
-    function isHtmlUrl(url = "") { const u = String(url || "").trim().toLowerCase(); return /^data:text\/html/i.test(u) || /\.(html|htm)(\?.*)?(#.*)?$/i.test(u); }
-    function getEmbedVideoInfo(url = "") {
-      const u = String(url || "").trim(); if (!u) return null;
-      const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
-      if (yt) return { provider: "youtube", isShort: /\/shorts\//i.test(u), embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0` };
-      const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
-      if (vimeo) return { provider: "vimeo", isShort: false, embedUrl: `https://player.vimeo.com/video/${vimeo[1]}` };
-      return null;
+      return `<span class="logo-wrap ${sizeClass}"><span class="logo-mono">${esc((name||"?").slice(0,2).toUpperCase())}</span></span>`;
     }
 
-    const ZOOM_BTN_HTML = `<button type="button" class="zoom-trigger-btn" aria-label="Ampliar mídia" title="Ampliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Ampliar</span></button>`;
+    function isVideoUrl(url = "") { return /^data:video\//i.test(url) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(url); }
+    function isHtmlUrl(url = "") { return /^data:text\/html/i.test(url) || /\.(html|htm)(\?.*)?(#.*)?$/i.test(url); }
 
-    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal", sizeOpts = {}, metaPayload = null) {
+    const ZOOM_BTN_HTML = `<button type="button" class="zoom-trigger-btn" aria-label="Ampliar mídia" title="Ampliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ampliar</span></button>`;
+
+    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal", sizeOpts = {}, metaPayload = null, showZoom = true) {
       const m = normPath(mediaUrl), p = normPath(posterUrl);
       if (!m) return { html: "", kind: "empty" };
-      const customStyle = buildMediaStyle(sizeOpts);
-      const styleAttr = customStyle ? ` style="${esc(customStyle)}"` : "";
+      const styleAttr = buildMediaStyle(sizeOpts) ? ` style="${esc(buildMediaStyle(sizeOpts))}"` : "";
       const metaAttr = metaPayload ? ` data-zoom-meta="${esc(JSON.stringify(metaPayload))}"` : "";
-      const emb = getEmbedVideoInfo(m);
-      if (emb) {
-        const isVert = (orientation === "vertical" || emb.isShort);
-        const cls = isVert ? "media-iframe-vertical" : "media-iframe";
-        return { kind: "iframe", html: `<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(emb.embedUrl)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${isVert ? "vertical" : "horizontal"}"${metaAttr}><iframe class="${cls}"${styleAttr} src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${ZOOM_BTN_HTML}</div>` };
-      }
+      const zoomBtn = showZoom ? ZOOM_BTN_HTML : "";
       if (isHtmlUrl(m)) {
         const scrollAttr = orientation === "vertical" ? ' scrolling="no"' : '';
-        return { kind: "html", html: `<div class="media-zoom-wrap" data-zoom-kind="html" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"${metaAttr}><iframe class="media-iframe-html"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" title="${esc(alt)}" loading="lazy"${scrollAttr} referrerpolicy="no-referrer-when-downgrade"></iframe>${ZOOM_BTN_HTML}</div>` };
+        return { kind: "html", html: `<div class="media-zoom-wrap" data-zoom-kind="html" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"${metaAttr}><iframe class="media-iframe-html"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" title="${esc(alt)}" loading="lazy"${scrollAttr}></iframe>${zoomBtn}</div>` };
       }
-      if (isVideoUrl(m)) return { kind: "video", html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"${metaAttr}><video class="media-fit"${orientation === "vertical" ? "" : styleAttr} controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${ZOOM_BTN_HTML}</div>` };
-      return { kind: "image", html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"${metaAttr}><img class="media-fit"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.opacity='0.35'" />${ZOOM_BTN_HTML}</div>` };
-    }
-
-    function normalizePortfolioData(raw) {
-      const d = raw && typeof raw === "object" ? JSON.parse(JSON.stringify(raw)) : {};
-      d.nav = d.nav || {}; d.hero = d.hero || {}; d.about = d.about || {}; d.trajetoria = d.trajetoria || {};
-      d.skills = d.skills || {}; d.whatIDo = d.whatIDo || {}; d.worksOverview = d.worksOverview || {};
-      d.workProcess = d.workProcess || {}; d.additionalInfo = d.additionalInfo || {}; d.whyMe = d.whyMe || {};
-      d.thankYou = d.thankYou || {}; d.typography = d.typography || {};
-      if (!Array.isArray(d.showcaseSections)) {
-        const list = [];
-        if (d.graphicDesign) list.push({ id: "work-gd-1", type: "graphicDesign", ...d.graphicDesign });
-        if (d.videoEditing) list.push({ id: "work-ve-1", type: "videoEditing", ...d.videoEditing });
-        if (d.motionGraphic) list.push({ id: "work-mg-1", type: "motionGraphic", ...d.motionGraphic });
-        if (d.contentCreator) list.push({ id: "work-cc-1", type: "contentCreator", ...d.contentCreator });
-        if (d.campaignIdea) list.push({ id: "work-ci-1", type: "campaignIdea", ...d.campaignIdea });
-        d.showcaseSections = list;
-        delete d.graphicDesign; delete d.videoEditing; delete d.motionGraphic; delete d.contentCreator; delete d.campaignIdea;
+      if (isVideoUrl(m)) {
+        return { kind: "video", html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"${metaAttr}><video class="media-fit"${orientation === "vertical" ? "" : styleAttr} controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${zoomBtn}</div>` };
       }
-      d.showcaseSections = (d.showcaseSections || []).map(item => {
-        const w = item && typeof item === "object" ? { ...item } : {};
-        if (w.ctaEnabled === undefined) w.ctaEnabled = Boolean(w.demoEnabled);
-        if (w.ctaLabel === undefined) w.ctaLabel = w.demoLabel || "";
-        if (w.ctaUrl === undefined) w.ctaUrl = w.demoUrl || "";
-        if (!w.ctaStyle) w.ctaStyle = "primary";
-        return w;
-      });
-      return d;
-    }
-
-    const UI_ICO = {
-      mail: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
-      pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
-      phone: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92z"/></svg>`,
-      design: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>`,
-      video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
-      motion: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>`,
-      creator: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
-      search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
-      plan: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
-      bulb: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`,
-      prod: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
-      check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>`,
-      book: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
-      tv: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
-      plane: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.3.8 5.2 3.1L7 13l-2.5-.5-.6.6 2 2 2 2 .6-.6L8 14l2.2-1.6 3.1 5.2.8-.3c.5-.2.8-.6.7-1.1z"/></svg>`,
-      spark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>`,
-      chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
-      users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>`,
-      clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
-    };
-    const BOTANICAL = `<svg class="botanical-art" viewBox="0 0 100 120" fill="none" stroke="#6f6657" stroke-width="1.2" aria-hidden="true"><path d="M52 114 C52 80, 50 45, 50 10" /><path d="M51 86 C34 78, 24 64, 22 48 C36 50, 46 64, 51 76" /><path d="M51 70 C68 62, 78 48, 80 32 C66 34, 56 48, 51 62" /><path d="M50 52 C38 44, 32 30, 34 18 C44 22, 48 34, 50 46" /><path d="M50 36 C60 28, 68 20, 70 10 C60 13, 54 22, 50 30" /></svg>`;
-
-    const has = v => String(v ?? "").trim().length > 0;
-    const fmtNum = n => String(n).padStart(2, "0");
-
-    function renderPhoneCta(item) {
-      const enabled = Boolean(item.ctaEnabled), rawUrl = String(item.ctaUrl || "").trim();
-      if (!enabled || !has(rawUrl)) return "";
-      const url = rawUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(rawUrl) ? rawUrl : normPath(rawUrl);
-      const isExternal = /^https?:/i.test(url), label = String(item.ctaLabel || "Ver conteúdo ↗").trim();
-      const btnCls = item.ctaStyle === "secondary" ? "btn sm" : "btn sm primary";
-      return `<div class="phone-cta-wrap"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'target="_blank"'}>${esc(label)}</a></div>`;
-    }
-
-    function renderPhoneCard(item, idx, theme = "light") {
-      const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit });
-      const isDark = theme === "dark", hasMedia = Boolean(m.html), titleText = String(item.title ?? "").trim();
-      const titleHtml = titleText ? (hasMedia ? `<div class="phone-title-bar ${isDark ? "dark" : ""}">${esc(titleText)}</div>` : `<div class="phone-overlay-title ${isDark ? "dark" : ""}">${esc(titleText)}</div>`) : "";
-      return `<div class="phone-unit"><div class="phone-mockup"><div class="phone-screen ${hasMedia ? "" : "only-text"}"><div class="phone-statusbar ${isDark ? "dark" : ""}"><span>9:41</span><span class="phone-island" aria-hidden="true"></span><span class="phone-status-icons" aria-hidden="true">5G ▮▮▮</span></div><div class="phone-screen-body">${titleHtml}${m.html}</div><div class="phone-home-bar ${isDark ? "dark" : ""}"><span></span></div></div></div>${renderPhoneCta(item)}</div>`;
-    }
-
-    function renderSocialIcon(s) {
-      const logo = renderOfficialLogo(s.name, s.id, "", "logo-md");
-      if (has(s.url)) return `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.name)}" aria-label="${esc(s.name)}">${logo}</a>`;
-      return `<span class="social-link-btn" title="${esc(s.name)}" aria-label="${esc(s.name)}">${logo}</span>`;
-    }
-
-    function renderWorkCta(item, marginTop = "16px") {
-      const enabled = item.ctaEnabled !== undefined ? Boolean(item.ctaEnabled) : Boolean(item.demoEnabled);
-      const rawUrl = String(item.ctaUrl || item.demoUrl || "").trim();
-      if (!enabled || !has(rawUrl)) return "";
-      const url = rawUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(rawUrl) ? rawUrl : normPath(rawUrl);
-      const isExternal = /^https?:/i.test(url), label = String(item.ctaLabel || item.demoLabel || "Ver Projeto Completo ↗").trim();
-      const btnCls = item.ctaStyle === "secondary" ? "btn" : "btn primary";
-      return `<div class="cta-row" style="margin-top:${marginTop};"><a class="${btnCls}" href="${esc(url)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>${esc(label)}</a></div>`;
-    }
-
-    function isGridVideoBlock(item) {
-      return (item.type === "motionGraphic" || item.type === "videoEditing") &&
-        ["grid-2","grid-3","grid-4","grid-5","grid-6"].includes(item.mediaLayout);
-    }
-
-    // Card da grade de vídeos: texto minimizado e expandido ao clicar no botão CTA
-    function renderGroupedVideoCard(item, seqNum) {
-      const numLabel = has(item.customNum) ? item.customNum : fmtNum(seqNum);
-      const acts = (item.activities || []).filter(has);
-      const tools = (item.tools || []).filter(t => has(t.name));
-      const hasDetails = has(item.title) || has(item.sub) || has(item.headline) || has(item.subline) || acts.length > 0 || tools.length > 0 || (Boolean(item.ctaEnabled) && has(item.ctaUrl));
-      const expandLabel = has(item.expandLabel) ? item.expandLabel : "Ver detalhes";
-      const detailsId = `gc-details-${esc(item.id || ("w-" + seqNum))}`;
-
-      const metaPayload = {
-        num: numLabel,
-        title: item.title || "",
-        sub: item.sub || "",
-        headline: item.headline || "",
-        subline: item.subline || "",
-        activities: acts,
-        tools,
-        ctaEnabled: Boolean(item.ctaEnabled),
-        ctaLabel: item.ctaLabel || "",
-        ctaUrl: item.ctaUrl || "",
-        ctaStyle: item.ctaStyle || "primary"
-      };
-      const media = renderAutoMedia(
-        item.mainMediaUrl,
-        item.mainPoster,
-        item.title || item.headline || ("Vídeo " + numLabel),
-        "horizontal",
-        { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit },
-        metaPayload
-      );
-
-      const toolsHtml = tools.length
-        ? `<div class="tools-logos-row" style="margin-top:4px;">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-sm")}<span>${esc(t.name)}</span></span>`).join("")}</div>`
-        : "";
-      const actsHtml = acts.length
-        ? `<ul class="bullet-list" style="font-size:12px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
-        : "";
-      const ctaHtml = renderWorkCta(item, "6px");
-
-      return `
-        <article class="group-video-card" id="${esc(item.id || ("work-" + seqNum))}">
-          <div class="group-video-media">${media.html}</div>
-          ${hasDetails ? `
-            <div class="group-card-toggle-bar">
-              <button type="button" class="group-toggle-btn" data-target="${detailsId}" data-label-closed="${esc(expandLabel)} ▾" data-label-open="Ocultar detalhes ▴" aria-expanded="false" aria-controls="${detailsId}">
-                ${esc(expandLabel)} ▾
-              </button>
-            </div>
-            <div class="group-card-details" id="${detailsId}">
-              <div class="gc-num">${esc(numLabel)}</div>
-              ${has(item.title) ? `<div class="gc-title">${esc(item.title)}</div>` : ""}
-              ${has(item.sub) ? `<div class="gc-sub">${esc(item.sub)}</div>` : ""}
-              ${has(item.headline) ? `<div class="gc-headline">${esc(item.headline)}</div>` : ""}
-              ${has(item.subline) ? `<div class="gc-subline">${esc(item.subline)}</div>` : ""}
-              ${actsHtml}
-              ${toolsHtml}
-              ${ctaHtml}
-            </div>` : ""}
-        </article>`;
-    }
-
-    function renderShowcaseItem(item, seqNum) {
-      const numLabel = has(item.customNum) ? item.customNum : fmtNum(seqNum);
-      const secId = esc(item.id || ("work-" + seqNum));
-      const secStyle = buildSectionTypoStyle(item);
-      const layoutCls = getLayoutClasses(item.mediaLayout);
-      const gridCls = getGridLayoutClass(item.mediaLayout);
-      const ctaHtml = renderWorkCta(item, "20px");
-
-      if (item.type === "graphicDesign") {
-        const pieces = (item.pieces || []).filter(p => has(p.mediaUrl)), deliv = (item.deliverables || []).filter(has);
-        if (!pieces.length && !deliv.length && !ctaHtml) return "";
-        return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}${pieces.length ? `<div class="pieces-grid ${gridCls}">${pieces.map((p, i) => { const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }); return `<div class="piece-card"><div class="piece-stage">${m.html}</div>${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`; }).join("")}</div>` : ""}${deliv.length ? `<div>${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${ctaHtml}</div></section>`;
-      }
-
-      if (item.type === "videoEditing") {
-        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit });
-        const frameStyle = buildBoxStyle(item.mediaMaxWidth);
-        const acts = (item.activities || []).filter(has), tools = (item.tools || []).filter(t => has(t.name));
-        if (!media.html && !acts.length && !tools.length && !ctaHtml) return "";
-        return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}<div class="media-split ${media.html ? "" : "single-col"} ${layoutCls} ${gridCls}">${media.html ? `<div class="vm-frame"${frameStyle}><div class="vm-topbar"><span class="vm-dots"><i></i><i></i><i></i></span><span>${esc(item.mainTitle || "VÍDEO PRINCIPAL")}</span></div><div class="vm-stage">${media.html}</div><div class="vm-timeline"><span></span><span></span><span></span><span></span></div></div>` : ""}<div>${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}${ctaHtml}</div></div></div></section>`;
-      }
-
-      if (item.type === "motionGraphic") {
-        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit });
-        const stageStyle = buildBoxStyle(item.mediaMaxWidth);
-        const acts = (item.activities || []).filter(has), tools = (item.tools || []).filter(t => has(t.name));
-        const hasHeadlineOrSub = has(item.headline) || has(item.subline);
-        const hasLeft = Boolean(media.html) || hasHeadlineOrSub, hasRight = acts.length > 0 || tools.length > 0 || Boolean(ctaHtml);
-        if (!hasLeft && !hasRight) return "";
-        return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}<div class="media-split ${hasLeft && hasRight ? "" : "single-col"} ${layoutCls} ${gridCls}">${hasLeft ? `<div>${media.html ? `<div class="motion-card-stage has-media"${stageStyle}>${media.html}${hasHeadlineOrSub ? `<div class="motion-caption-box">${has(item.headline) ? `<div class="motion-headline">${esc(item.headline)}</div>` : ""}${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}</div>` : ""}</div>` : (hasHeadlineOrSub ? `<div class="motion-card-stage"${stageStyle}><div>${has(item.headline) ? `<div class="motion-headline">${esc(item.headline)}</div>` : ""}${has(item.subline) ? `<div class="motion-subline">${esc(item.subline)}</div>` : ""}</div></div>` : "")}</div>` : ""}${hasRight ? `<div>${acts.length ? `${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list" style="margin-bottom:20px;">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}${tools.length ? `<div class="mini-label">FERRAMENTAS</div><div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-md")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}${ctaHtml}</div>` : ""}</div></div></section>`;
-      }
-
-      if (item.type === "contentCreator") {
-        const acts = (item.activities || []).filter(a => a && a.enabled && has(a.label));
-        const reels = (item.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
-        const socials = (item.socials || []).filter(s => s && s.enabled);
-        const hasRight = reels.length > 0 || socials.length > 0;
-        if (!acts.length && !hasRight && !ctaHtml) return "";
-        return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}<div class="media-split-cc ${acts.length && hasRight ? "" : "single-col"} ${layoutCls}">${acts.length ? `<div>${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list">${acts.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>${ctaHtml}</div>` : ""}${hasRight ? `<div>${reels.length ? `<div class="phones-grid ${gridCls}">${reels.map((r, i) => renderPhoneCard(r, i, "light")).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(renderSocialIcon).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}</div></div></section>`;
-      }
-
-      if (item.type === "campaignIdea") {
-        const phones = (item.phones || []).filter(p => has(p.mediaUrl) || has(p.title));
-        const thumbs = (item.thumbs || []).filter(t => has(t.mediaUrl));
-        const hasLeft = has(item.headline) || has(item.description) || has(item.audience);
-        const hasRight = phones.length > 0 || thumbs.length > 0;
-        if (!hasLeft && !hasRight && !ctaHtml) return "";
-        return `<section class="band" id="${secId}"${secStyle}><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}<div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"} ${layoutCls}">${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}${hasRight ? `<div>${phones.length ? `<div class="phones-grid ${gridCls}">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark")).join("")}</div>` : ""}${thumbs.length ? `<div class="pieces-grid ${gridCls}" style="margin-top:12px;">${thumbs.map((t, i) => `<div class="piece-card"><div class="piece-stage">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", { maxWidth: t.mediaMaxWidth, maxHeight: t.mediaMaxHeight, fit: t.mediaFit }).html}</div></div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}</div></div></section>`;
-      }
-      return "";
-    }
-
-    function bindAdaptiveMediaRatios() {
-      document.querySelectorAll("#app video").forEach(v => {
-        if (v.closest(".phone-screen-body") || v.style.height) return;
-        const apply = () => { if (v.videoWidth && v.videoHeight) v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; };
-        if (v.readyState >= 1) apply(); else v.addEventListener("loadedmetadata", apply, { once: true });
-      });
+      return { kind: "image", html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"${metaAttr}><img class="media-fit"${orientation === "vertical" ? "" : styleAttr} src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.opacity='0.35'" />${zoomBtn}</div>` };
     }
 
     function renderPortfolio(raw) {
-      const d = normalizePortfolioData(raw);
-      applyGlobalTypography(d.typography || {});
-      const nav = d.nav || {}, h = d.hero || {}, ab = d.about || {}, tr = d.trajetoria || {}, sk = d.skills || {};
-      const wd = d.whatIDo || {}, wo = d.worksOverview || {}, wp = d.workProcess || {}, ai = d.additionalInfo || {}, wm = d.whyMe || {}, ty = d.thankYou || {};
-
-      document.title = `${h.name || nav.brand || "Portfólio"} | Portfólio`;
-      document.getElementById("topbar").innerHTML = `<div class="container topbar-inner"><div class="brand">${esc(nav.brand || h.name || "")}</div><nav><a href="#sobre">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#skills">Skills</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a></nav>${has(nav.ctaLabel) ? `<a class="btn sm" href="${esc(nav.ctaHref || '#contato')}">${esc(nav.ctaLabel)}</a>` : ""}</div>`;
-
+      const d = raw || {};
+      const h = d.hero || {}, sk = d.skills || {};
       const sections = [];
-      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal", { maxWidth: h.imageMaxWidth, maxHeight: h.imageMaxHeight, fit: h.imageFit }).html;
-      sections.push(`<section class="band" id="topo"${buildSectionTypoStyle(h)}><div class="container"><div class="split-auto ${heroMedia ? "" : "single-col"}"><div>${has(h.eyebrowTop) ? `<div class="eyebrow">${esc(h.eyebrowTop)}</div>` : ""}${has(h.title) ? `<h1 class="hero-title">${esc(h.title)}</h1>` : ""}${has(h.eyebrowSub) ? `<div class="eyebrow">${esc(h.eyebrowSub)}</div>` : ""}${has(h.name) ? `<div style="font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;">${esc(h.name)}</div>` : ""}${has(h.tagline) ? `<p class="tagline">${esc(h.tagline)}</p>` : ""}${(has(h.email) || has(h.location)) ? `<ul class="meta-list">${has(h.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(h.email)}</span></li>` : ""}${has(h.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(h.location)}</span></li>` : ""}</ul>` : ""}<div class="cta-row">${has(h.exploreLabel) ? `<a class="btn primary" href="#projetos">${esc(h.exploreLabel)}</a>` : ""}${has(h.linkedin) ? `<a class="btn" href="${esc(h.linkedin)}" target="_blank" rel="noopener noreferrer">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener noreferrer">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div>${heroMedia ? `<div class="media-box"${buildBoxStyle(h.imageMaxWidth)}>${heroMedia}</div>` : ""}</div></div></section>`);
 
-      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal", { maxWidth: ab.imageMaxWidth, maxHeight: ab.imageMaxHeight, fit: ab.imageFit }).html;
-      if (has(ab.p1) || has(ab.p2) || aboutMedia) {
-        sections.push(`<section class="band" id="sobre"${buildSectionTypoStyle(ab)}><div class="container"><div class="split-auto ${aboutMedia ? "" : "single-col"}"><div>${has(ab.num) ? `<div class="sec-num">${esc(ab.num)}</div>` : ""}${has(ab.title) ? `<h2 class="sec-title">${esc(ab.title)}</h2>` : ""}${has(ab.sub) ? `<div class="sec-sub">${esc(ab.sub)}</div>` : ""}${has(ab.p1) ? `<p style="margin-bottom:14px;color:var(--ink);">${esc(ab.p1)}</p>` : ""}${has(ab.p2) ? `<p style="margin-bottom:20px;color:var(--muted);">${esc(ab.p2)}</p>` : ""}${(has(ab.foco) || has(ab.location) || has(ab.email)) ? `<ul class="meta-list" style="margin-bottom:0;">${has(ab.foco) ? `<li><strong>FOCO DE ATUAÇÃO:</strong> ${esc(ab.foco)}</li>` : ""}${has(ab.location) ? `<li><strong>LOCALIZAÇÃO:</strong> ${esc(ab.location)}</li>` : ""}${has(ab.email) ? `<li><strong>E-MAIL:</strong> ${esc(ab.email)}</li>` : ""}</ul>` : ""}</div>${aboutMedia ? `<div class="media-box"${buildBoxStyle(ab.imageMaxWidth)}>${aboutMedia}</div>` : ""}</div></div></section>`);
+      // 03. Skills & Ferramentas (com tamanho de mídia igual a Trabalhos & Projetos)
+      const progs = (sk.programs || []).filter(p => has(p.name));
+      const aiTools = (sk.aiTools || []).filter(a => has(a.name));
+      const softs = (sk.softSkills || []).filter(has);
+      const skMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal", {
+        maxWidth: sk.mediaMaxWidth || sk.imageMaxWidth,
+        maxHeight: sk.mediaMaxHeight || sk.imageMaxHeight,
+        fit: sk.mediaFit || sk.imageFit
+      }, null, sk.zoomEnabled !== false).html;
+
+      if (progs.length || aiTools.length || softs.length || skMedia) {
+        sections.push(`
+          <section class="band" id="skills">
+            <div class="container">
+              <div class="sec-num">${esc(sk.num || "03")}</div>
+              <h2 class="sec-title">${esc(sk.title || "SKILLS & FERRAMENTAS")}</h2>
+              ${has(sk.sub) ? `<div class="sec-sub">${esc(sk.sub)}</div>` : ""}
+              ${progs.length ? `<div class="mini-label">PROGRAMAS</div><div class="prog-grid">${progs.map(p => `<div class="prog-card">${renderOfficialLogo(p.name, p.domain, p.customLogo, "logo-lg")}<div class="prog-name">${esc(p.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(p.pct)||0))}"><span>${Math.max(0, Math.min(100, Number(p.pct)||0))}%</span></div></div>`).join("")}</div>` : ""}
+              ${(aiTools.length || softs.length) ? `<div class="skills-lower">${aiTools.length ? `<div><div class="mini-label">FERRAMENTAS DE IA</div><div class="ai-grid">${aiTools.map(a => `<div class="prog-card">${renderOfficialLogo(a.name, a.domain, a.customLogo, "logo-lg")}<div class="prog-name">${esc(a.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(a.pct)||0))}"><span>${Math.max(0, Math.min(100, Number(a.pct)||0))}%</span></div></div>`).join("")}</div></div>` : ""}${softs.length ? `<div><div class="mini-label">SOFT SKILLS</div><ul class="bullet-list">${softs.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}
+              ${skMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(sk.mediaMaxWidth || sk.imageMaxWidth)}>${skMedia}</div>` : ""}
+            </div>
+          </section>`);
       }
 
-      const eduList = (tr.education || []).filter(e => has(e.title)), expList = (tr.experience || []).filter(e => has(e.role));
-      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal", { maxWidth: tr.imageMaxWidth, maxHeight: tr.imageMaxHeight, fit: tr.imageFit }).html;
-      if (eduList.length || expList.length) {
-        sections.push(`<section class="band" id="trajetoria"${buildSectionTypoStyle(tr)}><div class="container">${has(tr.num) ? `<div class="sec-num">${esc(tr.num)}</div>` : ""}${has(tr.title) ? `<h2 class="sec-title">${esc(tr.title)}</h2>` : ""}${has(tr.sub) ? `<div class="sec-sub">${esc(tr.sub)}</div>` : ""}<div class="two-col-cards">${eduList.length ? `<div><div class="mini-label">FORMAÇÃO &amp; CERTIFICAÇÕES</div>${eduList.map(e => `<div class="traj-card">${renderOfficialLogo(e.institution || e.title, e.domain, e.customLogo, "logo-md")}<div class="traj-card-body"><strong>${esc(e.title)}</strong>${(has(e.institution) || has(e.period)) ? `<span class="sub">${esc([e.institution, e.period].filter(has).join(" • "))}</span>` : ""}</div></div>`).join("")}</div>` : ""}${expList.length ? `<div><div class="mini-label">EXPERIÊNCIA PROFISSIONAL</div>${expList.map(e => `<div class="traj-card">${renderOfficialLogo(e.company || e.role, e.domain, e.customLogo, "logo-md")}<div class="traj-card-body"><strong>${esc(e.role)}</strong>${(has(e.company) || has(e.period)) ? `<span class="sub">${esc([e.company, e.period].filter(has).join(" • "))}</span>` : ""}${has(e.details) ? `<span class="desc">${esc(e.details)}</span>` : ""}</div></div>`).join("")}</div>` : ""}</div>${trajMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(tr.imageMaxWidth)}>${trajMedia}</div>` : ""}</div></section>`);
-      }
-
-      const progs = (sk.programs || []).filter(p => has(p.name)), aiTools = (sk.aiTools || []).filter(a => has(a.name)), eco = (sk.ecosystem || []).filter(e => has(e.name)), softs = (sk.softSkills || []).filter(has);
-      const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal", { maxWidth: sk.imageMaxWidth, maxHeight: sk.imageMaxHeight, fit: sk.imageFit }).html;
-      if (progs.length || aiTools.length || eco.length || softs.length) {
-        sections.push(`<section class="band" id="skills"${buildSectionTypoStyle(sk)}><div class="container">${has(sk.num) ? `<div class="sec-num">${esc(sk.num)}</div>` : ""}${has(sk.title) ? `<h2 class="sec-title">${esc(sk.title)}</h2>` : ""}${has(sk.sub) ? `<div class="sec-sub">${esc(sk.sub)}</div>` : ""}${progs.length ? `<div class="mini-label">PROGRAMAS</div><div class="prog-grid">${progs.map(p => `<div class="prog-card">${renderOfficialLogo(p.name, p.domain, p.customLogo, "logo-lg")}<div class="prog-name">${esc(p.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(p.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(p.pct) || 0))}%</span></div></div>`).join("")}</div>` : ""}${(aiTools.length || softs.length) ? `<div class="skills-lower">${aiTools.length ? `<div><div class="mini-label">FERRAMENTAS DE IA</div><div class="ai-grid">${aiTools.map(a => `<div class="prog-card">${renderOfficialLogo(a.name, a.domain, a.customLogo, "logo-lg")}<div class="prog-name">${esc(a.name)}</div><div class="ring" style="--p:${Math.max(0, Math.min(100, Number(a.pct) || 0))}"><span>${Math.max(0, Math.min(100, Number(a.pct) || 0))}%</span></div></div>`).join("")}</div></div>` : ""}${softs.length ? `<div style="border-left:${aiTools.length ? '1px solid var(--line)' : 'none'};padding-left:${aiTools.length ? '24px' : '0'};"><div class="mini-label">SOFT SKILLS</div><ul class="bullet-list">${softs.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}${eco.length ? `<div class="eco-box"><div class="mini-label">ECOSSISTEMA &amp; GESTÃO</div><div class="chips-wrap">${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}</div></div>` : ""}${skillsMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(sk.imageMaxWidth)}>${skillsMedia}</div>` : ""}</div></section>`);
-      }
-
-      const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
-      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal", { maxWidth: wd.imageMaxWidth, maxHeight: wd.imageMaxHeight, fit: wd.imageFit }).html;
-      if (wdCards.length || wdMedia) {
-        sections.push(`<section class="band" id="atuacao"${buildSectionTypoStyle(wd)}><div class="container">${has(wd.num) ? `<div class="sec-num">${esc(wd.num)}</div>` : ""}${has(wd.title) ? `<h2 class="sec-title">${esc(wd.title)}</h2>` : ""}${has(wd.sub) ? `<div class="sec-sub">${esc(wd.sub)}</div>` : ""}${wdCards.length ? `<div class="cards-3">${wdCards.map(c => `<div class="white-card">${has(c.title) ? `<strong>${esc(c.title)}</strong>` : ""}${has(c.desc) ? `<p>${esc(c.desc)}</p>` : ""}</div>`).join("")}</div>` : ""}${wdMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(wd.imageMaxWidth)}>${wdMedia}</div>` : ""}</div></section>`);
-      }
-
-      const woPillars = (wo.pillars || []).filter(p => has(p.title)), woDeliv = (wo.deliverables || []).filter(has);
-      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal", { maxWidth: wo.imageMaxWidth, maxHeight: wo.imageMaxHeight, fit: wo.imageFit }).html;
-      if (woPillars.length || woDeliv.length || woMedia) {
-        sections.push(`<section class="band" id="projetos"${buildSectionTypoStyle(wo)}><div class="container">${has(wo.num) ? `<div class="sec-num">${esc(wo.num)}</div>` : ""}${has(wo.title) ? `<h2 class="sec-title">${esc(wo.title)}</h2>` : ""}${has(wo.sub) ? `<div class="sec-sub">${esc(wo.sub)}</div>` : ""}${woPillars.length ? `<div class="pillars-4">${woPillars.map(p => `<div class="pillar-icon-item"><div class="icon-square">${UI_ICO[p.icon] || UI_ICO.design}</div><strong>${esc(p.title)}</strong></div>`).join("")}</div>` : ""}${woDeliv.length ? `<div>${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}${woMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(wo.imageMaxWidth)}>${woMedia}</div>` : ""}</div></section>`);
-      }
-
+      // Trabalhos & Projetos (inclui seções agrupadas com cabeçalho editável + zoom opcional)
       const showcase = d.showcaseSections || [];
       let currentNum = 6;
       for (let i = 0; i < showcase.length; i++) {
-        const item = showcase[i];
-        try {
-          if (isGridVideoBlock(item)) {
-            const groupLayout = item.mediaLayout;
-            const groupItems = [];
-            while (i < showcase.length && isGridVideoBlock(showcase[i]) && showcase[i].mediaLayout === groupLayout) {
-              groupItems.push({ item: showcase[i], num: currentNum++ });
-              i++;
-            }
-            i--;
-            const first = groupItems[0].item;
-            const headNum = has(first.customNum) ? first.customNum : fmtNum(groupItems[0].num);
-            const headTitle = has(first.groupTitle) ? first.groupTitle : (has(first.title) ? first.title : (has(first.customBadge) ? first.customBadge : "PROJETOS"));
-            const headSub = has(first.groupSub) ? first.groupSub : (has(first.sub) ? first.sub : "");
-            const gridCls = getGridLayoutClass(groupLayout);
-            sections.push(`
-              <section class="band" id="${esc(first.id || ('group-' + headNum))}"${buildSectionTypoStyle(first)}>
-                <div class="container">
-                  <div class="sec-num">${esc(headNum)}</div>
-                  <h2 class="sec-title">${esc(headTitle)}</h2>
-                  ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
-                  <div class="media-group-grid ${gridCls}">${groupItems.map(g => renderGroupedVideoCard(g.item, g.num)).join("")}</div>
-                </div>
-              </section>`);
-          } else {
-            const html = renderShowcaseItem(item, currentNum);
-            if (html) { sections.push(html); currentNum++; }
+        const item = showcase[i] || {};
+        const isGrid = (item.type === "motionGraphic" || item.type === "videoEditing") && ["grid-2","grid-3","grid-4","grid-5","grid-6"].includes(item.mediaLayout);
+        if (isGrid) {
+          const layout = item.mediaLayout;
+          const group = [];
+          while (i < showcase.length && (showcase[i].type === "motionGraphic" || showcase[i].type === "videoEditing") && showcase[i].mediaLayout === layout) {
+            group.push({ item: showcase[i], num: currentNum++ });
+            i++;
           }
-        } catch (err) {
-          console.warn("Erro ao renderizar bloco:", item?.id || item?.title, err);
+          i--;
+          const first = group[0].item;
+          const headNum = has(first.customNum) ? first.customNum : fmtNum(group[0].num);
+          const headTitle = has(first.groupTitle) ? first.groupTitle : (has(first.title) ? first.title : "PROJETOS");
+          const headSub = has(first.groupSub) ? first.groupSub : (has(first.sub) ? first.sub : "");
+          sections.push(`
+            <section class="band" id="${esc(first.id || ('group-' + headNum))}">
+              <div class="container">
+                <div class="sec-num">${esc(headNum)}</div>
+                <h2 class="sec-title">${esc(headTitle)}</h2>
+                ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
+                <div class="media-group-grid layout-${esc(layout)}">
+                  ${group.map(({ item: g, num }) => {
+                    const showZoom = g.zoomEnabled !== false;
+                    const media = renderAutoMedia(g.mainMediaUrl, g.mainPoster, g.title || "", "horizontal", { maxWidth: g.mediaMaxWidth, maxHeight: g.mediaMaxHeight, fit: g.mediaFit }, g, showZoom);
+                    const id = `gc-${esc(g.id || num)}`;
+                    const tools = (g.tools || []).filter(t => has(t.name));
+                    const acts = (g.activities || []).filter(has);
+                    return `
+                      <article class="group-video-card">
+                        <div class="group-video-media">${media.html}</div>
+                        <div class="group-card-toggle-bar">
+                          <button type="button" class="group-toggle-btn" data-target="${id}" aria-expanded="false">${esc(g.expandLabel || "Ver detalhes")} ▾</button>
+                        </div>
+                        <div class="group-card-details" id="${id}">
+                          <div class="gc-num">${esc(g.customNum || fmtNum(num))}</div>
+                          ${has(g.title) ? `<div class="gc-title">${esc(g.title)}</div>` : ""}
+                          ${has(g.sub) ? `<div class="gc-sub">${esc(g.sub)}</div>` : ""}
+                          ${has(g.headline) ? `<div class="gc-headline">${esc(g.headline)}</div>` : ""}
+                          ${has(g.subline) ? `<div class="gc-subline">${esc(g.subline)}</div>` : ""}
+                          ${acts.length ? `<ul class="bullet-list">${acts.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+                          ${tools.length ? `<div class="tools-logos-row">${tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-sm")}<span>${esc(t.name)}</span></span>`).join("")}</div>` : ""}
+                          ${(g.ctaEnabled && has(g.ctaUrl)) ? `<a class="btn primary sm" href="${esc(g.ctaUrl)}" target="_blank" rel="noopener noreferrer">${esc(g.ctaLabel || "Ver projeto ↗")}</a>` : ""}
+                        </div>
+                      </article>`;
+                  }).join("")}
+                </div>
+              </div>
+            </section>`);
+        } else {
+          const num = has(item.customNum) ? item.customNum : fmtNum(currentNum++);
+          const showZoom = item.zoomEnabled !== false;
+          const phones = (item.phones || []).filter(p => has(p.mediaUrl) || has(p.title));
+          sections.push(`
+            <section class="band" id="${esc(item.id || ('sec-' + num))}">
+              <div class="container">
+                <div class="sec-num">${esc(num)}</div>
+                ${has(item.title) ? `<h2 class="sec-title">${esc(item.title)}</h2>` : ""}
+                ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
+                ${phones.length ? `<div class="phones-grid">${phones.map((ph, idx) => {
+                  const m = renderAutoMedia(ph.mediaUrl, ph.poster, ph.title || "", "vertical", { maxWidth: ph.mediaMaxWidth, maxHeight: ph.mediaMaxHeight, fit: ph.mediaFit }, null, ph.zoomEnabled !== false && showZoom);
+                  return `<div class="phone-unit"><div class="phone-mockup"><div class="phone-screen"><div class="phone-statusbar ${ph.theme==='dark'?'dark':''}"><span>9:41</span><span class="phone-island"></span><span>5G</span></div><div class="phone-screen-body">${has(ph.title)?`<div class="phone-title-bar ${ph.theme==='dark'?'dark':''}">${esc(ph.title)}</div>`:""}${m.html}</div><div class="phone-home-bar ${ph.theme==='dark'?'dark':''}"><span></span></div></div></div>${(ph.ctaEnabled && has(ph.ctaUrl))?`<div class="phone-cta-wrap"><a class="btn sm primary" href="${esc(ph.ctaUrl)}" target="_blank" rel="noopener noreferrer">${esc(ph.ctaLabel||'Abrir ↗')}</a></div>`:""}</div>`;
+                }).join("")}</div>` : ""}
+              </div>
+            </section>`);
         }
       }
-
-      const wpSteps = (wp.steps || []).filter(s => has(s.title));
-      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal", { maxWidth: wp.imageMaxWidth, maxHeight: wp.imageMaxHeight, fit: wp.imageFit }).html;
-      if (wpSteps.length || has(wp.methodText) || wpMedia) {
-        const wpNum = has(wp.num) ? wp.num : fmtNum(currentNum); currentNum++;
-        sections.push(`<section class="band" id="processo"${buildSectionTypoStyle(wp)}><div class="container"><div class="sec-num">${esc(wpNum)}</div>${has(wp.title) ? `<h2 class="sec-title">${esc(wp.title)}</h2>` : ""}${has(wp.sub) ? `<div class="sec-sub">${esc(wp.sub)}</div>` : ""}${wpSteps.length ? `<div class="steps-6">${wpSteps.map(s => `<div class="step-item"><div class="icon-square">${UI_ICO[s.icon] || UI_ICO.check}</div><strong>${esc(s.title)}</strong>${has(s.sub) ? `<span>${esc(s.sub)}</span>` : ""}</div>`).join("")}</div>` : ""}${(has(wp.methodText) || wpMedia) ? `<div class="split-auto ${has(wp.methodText) && wpMedia ? "" : "single-col"}">${has(wp.methodText) ? `<div>${has(wp.methodTitle) ? `<div class="mini-label">${esc(wp.methodTitle)}</div>` : ""}<p style="color:var(--muted);">${esc(wp.methodText)}</p></div>` : ""}${wpMedia ? `<div class="media-box"${buildBoxStyle(wp.imageMaxWidth)}>${wpMedia}</div>` : ""}</div>` : ""}</div></section>`);
-      }
-
-      const langs = (ai.languages || []).filter(l => has(l.name)), ints = (ai.interests || []).filter(i => has(i.label)), pers = (ai.personality || []).filter(has);
-      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal", { maxWidth: ai.imageMaxWidth, maxHeight: ai.imageMaxHeight, fit: ai.imageFit }).html;
-      if (langs.length || ints.length || pers.length || has(ai.quote) || aiMedia) {
-        const aiNum = has(ai.num) ? ai.num : fmtNum(currentNum); currentNum++;
-        sections.push(`<section class="band" id="extras"${buildSectionTypoStyle(ai)}><div class="container"><div class="sec-num">${esc(aiNum)}</div>${has(ai.title) ? `<h2 class="sec-title">${esc(ai.title)}</h2>` : ""}${has(ai.sub) ? `<div class="sec-sub">${esc(ai.sub)}</div>` : ""}<div class="extras-grid">${(langs.length || ints.length) ? `<div>${langs.length ? `<div class="mini-label">IDIOMAS</div><div style="margin-bottom:22px;">${langs.map(l => { const lv = Math.max(0, Math.min(5, Number(l.level) || 0)); const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < lv ? 'on' : ''}"></i>`).join(""); return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${dots}</span></div>`; }).join("")}</div>` : ""}${ints.length ? `<div class="mini-label">INTERESSES</div><div class="interests-grid">${ints.map(it => `<div class="interest-pill"><div class="interest-ico">${UI_ICO[it.icon] || UI_ICO.book}</div><span>${esc(it.label)}</span></div>`).join("")}</div>` : ""}</div>` : ""}${(pers.length || has(ai.quote)) ? `<div style="border-left:${(langs.length || ints.length) ? '1px solid var(--line)' : 'none'};padding-left:${(langs.length || ints.length) ? '28px' : '0'};">${pers.length ? `<div class="mini-label">PERSONALIDADE</div><ul class="bullet-list">${pers.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${has(ai.quote) ? `<p class="quote-serif">${esc(ai.quote)}</p>` : ""}${BOTANICAL}</div>` : ""}</div>${aiMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(ai.imageMaxWidth)}>${aiMedia}</div>` : ""}</div></section>`);
-      }
-
-      const wmCards = (wm.cards || []).filter(c => has(c.text));
-      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal", { maxWidth: wm.imageMaxWidth, maxHeight: wm.imageMaxHeight, fit: wm.imageFit }).html;
-      if (wmCards.length || has(wm.footerText) || wmMedia) {
-        const wmNum = has(wm.num) ? wm.num : fmtNum(currentNum); currentNum++;
-        sections.push(`<section class="band" id="por-que-eu"${buildSectionTypoStyle(wm)}><div class="container"><div class="sec-num">${esc(wmNum)}</div>${has(wm.title) ? `<h2 class="sec-title">${esc(wm.title)}</h2>` : ""}${has(wm.sub) ? `<div class="sec-sub">${esc(wm.sub)}</div>` : ""}${wmCards.length ? `<div class="why-grid">${wmCards.map(c => `<div class="why-card">${UI_ICO[c.icon] || UI_ICO.spark}<span>${esc(c.text)}</span></div>`).join("")}</div>` : ""}${has(wm.footerText) ? `<p class="why-foot">${esc(wm.footerText)}</p>` : ""}${wmMedia ? `<div class="media-box sec-optional-media"${buildBoxStyle(wm.imageMaxWidth)}>${wmMedia}</div>` : ""}</div></section>`);
-      }
-
-      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal", { maxWidth: ty.imageMaxWidth, maxHeight: ty.imageMaxHeight, fit: ty.imageFit }).html;
-      sections.push(`<section class="band thank-band" id="contato"${buildSectionTypoStyle(ty)}><div class="container"><div class="split-auto ${tyMedia ? "" : "single-col"}">${tyMedia ? `<div class="media-box"${buildBoxStyle(ty.imageMaxWidth)}>${tyMedia}</div>` : ""}<div>${has(ty.title) ? `<h2 class="thank-title">${esc(ty.title)}</h2>` : ""}${has(ty.message1) ? `<p style="color:var(--muted);margin-bottom:10px;">${esc(ty.message1)}</p>` : ""}${has(ty.message2) ? `<p style="color:var(--muted);margin-bottom:24px;">${esc(ty.message2)}</p>` : ""}<ul class="meta-list" style="margin-bottom:20px;">${has(ty.phone) ? `<li class="meta-item">${UI_ICO.phone}<span>${esc(ty.phone)}</span></li>` : ""}${has(ty.email) ? `<li class="meta-item">${UI_ICO.mail}<span>${esc(ty.email)}</span></li>` : ""}${has(ty.location) ? `<li class="meta-item">${UI_ICO.pin}<span>${esc(ty.location)}</span></li>` : ""}</ul><div class="cta-row">${has(ty.email) ? `<button class="btn primary" id="copy-email-btn">${UI_ICO.mail}<span>Copiar E-mail</span></button>` : ""}${has(ty.linkedin) ? `<a class="btn" href="${esc(ty.linkedin)}" target="_blank" rel="noopener noreferrer">${renderOfficialLogo("LinkedIn", "linkedin", "", "logo-sm")}<span>LinkedIn ↗</span></a>` : ""}${has(ty.whatsapp) ? `<a class="btn" href="${esc(ty.whatsapp)}" target="_blank" rel="noopener noreferrer">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}</div></div></div></div><svg class="thank-botanical" viewBox="0 0 100 140" fill="none" stroke="#5f5a4f" stroke-width="1.2" aria-hidden="true"><path d="M55 135 C52 95, 50 55, 52 10" /><path d="M52 105 C32 95, 22 80, 20 62 C36 65, 48 80, 52 95" /><path d="M52 84 C72 74, 82 58, 84 40 C68 44, 58 58, 52 74" /><path d="M51 60 C36 50, 28 36, 30 20 C42 26, 48 40, 51 54" /></svg></section>`);
 
       document.getElementById("app").innerHTML = sections.join("");
-      bindAdaptiveMediaRatios();
-
-      const copyBtn = document.getElementById("copy-email-btn");
-      if (copyBtn) {
-        copyBtn.onclick = () => {
-          navigator.clipboard?.writeText(ty.email);
-          const el = document.getElementById("toast"); el.textContent = "E-mail copiado!"; el.classList.add("show");
-          clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 2200);
-        };
-      }
+      document.title = `${h.name || "Portfólio"} | Portfólio`;
     }
 
-    // Delegação global para expandir/minimizar textos dos cards da grade
+    // Expandir detalhes nos cards da grade
     document.getElementById("app").addEventListener("click", e => {
-      const toggleBtn = e.target.closest(".group-toggle-btn");
-      if (!toggleBtn) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const target = document.getElementById(toggleBtn.dataset.target);
-      if (!target) return;
-      const isOpen = target.classList.toggle("open");
-      toggleBtn.setAttribute("aria-expanded", String(isOpen));
-      toggleBtn.textContent = isOpen ? toggleBtn.dataset.labelOpen : toggleBtn.dataset.labelClosed;
+      const btn = e.target.closest(".group-toggle-btn");
+      if (btn) {
+        const el = document.getElementById(btn.dataset.target);
+        if (!el) return;
+        const open = el.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Ocultar detalhes ▴" : "Ver detalhes ▾";
+        return;
+      }
+      const zoomBtn = e.target.closest(".zoom-trigger-btn");
+      if (zoomBtn) {
+        const wrap = zoomBtn.closest(".media-zoom-wrap");
+        const overlay = document.getElementById("media-lightbox");
+        const content = document.getElementById("lb-content");
+        const details = document.getElementById("lb-details");
+        const kind = wrap.dataset.zoomKind, src = wrap.dataset.zoomSrc;
+        content.innerHTML = kind === "html"
+          ? `<iframe class="lb-iframe-html" src="${esc(src)}"></iframe>`
+          : kind === "video"
+            ? `<video controls autoplay playsinline src="${esc(src)}"></video>`
+            : `<img src="${esc(src)}" alt="" />`;
+        let meta = null;
+        if (wrap.dataset.zoomMeta) { try { meta = JSON.parse(wrap.dataset.zoomMeta); } catch (_) {} }
+        if (meta && (meta.title || meta.headline || (meta.tools||[]).length)) {
+          details.classList.remove("hidden");
+          details.innerHTML = `<h3>${esc(meta.title || "")}</h3><p style="margin-bottom:8px;">${esc(meta.sub || "")}</p><p style="margin-bottom:10px;">${esc(meta.headline || "")}</p><div class="tools-logos-row">${(meta.tools||[]).map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-sm")}<span>${esc(t.name)}</span></span>`).join("")}</div>`;
+        } else {
+          details.classList.add("hidden");
+        }
+        overlay.classList.add("open");
+      }
     });
 
-    const LB = (() => {
-      const overlay = document.getElementById("media-lightbox"), stage = document.getElementById("lb-stage"), content = document.getElementById("lb-content"), detailsEl = document.getElementById("lb-details");
-      const captionEl = document.getElementById("lb-caption"), hintEl = document.getElementById("lb-hint"), zoomGroup = document.getElementById("lb-zoom-group"), zoomResetBtn = document.getElementById("lb-zoom-reset");
-      const prevBtn = document.getElementById("lb-prev"), nextBtn = document.getElementById("lb-next");
-      let items = [], currentIdx = 0, scale = 1, tx = 0, ty = 0, dragging = false, dragMoved = false, startX = 0, startY = 0;
-      const getImg = () => content.querySelector("img");
-      function applyTransform() { const img = getImg(); if (!img) return; if (scale <= 1) { scale = 1; tx = 0; ty = 0; } img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`; img.classList.toggle("zoomed", scale > 1); zoomResetBtn.textContent = `${Math.round(scale * 100)}%`; }
-      function setZoom(nextScale) { scale = Math.max(1, Math.min(3.5, nextScale)); applyTransform(); }
-      function pauseInlineVideos() { document.querySelectorAll("#app video").forEach(v => { try { v.pause(); } catch (_) {} }); }
-
-      function renderDetails(meta) {
-        if (!meta || (!meta.title && !meta.sub && !meta.headline && !meta.subline && !(meta.activities||[]).length && !(meta.tools||[]).length && !meta.ctaEnabled)) {
-          detailsEl.classList.add("hidden"); detailsEl.innerHTML = ""; return;
-        }
-        const toolsHtml = (meta.tools || []).length
-          ? `<div class="lb-tools">${meta.tools.map(t => `<span class="tool-badge-pill">${renderOfficialLogo(t.name, t.domain, t.customLogo, "logo-sm")}<span>${esc(t.name)}</span></span>`).join("")}</div>`
-          : "";
-        const actsHtml = (meta.activities || []).length
-          ? `<ul>${meta.activities.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
-          : "";
-        const ctaUrl = meta.ctaEnabled && has(meta.ctaUrl) ? (meta.ctaUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(meta.ctaUrl) ? meta.ctaUrl : normPath(meta.ctaUrl)) : "";
-        const ctaHtml = ctaUrl ? `<a class="btn primary sm" href="${esc(ctaUrl)}" target="_blank" rel="noopener noreferrer">${esc(meta.ctaLabel || "Ver Projeto ↗")}</a>` : "";
-        detailsEl.innerHTML = `
-          ${has(meta.num) ? `<div style="font-size:12px;color:#b7afa0;margin-bottom:4px;">${esc(meta.num)}</div>` : ""}
-          ${has(meta.title) ? `<h3>${esc(meta.title)}</h3>` : ""}
-          ${has(meta.sub) ? `<div class="lb-sub">${esc(meta.sub)}</div>` : ""}
-          ${has(meta.headline) ? `<div class="lb-head">${esc(meta.headline)}</div>` : ""}
-          ${has(meta.subline) ? `<div class="lb-subline">${esc(meta.subline)}</div>` : ""}
-          ${actsHtml}
-          ${toolsHtml}
-          ${ctaHtml}`;
-        detailsEl.classList.remove("hidden");
-      }
-
-      function renderItem(idx, startTime = 0) {
-        if (!items.length) return;
-        currentIdx = (idx + items.length) % items.length;
-        const item = items[currentIdx]; scale = 1; tx = 0; ty = 0; content.innerHTML = "";
-        captionEl.textContent = (item.alt || "Visualização ampliada") + (items.length > 1 ? ` (${currentIdx + 1}/${items.length})` : "");
-        prevBtn.classList.toggle("hidden", items.length <= 1); nextBtn.classList.toggle("hidden", items.length <= 1);
-        renderDetails(item.meta);
-        if (item.kind === "image") {
-          zoomGroup.classList.remove("hidden"); zoomResetBtn.textContent = "100%"; hintEl.textContent = "Clique na imagem ou use + / − para dar zoom.";
-          const img = document.createElement("img"); img.src = item.src; img.alt = item.alt || ""; img.draggable = false;
-          img.addEventListener("pointerdown", e => { if (scale <= 1) return; dragging = true; dragMoved = false; startX = e.clientX - tx; startY = e.clientY - ty; img.classList.add("dragging"); img.setPointerCapture?.(e.pointerId); });
-          img.addEventListener("pointermove", e => { if (!dragging) return; const nx = e.clientX - startX, ny = e.clientY - startY; if (Math.abs(nx - tx) > 3 || Math.abs(ny - ty) > 3) dragMoved = true; tx = nx; ty = ny; applyTransform(); });
-          const endDrag = () => { if (!dragging) return; dragging = false; img.classList.remove("dragging"); };
-          img.addEventListener("pointerup", endDrag); img.addEventListener("pointercancel", endDrag);
-          img.addEventListener("click", e => { e.stopPropagation(); if (dragMoved) { dragMoved = false; return; } if (scale <= 1) setZoom(2); else setZoom(1); });
-          content.appendChild(img);
-        } else if (item.kind === "video") {
-          zoomGroup.classList.add("hidden"); hintEl.textContent = "Use os controles do player ou tela cheia.";
-          const vid = document.createElement("video"); vid.controls = true; vid.playsInline = true; vid.autoplay = true;
-          if (item.poster) vid.poster = item.poster;
-          const srcEl = document.createElement("source"); srcEl.src = item.src; vid.appendChild(srcEl);
-          if (startTime > 0) vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = startTime; } catch (_) {} }, { once: true });
-          content.appendChild(vid);
-        } else if (item.kind === "html") {
-          zoomGroup.classList.add("hidden"); hintEl.textContent = "Visualização interativa HTML. Pressione Esc para fechar.";
-          const ifr = document.createElement("iframe"); ifr.className = "lb-iframe-html"; ifr.src = item.src; ifr.title = item.alt || "HTML"; content.appendChild(ifr);
-        } else if (item.kind === "iframe") {
-          zoomGroup.classList.add("hidden"); hintEl.textContent = "Pressione Esc para fechar.";
-          const ifr = document.createElement("iframe"); ifr.className = item.orient === "vertical" ? "lb-iframe-v" : "lb-iframe-h";
-          ifr.src = `${item.src}${item.src.includes("?") ? "&" : "?"}autoplay=1`; ifr.title = item.alt || "Vídeo"; ifr.allowFullscreen = true; content.appendChild(ifr);
-        }
-      }
-      function openFromWrap(wrap) {
-        if (!wrap) return;
-        const inlineVid = wrap.querySelector("video"); const inlineTime = inlineVid && !isNaN(inlineVid.currentTime) ? inlineVid.currentTime : 0;
-        pauseInlineVideos();
-        const section = wrap.closest("section.band") || document;
-        const allWraps = [...section.querySelectorAll(".media-zoom-wrap")].filter(w => w.dataset.zoomSrc);
-        items = allWraps.map(w => {
-          let meta = null;
-          if (w.dataset.zoomMeta) { try { meta = JSON.parse(w.dataset.zoomMeta); } catch (_) {} }
-          return { kind: w.dataset.zoomKind, src: w.dataset.zoomSrc, poster: w.dataset.zoomPoster || "", alt: w.dataset.zoomAlt || "", orient: w.dataset.zoomOrient || "horizontal", meta };
-        });
-        overlay.classList.add("open"); document.body.style.overflow = "hidden";
-        renderItem(Math.max(0, allWraps.indexOf(wrap)), inlineTime);
-      }
-      function close() { overlay.classList.remove("open"); content.innerHTML = ""; detailsEl.innerHTML = ""; detailsEl.classList.add("hidden"); document.body.style.overflow = ""; }
-      document.getElementById("lb-close").onclick = close;
-      document.getElementById("lb-zoom-in").onclick = () => setZoom(scale + 0.5);
-      document.getElementById("lb-zoom-out").onclick = () => setZoom(scale - 0.5);
-      zoomResetBtn.onclick = () => setZoom(1);
-      prevBtn.onclick = e => { e.stopPropagation(); renderItem(currentIdx - 1); };
-      nextBtn.onclick = e => { e.stopPropagation(); renderItem(currentIdx + 1); };
-      stage.addEventListener("click", e => { if (e.target === stage || e.target === content) close(); });
-      document.addEventListener("keydown", e => { if (!overlay.classList.contains("open")) return; if (e.key === "Escape") close(); else if (e.key === "ArrowRight" && items.length > 1) renderItem(currentIdx + 1); else if (e.key === "ArrowLeft" && items.length > 1) renderItem(currentIdx - 1); });
-      document.getElementById("app").addEventListener("click", e => {
-        const triggerBtn = e.target.closest(".zoom-trigger-btn");
-        if (triggerBtn) { e.preventDefault(); e.stopPropagation(); openFromWrap(triggerBtn.closest(".media-zoom-wrap")); return; }
-        const clickedImg = e.target.closest(".media-zoom-wrap[data-zoom-kind='image'] img.media-fit");
-        if (clickedImg) { e.preventDefault(); openFromWrap(clickedImg.closest(".media-zoom-wrap")); }
-      });
-      return { openFromWrap, close };
-    })();
+    document.getElementById("lb-close").onclick = () => {
+      document.getElementById("media-lightbox").classList.remove("open");
+      document.getElementById("lb-content").innerHTML = "";
+    };
 
     (async () => {
       try {
         const res = await fetch("./projetos.json?t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("Arquivo projetos.json não encontrado na raiz.");
+        if (!res.ok) throw new Error("Arquivo projetos.json não encontrado.");
         renderPortfolio(await res.json());
       } catch (e) {
-        document.getElementById("app").innerHTML = `<div class="container" style="padding:60px 24px;"><h2 class="sec-title">Erro ao carregar portfólio</h2><p style="color:var(--muted);">${esc(e.message)}</p></div>`;
+        document.getElementById("app").innerHTML = `<div class="container" style="padding:60px 24px;"><h2>Erro ao carregar portfólio</h2><p>${esc(e.message)}</p></div>`;
       }
     })();
   </script>
