@@ -472,22 +472,22 @@
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/4056-3.1.png",
           "poster": "",
-          "mediaMaxWidth": "",
-          "mediaMaxHeight": "",
+          "mediaMaxWidth": "1080px",
+          "mediaMaxHeight": "1080px",
           "mediaFit": "cover",
           "ctaLabel": "Ler newsletter",
           "ctaEnabled": true,
           "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
           "frameType": "computer",
-          "mediaLayout": "row"
+          "mediaLayout": "grid2"
         },
         {
           "theme": "dark",
           "title": "Jornada clara,\ndados vivos e\ndecisão ágil",
           "mediaUrl": "./assets/9507-5.png",
           "poster": "",
-          "mediaMaxWidth": "",
-          "mediaMaxHeight": "",
+          "mediaMaxWidth": "270px",
+          "mediaMaxHeight": "480px",
           "mediaFit": "contain",
           "ctaLabel": "Ver fluxo na prática",
           "ctaEnabled": true,
@@ -535,7 +535,8 @@
       "mediaFit": "contain",
       "mediaLayout": "grid-2",
       "tools": [],
-      "frameType": "none"
+      "frameType": "none",
+      "ctaAlign": "center"
     },
     {
       "id": "work-1798504103672",
@@ -642,23 +643,21 @@
           "name": "Google Gemini",
           "domain": "https://gemini.google.com/?hl=pt-BR",
           "customLogo": ""
-        },
-        {
-          "name": "Google Flow",
-          "domain": "https://www.google.com/search?q=logo+do+ggogle+flow&rlz=1C1GCEB_enBR1221BR1221&oq=logo+do+ggogle+flow&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCDQyMTRqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8",
-          "customLogo": "./assets/4928-flow.jpg"
         }
       ],
-      "ctaEnabled": true,
+      "ctaEnabled": false,
       "ctaLabel": "",
       "ctaUrl": "",
       "ctaStyle": "primary",
-      "mediaMaxWidth": "480px",
-      "mediaMaxHeight": "270px",
+      "mediaMaxWidth": "360px",
+      "mediaMaxHeight": "360px",
       "bodySize": "12px",
       "mediaFit": "cover",
-      "mediaLayout": "grid-5",
-      "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL"
+      "mediaLayout": "grid5",
+      "customBadge": "ESTRATÉGIA DE PRODUTO & CRM MULTICANAL",
+      "gridColumns": 5,
+      "zoomEnabled": true,
+      "ctaAlign": "center"
     },
     {
       "id": "work-1798666123222",
