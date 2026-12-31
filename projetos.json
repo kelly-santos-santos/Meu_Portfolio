@@ -905,8 +905,8 @@
       "sub": "Pingente de Turmalina Negra  | Projeto autoral",
       "mainMediaUrl": "./assets/7525-prpaganda-pedra-turmalina.mp4",
       "mainPoster": "",
-      "headline": "Projeto autoral / Estudo de criação de vídeo com IA para avaliação de produto\n\n",
-      "subline": "Acessórios místicos, narrativa simbólica e direção com IA. Projeto autoral e sem vínculo comercial com a marca, criado como estudo prático de vídeo com IA para avaliação e apresentação de produto.",
+      "headline": "Propósito, significado e cuidado em cada detalhe da jornada do cliente.\n",
+      "subline": "Vídeo que une o valor simbólico da pedra à experiência caprichada de entrega, fortalecendo o vínculo com clientes de nicho. Projeto autoral e sem vínculo comercial com a marca.",
       "scenes": [
         {
           "mediaUrl": "",
@@ -914,7 +914,13 @@
         }
       ],
       "activitiesTitle": "",
-      "activities": [],
+      "activities": [
+        "Estratégia de comunicação para públicos de nicho e comunidades",
+        "Posicionamento de produto baseado em significado e valor percebido",
+        "Integração entre experiência física (embalagem) e canais digitais",
+        "Direção de cena e demonstração de produto com inteligência artificial",
+        "Redação envolvente para réguas de relacionamento e retenção."
+      ],
       "tools": [
         {
           "name": "Google Gemini",
