@@ -368,11 +368,10 @@
     const TYPE_LABELS = { graphicDesign: "Design Gráfico", videoEditing: "Edição de Vídeo", motionGraphic: "Motion Graphic", contentCreator: "Criação de Conteúdo", campaignIdea: "Ideia de Campanha", videoGallery: "Galeria de Vídeos" };
     let state = null, selectedWorkIdx = 0, uploadTarget = null;
 
-    const tokenField=document.getElementById('gh-token');
-    const rememberField=document.getElementById('gh-remember');
-    try {const old=sessionStorage.getItem('kelly-gh-token');if(old){tokenField.value=old;rememberField.checked=true;}}catch(_){}
-    tokenField.addEventListener('input',()=>{try{if(rememberField.checked)sessionStorage.setItem('kelly-gh-token',tokenField.value);}catch(_){}});
-    rememberField.addEventListener('change',()=>{try{if(rememberField.checked)sessionStorage.setItem('kelly-gh-token',tokenField.value);else sessionStorage.removeItem('kelly-gh-token');}catch(_){}});
+    const tokenInput=document.getElementById('gh-token'),tokenKeep=document.getElementById('gh-remember');
+    try{const v=sessionStorage.getItem('kelly-gh-token');if(v){tokenInput.value=v;tokenKeep.checked=true;}}catch(_){}
+    tokenInput.addEventListener('input',()=>{try{if(tokenKeep.checked)sessionStorage.setItem('kelly-gh-token',tokenInput.value);}catch(_){}});
+    tokenKeep.addEventListener('change',()=>{try{if(tokenKeep.checked)sessionStorage.setItem('kelly-gh-token',tokenInput.value);else sessionStorage.removeItem('kelly-gh-token');}catch(_){}});
     let draftTimer;
     function markDirty(){clearTimeout(draftTimer);draftTimer=setTimeout(()=>{if(!state)return;try{localStorage.setItem('kelly-portfolio-draft',JSON.stringify(state));setStatus('Rascunho salvo neste navegador. Ainda não publicado no GitHub.');}catch(e){setStatus('Não foi possível salvar rascunho local: '+e.message);}},300);}
     function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 2800); }
@@ -390,7 +389,7 @@
       <div class="grid-3"><div class="field"><label>Tamanho da mídia</label><select onchange="setSizePreset('${path}',this.value)">${SIZE_PRESETS.map(p=>`<option value="${p.w}|${p.h}" ${selected===`${p.w}|${p.h}`?'selected':''}>${p.label}</option>`).join('')}</select></div>
       <div class="field"><label>Ajuste</label><select onchange="setPathProp('${path}','mediaFit',this.value)"><option value="contain" ${(obj.mediaFit||'contain')==='contain'?'selected':''}>Inteira (contain)</option><option value="cover" ${obj.mediaFit==='cover'?'selected':''}>Preencher (cover)</option></select></div>
       <div class="field"><label>Moldura</label><select onchange="setPathProp('${path}','frameType',this.value)">${[['none','Sem moldura'],['phone','Celular real (vertical)'],['computer','Monitor horizontal com base']].map(([v,l])=>`<option value="${v}" ${(obj.frameType||'none')===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
-      <div class="grid-2"><div class="field"><label>Disposição</label><select onchange="setPathProp('${path}','mediaLayout',this.value)">${LAYOUT_OPTIONS.map(([v,l])=>`<option value="${v}" ${(obj.mediaLayout||'row')===v?'selected':''}>${l}</option>`).join('')}</select></div></div>${path.startsWith('showcaseSections.')?`<div class="field"><label>Colunas da grade</label><select onchange="setPathProp('${path}','gridColumns',Number(this.value))">${[2,3,4,5,6].map(n=>`<option value="${n}" ${Number(obj.gridColumns||2)===n?'selected':''}>${n} colunas</option>`).join('')}</select></div>`:''}`;
+      <div class="grid-2"><div class="field"><label>Disposição</label><select onchange="setPathProp('${path}','mediaLayout',this.value)">${LAYOUT_OPTIONS.map(([v,l])=>`<option value="${v}" ${(obj.mediaLayout||'row')===v?'selected':''}>${l}</option>`).join('')}</select></div></div>`;
     }
     function renderFixedMediaControls() {
       [["hero","hero"],["about","about"],["trajetoria","trajetoria"],["skills","skills"],["whatIDo","whatIDo"],["worksOverview","worksOverview"],["workProcess","workProcess"],["additionalInfo","additionalInfo"],["whyMe","whyMe"],["thankYou","thankYou"]].forEach(([id, key]) => {
@@ -454,7 +453,7 @@
     }
 
     window.addWorkSection = (type) => { state.showcaseSections.push(createWorkTemplate(type)); selectedWorkIdx = state.showcaseSections.length - 1; renderWorksTab(); toast(`Novo bloco de ${TYPE_LABELS[type]} adicionado!`); };
-    window.selectWork = (idx) => { selectedWorkIdx = idx; renderWorksTab(); };
+    window.selectWork = (idx) => { syncFixedTabsToState(); selectedWorkIdx = idx; renderWorksTab(); };
     window.moveWork = (idx, dir, ev) => { ev.stopPropagation(); const t = idx + dir; if (t < 0 || t >= state.showcaseSections.length) return; const arr = state.showcaseSections; [arr[idx], arr[t]] = [arr[t], arr[idx]]; selectedWorkIdx = t; renderWorksTab(); };
     window.duplicateWork = (idx, ev) => { ev.stopPropagation(); const copy = JSON.parse(JSON.stringify(state.showcaseSections[idx])); copy.id = "work-" + Date.now(); copy.title = (copy.title || "Projeto") + " (Cópia)"; state.showcaseSections.splice(idx + 1, 0, copy); selectedWorkIdx = idx + 1; renderWorksTab(); toast("Bloco duplicado!"); };
     window.deleteWork = (idx, ev) => { ev.stopPropagation(); if (!confirm("Remover este bloco de trabalho?")) return; state.showcaseSections.splice(idx, 1); selectedWorkIdx = Math.max(0, Math.min(selectedWorkIdx, state.showcaseSections.length - 1)); renderWorksTab(); toast("Bloco removido."); };
@@ -502,12 +501,9 @@
       return `<h4 class="sec-h">Vídeos e detalhes individuais</h4>${cards.map((c,j)=>`<div class="item-box"><div class="item-top"><strong>Card ${j+1}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.cards',${j})">Remover</button></div>
       <div class="grid-3"><div class="field"><label>Número</label><input value="${esc(c.number||'')}" onchange="setField('${basePath}.cards',${j},'number',this.value)"></div><div class="field"><label>Título</label><input value="${esc(c.title||'')}" onchange="setField('${basePath}.cards',${j},'title',this.value)"></div><div class="field"><label>Subtítulo</label><input value="${esc(c.subtitle||'')}" onchange="setField('${basePath}.cards',${j},'subtitle',this.value)"></div></div>
       <div class="field"><label>Mídia / link / HTML iframe</label><div class="media-field-row"><input value="${esc(c.mediaUrl||'')}" onchange="setField('${basePath}.cards',${j},'mediaUrl',this.value)"><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.cards',${j},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.cards',${j},'mediaUrl','')">Limpar</button></div></div>
-      <div class="check-card"><input type="checkbox" ${c.zoomEnabled===true?'checked':''} onchange="setField('${basePath}.cards',${j},'zoomEnabled',this.checked)"><label>Exibir Ampliar neste vídeo</label></div>
       ${[['highlight','Destaque'],['description','Descrição'],['context','Contexto']].map(([k,l])=>`<div class="field"><label>${l}</label><textarea onchange="setField('${basePath}.cards',${j},'${k}',this.value)">${esc(c[k]||'')}</textarea></div>`).join('')}
       <div class="field"><label>Bullets (1 por linha)</label><textarea onchange="setField('${basePath}.cards',${j},'bullets',this.value.split('\n').filter(Boolean))">${esc((c.bullets||[]).join('\n'))}</textarea></div>
-      <h4 class="sec-h">Ferramentas / Logos</h4>${renderLogoSkillList(`${basePath}.cards.${j}.tools`,c.tools||[],false)}<button type="button" class="btn sm" onclick="addGalleryTool(${idx},${j})">+ Ferramenta</button>
-      <div class="check-card"><input type="checkbox" ${c.ctaEnabled?'checked':''} onchange="setField('${basePath}.cards',${j},'ctaEnabled',this.checked)"><label>CTA individual</label></div>
-      <div class="grid-2"><div class="field"><label>Texto CTA</label><input value="${esc(c.ctaLabel||'')}" onchange="setField('${basePath}.cards',${j},'ctaLabel',this.value)"></div><div class="field"><label>Link CTA / HTML a</label><input value="${esc(c.ctaUrl||'')}" onchange="setField('${basePath}.cards',${j},'ctaUrl',this.value)"></div></div>${extraMediaEditor(`${basePath}.cards.${j}`,c,idx,'cards',j)}</div>`).join('')}
+      <h4 class="sec-h">Ferramentas / Logos</h4>${renderLogoSkillList(`${basePath}.cards.${j}.tools`,c.tools||[],false)}<button type="button" class="btn sm" onclick="addGalleryTool(${idx},${j})">+ Ferramenta</button>${extraMediaEditor(`${basePath}.cards.${j}`,c,idx,'cards',j)}</div>`).join('')}
       <button type="button" class="btn sm" onclick="addGalleryCard(${idx})">+ Adicionar vídeo / card</button>`;
     }
     window.addGalleryCard=idx=>{const w=state.showcaseSections[idx];if(!Array.isArray(w.cards))w.cards=[];w.cards.push({title:'',mediaUrl:'',zoomEnabled:false,tools:[],bullets:[],ctaEnabled:false});renderWorksTab();};
@@ -568,7 +564,8 @@
             <div class="field"><label>Título do Grupo (seção agrupada)</label><input value="${esc(w.groupTitle || '')}" onchange="setWorkProp(${selectedWorkIdx},'groupTitle',this.value,false)" /></div>
             <div class="field"><label>Subtítulo do Grupo (seção agrupada)</label><input value="${esc(w.groupSub || '')}" onchange="setWorkProp(${selectedWorkIdx},'groupSub',this.value,false)" /></div>
           </div>
-          ${renderMediaControls(basePath, w)}`;
+          ${renderMediaControls(basePath, w)}
+          <div class="field"><label>Colunas da grade</label><select onchange="setWorkProp(${selectedWorkIdx},'gridColumns',Number(this.value),false)">${[2,3,4,5,6].map(n=>`<option value="${n}" ${Number(w.gridColumns||2)===n?'selected':''}>${n} colunas</option>`).join('')}</select></div>`;
 
       if (w.type === "graphicDesign") {
         bodyHtml += `<h4 class="sec-h">Peças</h4>${(w.pieces || []).map((p, i) => `<div class="item-box"><div class="item-top"><strong>Peça ${i + 1} ${mediaKindBadge(p.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.pieces',${i})">Remover</button></div><div class="grid-2"><div class="field"><label>Imagem, Vídeo ou YouTube</label><div class="media-field-row"><input value="${esc(p.mediaUrl || '')}" onchange="setField('${basePath}.pieces',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.pieces',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.pieces',${i},'mediaUrl','',true)">Limpar</button></div></div><div class="field"><label>Legenda</label><input value="${esc(p.caption || '')}" onchange="setField('${basePath}.pieces',${i},'caption',this.value)" /></div></div>${extraMediaEditor(`${basePath}.pieces.${i}`,p,selectedWorkIdx,'pieces',i)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'pieces',{mediaUrl:'',caption:''})" style="margin-bottom:14px;">+ Adicionar Peça</button><div class="field"><label>Entregas (1 por linha)</label><textarea onchange="setWorkLines(${selectedWorkIdx},'deliverables',this.value)">${esc((w.deliverables || []).join("\n"))}</textarea></div>`;
@@ -586,6 +583,7 @@
         bodyHtml += `<div class="field"><label>Headline</label><textarea onchange="setWorkProp(${selectedWorkIdx},'headline',this.value,false)">${esc(w.headline || '')}</textarea></div><div class="field"><label>Descrição</label><textarea onchange="setWorkProp(${selectedWorkIdx},'description',this.value,false)">${esc(w.description || '')}</textarea></div><h4 class="sec-h">Celulares</h4>${(w.phones || []).map((ph, i) => `<div class="item-box"><div class="item-top"><strong>Celular ${i + 1} ${mediaKindBadge(ph.mediaUrl)}</strong><button type="button" class="btn sm danger" onclick="removeArr('${basePath}.phones',${i})">Remover</button></div><div class="grid-3"><div class="field"><label>Tema</label><select onchange="setField('${basePath}.phones',${i},'theme',this.value)"><option value="dark" ${ph.theme==='dark'?'selected':''}>Escuro</option><option value="light" ${ph.theme==='light'?'selected':''}>Claro</option></select></div><div class="field"><label>Texto</label><input value="${esc((ph.title||'').replace(/\n/g,' / '))}" onchange="setField('${basePath}.phones',${i},'title',this.value.replace(/\s*\/\s*/g,'\n'))" /></div><div class="field"><label>Mídia</label><div class="media-field-row"><input value="${esc(ph.mediaUrl || '')}" onchange="setField('${basePath}.phones',${i},'mediaUrl',this.value,true)" /><button type="button" class="btn sm" onclick="uploadArrMedia('${basePath}.phones',${i},'mediaUrl')">⬆ Subir</button><button type="button" class="btn sm danger" onclick="setField('${basePath}.phones',${i},'mediaUrl','',true)">Limpar</button></div></div></div>${extraMediaEditor(`${basePath}.phones.${i}`,ph,selectedWorkIdx,'phones',i)}</div>`).join("")}<button type="button" class="btn sm" onclick="pushToWorkArr(${selectedWorkIdx},'phones',{theme:'dark',title:'',mediaUrl:'',poster:''})">+ Adicionar Celular</button>`;
       }
 
+      if(['videoEditing','motionGraphic'].includes(w.type)) bodyHtml+=renderGalleryEditor(w,basePath,selectedWorkIdx);
       if(w.type==='videoGallery') bodyHtml+=renderGalleryEditor(w,basePath,selectedWorkIdx);
       if(!['videoEditing','motionGraphic'].includes(w.type)) bodyHtml+=extraWorkTools(basePath,w,selectedWorkIdx);
       bodyHtml+=`<button type="button" class="btn sm" onclick="applyWorkMediaSettings(${selectedWorkIdx})">Aplicar configurações do bloco a todas as mídias</button>`;
@@ -593,7 +591,7 @@
       const ctaOn = w.ctaEnabled !== undefined ? Boolean(w.ctaEnabled) : Boolean(w.demoEnabled);
       bodyHtml += `<h4 class="sec-h">Botão CTA desta Seção (Opcional)</h4><div class="check-card"><input type="checkbox" id="w-cta-chk" ${ctaOn ? "checked" : ""} onchange="setWorkCtaProp(${selectedWorkIdx},'ctaEnabled',this.checked)" /><label for="w-cta-chk">Habilitar botão CTA</label></div><div class="grid-3"><div class="field"><label>Texto</label><input value="${esc(w.ctaLabel || '')}" onchange="setWorkCtaProp(${selectedWorkIdx},'ctaLabel',this.value)" /></div><div class="field"><label>Link</label><input value="${esc(w.ctaUrl || '')}" onchange="setWorkCtaProp(${selectedWorkIdx},'ctaUrl',this.value)" /></div><div class="field"><label>Estilo</label><select onchange="setWorkCtaProp(${selectedWorkIdx},'ctaStyle',this.value)"><option value="primary" ${w.ctaStyle==='primary'?'selected':''}>Escuro</option><option value="secondary" ${w.ctaStyle==='secondary'?'selected':''}>Claro</option></select></div></div></div>`;
       box.innerHTML = bodyHtml;
-      document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty();
+      document.getElementById("json-raw").value = JSON.stringify(state, null, 2);
     }
 
     window.setWorkProp = (idx, key, val, rerender) => { state.showcaseSections[idx][key] = val; document.getElementById("json-raw").value = JSON.stringify(state, null, 2); markDirty(); if (rerender) renderWorksTab(); };
@@ -607,7 +605,7 @@
     window.uploadArrLogo = (arrPath, idx, key) => { uploadToInput(null, "image/*", (rel) => { setField(arrPath, idx, key, rel, true); }); };
     window.uploadArrMedia = (arrPath, idx, key) => { uploadToInput(null, "image/*,video/mp4,video/webm", (rel) => { setField(arrPath, idx, key, rel, true); }); };
 
-    window.applySkillPreference=(key)=>{const list=state.skills[key]||[];if(!list.length)return;const size=list[0].logoSize||'46px';list.forEach(it=>it.logoSize=size);markDirty();renderEditors();toast('Preferência aplicada aos itens do bloco.');};
+    window.applySkillPreference=key=>{const a=state.skills[key]||[];if(!a.length)return;const size=a[0].logoSize||'46px';a.forEach(x=>x.logoSize=size);markDirty();renderEditors();toast('Preferência aplicada dentro do bloco');};
     function renderEditors() {
       const h = state.hero, ab = state.about, tr = state.trajetoria, sk = state.skills, wd = state.whatIDo, wo = state.worksOverview, wp = state.workProcess, ai = state.additionalInfo, wm = state.whyMe, ty = state.thankYou;
       document.getElementById("nav-brand").value = state.nav?.brand || "";
@@ -667,7 +665,7 @@
         if (!state.meta) state.meta = {};
         state.meta.updated_at = new Date().toISOString().slice(0, 10);
         await githubPut("projetos.json", b64Utf8(JSON.stringify(state, null, 2)), "Atualiza projetos.json via Admin");
-        setStatus("Gravado no GitHub. A publicação depende do serviço de deploy configurado."); localStorage.removeItem('kelly-portfolio-draft');
+        setStatus("Gravado no GitHub. A publicação depende do serviço de deploy configurado."); localStorage.removeItem('kelly-portfolio-draft'); clearTimeout(draftTimer);
         toast("Gravado no GitHub!");
       } catch (e) { setStatus("Erro ao gravar: " + e.message); toast("Falha ao gravar no GitHub."); }
     };
