@@ -472,13 +472,13 @@
           "title": "Foco no que\nrealmente gera\nresultado",
           "mediaUrl": "./assets/4056-3.1.png",
           "poster": "",
-          "mediaMaxWidth": "1080px",
-          "mediaMaxHeight": "1080px",
-          "mediaFit": "cover",
+          "mediaMaxWidth": "240px",
+          "mediaMaxHeight": "180px",
+          "mediaFit": "contain",
           "ctaLabel": "Ler newsletter",
           "ctaEnabled": true,
           "ctaUrl": "./assets/2454-newsletter-orquestracao-de-jornadas.html",
-          "frameType": "computer",
+          "frameType": "none",
           "mediaLayout": "grid2"
         },
         {
@@ -492,7 +492,7 @@
           "ctaLabel": "Ver fluxo na prática",
           "ctaEnabled": true,
           "ctaUrl": "./assets/7167-a-sexta-da-mariah---jornada-de-delivery-animada.html",
-          "mediaLayout": "row",
+          "mediaLayout": "grid2",
           "frameType": "phone"
         }
       ],
@@ -502,28 +502,36 @@
           "caption": "",
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
-          "mediaFit": "contain"
+          "mediaFit": "contain",
+          "frameType": "none",
+          "mediaLayout": "grid2"
         },
         {
           "mediaUrl": "",
           "caption": "",
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
-          "mediaFit": "contain"
+          "mediaFit": "contain",
+          "frameType": "none",
+          "mediaLayout": "grid2"
         },
         {
           "mediaUrl": "",
           "caption": "",
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
-          "mediaFit": "contain"
+          "mediaFit": "contain",
+          "frameType": "none",
+          "mediaLayout": "grid2"
         },
         {
           "mediaUrl": "",
           "caption": "",
           "mediaMaxWidth": "240px",
           "mediaMaxHeight": "180px",
-          "mediaFit": "contain"
+          "mediaFit": "contain",
+          "frameType": "none",
+          "mediaLayout": "grid2"
         }
       ],
       "ctaEnabled": false,
@@ -533,7 +541,7 @@
       "mediaMaxWidth": "240px",
       "mediaMaxHeight": "180px",
       "mediaFit": "contain",
-      "mediaLayout": "grid-2",
+      "mediaLayout": "grid2",
       "tools": [],
       "frameType": "none",
       "ctaAlign": "center"
