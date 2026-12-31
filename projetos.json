@@ -543,7 +543,7 @@
       "type": "motionGraphic",
       "num": "08",
       "title": "PROJETO DE PRODUTO & IA",
-      "sub": "O Futuro da Candidatura Inteligente | Produto digital, automação e decisão orientada por dados | Produto digital, demonstração de sistema e comunicação orientada a dados ",
+      "sub": "",
       "mainMediaUrl": "./assets/2302-vinheta_-painel-estrat-gico-de-candidaturas-.mp4",
       "mainPoster": "",
       "headline": "Menos busca manual, mais precisão na escolha.\nMonitoramento contínuo de vagas em CRM e Marketing, análise de aderência ao perfil e apoio na criação de cartas personalizadas.",
@@ -552,9 +552,9 @@
         {
           "mediaUrl": "",
           "label": "",
-          "mediaMaxWidth": "360px",
-          "mediaMaxHeight": "360px",
-          "mediaFit": "contain",
+          "mediaMaxWidth": "1280px",
+          "mediaMaxHeight": "720px",
+          "mediaFit": "cover",
           "mediaLayout": "grid2"
         }
       ],
@@ -579,9 +579,9 @@
       "ctaStyle": "primary",
       "bodySize": "12px",
       "mediaLayout": "grid2",
-      "mediaMaxWidth": "360px",
-      "mediaMaxHeight": "360px",
-      "mediaFit": "contain",
+      "mediaMaxWidth": "1280px",
+      "mediaMaxHeight": "720px",
+      "mediaFit": "cover",
       "customBadge": "PROJETOS COM I.A",
       "ctaAlign": "center"
     },
