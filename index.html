@@ -462,21 +462,9 @@
     .lb-nav.hidden { display: none; }
     .lb-hint { text-align: center; font-size: 11.5px; color: rgba(235, 230, 220, 0.7); padding: 8px 16px 12px; }
   
-/* Galerias de projetos conforme referencias */
-.project-gallery{display:grid;grid-template-columns:repeat(var(--gallery-cols,2),minmax(0,1fr));gap:14px;align-items:start}
-.project-gallery.layout-row{display:flex;flex-wrap:wrap}.project-gallery.layout-row>*{flex:1 1 210px}
-.project-gallery.layout-column{grid-template-columns:1fr}
-.project-gallery.layout-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.project-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;min-width:0}
-.project-card .project-media{background:#1d1c18;min-height:120px}.project-card .media-fit{max-height:380px}
-.project-card .project-body{padding:12px;font-size:12px;color:var(--muted)}
-.project-card .project-body h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:500;color:var(--ink);line-height:1.15;margin:4px 0}
-.project-card .project-body p{margin:7px 0;white-space:pre-line}.project-card .project-body strong{color:var(--ink)}
-.project-card .project-body .bullet-list{font-size:12px;gap:5px;margin:8px 0}
-.project-toggle{display:block;width:calc(100% - 16px);margin:8px;border:0;border-radius:999px;background:var(--ink);color:white;padding:8px;cursor:pointer;font-size:11px;font-weight:600}
-.project-card .project-details[hidden]{display:none}.project-card .tool-badge-pill{font-size:11px}.project-card .btn{margin-top:9px}
-.computer-mockup{width:100%;max-width:640px;margin:auto}.computer-screen{border:8px solid #1d1c18;border-radius:14px;padding:8px;background:#eae5da;overflow:hidden}.computer-stand{width:25%;height:16px;background:#1d1c18;margin:auto;border-radius:0 0 8px 8px}
-@media(max-width:650px){.project-gallery{grid-template-columns:repeat(min(2,var(--gallery-cols,2)),minmax(0,1fr))}.project-gallery.layout-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}}
+.computer-mockup{max-width:640px;width:100%;margin:auto}.computer-screen{border:8px solid #1d1c18;border-radius:14px;padding:8px;background:#ede7dc;overflow:hidden}.computer-stand{width:25%;height:16px;background:#1d1c18;margin:auto}
+.media-layout-grid{display:grid!important;grid-template-columns:repeat(var(--media-cols,2),minmax(0,1fr))!important}.media-layout-column{display:flex!important;flex-direction:column}.media-layout-row{display:flex!important;flex-wrap:wrap}.media-layout-row>*{flex:1 1 180px}
+@media(max-width:650px){.media-layout-grid{grid-template-columns:repeat(min(2,var(--media-cols,2)),minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -654,35 +642,18 @@
     const ZOOM_BTN_HTML = `<button type="button" class="zoom-trigger-btn" aria-label="Ampliar mídia" title="Ampliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Ampliar</span></button>`;
 
     
-function safeEmbedSource(value){
- const v=String(value||'').trim(); if(!/^<iframe\b/i.test(v)) return '';
- const doc=new DOMParser().parseFromString(v,'text/html');const el=doc.body.firstElementChild;
- if(!el||el.tagName!=='IFRAME'||doc.body.children.length!==1)return '';
- try {const u=new URL(el.getAttribute('src')||'',location.href);return u.protocol==='https:'?u.href:'';}catch(_){return '';}
-}
-function renderFramedMedia(html,kind='none'){
- if(kind==='computer')return `<div class="computer-mockup"><div class="computer-screen">${html}</div><div class="computer-stand"></div></div>`;
- if(kind==='phone')return `<div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen">${html}</div></div>`;
- return html;
-}
-function galleryClass(layout){return ['row','column','grid'].includes(layout)?'layout-'+layout:'layout-auto';}
-function safeLink(v){let s=String(v||'').trim();if(/^<a\b/i.test(s)){const el=new DOMParser().parseFromString(s,'text/html').body.firstElementChild;s=el?.tagName==='A'?el.getAttribute('href')||'':'';}return /^(https?:\/\/|mailto:|tel:|#|\.\/)/i.test(s)?s:'';}
-function renderGalleryCard(card,index,section){
- const media=renderAutoMedia(card.mediaUrl||'',card.poster||'',card.title||'Projeto',card.orientation||'horizontal',{maxWidth:card.mediaMaxWidth,maxHeight:card.mediaMaxHeight,fit:card.mediaFit},card.zoomEnabled===true && section.zoomEnabled!==false);
- const tools=(card.tools||[]).filter(t=>t&&t.name);
- const bullets=(card.bullets||[]).filter(Boolean);
- const link=safeLink(card.ctaUrl);
- const details=card.description||card.highlight||card.context||bullets.length||tools.length||link;
- return `<article class="project-card"><div class="project-media">${renderFramedMedia(media.html,card.frameType||'none')}</div>${details?`<button type="button" class="project-toggle" aria-expanded="true" onclick="const d=this.parentElement.querySelector('.project-details');d.hidden=!d.hidden;this.setAttribute('aria-expanded',String(!d.hidden));this.textContent=d.hidden?'Mostrar detalhes ▾':'Ocultar detalhes ⌃'">Ocultar detalhes ⌃</button>`:''}<div class="project-details"><div class="project-body">${card.number?`<div class="sec-num" style="font-size:16px">${esc(card.number)}</div>`:''}${card.title?`<h3>${esc(card.title)}</h3>`:''}${card.subtitle?`<p>${esc(card.subtitle)}</p>`:''}${card.highlight?`<p><strong>${esc(card.highlight)}</strong></p>`:''}${card.description?`<p>${esc(card.description)}</p>`:''}${card.context?`<p>${esc(card.context)}</p>`:''}${bullets.length?`<ul class="bullet-list">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${tools.length?`<div class="tools-logos-row">${tools.map(t=>`<span class="tool-badge-pill">${renderOfficialLogo(t.name,t.domain,t.customLogo,'logo-sm')}${esc(t.name)}</span>`).join('')}</div>`:''}${card.ctaEnabled&&link?`<a class="btn primary sm" href="${esc(link)}" ${/^https?:/i.test(link)?'target="_blank" rel="noopener"':''}>${esc(card.ctaLabel||'Ver projeto ↗')}</a>`:''}</div></div></article>`;
-}
+function extractEmbed(v){const s=String(v||'').trim();if(!/^<iframe\b/i.test(s))return '';const el=new DOMParser().parseFromString(s,'text/html').body.firstElementChild;if(!el||el.tagName!=='IFRAME')return '';try{const u=new URL(el.getAttribute('src')||'',location.href);return u.protocol==='https:'?u.href:'';}catch{return '';}}
+function safeHref(v){let s=String(v||'').trim();if(/^<a\b/i.test(s)){const el=new DOMParser().parseFromString(s,'text/html').body.firstElementChild;s=el?.tagName==='A'?(el.getAttribute('href')||''):'';}return /^(https?:\/\/|mailto:|tel:|#|\.\/)/i.test(s)?s:'';}
+function renderItemCtaPublic(item){const url=safeHref(item.ctaUrl);return item.ctaEnabled&&url?`<div class="cta-row" style="margin-top:10px"><a class="btn primary sm" href="${esc(url)}" ${/^https?:/i.test(url)?'target="_blank" rel="noopener"':''}>${esc(item.ctaLabel||'Ver projeto ↗')}</a></div>`:'';}
+function frameMedia(html,frame){if(frame==='computer')return `<div class="computer-mockup"><div class="computer-screen">${html}</div><div class="computer-stand"></div></div>`;if(frame==='phone')return `<div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen">${html}</div></div>`;return html;}
+function layoutClass(layout){return ['grid','row','column'].includes(layout)?'media-layout-'+layout:'';}
 
 function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal", sizeOpts = {}, showZoom = true) {
-      const embedSource=safeEmbedSource(mediaUrl);
-      const m = embedSource || normPath(mediaUrl), p = normPath(posterUrl);
+      const embed=extractEmbed(mediaUrl); const m = embed || normPath(mediaUrl), p = normPath(posterUrl);
       if (!m) return { html: "", kind: "empty" };
       const styleAttr = buildMediaStyle(sizeOpts) ? ` style="${esc(buildMediaStyle(sizeOpts))}"` : "";
       const zoomBtn = showZoom ? ZOOM_BTN_HTML : "";
-      if(embedSource){const vert=orientation==='vertical';return {kind:'iframe',html:`<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(embedSource)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${vert?'vertical':'horizontal'}"><iframe class="${vert?'media-iframe-vertical':'media-iframe'}"${styleAttr} src="${esc(embedSource)}" title="${esc(alt)}" loading="lazy" allowfullscreen></iframe>${zoomBtn}</div>`};}
+      if(embed)return {kind:'iframe',html:`<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(embed)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><iframe class="${orientation==='vertical'?'media-iframe-vertical':'media-iframe'}" src="${esc(embed)}" title="${esc(alt)}" loading="lazy" allowfullscreen></iframe>${zoomBtn}</div>`};
       const emb = getEmbedVideoInfo(m);
       if (emb) {
         const isVert = (orientation === "vertical" || emb.isShort);
@@ -763,14 +734,14 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
             : `<div class="phone-overlay-title ${isDark ? "dark" : ""} ${m.html ? "" : "static"}">${esc(item.title)}</div>`)
         : "";
       const inside=(m.kind==='iframe'||m.kind==='video')?`${titleHtml}${m.html}`:`${m.html}${titleHtml}`;
-      return renderFramedMedia(inside,item.frameType||'phone');
+      return `<div>${frameMedia(inside,item.frameType||'phone')}${renderItemCtaPublic(item)}</div>`;
     }
 
     function renderWorkCta(item, marginTop = "20px") {
       const enabled = item.ctaEnabled !== undefined ? Boolean(item.ctaEnabled) : Boolean(item.demoEnabled);
-      const rawUrl = safeLink(item.ctaUrl || item.demoUrl || '');
-      if (!enabled || !rawUrl) return '';
-      const url = rawUrl;
+      const rawUrl = String(item.ctaUrl || item.demoUrl || "").trim();
+      if (!enabled || !has(rawUrl)) return "";
+      const url = rawUrl.startsWith("#") || /^(mailto:|tel:|https?:)/i.test(rawUrl) ? rawUrl : normPath(rawUrl);
       const isExternal = /^https?:/i.test(url);
       const label = String(item.ctaLabel || item.demoLabel || "Ver Projeto Completo ↗").trim();
       const btnCls = item.ctaStyle === "secondary" ? "btn" : "btn primary";
@@ -785,12 +756,6 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
       const headTitle = has(item.groupTitle) ? item.groupTitle : item.title;
       const headSub = has(item.groupSub) ? item.groupSub : item.sub;
 
-      if (item.type === "videoGallery" || (item.type === "videoEditing" && Array.isArray(item.cards) && item.cards.length)) {
-        const cards=(item.cards||[]).filter(c=>c&&((c.mediaUrl||'').trim()||(c.title||'').trim()));
-        if(!cards.length)return '';
-        const cols=Math.max(1,Math.min(6,Number(item.gridColumns)||2));
-        return `<section class="band" id="${secId}"><div class="container"><div class="sec-num">${esc(numLabel)}</div>${has(headTitle)?`<h2 class="sec-title">${esc(headTitle)}</h2>`:''}${has(headSub)?`<div class="sec-sub">${esc(headSub)}</div>`:''}<div class="project-gallery ${galleryClass(item.mediaLayout)}" style="--gallery-cols:${cols}">${cards.slice(0,item.mediaLayout==='grid'?6:undefined).map((c,j)=>renderGalleryCard(c,j,item)).join('')}</div>${ctaHtml}</div></section>`;
-      }
       if (item.type === "graphicDesign") {
         const pieces = (item.pieces || []).filter(p => has(p.mediaUrl));
         const deliv = (item.deliverables || []).filter(has);
@@ -805,7 +770,7 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
                 <div class="pieces-grid">
                   ${pieces.map((p, i) => {
                     const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }, p.zoomEnabled !== false && showZoom);
-                    return `<div class="piece-card media-removable"><div class="piece-stage">${renderFramedMedia(m.html,p.frameType||item.frameType||'none')}</div>${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`;
+                    return `<div class="piece-card media-removable"><div class="piece-stage">${frameMedia(m.html,p.frameType||item.frameType||'none')}</div>${renderItemCtaPublic(p)}${has(p.caption) ? `<div class="piece-caption">${esc(p.caption)}</div>` : ""}</div>`;
                   }).join("")}
                 </div>` : ""}
               ${deliv.length ? `<div>${has(item.deliverablesTitle) ? `<div class="mini-label">${esc(item.deliverablesTitle)}</div>` : ""}<ul class="bullet-list">${deliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : ""}
@@ -873,7 +838,7 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
               ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
               <div class="media-split-cc ${acts.length && hasRight ? "" : "single-col"}">
                 ${acts.length ? `<div>${has(item.activitiesTitle) ? `<div class="mini-label">${esc(item.activitiesTitle)}</div>` : ""}<ul class="bullet-list">${acts.map(a => `<li>${esc(a.label)}</li>`).join("")}</ul>${ctaHtml}</div>` : ""}
-                ${hasRight ? `<div>${reels.length ? `<div class="phones-grid project-gallery ${galleryClass(item.mediaLayout)}" style="--gallery-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${reels.slice(0,item.mediaLayout==='grid'?6:undefined).map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}
+                ${hasRight ? `<div>${reels.length ? `<div class="phones-grid ${layoutClass(item.mediaLayout)}" style="--media-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${reels.slice(0,item.mediaLayout==='grid'?6:undefined).map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}${socials.length ? `<div class="social-icons-bar">${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}</div>` : ""}${!acts.length ? ctaHtml : ""}</div>` : (!acts.length ? ctaHtml : "")}
               </div>
             </div>
           </section>`;
@@ -893,7 +858,7 @@ function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = 
               ${has(headSub) ? `<div class="sec-sub">${esc(headSub)}</div>` : ""}
               <div class="media-split-ci ${hasLeft && hasRight ? "" : "single-col"}">
                 ${hasLeft ? `<div>${has(item.conceptLabel) ? `<div class="mini-label">${esc(item.conceptLabel)}</div>` : ""}${has(item.headline) ? `<div class="camp-headline">${esc(item.headline)}</div>` : ""}${has(item.description) ? `<p style="color:var(--muted);font-size:14.5px;margin-bottom:20px;">${esc(item.description)}</p>` : ""}${has(item.audience) ? `${has(item.audienceLabel) ? `<div class="mini-label">${esc(item.audienceLabel)}</div>` : ""}<p style="color:var(--muted);font-size:14px;">${esc(item.audience)}</p>` : ""}${ctaHtml}</div>` : ""}
-                ${hasRight ? `<div>${phones.length ? `<div class="phones-grid project-gallery ${galleryClass(item.mediaLayout)}" style="--gallery-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${phones.slice(0,item.mediaLayout==='grid'?6:undefined).map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row">${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}
+                ${hasRight ? `<div>${phones.length ? `<div class="phones-grid ${layoutClass(item.mediaLayout)}" style="--media-cols:${Math.max(1,Math.min(6,Number(item.gridColumns)||2))}">${phones.slice(0,item.mediaLayout==='grid'?6:undefined).map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}${thumbs.length ? `<div class="scenes-row">${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}</div>` : ""}${!hasLeft ? ctaHtml : ""}</div>` : (!hasLeft ? ctaHtml : "")}
               </div>
             </div>
           </section>`;
