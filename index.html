@@ -89,7 +89,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto;
     }
     .media-fit {
       width: 100%;
@@ -445,78 +444,166 @@
       background: rgba(31, 30, 26, 0.94);
       transform: scale(1.04);
     }
-    .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn { opacity: 0; }
+    .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn {
+      opacity: 0;
+    }
     .media-zoom-wrap[data-zoom-kind="image"]:hover .zoom-trigger-btn,
-    .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn:focus-visible { opacity: 1; }
+    .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn:focus-visible {
+      opacity: 1;
+    }
     @media (hover: none) {
-      .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn { opacity: 0.9; }
+      .media-zoom-wrap[data-zoom-kind="image"] .zoom-trigger-btn {
+        opacity: 0.9;
+      }
     }
 
     /* Modal Lightbox */
     .lightbox {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(20, 19, 16, 0.93); backdrop-filter: blur(8px);
-      display: none; flex-direction: column; color: #ffffff; user-select: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20, 19, 16, 0.93);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      color: #ffffff;
+      user-select: none;
     }
     .lightbox.open { display: flex; }
     .lb-topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(20, 19, 16, 0.65); flex-wrap: wrap; z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(20, 19, 16, 0.65);
+      flex-wrap: wrap;
+      z-index: 5;
     }
     .lb-caption {
-      font-size: 13px; color: #ebe6dc; font-weight: 500;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(60vw, 620px);
+      font-size: 13px;
+      color: #ebe6dc;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: min(60vw, 620px);
     }
-    .lb-controls { display: flex; align-items: center; gap: 8px; }
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .lb-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1);
-      color: #ffffff; height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; transition: background 0.18s;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s;
     }
     .lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
     .lb-zoom-group { display: flex; align-items: center; gap: 6px; }
     .lb-zoom-group.hidden { display: none; }
 
     .lb-stage {
-      flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; padding: 20px 56px;
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px 56px;
     }
-    @media (max-width: 640px) { .lb-stage { padding: 14px 12px; } }
-    .lb-content { display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; }
+    @media (max-width: 640px) {
+      .lb-stage { padding: 14px 12px; }
+    }
+    .lb-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 100%;
+    }
     .lb-content img {
-      max-width: 90vw; max-height: 82vh; width: auto; height: auto; object-fit: contain;
-      border-radius: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-      transform-origin: center center; transition: transform 0.15s ease-out;
-      cursor: zoom-in; touch-action: none;
+      max-width: 90vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+      transition: transform 0.15s ease-out;
+      cursor: zoom-in;
+      touch-action: none;
     }
     .lb-content img.zoomed { cursor: grab; }
     .lb-content img.dragging { cursor: grabbing; transition: none; }
     .lb-content video {
-      max-width: 90vw; max-height: 82vh; width: auto; height: auto;
-      border-radius: 12px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      max-width: 90vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      background: #141311;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
     }
     .lb-content iframe.lb-iframe-h {
-      width: min(90vw, 1060px); aspect-ratio: 16 / 9; max-height: 82vh;
-      border: none; border-radius: 12px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      width: min(90vw, 1060px);
+      aspect-ratio: 16 / 9;
+      max-height: 82vh;
+      border: none;
+      border-radius: 12px;
+      background: #141311;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
     }
     .lb-content iframe.lb-iframe-v {
-      height: min(82vh, 760px); aspect-ratio: 9 / 16; max-width: 90vw;
-      border: none; border-radius: 16px; background: #141311; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      height: min(82vh, 760px);
+      aspect-ratio: 9 / 16;
+      max-width: 90vw;
+      border: none;
+      border-radius: 16px;
+      background: #141311;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
     }
     .lb-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(20, 19, 16, 0.72);
-      color: #ffffff; font-size: 22px; cursor: pointer; display: grid; place-items: center;
-      z-index: 6; transition: background 0.18s;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(20, 19, 16, 0.72);
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 6;
+      transition: background 0.18s;
     }
     .lb-nav:hover { background: rgba(255, 255, 255, 0.22); }
     .lb-nav.prev { left: 14px; }
     .lb-nav.next { right: 14px; }
     .lb-nav.hidden { display: none; }
-    .lb-hint { text-align: center; font-size: 11.5px; color: rgba(235, 230, 220, 0.7); padding: 8px 16px 12px; }
+    .lb-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(235, 230, 220, 0.7);
+      padding: 8px 16px 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -545,6 +632,7 @@
   </div>
 
   <script>
+
     const OFFICIAL_BRAND_SVGS = {
       canva: `<svg viewBox="0 0 48 48" class="brand-svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#3B6EF6"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#cg)"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14">Canva</text></svg>`,
       figma: `<svg viewBox="0 0 38 57" class="brand-svg"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`,
@@ -582,7 +670,6 @@
       { match: /after\s*effects|\bae\b/i, svg: "aftereffects", domain: "adobe.com" },
       { match: /claude/i, svg: "claude", domain: "claude.ai" },
       { match: /gemini/i, svg: "gemini", domain: "gemini.google.com" },
-      { match: /flow/i, domain: "labs.google" },
       { match: /chatgpt|openai/i, svg: "chatgpt", domain: "chatgpt.com" },
       { match: /copilot/i, domain: "copilot.microsoft.com" },
       { match: /perplexity/i, domain: "perplexity.ai" },
@@ -632,30 +719,6 @@
       return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function sanitizeSize(v = "") {
-      const s = String(v ?? "").trim();
-      if (!s) return "";
-      if (/^\d+$/.test(s)) return s + "px";
-      if (/^\d+(\.\d+)?(px|%|vw|vh|rem|em)$/i.test(s)) return s;
-      return "";
-    }
-
-    function buildBoxStyle(maxWidth = "") {
-      const w = sanitizeSize(maxWidth);
-      return w ? ` style="max-width:${esc(w)};width:100%;"` : "";
-    }
-
-    function buildMediaStyle(opts = {}) {
-      const parts = [];
-      const w = sanitizeSize(opts.maxWidth || opts.width);
-      const h = sanitizeSize(opts.maxHeight || opts.height);
-      const fit = (opts.fit === "cover" || opts.fit === "contain") ? opts.fit : "";
-      if (w) parts.push(`width:100%;max-width:${w};margin-left:auto;margin-right:auto`);
-      if (h) parts.push(`height:${h};max-height:${h}`);
-      if (fit) parts.push(`object-fit:${fit}`);
-      return parts.join(";");
-    }
-
     function guessDomainFromName(name = "") {
       const clean = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       for (const row of BRAND_DOMAIN_MAP) {
@@ -698,14 +761,23 @@
     function getEmbedVideoInfo(url = "") {
       const u = String(url || "").trim();
       if (!u) return null;
+      // YouTube (watch, youtu.be, shorts, embed, live, m.youtube, youtube-nocookie)
       const yt = u.match(/(?:(?:m\.|www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
       if (yt) {
         const isShort = /\/shorts\//i.test(u);
-        return { provider: "youtube", isShort, embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0` };
+        return {
+          provider: "youtube",
+          isShort,
+          embedUrl: `https://www.youtube.com/embed/${yt[1]}?rel=0`
+        };
       }
       const vimeo = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
       if (vimeo) {
-        return { provider: "vimeo", isShort: false, embedUrl: `https://player.vimeo.com/video/${vimeo[1]}` };
+        return {
+          provider: "vimeo",
+          isShort: false,
+          embedUrl: `https://player.vimeo.com/video/${vimeo[1]}`
+        };
       }
       return null;
     }
@@ -721,12 +793,10 @@
 
     const ZOOM_BTN_HTML = `<button type="button" class="zoom-trigger-btn" aria-label="Ampliar mídia" title="Ampliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Ampliar</span></button>`;
 
-    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal", sizeOpts = {}, showZoom = true) {
+    function renderAutoMedia(mediaUrl = "", posterUrl = "", alt = "", orientation = "horizontal") {
       const m = normPath(mediaUrl);
       const p = normPath(posterUrl);
       if (!m) return { html: "", kind: "empty" };
-      const styleAttr = buildMediaStyle(sizeOpts) ? ` style="${esc(buildMediaStyle(sizeOpts))}"` : "";
-      const zoomBtn = showZoom ? ZOOM_BTN_HTML : "";
       const emb = getEmbedVideoInfo(m);
       if (emb) {
         const isVert = (orientation === "vertical" || emb.isShort);
@@ -734,21 +804,22 @@
         const orient = isVert ? "vertical" : "horizontal";
         return {
           kind: "iframe",
-          html: `<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(emb.embedUrl)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${orient}"><iframe class="${cls}"${styleAttr} src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${zoomBtn}</div>`
+          html: `<div class="media-zoom-wrap" data-zoom-kind="iframe" data-zoom-src="${esc(emb.embedUrl)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${orient}"><iframe class="${cls}" src="${esc(emb.embedUrl)}" title="${esc(alt)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${ZOOM_BTN_HTML}</div>`
         };
       }
       if (isVideoUrl(m)) {
         return {
           kind: "video",
-          html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><video class="media-fit"${styleAttr} controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${zoomBtn}</div>`
+          html: `<div class="media-zoom-wrap" data-zoom-kind="video" data-zoom-src="${esc(m)}" data-zoom-poster="${esc(p)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><video class="media-fit" controls playsinline preload="metadata" ${p ? `poster="${esc(p)}"` : ""}><source src="${esc(m)}" /></video>${ZOOM_BTN_HTML}</div>`
         };
       }
       return {
         kind: "image",
-        html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><img class="media-fit"${styleAttr} src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />${zoomBtn}</div>`
+        html: `<div class="media-zoom-wrap" data-zoom-kind="image" data-zoom-src="${esc(m)}" data-zoom-alt="${esc(alt)}" data-zoom-orient="${esc(orientation)}"><img class="media-fit" src="${esc(m)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.media-removable')?.remove()" />${ZOOM_BTN_HTML}</div>`
       };
     }
 
+    // Migração automática para compatibilidade com projetos.json anteriores (v4/v5 -> CTA universal)
     function normalizePortfolioData(raw) {
       const d = JSON.parse(JSON.stringify(raw || {}));
       if (!Array.isArray(d.showcaseSections)) {
@@ -759,18 +830,31 @@
         if (d.contentCreator) list.push({ id: "work-cc-1", type: "contentCreator", ...d.contentCreator });
         if (d.campaignIdea) list.push({ id: "work-ci-1", type: "campaignIdea", ...d.campaignIdea });
         d.showcaseSections = list;
-        delete d.graphicDesign; delete d.videoEditing; delete d.motionGraphic; delete d.contentCreator; delete d.campaignIdea;
+        delete d.graphicDesign;
+        delete d.videoEditing;
+        delete d.motionGraphic;
+        delete d.contentCreator;
+        delete d.campaignIdea;
       }
       d.showcaseSections = (d.showcaseSections || []).map(item => {
         const w = { ...item };
-        if (w.ctaEnabled === undefined) w.ctaEnabled = Boolean(w.demoEnabled);
-        if (w.ctaLabel === undefined) w.ctaLabel = w.demoLabel || "";
-        if (w.ctaUrl === undefined) w.ctaUrl = w.demoUrl || "";
-        if (!w.ctaStyle) w.ctaStyle = "primary";
+        if (w.ctaEnabled === undefined) {
+          w.ctaEnabled = Boolean(w.demoEnabled);
+        }
+        if (w.ctaLabel === undefined) {
+          w.ctaLabel = w.demoLabel || "";
+        }
+        if (w.ctaUrl === undefined) {
+          w.ctaUrl = w.demoUrl || "";
+        }
+        if (!w.ctaStyle) {
+          w.ctaStyle = "primary";
+        }
         return w;
       });
       return d;
     }
+
 
     const UI_ICO = {
       mail: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
@@ -806,9 +890,8 @@
     const has = v => String(v ?? "").trim().length > 0;
     const fmtNum = n => String(n).padStart(2, "0");
 
-    function renderPhoneCard(item, idx, theme = "light", secZoom = true) {
-      const showZoom = item.zoomEnabled !== false && secZoom;
-      const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
+    function renderPhoneCard(item, idx, theme = "light") {
+      const m = renderAutoMedia(item.mediaUrl, item.poster, item.title || ("Conteúdo " + (idx + 1)), "vertical");
       const isDark = theme === "dark";
       const titleHtml = has(item.title)
         ? (m.kind === "iframe" || m.kind === "video"
@@ -842,7 +925,6 @@
       const numLabel = has(item.customNum) ? item.customNum : fmtNum(seqNum);
       const secId = esc(item.id || ("work-" + seqNum));
       const ctaHtml = renderWorkCta(item, "20px");
-      const showZoom = item.zoomEnabled !== false;
 
       if (item.type === "graphicDesign") {
         const pieces = (item.pieces || []).filter(p => has(p.mediaUrl));
@@ -857,7 +939,7 @@
               ${pieces.length ? `
                 <div class="pieces-grid">
                   ${pieces.map((p, i) => {
-                    const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal", { maxWidth: p.mediaMaxWidth || item.mediaMaxWidth, maxHeight: p.mediaMaxHeight || item.mediaMaxHeight, fit: p.mediaFit || item.mediaFit }, p.zoomEnabled !== false && showZoom);
+                    const m = renderAutoMedia(p.mediaUrl, "", p.caption || ("Peça " + (i + 1)), "horizontal");
                     return `
                       <div class="piece-card media-removable">
                         <div class="piece-stage">${m.html}</div>
@@ -876,7 +958,7 @@
       }
 
       if (item.type === "videoEditing") {
-        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
+        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.mainTitle || item.title || "Edição de Vídeo", "horizontal");
         const acts = (item.activities || []).filter(has);
         const tools = (item.tools || []).filter(t => has(t.name));
         if (!media.html && !acts.length && !tools.length && !ctaHtml) return "";
@@ -888,7 +970,7 @@
               ${has(item.sub) ? `<div class="sec-sub">${esc(item.sub)}</div>` : ""}
               <div class="media-split ${media.html ? "" : "single-col"}">
                 ${media.html ? `
-                  <div class="vm-frame media-removable"${buildBoxStyle(item.mediaMaxWidth)}>
+                  <div class="vm-frame media-removable">
                     <div class="vm-topbar">
                       <span class="vm-dots"><i></i><i></i><i></i></span>
                       <span>${esc(item.mainTitle || "VÍDEO PRINCIPAL")}</span>
@@ -913,7 +995,7 @@
       }
 
       if (item.type === "motionGraphic") {
-        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal", { maxWidth: item.mediaMaxWidth, maxHeight: item.mediaMaxHeight, fit: item.mediaFit }, showZoom);
+        const media = renderAutoMedia(item.mainMediaUrl, item.mainPoster, item.headline || item.title || "Motion Graphic", "horizontal");
         const scenes = (item.scenes || []).filter(s => has(s.mediaUrl));
         const acts = (item.activities || []).filter(has);
         const tools = (item.tools || []).filter(t => has(t.name));
@@ -930,7 +1012,7 @@
                 ${hasLeft ? `
                   <div>
                     ${media.html
-                      ? `<div class="motion-card-stage has-media media-removable"${buildBoxStyle(item.mediaMaxWidth)}>${media.html}</div>`
+                      ? `<div class="motion-card-stage has-media media-removable">${media.html}</div>`
                       : (has(item.headline) ? `
                         <div class="motion-card-stage">
                           <div>
@@ -940,7 +1022,7 @@
                         </div>` : "")}
                     ${scenes.length ? `
                       <div class="scenes-row">
-                        ${scenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal", {}, s.zoomEnabled !== false && showZoom).html}</div>`).join("")}
+                        ${scenes.map((s, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(s.mediaUrl, "", s.label || ("Cena " + (i + 1)), "horizontal").html}</div>`).join("")}
                       </div>` : ""}
                   </div>` : ""}
                 ${hasRight ? `
@@ -964,6 +1046,7 @@
         const acts = (item.activities || []).filter(a => a && a.enabled && has(a.label));
         const reels = (item.reels || []).filter(r => has(r.mediaUrl) || has(r.title));
         const socials = (item.socials || []).filter(s => s && s.enabled && has(s.url));
+        const hasLeft = acts.length > 0 || (Boolean(ctaHtml) && !reels.length && !socials.length);
         const hasRight = reels.length > 0 || socials.length > 0;
         if (!acts.length && !hasRight && !ctaHtml) return "";
         return `
@@ -981,7 +1064,7 @@
                   </div>` : ""}
                 ${hasRight ? `
                   <div>
-                    ${reels.length ? `<div class="phones-grid">${reels.map((r, i) => renderPhoneCard(r, i, "light", showZoom)).join("")}</div>` : ""}
+                    ${reels.length ? `<div class="phones-grid">${reels.map((r, i) => renderPhoneCard(r, i, "light")).join("")}</div>` : ""}
                     ${socials.length ? `
                       <div class="social-icons-bar">
                         ${socials.map(s => `<a class="social-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}">${renderOfficialLogo(s.name, s.id, "", "logo-md")}</a>`).join("")}
@@ -1018,10 +1101,10 @@
                   </div>` : ""}
                 ${hasRight ? `
                   <div>
-                    ${phones.length ? `<div class="phones-grid">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark", showZoom)).join("")}</div>` : ""}
+                    ${phones.length ? `<div class="phones-grid">${phones.map((ph, i) => renderPhoneCard(ph, i, ph.theme || "dark")).join("")}</div>` : ""}
                     ${thumbs.length ? `
                       <div class="scenes-row">
-                        ${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal", {}, t.zoomEnabled !== false && showZoom).html}</div>`).join("")}
+                        ${thumbs.map((t, i) => `<div class="scene-thumb media-removable">${renderAutoMedia(t.mediaUrl, "", t.caption || ("Detalhe " + (i + 1)), "horizontal").html}</div>`).join("")}
                       </div>` : ""}
                     ${!hasLeft ? ctaHtml : ""}
                   </div>` : (!hasLeft ? ctaHtml : "")}
@@ -1063,7 +1146,8 @@
 
       const sections = [];
 
-      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal", { maxWidth: h.mediaMaxWidth || h.imageMaxWidth, maxHeight: h.mediaMaxHeight || h.imageMaxHeight, fit: h.mediaFit || h.imageFit }, h.zoomEnabled !== false).html;
+      // 0. HERO
+      const heroMedia = renderAutoMedia(h.image, "", h.name || "Foto de capa", "horizontal").html;
       sections.push(`
         <section class="band" id="topo">
           <div class="container">
@@ -1085,12 +1169,13 @@
                   ${has(h.whatsapp) ? `<a class="btn" href="${esc(h.whatsapp)}" target="_blank" rel="noopener">${renderOfficialLogo("WhatsApp", "whatsapp", "", "logo-sm")}<span>WhatsApp ↗</span></a>` : ""}
                 </div>
               </div>
-              ${heroMedia ? `<div class="media-box media-removable"${buildBoxStyle(h.mediaMaxWidth || h.imageMaxWidth)}>${heroMedia}</div>` : ""}
+              ${heroMedia ? `<div class="media-box media-removable">${heroMedia}</div>` : ""}
             </div>
           </div>
         </section>`);
 
-      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal", { maxWidth: ab.mediaMaxWidth || ab.imageMaxWidth, maxHeight: ab.mediaMaxHeight || ab.imageMaxHeight, fit: ab.mediaFit || ab.imageFit }, ab.zoomEnabled !== false).html;
+      // 01. SOBRE MIM
+      const aboutMedia = renderAutoMedia(ab.image, "", "Sobre Mim", "horizontal").html;
       if (has(ab.p1) || has(ab.p2) || aboutMedia) {
         sections.push(`
           <section class="band" id="sobre">
@@ -1109,15 +1194,16 @@
                       ${has(ab.email) ? `<li><strong>E-MAIL:</strong> ${esc(ab.email)}</li>` : ""}
                     </ul>` : ""}
                 </div>
-                ${aboutMedia ? `<div class="media-box media-removable"${buildBoxStyle(ab.mediaMaxWidth || ab.imageMaxWidth)}>${aboutMedia}</div>` : ""}
+                ${aboutMedia ? `<div class="media-box media-removable">${aboutMedia}</div>` : ""}
               </div>
             </div>
           </section>`);
       }
 
+      // 02. TRAJETÓRIA
       const eduList = (tr.education || []).filter(e => has(e.title));
       const expList = (tr.experience || []).filter(e => has(e.role));
-      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal", { maxWidth: tr.mediaMaxWidth || tr.imageMaxWidth, maxHeight: tr.mediaMaxHeight || tr.imageMaxHeight, fit: tr.mediaFit || tr.imageFit }, tr.zoomEnabled !== false).html;
+      const trajMedia = renderAutoMedia(tr.image, "", "Trajetória", "horizontal").html;
       if (eduList.length || expList.length) {
         sections.push(`
           <section class="band" id="trajetoria">
@@ -1152,17 +1238,18 @@
                       </div>`).join("")}
                   </div>` : ""}
               </div>
-              ${trajMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(tr.mediaMaxWidth || tr.imageMaxWidth)}>${trajMedia}</div>` : ""}
+              ${trajMedia ? `<div class="media-box sec-optional-media media-removable">${trajMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
+      // 03. SKILLS
       const progs = (sk.programs || []).filter(p => has(p.name));
       const aiTools = (sk.aiTools || []).filter(a => has(a.name));
       const eco = (sk.ecosystem || []).filter(e => has(e.name));
       const softs = (sk.softSkills || []).filter(has);
-      const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal", { maxWidth: sk.mediaMaxWidth || sk.imageMaxWidth, maxHeight: sk.mediaMaxHeight || sk.imageMaxHeight, fit: sk.mediaFit || sk.imageFit }, sk.zoomEnabled !== false).html;
-      if (progs.length || aiTools.length || eco.length || softs.length || skillsMedia) {
+      const skillsMedia = renderAutoMedia(sk.image, "", "Skills", "horizontal").html;
+      if (progs.length || aiTools.length || eco.length || softs.length) {
         sections.push(`
           <section class="band" id="skills">
             <div class="container">
@@ -1206,13 +1293,14 @@
                     ${eco.map(e => `<span class="chip">${renderOfficialLogo(e.name, e.domain, e.customLogo, "logo-sm")}<span>${esc(e.name)}</span></span>`).join("")}
                   </div>
                 </div>` : ""}
-              ${skillsMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(sk.mediaMaxWidth || sk.imageMaxWidth)}>${skillsMedia}</div>` : ""}
+              ${skillsMedia ? `<div class="media-box sec-optional-media media-removable">${skillsMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
+      // 04. O QUE EU FAÇO
       const wdCards = (wd.cards || []).filter(c => has(c.title) || has(c.desc));
-      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal", { maxWidth: wd.mediaMaxWidth || wd.imageMaxWidth, maxHeight: wd.mediaMaxHeight || wd.imageMaxHeight, fit: wd.mediaFit || wd.imageFit }, wd.zoomEnabled !== false).html;
+      const wdMedia = renderAutoMedia(wd.image, "", "O que eu faço", "horizontal").html;
       if (wdCards.length || wdMedia) {
         sections.push(`
           <section class="band" id="atuacao">
@@ -1228,14 +1316,15 @@
                       ${has(c.desc) ? `<p>${esc(c.desc)}</p>` : ""}
                     </div>`).join("")}
                 </div>` : ""}
-              ${wdMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wd.mediaMaxWidth || wd.imageMaxWidth)}>${wdMedia}</div>` : ""}
+              ${wdMedia ? `<div class="media-box sec-optional-media media-removable">${wdMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
+      // 05. VISÃO GERAL
       const woPillars = (wo.pillars || []).filter(p => has(p.title));
       const woDeliv = (wo.deliverables || []).filter(has);
-      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal", { maxWidth: wo.mediaMaxWidth || wo.imageMaxWidth, maxHeight: wo.mediaMaxHeight || wo.imageMaxHeight, fit: wo.mediaFit || wo.imageFit }, wo.zoomEnabled !== false).html;
+      const woMedia = renderAutoMedia(wo.image, "", "Visão Geral", "horizontal").html;
       if (woPillars.length || woDeliv.length || woMedia) {
         sections.push(`
           <section class="band" id="projetos">
@@ -1256,19 +1345,24 @@
                   ${has(wo.deliverablesTitle) ? `<div class="mini-label">${esc(wo.deliverablesTitle)}</div>` : ""}
                   <ul class="bullet-list">${woDeliv.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
                 </div>` : ""}
-              ${woMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wo.mediaMaxWidth || wo.imageMaxWidth)}>${woMedia}</div>` : ""}
+              ${woMedia ? `<div class="media-box sec-optional-media media-removable">${woMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
+      // 06+ TRABALHOS DINÂMICOS (ilimitados: Design Gráfico, Edição de Vídeo, Motion Graphic, Criação de Conteúdo, Ideia de Campanha)
       let currentNum = 6;
       for (const item of (d.showcaseSections || [])) {
         const html = renderShowcaseItem(item, currentNum);
-        if (html) { sections.push(html); currentNum++; }
+        if (html) {
+          sections.push(html);
+          currentNum++;
+        }
       }
 
+      // PROCESSO DE TRABALHO (numeração sequencial automática)
       const wpSteps = (wp.steps || []).filter(s => has(s.title));
-      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal", { maxWidth: wp.mediaMaxWidth || wp.imageMaxWidth, maxHeight: wp.mediaMaxHeight || wp.imageMaxHeight, fit: wp.mediaFit || wp.imageFit }, wp.zoomEnabled !== false).html;
+      const wpMedia = renderAutoMedia(wp.image, "", "Processo de Trabalho", "horizontal").html;
       if (wpSteps.length || has(wp.methodText) || wpMedia) {
         const wpNum = has(wp.num) ? wp.num : fmtNum(currentNum);
         currentNum++;
@@ -1294,16 +1388,17 @@
                       ${has(wp.methodTitle) ? `<div class="mini-label">${esc(wp.methodTitle)}</div>` : ""}
                       <p style="color:var(--muted);font-size:14.5px;">${esc(wp.methodText)}</p>
                     </div>` : ""}
-                  ${wpMedia ? `<div class="media-box media-removable"${buildBoxStyle(wp.mediaMaxWidth || wp.imageMaxWidth)}>${wpMedia}</div>` : ""}
+                  ${wpMedia ? `<div class="media-box media-removable">${wpMedia}</div>` : ""}
                 </div>` : ""}
             </div>
           </section>`);
       }
 
+      // INFORMAÇÕES EXTRAS
       const langs = (ai.languages || []).filter(l => has(l.name));
       const ints = (ai.interests || []).filter(i => has(i.label));
       const pers = (ai.personality || []).filter(has);
-      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal", { maxWidth: ai.mediaMaxWidth || ai.imageMaxWidth, maxHeight: ai.mediaMaxHeight || ai.imageMaxHeight, fit: ai.mediaFit || ai.imageFit }, ai.zoomEnabled !== false).html;
+      const aiMedia = renderAutoMedia(ai.image, "", "Informações Extras", "horizontal").html;
       if (langs.length || ints.length || pers.length || has(ai.quote) || aiMedia) {
         const aiNum = has(ai.num) ? ai.num : fmtNum(currentNum);
         currentNum++;
@@ -1340,13 +1435,14 @@
                     ${BOTANICAL}
                   </div>` : ""}
               </div>
-              ${aiMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(ai.mediaMaxWidth || ai.imageMaxWidth)}>${aiMedia}</div>` : ""}
+              ${aiMedia ? `<div class="media-box sec-optional-media media-removable">${aiMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
+      // POR QUE EU?
       const wmCards = (wm.cards || []).filter(c => has(c.text));
-      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal", { maxWidth: wm.mediaMaxWidth || wm.imageMaxWidth, maxHeight: wm.mediaMaxHeight || wm.imageMaxHeight, fit: wm.mediaFit || wm.imageFit }, wm.zoomEnabled !== false).html;
+      const wmMedia = renderAutoMedia(wm.image, "", "Por que eu", "horizontal").html;
       if (wmCards.length || has(wm.footerText) || wmMedia) {
         const wmNum = has(wm.num) ? wm.num : fmtNum(currentNum);
         currentNum++;
@@ -1361,17 +1457,18 @@
                   ${wmCards.map(c => `<div class="why-card">${UI_ICO[c.icon] || UI_ICO.spark}<span>${esc(c.text)}</span></div>`).join("")}
                 </div>` : ""}
               ${has(wm.footerText) ? `<p class="why-foot">${esc(wm.footerText)}</p>` : ""}
-              ${wmMedia ? `<div class="media-box sec-optional-media media-removable"${buildBoxStyle(wm.mediaMaxWidth || wm.imageMaxWidth)}>${wmMedia}</div>` : ""}
+              ${wmMedia ? `<div class="media-box sec-optional-media media-removable">${wmMedia}</div>` : ""}
             </div>
           </section>`);
       }
 
-      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal", { maxWidth: ty.mediaMaxWidth || ty.imageMaxWidth, maxHeight: ty.mediaMaxHeight || ty.imageMaxHeight, fit: ty.mediaFit || ty.imageFit }, ty.zoomEnabled !== false).html;
+      // OBRIGADA / CONTATO
+      const tyMedia = renderAutoMedia(ty.image, "", "Obrigada", "horizontal").html;
       sections.push(`
         <section class="band thank-band" id="contato">
           <div class="container">
             <div class="split-auto ${tyMedia ? "" : "single-col"}">
-              ${tyMedia ? `<div class="media-box media-removable"${buildBoxStyle(ty.mediaMaxWidth || ty.imageMaxWidth)}>${tyMedia}</div>` : ""}
+              ${tyMedia ? `<div class="media-box media-removable">${tyMedia}</div>` : ""}
               <div>
                 ${has(ty.title) ? `<h2 class="thank-title">${esc(ty.title)}</h2>` : ""}
                 ${has(ty.message1) ? `<p style="color:var(--muted);font-size:15px;margin-bottom:10px;">${esc(ty.message1)}</p>` : ""}
@@ -1412,6 +1509,8 @@
       }
     }
 
+
+    // Controlador de Lightbox e Zoom (imagens, vídeos e YouTube)
     const LB = (() => {
       const overlay = document.getElementById("media-lightbox");
       const stage = document.getElementById("lb-stage");
@@ -1423,47 +1522,120 @@
       const prevBtn = document.getElementById("lb-prev");
       const nextBtn = document.getElementById("lb-next");
 
-      let items = [], currentIdx = 0, scale = 1, tx = 0, ty = 0, dragging = false, dragMoved = false, startX = 0, startY = 0;
+      let items = [];
+      let currentIdx = 0;
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+      let dragging = false;
+      let dragMoved = false;
+      let startX = 0;
+      let startY = 0;
 
-      function getImg() { return content.querySelector("img"); }
+      function getImg() {
+        return content.querySelector("img");
+      }
+
       function applyTransform() {
         const img = getImg();
         if (!img) return;
-        if (scale <= 1) { scale = 1; tx = 0; ty = 0; }
+        if (scale <= 1) {
+          scale = 1;
+          tx = 0;
+          ty = 0;
+        }
         img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
         img.classList.toggle("zoomed", scale > 1);
         zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
       }
-      function setZoom(nextScale) { scale = Math.max(1, Math.min(3.5, nextScale)); applyTransform(); }
-      function pauseInlineVideos() { document.querySelectorAll("#app video").forEach(v => { try { v.pause(); } catch (_) {} }); }
+
+      function setZoom(nextScale) {
+        scale = Math.max(1, Math.min(3.5, nextScale));
+        applyTransform();
+      }
+
+      function pauseInlineVideos() {
+        document.querySelectorAll("#app video").forEach(v => {
+          try { v.pause(); } catch (_) {}
+        });
+      }
 
       function renderItem(idx, startTime = 0) {
         if (!items.length) return;
         currentIdx = (idx + items.length) % items.length;
         const item = items[currentIdx];
-        scale = 1; tx = 0; ty = 0; content.innerHTML = "";
+        scale = 1;
+        tx = 0;
+        ty = 0;
+        content.innerHTML = "";
+
         const counter = items.length > 1 ? ` (${currentIdx + 1}/${items.length})` : "";
         captionEl.textContent = (item.alt || "Visualização ampliada") + counter;
         prevBtn.classList.toggle("hidden", items.length <= 1);
         nextBtn.classList.toggle("hidden", items.length <= 1);
 
         if (item.kind === "image") {
-          zoomGroup.classList.remove("hidden"); zoomResetBtn.textContent = "100%";
+          zoomGroup.classList.remove("hidden");
+          zoomResetBtn.textContent = "100%";
           hintEl.textContent = "Clique na imagem ou use + / − / scroll do mouse para dar zoom. Arraste para mover.";
-          const img = document.createElement("img"); img.src = item.src; img.alt = item.alt || ""; img.draggable = false;
-          img.addEventListener("pointerdown", (e) => { if (scale <= 1) return; dragging = true; dragMoved = false; startX = e.clientX - tx; startY = e.clientY - ty; img.classList.add("dragging"); img.setPointerCapture?.(e.pointerId); });
-          img.addEventListener("pointermove", (e) => { if (!dragging) return; const nx = e.clientX - startX; const ny = e.clientY - startY; if (Math.abs(nx - tx) > 3 || Math.abs(ny - ty) > 3) dragMoved = true; tx = nx; ty = ny; applyTransform(); });
-          const endDrag = () => { if (!dragging) return; dragging = false; img.classList.remove("dragging"); };
-          img.addEventListener("pointerup", endDrag); img.addEventListener("pointercancel", endDrag);
-          img.addEventListener("click", (e) => { e.stopPropagation(); if (dragMoved) { dragMoved = false; return; } if (scale <= 1) setZoom(2); else setZoom(1); });
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.alt || "";
+          img.draggable = false;
+
+          img.addEventListener("pointerdown", (e) => {
+            if (scale <= 1) return;
+            dragging = true;
+            dragMoved = false;
+            startX = e.clientX - tx;
+            startY = e.clientY - ty;
+            img.classList.add("dragging");
+            img.setPointerCapture?.(e.pointerId);
+          });
+          img.addEventListener("pointermove", (e) => {
+            if (!dragging) return;
+            const nx = e.clientX - startX;
+            const ny = e.clientY - startY;
+            if (Math.abs(nx - tx) > 3 || Math.abs(ny - ty) > 3) dragMoved = true;
+            tx = nx;
+            ty = ny;
+            applyTransform();
+          });
+          const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            img.classList.remove("dragging");
+          };
+          img.addEventListener("pointerup", endDrag);
+          img.addEventListener("pointercancel", endDrag);
+
+          img.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (dragMoved) {
+              dragMoved = false;
+              return;
+            }
+            if (scale <= 1) setZoom(2);
+            else setZoom(1);
+          });
+
           content.appendChild(img);
         } else if (item.kind === "video") {
           zoomGroup.classList.add("hidden");
           hintEl.textContent = "Use os controles do player ou o botão de tela cheia do vídeo.";
-          const vid = document.createElement("video"); vid.controls = true; vid.playsInline = true; vid.autoplay = true;
+          const vid = document.createElement("video");
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.autoplay = true;
           if (item.poster) vid.poster = item.poster;
-          const srcEl = document.createElement("source"); srcEl.src = item.src; vid.appendChild(srcEl);
-          if (startTime > 0) vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = startTime; } catch (_) {} }, { once: true });
+          const srcEl = document.createElement("source");
+          srcEl.src = item.src;
+          vid.appendChild(srcEl);
+          if (startTime > 0) {
+            vid.addEventListener("loadedmetadata", () => {
+              try { vid.currentTime = startTime; } catch (_) {}
+            }, { once: true });
+          }
           content.appendChild(vid);
         } else if (item.kind === "iframe") {
           zoomGroup.classList.add("hidden");
@@ -1486,23 +1658,45 @@
         const inlineVid = wrap.querySelector("video");
         if (inlineVid && !isNaN(inlineVid.currentTime)) inlineTime = inlineVid.currentTime;
         pauseInlineVideos();
+
         const section = wrap.closest("section.band") || document;
         const allWraps = [...section.querySelectorAll(".media-zoom-wrap")].filter(w => w.dataset.zoomSrc);
-        items = allWraps.map(w => ({ kind: w.dataset.zoomKind, src: w.dataset.zoomSrc, poster: w.dataset.zoomPoster || "", alt: w.dataset.zoomAlt || "", orient: w.dataset.zoomOrient || "horizontal" }));
+        items = allWraps.map(w => ({
+          kind: w.dataset.zoomKind,
+          src: w.dataset.zoomSrc,
+          poster: w.dataset.zoomPoster || "",
+          alt: w.dataset.zoomAlt || "",
+          orient: w.dataset.zoomOrient || "horizontal"
+        }));
         const idx = Math.max(0, allWraps.indexOf(wrap));
-        overlay.classList.add("open"); document.body.style.overflow = "hidden";
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
         renderItem(idx, inlineTime);
       }
 
-      function close() { overlay.classList.remove("open"); content.innerHTML = ""; document.body.style.overflow = ""; }
+      function close() {
+        overlay.classList.remove("open");
+        content.innerHTML = "";
+        document.body.style.overflow = "";
+      }
+
       document.getElementById("lb-close").onclick = close;
       document.getElementById("lb-zoom-in").onclick = () => setZoom(scale + 0.5);
       document.getElementById("lb-zoom-out").onclick = () => setZoom(scale - 0.5);
       zoomResetBtn.onclick = () => setZoom(1);
       prevBtn.onclick = (e) => { e.stopPropagation(); renderItem(currentIdx - 1); };
       nextBtn.onclick = (e) => { e.stopPropagation(); renderItem(currentIdx + 1); };
-      stage.addEventListener("click", (e) => { if (e.target === stage || e.target === content) close(); });
-      stage.addEventListener("wheel", (e) => { if (!overlay.classList.contains("open") || !getImg()) return; e.preventDefault(); setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25)); }, { passive: false });
+
+      stage.addEventListener("click", (e) => {
+        if (e.target === stage || e.target === content) close();
+      });
+
+      stage.addEventListener("wheel", (e) => {
+        if (!overlay.classList.contains("open") || !getImg()) return;
+        e.preventDefault();
+        setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+      }, { passive: false });
+
       document.addEventListener("keydown", (e) => {
         if (!overlay.classList.contains("open")) return;
         if (e.key === "Escape") close();
@@ -1512,16 +1706,31 @@
         else if (e.key === "-" && getImg()) setZoom(scale - 0.5);
         else if (e.key === "0" && getImg()) setZoom(1);
       });
+
+      // Delegação de clique no portfólio para abrir o zoom em imagens e vídeos
       document.getElementById("app").addEventListener("click", (e) => {
         const triggerBtn = e.target.closest(".zoom-trigger-btn");
-        if (triggerBtn) { e.preventDefault(); e.stopPropagation(); openFromWrap(triggerBtn.closest(".media-zoom-wrap")); return; }
+        if (triggerBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          openFromWrap(triggerBtn.closest(".media-zoom-wrap"));
+          return;
+        }
         const clickedImg = e.target.closest(".media-zoom-wrap[data-zoom-kind='image'] img.media-fit");
-        if (clickedImg) { e.preventDefault(); openFromWrap(clickedImg.closest(".media-zoom-wrap")); }
+        if (clickedImg) {
+          e.preventDefault();
+          openFromWrap(clickedImg.closest(".media-zoom-wrap"));
+        }
       });
+
       document.getElementById("app").addEventListener("dblclick", (e) => {
         const clickedVid = e.target.closest(".media-zoom-wrap[data-zoom-kind='video'] video.media-fit");
-        if (clickedVid) { e.preventDefault(); openFromWrap(clickedVid.closest(".media-zoom-wrap")); }
+        if (clickedVid) {
+          e.preventDefault();
+          openFromWrap(clickedVid.closest(".media-zoom-wrap"));
+        }
       });
+
       return { openFromWrap, close };
     })();
 
